@@ -669,6 +669,20 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Telegram error:', err);
         }
 
+        // 3. Meta Pixel — événement Lead (pour optimisation campagne)
+        try {
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: 'epargne-ia-signup',
+                    content_category: 'epargne',
+                    value: 0.00,
+                    currency: 'EUR'
+                });
+            }
+        } catch (err) {
+            console.error('Meta Pixel error:', err);
+        }
+
         successModal.classList.add('active');
         signupForm.reset();
     });
