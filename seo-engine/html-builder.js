@@ -309,7 +309,7 @@ function buildArticleHTML(article, siteConfig = {}, registry = []) {
         </div>` : '';
 
   // --- SOCIAL SHARE ---
-  const shareUrl = encodeURIComponent(`${c.siteUrl}/blog/articles/${article.slug}.html`);
+  const shareUrl = encodeURIComponent(`${c.siteUrl}/blog/articles/${article.slug}`);
   const shareTitle = encodeURIComponent(article.title);
   const socialHtml = `
         <div class="social-share">
@@ -358,7 +358,7 @@ function buildArticleHTML(article, siteConfig = {}, registry = []) {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${c.siteUrl}/blog/articles/${article.slug}.html`,
+      '@id': `${c.siteUrl}/blog/articles/${article.slug}`,
     },
     articleSection: article.category,
     keywords: article.tags.join(', '),
@@ -377,13 +377,13 @@ function buildArticleHTML(article, siteConfig = {}, registry = []) {
     <title>${escapeHtml(article.title)} — ${c.siteName}</title>
     <meta name="description" content="${escapeHtml(article.metaDescription)}">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="${c.siteUrl}/blog/articles/${article.slug}.html">
+    <link rel="canonical" href="${c.siteUrl}/blog/articles/${article.slug}">
 
     <!-- Open Graph -->
     <meta property="og:type" content="article">
     <meta property="og:title" content="${escapeHtml(article.title)}">
     <meta property="og:description" content="${escapeHtml(article.metaDescription)}">
-    <meta property="og:url" content="${c.siteUrl}/blog/articles/${article.slug}.html">
+    <meta property="og:url" content="${c.siteUrl}/blog/articles/${article.slug}">
     <meta property="og:site_name" content="${c.siteName}">
     ${hasHero ? `<meta property="og:image" content="${c.siteUrl}/blog/images/${article.slug}.png">` : ''}
     <meta property="article:published_time" content="${isoDate}">
@@ -1351,7 +1351,7 @@ function buildSitemap(articles, siteConfig = {}) {
     { loc: `${c.siteUrl}/`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${c.siteUrl}/blog/`, priority: '0.9', changefreq: 'hourly' },
     ...articles.map((a) => ({
-      loc: `${c.siteUrl}/blog/articles/${a.slug}.html`,
+      loc: `${c.siteUrl}/blog/articles/${a.slug}`,
       lastmod: new Date(a.generatedAt).toISOString().split('T')[0],
       priority: '0.7',
       changefreq: 'monthly',
