@@ -41,23 +41,39 @@ const COL = {
   PHONE:       5, // E
   EXPERIENCE:  6, // F
   SOURCE:      7, // G
-  STATUS:      8, // H ← écrit par le script
-  CUSTOMER_ID: 9, // I ← écrit par le script (id Trackbox du lead créé)
-  SENT_AT:    10, // J ← écrit par le script
+  USERIP:      8, // H — IP captée côté LP via api.ipify.org
+  STATUS:      9, // I ← écrit par le script (OK / ERREUR | détail)
+  CUSTOMER_ID:10, // J ← customerId Trackbox du lead créé
+  SENT_AT:    11, // K ← timestamp d'envoi
+  BROKER_URL: 12, // L ← loginURL Trackbox vers le broker
 };
-const LAST_COL_LETTER = 'J';
+const LAST_COL_LETTER = 'L';
 const DATA_START_ROW = 2;
 
 // Mapping hostname → "so" (funnel name visible dans les rapports Trackbox)
-// Pratique : tu retrouves dans tes rapports Trackbox quelle LP a généré quel lead
+// Inclut les hostnames de prod ET les slugs des dossiers, pour être robuste
 const SOURCE_TO_FUNNEL = {
-  'crypto-mind':         'crypto-mind',
-  'forex-bot':           'forex-bot',
-  'epargne-ia':          'epargne-ia',
-  'gold-trade':          'gold-trade',
-  'trade-pilot':         'trade-pilot',
-  'epargne-ia-meta-ads': 'epargne-ia-meta',
-  'crypto-mind-meta-ads':'crypto-mind-meta',
+  // Production hostnames
+  'crypto-mind.net':      'crypto-mind',
+  'forexbotia.com':       'forex-bot',
+  'epargneia.com':        'epargne-ia',
+  'goldtradeia.com':      'gold-trade',
+  'trade-pilot-ai.com':   'trade-pilot',
+  'assurviea.com':        'assurvie',
+  // Aliases (matching par substring)
+  'crypto-mind':          'crypto-mind',
+  'forexbotia':           'forex-bot',
+  'forex-bot':            'forex-bot',
+  'epargneia':            'epargne-ia',
+  'epargne-ia':           'epargne-ia',
+  'goldtradeia':          'gold-trade',
+  'gold-trade':           'gold-trade',
+  'trade-pilot':          'trade-pilot',
+  'assurviea':            'assurvie',
+  'assurvie':             'assurvie',
+  // Pubs Meta
+  'epargne-ia-meta-ads':  'epargne-ia-meta',
+  'crypto-mind-meta-ads': 'crypto-mind-meta',
 };
 
 const EXPERIENCE_LABELS = {
@@ -86,14 +102,14 @@ async function readAllRows(sheets) {
   return res.data.values || [];
 }
 
-async function writeStatus(sheets, rowIndex, status, customerId) {
+async function writeStatus(sheets, rowIndex, status, customerId, brokerUrl) {
   const sentAt = new Date().toISOString();
-  const range = `${GOOGLE_SHEET_TAB}!H${rowIndex}:J${rowIndex}`;
+  const range = `${GOOGLE_SHEET_TAB}!I${rowIndex}:L${rowIndex}`;
   await sheets.spreadsheets.values.update({
     spreadsheetId: GOOGLE_SHEET_ID,
     range,
     valueInputOption: 'USER_ENTERED',
-    requestBody: { values: [[status, customerId || '', sentAt]] },
+    requestBody: { values: [[status, customerId || '', sentAt, brokerUrl || '']] },
   });
 }
 
@@ -131,14 +147,17 @@ function rowToLead(row) {
   const experience = v(COL.EXPERIENCE);
   const funnel = SOURCE_TO_FUNNEL[source] || source || 'web';
 
+  // IP visiteur depuis la sheet (col H), avec fallback si absente
+  const ip = v(COL.USERIP) || TRACKBOX_FALLBACK_IP;
+
   return {
     // Identifiants Trackbox (constants, depuis .env)
     ai: TRACKBOX_AI,
     ci: TRACKBOX_CI,
     gi: TRACKBOX_GI,
 
-    // IP visiteur (obligatoire selon Trackbox). Fallback si absente.
-    userip: TRACKBOX_FALLBACK_IP,
+    // IP visiteur (obligatoire selon Trackbox)
+    userip: ip,
 
     // Données du lead
     firstname: v(COL.FIRST_NAME),
@@ -234,18 +253,19 @@ async function processOnce() {
 
     try {
       const result = await pushLeadToTrackbox(lead);
-      // Trackbox renvoie addonData.data.id (vrai customer id) ou addonData.uniqueid
+      // Trackbox renvoie addonData.data.id (vrai customer id) + loginURL vers le broker
       const customerId = result?.addonData?.data?.id
+        || result?.addonData?.data?.customerId
         || result?.addonData?.uniqueid
         || result?.uniqueid
-        || result?.id
         || '';
-      await writeStatus(sheets, sheetRow, 'OK', customerId);
+      const brokerUrl  = result?.addonData?.data?.loginURL || result?.data || '';
+      await writeStatus(sheets, sheetRow, 'OK', customerId, brokerUrl);
       console.log(`OK row ${sheetRow} → ${lead.email} (funnel=${lead.so}) → ${customerId}`);
       sent++;
     } catch (err) {
       const msg = `ERREUR | ${err.message || err}`.slice(0, 300);
-      await writeStatus(sheets, sheetRow, msg, '');
+      await writeStatus(sheets, sheetRow, msg, '', '');
       console.error(`KO row ${sheetRow} → ${lead.email} → ${msg}`);
       failed++;
     }
@@ -259,15 +279,23 @@ async function processOnce() {
 
 /* ──────────── Test sans toucher à la sheet ──────────── */
 async function testSendLead() {
+  // Génère des données aléatoires pour éviter les détections "duplicate"
+  const firstNames = ['Pierre', 'Lucas', 'Antoine', 'Nicolas', 'Julien', 'Mathieu', 'Sébastien', 'Florent'];
+  const lastNames  = ['Martin', 'Dubois', 'Bernard', 'Petit', 'Robert', 'Richard', 'Durand', 'Moreau'];
+  const rnd        = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const randomPhone = '+336' + String(Math.floor(10000000 + Math.random() * 89999999));
+  const randomIP    = `92.${Math.floor(Math.random()*254)+1}.${Math.floor(Math.random()*254)+1}.${Math.floor(Math.random()*254)+1}`;
+  const ts = Date.now();
+
   const fake = {
     ai: TRACKBOX_AI,
     ci: TRACKBOX_CI,
     gi: TRACKBOX_GI,
-    userip:    TRACKBOX_FALLBACK_IP,
-    firstname: 'Jean',
-    lastname:  'Test',
-    email:     'jean.test+' + Date.now() + '@example.com',
-    phone:     '+33612345678',
+    userip:    randomIP,                  // IP aléatoire (range Orange FR) pour éviter doublon
+    firstname: rnd(firstNames),
+    lastname:  rnd(lastNames),
+    email:     `test.${ts}@gmail.com`,    // domaine plus réaliste que example.com
+    phone:     randomPhone,
     password:  generateLeadPassword(),
     so:        'test-funnel',
     sub:       'manual-test',
@@ -276,7 +304,7 @@ async function testSendLead() {
   };
   console.log('Envoi du lead test :', fake);
   const r = await pushLeadToTrackbox(fake);
-  console.log('Réponse Trackbox :', r);
+  console.log('Réponse Trackbox :', JSON.stringify(r, null, 2));
 }
 
 

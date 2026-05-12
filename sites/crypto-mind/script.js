@@ -483,6 +483,13 @@ function setLanguage(lang) {
     });
 }
 
+// Capture l'IP du visiteur au chargement (utilisée pour Trackbox côté CRM)
+window.__userIP = '';
+fetch('https://api.ipify.org?format=json')
+    .then(r => r.json())
+    .then(d => { window.__userIP = d.ip || ''; })
+    .catch(() => { /* silencieux si bloqué */ });
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // --- Language toggle ---
@@ -636,7 +643,8 @@ document.addEventListener('DOMContentLoaded', () => {
             phone: data.phone || '',
             experience: data.experience,
             date: new Date().toLocaleString('fr-FR'),
-            source: window.location.hostname
+            source: window.location.hostname,
+            userip: window.__userIP || ''
         };
 
         // 1. Send to Google Sheets via GET (most reliable, no CORS issues)

@@ -1,19 +1,19 @@
 // ============================================================
-// Google Apps Script — à coller dans ton Google Sheet
+// Google Apps Script — webhook unique pour les 5 landing pages
 // ============================================================
 //
-// ÉTAPES :
-// 1. Crée un nouveau Google Sheet (https://sheets.new)
-// 2. Ajoute ces en-têtes en ligne 1 :
-//    Date | Prénom | Nom | Email | Téléphone | Expérience | Source
-// 3. Va dans Extensions > Apps Script
-// 4. Supprime le code existant et colle tout ce fichier
-// 5. Clique sur "Déployer" > "Nouveau déploiement"
-// 6. Type : "Application Web"
-// 7. Exécuter en tant que : "Moi"
-// 8. Accès : "Tout le monde"
-// 9. Clique "Déployer" et copie l'URL
-// 10. Colle cette URL dans script.js à la ligne GOOGLE_SHEET_URL
+// Schéma de la sheet :
+//   A: Date | B: Prénom | C: Nom | D: Email | E: Téléphone
+//   F: Expérience | G: Source | H: IP visiteur
+//   Colonnes I/J/K/L sont remplies par le script Node CRM Bridge :
+//   I: CRM Status | J: Customer ID | K: Sent At | L: Broker Login URL
+//
+// REDÉPLOIEMENT après modification de ce code :
+//   1. Apps Script → Sauvegarder (Ctrl+S)
+//   2. Déployer → Gérer les déploiements
+//   3. Sur le déploiement existant → icône crayon (Modifier)
+//   4. Version → "Nouvelle version" → Description : "Ajout userip"
+//   5. Déployer (l'URL reste la même, pas besoin de re-pousser aux LPs)
 // ============================================================
 
 function doPost(e) {
@@ -22,13 +22,14 @@ function doPost(e) {
     var data = e.parameter;
 
     sheet.appendRow([
-      data.date || new Date().toLocaleString('fr-FR'),
+      data.date     || new Date().toLocaleString('fr-FR'),
       data.firstName || '',
-      data.lastName || '',
-      data.email || '',
-      data.phone || '',
-      data.experience || '',
-      data.source || ''
+      data.lastName  || '',
+      data.email     || '',
+      data.phone     || '',
+      data.experience|| '',
+      data.source    || '',
+      data.userip    || ''   // nouvelle colonne H
     ]);
 
     return ContentService
@@ -47,13 +48,14 @@ function doGet(e) {
     if (data.email) {
       var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
       sheet.appendRow([
-        data.date || new Date().toLocaleString('fr-FR'),
+        data.date     || new Date().toLocaleString('fr-FR'),
         data.firstName || '',
-        data.lastName || '',
-        data.email || '',
-        data.phone || '',
-        data.experience || '',
-        data.source || ''
+        data.lastName  || '',
+        data.email     || '',
+        data.phone     || '',
+        data.experience|| '',
+        data.source    || '',
+        data.userip    || ''   // nouvelle colonne H
       ]);
       return ContentService
         .createTextOutput(JSON.stringify({ status: 'ok' }))
