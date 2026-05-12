@@ -1,0 +1,14 @@
+# Secrets et credentials — NE JAMAIS COMMITER
+.env
+service-account.json
+token.json
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db

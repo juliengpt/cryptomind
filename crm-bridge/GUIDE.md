@@ -1,168 +1,182 @@
-# CRM Bridge — Installation & Meta Lead Ads
+# CRM Bridge — Sheet → Trackbox (Tigloo)
 
-## Architecture finale
+Architecture finale :
 
 ```
-                ┌─→ Telegram (notif perso)
-LP forms (5) ───┤
-                └─→ Apps Script webhook ──→ Google Sheet ──→ Node script V2Cloud ──→ CRM Leverate
-                                                  ▲
-Meta Lead Ads ────────────────────────────────────┘
-(Lead Center → CRM intégration ou Zapier)
+Landing pages ─┐
+               ├─→ Apps Script ─→ Google Sheet ─→ Node script V2Cloud ─→ Trackbox
+FB / IG Ads ───┘                       ▲
+                                       └── Meta Lead Center → Sheet (via Zapier)
 ```
-
-Tes 5 landing pages POSTent déjà vers ton Apps Script qui écrit dans la sheet. **On ne touche à rien côté LP.** Le script Node sur ton V2Cloud lit la sheet et envoie au CRM.
 
 ---
 
-## Schéma sheet (déjà en place côté LP)
+## API Trackbox — rappel
 
-| Col | En-tête      |
-|-----|--------------|
-| A   | Date         |
-| B   | Prénom       |
-| C   | Nom          |
-| D   | Email        |
-| E   | Téléphone    |
-| F   | Expérience   |
-| G   | Source       |
+- **URL** : `https://{TON_DOMAINE}/api/signup/procform`
+- **Méthode** : `POST`
+- **Headers** : `x-trackbox-username` + `x-trackbox-password` + `x-api-key` + `Content-Type: application/json`
+- **Body minimal** : `ai`, `ci`, `gi`, `firstname`, `lastname`, `email`, `phone`, `password`
+- **Doc complète** : https://intercom.help/tigloo/en/articles/9349579-trackbox-api-documentation
 
-**À ajouter manuellement à la sheet** (le script va écrire dedans) :
-
-| Col | En-tête      |
-|-----|--------------|
-| H   | CRM Status   |
-| I   | Account ID   |
-| J   | Sent At      |
+Pas de token JWT, pas d'IP whitelist mentionnée, pas de rate limit documenté.
 
 ---
 
-## Étape 1 — Service Account Google
+## Étape 1 — Récupérer la clé API (`x-api-key`)
+
+C'est l'info qui te manque. Trois pistes :
+
+1. **Panel Trackbox** : connecte-toi avec `MIA / v0vkLYX_oc` sur l'interface affilié (probablement `https://www.chistteamtraffic.com` ou un sous-domaine donné par ton partner). Cherche `API`, `Integration`, `Settings`, `Postback`. Une clé `x-api-key` doit être visible.
+2. **Mail au partner Trackbox** : "Bonjour, pouvez-vous me transmettre ma clé API (`x-api-key`) pour l'endpoint `POST /api/signup/procform` ?"
+3. **Tester sans** : si tu lances `node index.js --test` sans clé valide, tu auras une erreur `401 Unauthorized` confirmant que c'est elle qui manque.
+
+---
+
+## Étape 2 — Service Account Google
 
 1. https://console.cloud.google.com → nouveau projet `crm-bridge`
 2. **API & Services → Library → Google Sheets API → Enable**
 3. **Credentials → Create Credentials → Service Account** (nom: `sheet-to-crm`)
 4. Sur le service account → **Keys → Add Key → Create new key → JSON**
-5. Renomme le fichier téléchargé `service-account.json` et place-le dans `C:\Users\v2cloud\Documents\Landing-page\crm-bridge\`
+5. Renomme le fichier `service-account.json`, place-le dans `C:\Users\v2cloud\Documents\Landing-page\crm-bridge\`
 6. Note l'email du service account (`xxx@xxx.iam.gserviceaccount.com`)
-7. Ouvre la Google Sheet → **Partager** → colle l'email du service account → **Éditeur**
+7. Sur la Google Sheet → **Partager** → colle l'email → **Éditeur**
 
 ---
 
-## Étape 2 — Credentials CRM
+## Étape 3 — Ajouter les colonnes H/I/J à la sheet
 
-Trois options pour les récupérer :
-- **Panel affilié** (URL fournie par ton account manager) → menu `API`, `Tools`, `Integrations` → générer username/password
-- **Login affilié habituel** : teste-les comme credentials API, ça marche souvent
-- **Mail au support** Affiliate365 si rien d'autre ne marche
+Dans la sheet, ligne 1 (en-têtes), ajoute :
+- Colonne H : `CRM Status`
+- Colonne I : `Customer ID`
+- Colonne J : `Sent At`
 
-**Whitelist IP** : récupère l'IP fixe de ton V2Cloud (`curl ifconfig.me` ou whatismyip.com) et envoie-la au support pour qu'il la whiteliste.
+Le script écrira dedans automatiquement à chaque lead poussé au CRM.
 
 ---
 
-## Étape 3 — Installation sur V2Cloud
-
-Ouvre PowerShell sur ton V2Cloud :
+## Étape 4 — Configurer le `.env`
 
 ```powershell
 cd C:\Users\v2cloud\Documents\Landing-page\crm-bridge
 copy .env.example .env
-notepad .env   # remplir CRM_USERNAME, CRM_PASSWORD, GOOGLE_SHEET_ID
+notepad .env
 ```
 
-Installe Node.js 20+ depuis https://nodejs.org si ce n'est pas fait, puis :
-
-```powershell
-npm install
-node index.js          # un seul scan, à utiliser pour tester
-node index.js --watch  # mode boucle, scan toutes les 60s
+À remplir :
+```
+TRACKBOX_BASE_URL=https://www.chistteamtraffic.com
+TRACKBOX_USERNAME=MIA
+TRACKBOX_PASSWORD=v0vkLYX_oc
+TRACKBOX_API_KEY=<À RÉCUPÉRER>
+TRACKBOX_AI=2958129
+TRACKBOX_CI=1
+TRACKBOX_GI=115
+GOOGLE_SHEET_ID=1jilm-EgHPuPErOfw_KLSYMNXSMKGsCxC8jqIJOouQkQ
+GOOGLE_SHEET_TAB=Feuille 1
 ```
 
 ---
 
-## Étape 4 — Tâche planifiée Windows (production)
+## Étape 5 — Installer et tester
 
-Tu peux soit garder `--watch` ouvert dans une fenêtre PowerShell, soit créer une tâche planifiée pour que le script tourne en arrière-plan même session fermée.
+Installe Node.js 20+ depuis https://nodejs.org si pas déjà fait. Puis :
 
-1. `taskschd.msc` → **Créer une tâche**
+```powershell
+cd C:\Users\v2cloud\Documents\Landing-page\crm-bridge
+npm install
+node index.js --test
+```
+
+`--test` envoie un lead bidon (Jean Test) directement à Trackbox **sans toucher à la sheet**. Tu dois voir :
+- `Envoi du lead test : {...}`
+- `Réponse Trackbox : {...}`
+
+Si tu vois une réponse 200 avec un customerId ou un statut OK → l'API marche. Si erreur :
+
+| Erreur | Cause |
+|--------|-------|
+| `HTTP 401` | Mauvais username/password ou x-api-key invalide |
+| `HTTP 403` | API key OK mais permissions insuffisantes — contacte le partner |
+| `HTTP 400` | Champs manquants ou format invalide (regarde le body retourné) |
+| `getaddrinfo ENOTFOUND` | TRACKBOX_BASE_URL incorrect, vérifie le domaine |
+| `ECONNREFUSED` | Le domaine ne répond pas, vérifier orthographe / vpn / firewall |
+
+---
+
+## Étape 6 — Lancer la synchro sheet
+
+Une fois le test passé, traite la sheet :
+
+```powershell
+node index.js          # un seul scan
+node index.js --watch  # boucle, scan toutes les 60s
+```
+
+Le script :
+1. Lit toutes les lignes de la sheet
+2. Skip celles dont la colonne H (Status) commence par `OK`
+3. Pousse les autres à Trackbox
+4. Écrit `OK | id=XXX` ou `ERREUR | détail` en colonne H
+
+---
+
+## Étape 7 — Tâche planifiée Windows (production)
+
+Pour que ça tourne en arrière-plan sur V2Cloud même session fermée :
+
+1. `Win+R` → `taskschd.msc` → **Créer une tâche**
 2. Onglet **Général** : cocher "Exécuter même si l'utilisateur n'est pas connecté"
-3. Onglet **Déclencheurs** → Nouveau → À l'heure programmée → Quotidien 00:00, **répéter toutes les 5 min pendant 1 jour**
-4. Onglet **Actions** → Nouveau →
+3. Onglet **Déclencheurs** → Nouveau → Quotidien 00:00, répéter toutes les 5 min pendant 1 jour
+4. Onglet **Actions** → Nouveau :
    - Programme : `C:\Program Files\nodejs\node.exe`
    - Arguments : `index.js`
    - Démarrer dans : `C:\Users\v2cloud\Documents\Landing-page\crm-bridge`
-5. Onglet **Conditions** : décocher "Démarrer uniquement si l'ordinateur est sur secteur"
+5. Onglet **Conditions** : décocher "Démarrer uniquement si sur secteur"
 
 ---
 
-## Étape 5 — Connecter Meta Lead Ads à la Google Sheet
+## Mapping Source → Funnel Trackbox
 
-Tes futures campagnes FB/IG avec **Lead Ads** (formulaire natif dans le feed) doivent écrire dans la même Google Sheet pour qu'on les pousse au CRM. Trois options possibles :
+Le script convertit le hostname de la LP en nom de funnel envoyé dans le paramètre `so` (visible dans les rapports Trackbox) :
 
-### Option A — Zapier / Make (le plus simple, gratuit jusqu'à 100 leads/mois)
+| Hostname (col G) | Funnel `so` envoyé   |
+|------------------|----------------------|
+| crypto-mind.com      | crypto-mind        |
+| forex-bot.com        | forex-bot          |
+| epargne-ia.com       | epargne-ia         |
+| gold-trade.com       | gold-trade         |
+| trade-pilot.com      | trade-pilot        |
+| epargne-ia-meta-ads  | epargne-ia-meta    |
+| crypto-mind-meta-ads | crypto-mind-meta   |
 
-1. Va sur https://zapier.com → Create Zap
-2. **Trigger** : `Facebook Lead Ads` → `New Lead`
-3. Connecte ton compte Facebook Business
-4. Sélectionne la Page + le formulaire de pub
-5. **Action** : `Google Sheets` → `Create Spreadsheet Row`
-6. Sélectionne ta sheet, mappe les champs Meta vers les colonnes :
-   - `full_name` → split en Prénom (B) / Nom (C) — utilise un step "Formatter" pour split
-   - `email` → Email (D)
-   - `phone_number` → Téléphone (E)
-   - Colonne F (Expérience) : laisser vide ou mettre une valeur par défaut
-   - Colonne G (Source) : `facebook-ads` ou `instagram-ads`
-7. Active le Zap
-
-### Option B — Meta Lead Center natif (gratuit, sans Zapier)
-
-1. https://business.facebook.com → ton compte business
-2. **All tools → Lead Center → Settings → CRM integrations**
-3. Cherche **Google Sheets** dans les intégrations disponibles (récemment ajouté par Meta)
-4. Autorise l'accès, sélectionne la sheet, mappe les champs
-
-Si Google Sheets n'apparaît pas dans Lead Center, passe par Option A.
-
-### Option C — Webhook Meta direct (avancé)
-
-Tu peux configurer un webhook Meta qui POST tes leads sur ton Apps Script existant (`https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec`). Ça nécessite de configurer un Meta App + webhook dans le Developer Portal. Plus complexe mais évite Zapier.
+Avantage : dans tes rapports Trackbox, tu vois exactement quelle LP / quelle source de pub a généré chaque lead, et donc chaque dépôt.
 
 ---
 
-## Étape 6 — Création des campagnes Meta via Claude (Adspirer)
+## Bonus — Récupérer les statuts/dépôts depuis Trackbox
 
-Une fois que tu auras autorisé Adspirer dans ton navigateur (URL fournie plus haut), tu pourras me dire :
-- "Crée une campagne Meta pour crypto-mind avec un budget de 30€/jour, ciblage France 25-55 ans intéressés par crypto"
-- "Vérifie la performance de ma campagne crypto-mind d'hier"
-- "Augmente le budget de la campagne forex-bot de 50%"
-
-Et je le ferai via l'API Meta Ads (les campagnes seront créées en **PAUSED** par défaut pour que tu valides avant de lancer).
+Trackbox a aussi un endpoint **Pull** (`POST /api/pull/customers`) qui retourne les leads + leurs statuts (FTD ou non, montant déposé). On peut câbler un deuxième script qui, chaque jour, va chercher les statuts et les écrit dans la sheet (colonne K = `FTD Status`, L = `FTD Amount`). Demande-le moi quand on en sera là, ça fera la boucle complète revenue tracking.
 
 ---
 
-## Récap fichiers livrés dans `crm-bridge/`
+## Sécurité
+
+- Le `.env` contient tes credentials et n'est jamais committé (déjà dans `.gitignore`)
+- Le `service-account.json` non plus
+- Si tu pushes ce code sur GitHub, vérifie que ces 2 fichiers sont bien ignorés (`git status` ne doit pas les afficher)
+
+---
+
+## Récap fichiers livrés
 
 | Fichier | Rôle |
 |---------|------|
-| `index.js` | Script Node — lit la sheet, envoie au CRM, écrit le statut |
-| `package.json` | Dépendances npm |
-| `.env.example` | À renommer en `.env` et remplir |
+| `index.js` | Script Node — Sheet → Trackbox |
+| `package.json` | Dépendances npm (dotenv, googleapis) |
+| `.env.example` | Template config, à renommer en `.env` et remplir |
+| `.gitignore` | Empêche de pusher les secrets |
 | `GUIDE.md` | Ce guide |
-| `service-account.json` | À télécharger depuis Google Cloud (étape 1) |
-
----
-
-## Mapping Source → Tag CRM
-
-Le script convertit le hostname de chaque LP en tag Leverate :
-
-| Hostname (Source col G) | Tag CRM |
-|-------------------------|---------|
-| crypto-mind.com         | `crypto`  |
-| forex-bot.com           | `forex`   |
-| epargne-ia.com          | `epargne` |
-| gold-trade.com          | `gold`    |
-| trade-pilot.com         | `general` |
-| facebook-ads / instagram-ads | `facebook` / `instagram` (à ajouter dans `SOURCE_TO_TAG` du script) |
-
-Modifie `SOURCE_TO_TAG` et `SOURCE_TO_CAMPAIGN_ID` dans `index.js` quand tu auras tes vrais campaignId Leverate.
+| `service-account.json` | À télécharger depuis Google Cloud (étape 2) |
+| `brief-campagne-meta-epargne-ia.md` | Brief campagne Meta Lead Ads (livré précédemment) |

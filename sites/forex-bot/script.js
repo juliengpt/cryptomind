@@ -1,5 +1,5 @@
 // ============================================
-// ForexBot AI — Landing Page Scripts
+// Epargne IA — Landing Page Scripts
 // ============================================
 
 // --- i18n Translation System ---
@@ -18,7 +18,7 @@ const translations = {
         'hero.subtitle': 'Our AI agent analyzes crypto markets in real-time, executes trades with extreme precision, and optimizes your portfolio — 24 hours a day, with zero human intervention.',
         'hero.cta_primary': 'Start Trading Now <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'hero.cta_secondary': 'See How It Works',
-        'hero.trust': 'Join <strong>15,000+</strong> traders already using ForexBot AI',
+        'hero.trust': 'Join <strong>15,000+</strong> traders already using Epargne IA',
         'hero.stat1': 'Trade Accuracy',
         'hero.stat2': 'Non-Stop Monitoring',
         'hero.stat3': 'Avg. Annual Return',
@@ -114,11 +114,11 @@ const translations = {
         // Testimonials
         'test.tag': 'Testimonials',
         'test.title': 'What Our <span class="gradient-text">Users Say</span>',
-        'test.t1_text': '"I tried manual trading for 2 years with no success. Since using ForexBot AI, my results are incomparable. The AI detects opportunities I would never have seen."',
+        'test.t1_text': '"I tried manual trading for 2 years with no success. Since using Epargne IA, my results are incomparable. The AI detects opportunities I would never have seen."',
         'test.t1_role': 'Investor for 8 months',
         'test.t2_text': '"24/7 trading changes everything. While I sleep, the AI keeps working. The results are impressive and the risk management is excellent. Best investment I\'ve made."',
         'test.t2_role': 'Investor for 1 year',
-        'test.t3_text': '"As a developer, I was skeptical. But the technology behind ForexBot AI is solid. The continuous learning produces increasingly precise results over time."',
+        'test.t3_text': '"As a developer, I was skeptical. But the technology behind Epargne IA is solid. The continuous learning produces increasingly precise results over time."',
         'test.t3_role': 'Investor for 6 months',
         'test.cta': 'Join Thousands of Happy Traders <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         // Pricing
@@ -220,11 +220,11 @@ const translations = {
         'footer.privacy': 'Privacy Policy',
         'footer.risk': 'Risk Disclaimer',
         'footer.notices': 'Legal Notices',
-        'footer.copyright': '© 2026 ForexBot AI. All rights reserved.',
+        'footer.copyright': '© 2026 Epargne IA. All rights reserved.',
         'footer.warning': 'Disclaimer: Cryptocurrency trading involves significant risk. Past performance does not guarantee future results. Only invest what you can afford to lose.',
         // Modal
         'modal.title': 'Registration Successful!',
-        'modal.desc': 'Welcome to ForexBot AI. Check your email to activate your account and start trading with our AI agent.',
+        'modal.desc': 'Welcome to Epargne IA. Check your email to activate your account and start trading with our AI agent.',
         'modal.btn': 'Got It',
     },
     fr: {
@@ -241,7 +241,7 @@ const translations = {
         'hero.subtitle': 'Notre agent IA analyse les marchés crypto en temps réel, exécute des trades avec une précision extrême et optimise votre portefeuille — 24h/24, sans aucune intervention humaine.',
         'hero.cta_primary': 'Commencez Maintenant <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         'hero.cta_secondary': 'Voir Comment ça Marche',
-        'hero.trust': 'Rejoignez <strong>15 000+</strong> traders qui utilisent déjà ForexBot AI',
+        'hero.trust': 'Rejoignez <strong>15 000+</strong> traders qui utilisent déjà Epargne IA',
         'hero.stat1': 'Précision des Trades',
         'hero.stat2': 'Surveillance Continue',
         'hero.stat3': 'Rendement Annuel Moy.',
@@ -337,11 +337,11 @@ const translations = {
         // Testimonials
         'test.tag': 'Témoignages',
         'test.title': 'Ce que Disent Nos <span class="gradient-text">Utilisateurs</span>',
-        'test.t1_text': '« J\'ai essayé le trading manuel pendant 2 ans sans succès. Depuis que j\'utilise ForexBot AI, mes résultats sont incomparables. L\'IA détecte des opportunités que je n\'aurais jamais vues. »',
+        'test.t1_text': '« J\'ai essayé le trading manuel pendant 2 ans sans succès. Depuis que j\'utilise Epargne IA, mes résultats sont incomparables. L\'IA détecte des opportunités que je n\'aurais jamais vues. »',
         'test.t1_role': 'Investisseur depuis 8 mois',
         'test.t2_text': '« Le trading 24/7 change tout. Pendant que je dors, l\'IA continue de travailler. Les résultats sont impressionnants et la gestion des risques est excellente. Meilleur investissement que j\'ai fait. »',
         'test.t2_role': 'Investisseur depuis 1 an',
-        'test.t3_text': '« En tant que développeur, j\'étais sceptique. Mais la technologie derrière ForexBot AI est solide. L\'apprentissage continu produit des résultats de plus en plus précis au fil du temps. »',
+        'test.t3_text': '« En tant que développeur, j\'étais sceptique. Mais la technologie derrière Epargne IA est solide. L\'apprentissage continu produit des résultats de plus en plus précis au fil du temps. »',
         'test.t3_role': 'Investisseur depuis 6 mois',
         'test.cta': 'Rejoignez des Milliers de Traders Satisfaits <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
         // Pricing
@@ -442,11 +442,11 @@ const translations = {
         'footer.privacy': 'Politique de Confidentialité',
         'footer.risk': 'Avertissement sur les Risques',
         'footer.notices': 'Mentions Légales',
-        'footer.copyright': '© 2026 ForexBot AI. Tous droits réservés.',
+        'footer.copyright': '© 2026 Epargne IA. Tous droits réservés.',
         'footer.warning': 'Avertissement : Le trading de cryptomonnaies comporte des risques significatifs. Les performances passées ne garantissent pas les résultats futurs. N\'investissez que ce que vous pouvez vous permettre de perdre.',
         // Modal
         'modal.title': 'Inscription Réussie !',
-        'modal.desc': 'Bienvenue sur ForexBot AI. Vérifiez votre email pour activer votre compte et commencer à trader avec notre agent IA.',
+        'modal.desc': 'Bienvenue sur Epargne IA. Vérifiez votre email pour activer votre compte et commencer à trader avec notre agent IA.',
         'modal.btn': 'Compris',
     }
 };
@@ -457,7 +457,7 @@ function setLanguage(lang) {
     currentLang = lang;
     const t = translations[lang];
     document.documentElement.lang = lang;
-    document.title = lang === 'fr' ? 'ForexBot AI — Agent de Trading IA Autonome' : 'ForexBot AI — Autonomous AI Trading Agent';
+    document.title = lang === 'fr' ? 'Epargne IA — Agent de Trading IA Autonome' : 'Epargne IA — Autonomous AI Trading Agent';
 
     // Update text content
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -669,16 +669,48 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Telegram error:', err);
         }
 
-        successModal.classList.add('active');
+        // 3. Meta Pixel — événement Lead (pour optimisation campagne)
+        try {
+            if (typeof fbq !== 'undefined') {
+                fbq('track', 'Lead', {
+                    content_name: "forex-bot-signup",
+                    content_category: "forex",
+                    value: 0.00,
+                    currency: 'EUR'
+                });
+            }
+        } catch (err) {
+            console.error('Meta Pixel error:', err);
+        }
+
+        if (successModal) {
+            successModal.classList.add('active');
+        } else {
+            // Fallback: inline success message
+            const submitBtn = signupForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '✓ Merci ! Nous vous recontactons sous 24h';
+                submitBtn.disabled = true;
+                submitBtn.style.background = '#10B981';
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                }, 5000);
+            }
+        }
         signupForm.reset();
     });
 
-    successModal.addEventListener('click', (e) => {
-        if (e.target === successModal) successModal.classList.remove('active');
-    });
+    if (successModal) {
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) successModal.classList.remove('active');
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') successModal.classList.remove('active');
+        if (e.key === 'Escape' && successModal) successModal.classList.remove('active');
     });
 
     // --- Live BTC price from CoinGecko API ---

@@ -648,25 +648,23 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Google Sheets error:', err);
         }
 
-        // 2. Send to Telegram
-        try {
-            const msg = `🔔 *Nouveau Lead Epargne IA*\n\n` +
-                `👤 *Nom :* ${leadData.firstName} ${leadData.lastName}\n` +
-                `📧 *Email :* ${leadData.email}\n` +
-                `📱 *Tél :* ${leadData.phone}\n` +
-                `📊 *Niveau :* ${leadData.experience}\n` +
-                `📅 *Date :* ${leadData.date}`;
-            await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text: msg,
-                    parse_mode: 'Markdown'
-                })
-            });
-        } catch (err) {
-            console.error('Telegram error:', err);
+        // 2. Send to Telegram (only if configured)
+        if (TELEGRAM_BOT_TOKEN && !TELEGRAM_BOT_TOKEN.startsWith('PASTE_') && TELEGRAM_CHAT_ID && !TELEGRAM_CHAT_ID.startsWith('PASTE_')) {
+            try {
+                const msg = `🔔 *Nouveau Lead Epargne IA*\n\n` +
+                    `👤 *Nom :* ${leadData.firstName} ${leadData.lastName}\n` +
+                    `📧 *Email :* ${leadData.email}\n` +
+                    `📱 *Tél :* ${leadData.phone}\n` +
+                    `📊 *Niveau :* ${leadData.experience}\n` +
+                    `📅 *Date :* ${leadData.date}`;
+                await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: msg, parse_mode: 'Markdown' })
+                });
+            } catch (err) {
+                console.error('Telegram error:', err);
+            }
         }
 
         // 3. Meta Pixel — événement Lead (pour optimisation campagne)
@@ -683,16 +681,34 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Meta Pixel error:', err);
         }
 
-        successModal.classList.add('active');
+        if (successModal) {
+            successModal.classList.add('active');
+        } else {
+            // Fallback: inline success message
+            const submitBtn = signupForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '✓ Merci ! Nous vous recontactons sous 24h';
+                submitBtn.disabled = true;
+                submitBtn.style.background = '#10B981';
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '';
+                }, 5000);
+            }
+        }
         signupForm.reset();
     });
 
-    successModal.addEventListener('click', (e) => {
-        if (e.target === successModal) successModal.classList.remove('active');
-    });
+    if (successModal) {
+        successModal.addEventListener('click', (e) => {
+            if (e.target === successModal) successModal.classList.remove('active');
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') successModal.classList.remove('active');
+        if (e.key === 'Escape' && successModal) successModal.classList.remove('active');
     });
 
     // --- Live BTC price from CoinGecko API ---

@@ -16,6 +16,13 @@ const PROJECT_NAMES = {
   // All others use the slug as project name
 };
 
+// Per-project production branch (must match what was set at project creation)
+const PRODUCTION_BRANCHES = {
+  'trade-pilot': 'main',
+  'assurvie': 'main',
+  // All others default to master
+};
+
 function main() {
   if (!process.env.CLOUDFLARE_API_TOKEN) {
     console.log('[deploy-all] CLOUDFLARE_API_TOKEN not set in .env — skipping deploy');
@@ -38,7 +45,7 @@ function main() {
 
     try {
       const result = execSync(
-        `npx wrangler pages deploy "${siteDir}" --project-name=${projectName} --commit-dirty=true --no-bundle`,
+        `npx wrangler pages deploy "${siteDir}" --project-name=${projectName} --commit-dirty=true --no-bundle --branch=${PRODUCTION_BRANCHES[site.slug] || 'master'}`,
         {
           env: { ...process.env },
           cwd: ROOT,
