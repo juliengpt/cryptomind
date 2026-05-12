@@ -1,1277 +1,1114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog — TradePilot AI | Actualités et analyses trading actions ETF et indices boursiers par IA</title>
-    <meta name="description" content="Analyses et actualités sur trading actions ETF et indices boursiers par IA. Décryptages par TradePilot AI.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://trade-pilot-ai.com/blog/">
-    <meta property="og:title" content="Blog — TradePilot AI">
-    <meta property="og:description" content="Analyses et actualités sur trading actions ETF et indices boursiers par IA.">
-    <meta property="og:type" content="website">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #0A0E1A;
-            color: #E2E8F0;
-            line-height: 1.6;
-        }
-        a { color: inherit; text-decoration: none; }
-        .nav {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            background: rgba(10,14,26,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255,255,255,0.06);
-            padding: 16px 0;
-        }
-        .nav-inner {
-            max-width: 1100px; margin: 0 auto; padding: 0 24px;
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        .nav-logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; }
-        .nav-logo span { color: #00D4FF; }
-        .nav-links { display: flex; gap: 24px; list-style: none; align-items: center; }
-        .nav-links a { color: #94A3B8; font-size: 14px; font-weight: 500; }
-        .nav-links a:hover { color: #fff; }
-        .nav-cta { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff !important; padding: 8px 20px; border-radius: 8px; font-weight: 600; }
-        .nav-cta:hover { opacity: 0.9; }
-        @media (max-width: 768px) {
-            .nav-links { gap: 12px; }
-            .nav-links .hide-mobile { display: none; }
-            .nav-cta { padding: 6px 14px; font-size: 13px; }
-        }
-        .blog-header {
-            max-width: 1100px; margin: 0 auto;
-            padding: 140px 24px 40px;
-        }
-        .blog-header h1 {
-            font-size: 48px; font-weight: 800; color: #fff;
-            margin-bottom: 16px; letter-spacing: -1px;
-        }
-        .blog-header p { font-size: 18px; color: #64748B; max-width: 600px; margin-bottom: 32px; }
-        .blog-header-cta {
-            display: inline-block;
-            padding: 12px 32px;
-            background: linear-gradient(135deg, #00D4FF, #7B61FF);
-            color: #fff;
-            font-weight: 700;
-            border-radius: 12px;
-            font-size: 15px;
-        }
-        .blog-header-cta:hover { opacity: 0.9; }
-        .blog-grid {
-            max-width: 1100px; margin: 0 auto;
-            padding: 0 24px 80px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 24px;
-        }
-        .blog-card {
-            background: rgba(255,255,255,0.02);
-            border: 1px solid rgba(255,255,255,0.06);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-        .blog-card:hover {
-            border-color: rgba(0,212,255,0.2);
-            background: rgba(0,212,255,0.03);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0,212,255,0.08);
-        }
-        .card-image {
-            width: 100%;
-            height: 200px;
-            overflow: hidden;
-        }
-        .card-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s;
-        }
-        .blog-card:hover .card-image img { transform: scale(1.05); }
-        .card-image-placeholder {
-            background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(123,97,255,0.08));
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .card-image-placeholder span {
-            font-size: 48px;
-            color: rgba(0,212,255,0.2);
-        }
-        .card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
-        .card-category {
-            font-size: 12px; font-weight: 600;
-            color: #00D4FF; text-transform: uppercase;
-            letter-spacing: 1px; margin-bottom: 12px;
-        }
-        .blog-card h2 {
-            font-size: 20px; font-weight: 700; color: #fff;
-            line-height: 1.3; margin-bottom: 12px;
-        }
-        .blog-card p {
-            font-size: 15px; color: #64748B;
-            line-height: 1.6; flex: 1; margin-bottom: 16px;
-        }
-        .card-meta {
-            font-size: 13px; color: #475569;
-            display: flex; justify-content: space-between;
-            padding-top: 16px;
-            border-top: 1px solid rgba(255,255,255,0.04);
-        }
-        .blog-footer {
-            max-width: 1100px; margin: 0 auto;
-            padding: 40px 24px;
-            border-top: 1px solid rgba(255,255,255,0.04);
-            text-align: center;
-            color: #475569;
-            font-size: 14px;
-        }
-        @media (max-width: 768px) {
-            .blog-header h1 { font-size: 32px; }
-            .blog-grid { grid-template-columns: 1fr; }
-        }
-    </style>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blog — TradePilot AI</title>
+<meta name="description" content="Le blog patrimoine de TradePilot AI : analyses, tendances, décryptages." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://trade-pilot-ai.com/blog" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 <style>
-    :root { --primary: #2563EB !important; --accent: #10B981 !important; }
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F8F9FC;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --slate:#64748B;
+  --slate-2:#94A3B8;
+  --line:#E2E8F0;
+  --line-2:#EEF2F7;
+  --blue:#2563EB;
+  --blue-600:#1D4ED8;
+  --blue-50:#EFF4FF;
+  --green:#10B981;
+  --green-50:#ECFDF5;
+  --red:#EF4444;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.04);
+  --shadow-md: 0 4px 16px -4px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --shadow-lg: 0 24px 48px -16px rgba(15,23,42,.12), 0 8px 16px -8px rgba(15,23,42,.06);
+  --radius:14px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);letter-spacing:-0.02em;margin:0;line-height:1.1}
+p{margin:0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
 
-    /* Base colors */
-    body { background: #FFFFFF !important; color: #0F172A !important; font-family: 'Inter', system-ui, sans-serif !important; }
-    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; color: #0F172A !important; }
-    a { color: #2563EB !important; }
-    p, li, span, div, time { color: #64748B !important; }
-    strong { color: #0F172A !important; }
+/* Reading progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100;transition:width .08s linear}
 
-    /* Nav */
-    .nav { background: rgba(250,247,240,0.95) !important; border-bottom-color: #E2E8F0 !important; }
-    .nav-logo { color: #0F172A !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
-    .nav-logo span { color: #2563EB !important; }
-    .nav-links a { color: #64748B !important; }
-    .nav-links a:hover { color: #0F172A !important; }
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;border-bottom:1px solid transparent}
+.nav::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 1px 0 rgba(15,23,42,.04), 0 6px 24px -12px rgba(15,23,42,.10);border-color:var(--line-2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;letter-spacing:-0.02em;color:var(--ink)}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.logo-mark svg{width:20px;height:20px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:var(--slate);font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
 
-    /* Cards & surfaces */
-    .blog-card, .feature-card, .testimonial-card, .pricing-card, .step-card, .perf-card,
-    .article-sources, .toc, .cta-inline, .cta-inline-dark, .cta-newsletter,
-    .modal, .related-card, .signup-form, .faq-answer {
-      background: #F8F9FC !important;
-      border-color: #E2E8F0 !important;
-      color: #64748B !important;
-    }
-    .blog-card:hover { border-color: #2563EB !important; }
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;font-family:'Inter';transition:all .15s ease;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 4px 12px -2px rgba(37,99,235,.35)}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 8px 20px -4px rgba(37,99,235,.45)}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--ink);background:#fff}
+.btn-ghost{color:var(--ink);font-weight:500;padding:10px 14px}
+.btn-ghost:hover{color:var(--blue)}
+.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
 
-    /* Blog header */
-    .blog-header h1 { color: #0F172A !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
-    .blog-header p { color: #64748B !important; }
+/* Hero */
+.hero{padding:140px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 20%, rgba(37,99,235,.06), transparent 60%),
+  radial-gradient(600px 400px at 10% 60%, rgba(16,185,129,.04), transparent 60%);
+  pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--slate);font-weight:500;box-shadow:var(--shadow-sm)}
+.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero h1{font-size:64px;font-weight:800;line-height:1.04;margin:20px 0 22px}
+.hero h1 .accent{color:var(--blue);display:block}
+.hero .lead{font-size:19px;color:var(--slate);max-width:540px;line-height:1.55}
+.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-trust{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--slate);font-size:14px}
+.avatars{display:flex}
+.avatars .av{width:30px;height:30px;border-radius:999px;border:2px solid #fff;background:#dbeafe;margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--blue-600);font-family:'Plus Jakarta Sans'}
+.avatars .av:first-child{margin-left:0}
+.avatars .av:nth-child(2){background:#fef3c7;color:#b45309}
+.avatars .av:nth-child(3){background:#dcfce7;color:#047857}
+.avatars .av:nth-child(4){background:#fce7f3;color:#be185d}
 
-    /* Article content */
-    .article-content p { color: #64748B !important; }
-    .article-content h2 { color: #0F172A !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; }
-    .article-content em { color: #2563EB !important; }
-    .article-excerpt { color: #64748B !important; }
-    .article-category { color: #FFFFFF !important; }
-    .breadcrumbs, .breadcrumbs a { color: #64748B !important; }
-    .card-category { color: #2563EB !important; }
-    .card-title { color: #0F172A !important; }
+/* Stats strip */
+.stats-strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .v{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.stat .v.green{color:var(--green)}
+.stat .l{font-size:13px;color:var(--slate);margin-top:4px}
 
-    /* Tags */
-    .article-tags .tag {
-      background: rgba(37,99,235,0.1) !important;
-      color: #2563EB !important;
-      border-color: rgba(37,99,235,0.25) !important;
-    }
-    .tag { color: #2563EB !important; }
+/* Trading dashboard mock */
+.dash{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:18px;font-family:'Inter';position:relative}
+.dash::after{content:"";position:absolute;inset:auto -40px -40px auto;width:200px;height:200px;background:radial-gradient(closest-side, rgba(37,99,235,.10), transparent);z-index:-1}
+.dash-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.dash-title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green);font-size:12px;font-weight:600}
+.ai-badge .pulse{width:6px;height:6px;border-radius:999px;background:var(--green);position:relative}
+.ai-badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:999px;background:var(--green);opacity:.4;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+.dash-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:14px}
+.dash-row .meta{display:flex;align-items:center;gap:12px}
+.dash-portfolio{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;color:var(--ink);letter-spacing:-0.02em;margin-top:2px}
+.dash-portfolio small{font-family:'Inter';font-weight:500;font-size:13px;color:var(--green);margin-left:8px}
+.dash-chart{height:120px;margin-top:6px;position:relative}
+.dash-chart svg{width:100%;height:100%;overflow:visible}
+.dash-positions{margin-top:14px;border-top:1px solid var(--line-2);padding-top:14px}
+.dash-positions h4{font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.pos{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.pos:last-child{border-bottom:none}
+.pos .tk{width:34px;height:34px;border-radius:8px;background:var(--bg-soft);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:11px;letter-spacing:.02em;color:var(--ink)}
+.pos .nm{font-weight:600;color:var(--ink);font-size:13px}
+.pos .nm small{display:block;font-weight:400;font-size:11px;color:var(--slate);margin-top:1px}
+.pos .px{font-family:'JetBrains Mono';font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pos .ch{font-family:'JetBrains Mono';font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pos .ch.up{color:var(--green);background:var(--green-50)}
+.pos .ch.dn{color:var(--red);background:#FEF2F2}
+.dash-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg-soft);border-radius:10px;font-size:12px;color:var(--slate)}
+.dash-foot strong{color:var(--ink);font-weight:600}
 
-    /* Related articles */
-    .related-articles h3 { color: #0F172A !important; }
-    .related-card { background: #F8F9FC !important; border-color: #E2E8F0 !important; }
-    .related-cat { color: #2563EB !important; }
-    .related-title { color: #0F172A !important; }
+/* Trust logos */
+.trust{padding:48px 0;border-bottom:1px solid var(--line-2)}
+.trust-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-2);margin-bottom:24px;font-weight:500}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:64px;opacity:.4;flex-wrap:wrap}
+.trust-row .item{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.trust-row svg{width:22px;height:22px}
 
-    /* Social share */
-    .social-share a { background: rgba(37,99,235,0.1) !important; color: #64748B !important; }
-    .social-share a:hover { background: #2563EB !important; color: #FFFFFF !important; }
+/* Section */
+section{padding:96px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.section-head .kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.section-head h2{font-size:42px;font-weight:800;letter-spacing:-0.025em}
+.section-head p{margin-top:14px;font-size:17px;color:var(--slate)}
 
-    /* Internal links */
-    .internal-link { border-left-color: #2563EB !important; background: rgba(37,99,235,0.05) !important; }
+/* Why cards */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow-sm)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#D6DEEA}
+.icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+.icon-wrap svg{width:22px;height:22px}
+.why-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:14.5px;color:var(--slate);line-height:1.6}
 
-    /* TOC */
-    .toc { background: #F8F9FC !important; border-color: #E2E8F0 !important; }
-    .toc h3 { color: #0F172A !important; }
-    .toc a { color: #64748B !important; }
-    .toc a:hover { color: #2563EB !important; }
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feat .icon-wrap{background:#fff;border:1px solid var(--line)}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--slate);line-height:1.6}
 
-    /* Sticky bar + progress */
-    .sticky-cta { background: rgba(250,247,240,0.98) !important; border-top-color: #E2E8F0 !important; }
-    .sticky-cta-text strong { color: #0F172A !important; }
-    .progress-bar { background: #2563EB !important; }
+/* How */
+.how{position:relative}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.how-line{position:absolute;top:42px;left:14%;right:14%;height:2px;background-image:linear-gradient(to right, var(--blue) 50%, transparent 50%);background-size:14px 2px;background-repeat:repeat-x;z-index:0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;text-align:center;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
+.step-num{width:48px;height:48px;border-radius:999px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;display:grid;place-items:center;margin:0 auto 20px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.step p{font-size:14.5px;color:var(--slate);line-height:1.6}
 
-    /* Modal */
-    .modal { background: #F8F9FC !important; }
-    .modal h3 { color: #0F172A !important; }
-    .modal p { color: #64748B !important; }
-    .modal-subtext { color: #64748B !important; }
-    .modal-social { color: #64748B !important; }
+/* Performance */
+.perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.perf-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease}
+.perf-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.perf-card .lab{font-size:13px;color:var(--slate);font-weight:500}
+.perf-card .num{font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;color:var(--ink)}
+.perf-card .num.green{color:var(--green)}
+.perf-card .delta{font-size:13px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
+.perf-card .delta svg{width:14px;height:14px}
+.spark{margin-top:14px;height:44px}
+.spark svg{width:100%;height:100%;overflow:visible}
 
-    /* Footer */
-    .footer { background: #F0EDE5 !important; }
-    .footer p, .risk-warning { color: #64748B !important; }
+/* Compare table */
+.compare{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.compare-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--bg-soft);padding:18px 24px;font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.compare-head .col-ai{color:var(--blue);font-weight:700}
+.compare-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--line-2);font-size:15px;align-items:center}
+.compare-row:last-child{border-bottom:none}
+.compare-row .label{font-weight:500;color:var(--ink)}
+.compare-row .ai,.compare-row .manual{display:flex;align-items:center;gap:10px;color:var(--slate)}
+.check,.cross{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex-shrink:0}
+.check{background:var(--green-50);color:var(--green)}
+.cross{background:#FEF2F2;color:var(--red)}
+.check svg,.cross svg{width:13px;height:13px}
 
-    /* CTA buttons — gradient background */
-    a.nav-cta, a.cta-btn, a.cta-btn-sm, a.btn-primary,
-    .article-category, a.sticky-cta-btn,
-    a.cta-inline-btn, a.blog-header-cta,
-    .faq-cta a.btn-primary, button.cta-btn {
-      background: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
-    }
-    /* CTA text color */
-    a.sticky-cta-btn, a.cta-btn, a.cta-btn-sm, a.cta-inline-btn,
-    a.nav-cta, a.btn-primary, a.blog-header-cta,
-    .faq-cta a.btn-primary, button.cta-btn,
-    .article-category {
-      color: #FFFFFF !important;
-      font-weight: 700 !important;
-      text-shadow: none !important;
-    }
+/* Testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.test{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;display:flex;flex-direction:column}
+.test:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{display:flex;gap:2px;color:#F59E0B;margin-bottom:16px}
+.stars svg{width:16px;height:16px}
+.test blockquote{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin:0 0 22px;flex:1}
+.test blockquote::before{content:"« ";color:var(--blue);font-weight:700}
+.test blockquote::after{content:" »";color:var(--blue);font-weight:700}
+.test-foot{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-2)}
+.av-lg{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:#fff;background:var(--ink)}
+.test-foot .nm{font-weight:600;font-size:14px}
+.test-foot .ro{font-size:12.5px;color:var(--slate);margin-top:1px}
 
-    /* CTA inline */
-    .cta-inline, .cta-inline-dark { background: #F8F9FC !important; border-color: #E2E8F0 !important; }
-    .cta-inline-title { color: #0F172A !important; }
-    .cta-inline-text { color: #64748B !important; }
-    .cta-newsletter-inner strong { color: #0F172A !important; }
-    .cta-newsletter-inner span { color: #64748B !important; }
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.plan.recommended{border:2px solid var(--blue);box-shadow:0 24px 48px -16px rgba(37,99,235,.18)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:16px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.plan .price{font-family:'Plus Jakarta Sans';font-size:42px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
+.plan .price small{font-family:'Inter';font-size:14px;color:var(--slate);font-weight:500;margin-left:4px}
+.plan .desc{color:var(--slate);font-size:14px;margin:8px 0 22px;min-height:42px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;flex:1;display:flex;flex-direction:column;gap:12px}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
+.plan li .check{margin-top:1px}
+.plan .btn{width:100%}
+.plan.recommended .btn-outline{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan.recommended .btn-outline:hover{background:var(--blue-600);border-color:var(--blue-600)}
 
-    /* FAQ */
-    .faq-question { color: #0F172A !important; background: #F8F9FC !important; }
-    .faq-question:hover { color: #2563EB !important; }
-    .faq-icon { stroke: #64748B !important; }
-  </style>
+/* CTA banner */
+.cta-banner{background:var(--ink);color:#fff;padding:64px 0;border-radius:0;position:relative;overflow:hidden}
+.cta-banner::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 360px at 90% 20%, rgba(37,99,235,.4), transparent 65%),
+  radial-gradient(500px 300px at 10% 80%, rgba(37,99,235,.18), transparent 65%);
+  pointer-events:none}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;flex-wrap:wrap}
+.cta-inner h2{color:#fff;font-size:34px;line-height:1.15;max-width:620px}
+.cta-inner h2 span{color:#7DA8FF}
+.cta-inner p{color:#CBD5E1;font-size:15px;margin-top:8px;max-width:560px}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cta-banner .btn-outline{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.cta-banner .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* FAQ */
+.faq-wrap{max-width:840px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s, box-shadow .2s}
+.faq-item.open{border-color:#C7D5F0;box-shadow:var(--shadow-md)}
+.faq-q{width:100%;text-align:left;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:16px;color:var(--ink)}
+.faq-q .chev{width:32px;height:32px;border-radius:999px;background:var(--bg-soft);display:grid;place-items:center;color:var(--blue);transition:transform .25s ease, background .2s}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);background:var(--blue-50)}
+.faq-q .chev svg{width:14px;height:14px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:15px;line-height:1.6}
+.faq-a-inner{padding:0 24px 22px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.form-grid h2{font-size:36px;font-weight:800;letter-spacing:-0.025em;margin-bottom:18px}
+.form-grid h2 .accent{color:var(--blue)}
+.form-grid > .copy > p{color:var(--slate);font-size:16px;margin-bottom:24px;max-width:480px}
+.benefits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.benefits li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--ink-2)}
+.benefits li .check{flex-shrink:0;margin-top:1px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--shadow-md)}
+.form-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.form-card .sub{font-size:14px;color:var(--slate);margin-bottom:22px}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:'Inter';font-size:14.5px;color:var(--ink);background:#fff;transition:border-color .15s, box-shadow .15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.field input.invalid,.field select.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.10)}
+.cgu{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--slate);margin:14px 0 18px;line-height:1.5}
+.cgu input{margin-top:2px;accent-color:var(--blue)}
+.cgu a{color:var(--blue);text-decoration:underline}
+.form-card .btn{width:100%}
+.form-msg{font-size:13px;margin-top:12px;padding:10px 12px;border-radius:8px;display:none}
+.form-msg.ok{display:block;background:var(--green-50);color:var(--green)}
+.form-msg.err{display:block;background:#FEF2F2;color:var(--red)}
+
+/* Footer */
+footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.foot-grid h4{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.foot-grid a{color:var(--slate);font-size:14px;transition:color .15s}
+.foot-grid a:hover{color:var(--blue)}
+.foot-brand p{font-size:14px;color:var(--slate);max-width:340px;margin-top:14px;line-height:1.6}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:12.5px;color:var(--slate-2);flex-wrap:wrap}
+.disclaimer{font-size:12px;color:var(--slate-2);max-width:1100px;margin:0 auto 24px;line-height:1.55;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.disclaimer strong{color:var(--ink-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Mobile */
+@media (max-width: 1024px){
+  .hero{padding:120px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero h1{font-size:48px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .perf-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .form-grid{grid-template-columns:1fr;gap:40px}
+  .how-grid{grid-template-columns:1fr;gap:18px}
+  .how-line{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .nav-links{display:none}
+  .section-head h2{font-size:34px}
+  section{padding:72px 0}
+}
+@media (max-width: 640px){
+  .hero{padding:108px 0 40px}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:16px}
+  .stats-strip{grid-template-columns:1fr;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .why-grid,.feat-grid,.perf-grid{grid-template-columns:1fr}
+  .compare-head,.compare-row{grid-template-columns:1fr 1fr 1fr;font-size:13px;padding:14px}
+  .cta-inner h2{font-size:26px}
+  .form-card{padding:24px}
+  .row2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .trust-row{gap:32px}
+  .section-head h2{font-size:28px}
+  .section-head p{font-size:15px}
+  .nav-cta .btn-ghost{display:none}
+  .container{padding:0 18px}
+}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
 </head>
 <body>
-    <nav class="nav">
-        <div class="nav-inner">
-            <a href="https://trade-pilot-ai.com" class="nav-logo">◆ TradePilot<span>AI</span></a>
-            <ul class="nav-links">
-                <li><a href="https://trade-pilot-ai.com">Accueil</a></li>
-                <li><a href="https://trade-pilot-ai.com/blog/" style="color:#fff">Blog</a></li>
-                <li class="hide-mobile"><a href="https://trade-pilot-ai.com#performance">Performance</a></li>
-                <li class="hide-mobile"><a href="https://trade-pilot-ai.com#pricing">Tarifs</a></li>
-                <li><a href="https://trade-pilot-ai.com#signup" class="nav-cta">Commencer</a></li>
-            </ul>
-        </div>
+<nav class="nav-links">
+      <a href="#why">Pourquoi</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
     </nav>
 
-    <header class="blog-header">
-        <h1>Blog</h1>
-        <p>Analyses, tendances et décryptages sur trading actions ETF et indices boursiers par IA. Par TradePilot AI.</p>
-        <a href="https://trade-pilot-ai.com#signup" class="blog-header-cta">Découvrir TradePilot AI →</a>
-    </header>
-
-    <div class="blog-grid">
-        
-        <a href="articles/politique-commerciale-trump-tarifs-boeuf-impact-marches-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/politique-commerciale-trump-tarifs-boeuf-impact-marches-2026.png" alt="Tarifs Bœuf: Le Retour de Trump et l'Onde de Choc des Marchés" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Tarifs Bœuf: Le Retour de Trump et l'Onde de Choc des Marchés</h2>
-                <p>L'administration Trump reporte l'allègement des tarifs sur le bœuf. Analyse des implications pour les marchés, l'économie et la pertinence de l'IA pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>12 mai 2026</time>
-                    <span>14 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/canadian-natural-resources-dividende-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/canadian-natural-resources-dividende-ia-2026.png" alt="Dividende CNR : Signal IA pour les investisseurs" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Dividende CNR : Signal IA pour les investisseurs</h2>
-                <p>Canadian Natural Resources annonce un dividende. Analysez l'impact sur vos investissements actions, ETF et indices avec l'aide de l'IA.</p>
-                <div class="card-meta">
-                    <time>12 mai 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/enviri-clean-earth-vente-juin-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/enviri-clean-earth-vente-juin-2026.png" alt="Vente Clean Earth : Enviri confirme la clôture en juin" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Vente Clean Earth : Enviri confirme la clôture en juin</h2>
-                <p>Enviri finalise la vente de Clean Earth en juin, confirmant une fourchette de conversion de 14,50$-16,50$ par action. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>12 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/united-airlines-dette-speculative-marche-tendu-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/united-airlines-dette-speculative-marche-tendu-2026.png" alt="United Airlines : Pari Risqué sur la Dette, Signe d'un Marché Tendu ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>United Airlines : Pari Risqué sur la Dette, Signe d'un Marché Tendu ?</h2>
-                <p>United Airlines émet des obligations municipales spéculatives. Analyse des risques, du marché aérien et des stratégies d'investissement par IA.</p>
-                <div class="card-meta">
-                    <time>11 mai 2026</time>
-                    <span>19 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/robostrategy-bot-nasdaq-ia-trading-actions-etf-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/robostrategy-bot-nasdaq-ia-trading-actions-etf-2026.png" alt="RoboStrategy (BOT) au Nasdaq : L'IA redéfinit le trading" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>RoboStrategy (BOT) au Nasdaq : L'IA redéfinit le trading</h2>
-                <p>RoboStrategy (BOT) fait son entrée au Nasdaq, marquant une ère nouvelle pour l'IA dans le trading. Analyse de son impact sur actions, ETF et indices.</p>
-                <div class="card-meta">
-                    <time>11 mai 2026</time>
-                    <span>8 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/politique-monetaire-chocs-offre-ia-trading-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/politique-monetaire-chocs-offre-ia-trading-2026.png" alt="Chocs d'offre : La BoE face au défi monétaire" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Chocs d'offre : La BoE face au défi monétaire</h2>
-                <p>Analyse de la politique monétaire face aux chocs d'offre, ses implications pour les marchés et le rôle de l'IA dans le trading.</p>
-                <div class="card-meta">
-                    <time>11 mai 2026</time>
-                    <span>12 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/openai-employes-liquident-actions-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/openai-employes-liquident-actions-2026.png" alt="OpenAI: Des employés empochent jusqu'à 30M$ dans une vente d'actions" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>OpenAI: Des employés empochent jusqu'à 30M$ dans une vente d'actions</h2>
-                <p>OpenAI permet à ses employés de vendre des actions jusqu'à 30 millions de dollars chacun. Une étape clé pour la valorisation de l'entreprise.</p>
-                <div class="card-meta">
-                    <time>11 mai 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/trump-xi-iran-commerce-impact-marches-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/trump-xi-iran-commerce-impact-marches-2026.png" alt="Sommet Trump-Xi : Entre Crise Iranienne et Guerre Commerciale, Quels Impacts pour Vos Investissements ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Sommet Trump-Xi : Entre Crise Iranienne et Guerre Commerciale, Quels Impacts pour Vos Investissements ?</h2>
-                <p>Le sommet Trump-Xi en Chine, sur fond de tensions iraniennes, redessine le paysage commercial mondial. Découvrez l'impact sur les marchés et comment l'IA peut optimiser votre trading.</p>
-                <div class="card-meta">
-                    <time>11 mai 2026</time>
-                    <span>8 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/l-envol-irresistible-des-semi-conducteurs-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/l-envol-irresistible-des-semi-conducteurs-2026.png" alt="L'Envolée des Semi-conducteurs : Une Révolution Sans Fin ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>L'Envolée des Semi-conducteurs : Une Révolution Sans Fin ?</h2>
-                <p>Le 'chip melt-up' transforme les marchés. Analyse des moteurs, risques et opportunités d'investissement dans les semi-conducteurs. L'IA au cœur de cette dynamique.</p>
-                <div class="card-meta">
-                    <time>10 mai 2026</time>
-                    <span>14 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/hantavirus-paquebot-canaries-impact-financier-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/hantavirus-paquebot-canaries-impact-financier-2026.png" alt="Hantavirus aux Canaries : Quel impact sur les marchés ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Hantavirus aux Canaries : Quel impact sur les marchés ?</h2>
-                <p>Un paquebot touché par le Hantavirus aux Canaries déclenche une évacuation. Analyse des répercussions potentielles sur le tourisme et l'investissement.</p>
-                <div class="card-meta">
-                    <time>10 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/armani-scinde-sa-vente-pour-ses-heritiers-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/armani-scinde-sa-vente-pour-ses-heritiers-2026.png" alt="Armani : Vente de participation scindée pour respecter la volonté du fondateur" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Armani : Vente de participation scindée pour respecter la volonté du fondateur</h2>
-                <p>Le groupe Armani pourrait diviser sa participation de 15% mise en vente, une stratégie pour honorer les directives de Giorgio Armani. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>10 mai 2026</time>
-                    <span>14 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/inde-ia-et-bourse-nouvel-acteur-politique-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/inde-ia-et-bourse-nouvel-acteur-politique-2026.png" alt="Inde: IA, Bourse et la Nouvelle Ère Politique" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>Inde: IA, Bourse et la Nouvelle Ère Politique</h2>
-                <p>Comment la montée d'un acteur politique en Inde, hub technologique, impacte les marchés actions, ETF et indices boursiers via l'IA.</p>
-                <div class="card-meta">
-                    <time>10 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/asie-prochaine-etape-rallye-boursier-mondial-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/asie-prochaine-etape-rallye-boursier-mondial-ia-2026.png" alt="L'Asie, Prochaine Étape du Rallye Boursier Mondial ? L'IA à l'Affût" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>L'Asie, Prochaine Étape du Rallye Boursier Mondial ? L'IA à l'Affût</h2>
-                <p>Après les tensions géopolitiques, les investisseurs se tournent vers l'Asie pour le prochain rallye boursier. Découvrez où l'IA voit les opportunités.</p>
-                <div class="card-meta">
-                    <time>10 mai 2026</time>
-                    <span>15 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/services-publics-euphorie-resultats-ia-trading-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/services-publics-euphorie-resultats-ia-trading-2026.png" alt="Services Publics : 12/14 battent l'EPS, L'IA Décrypte le Succès" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Services Publics : 12/14 battent l'EPS, L'IA Décrypte le Succès</h2>
-                <p>Performance inattendue des services publics avec 12/14 battant l'EPS. Découvrez comment l'IA analyse ces tendances pour optimiser votre trading.</p>
-                <div class="card-meta">
-                    <time>9 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/rallye-boursier-inattendu-ia-opportunites-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/rallye-boursier-inattendu-ia-opportunites-2026.png" alt="Rallye Boursier Inattendu : L'IA Face aux Surprises du Marché" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Rallye Boursier Inattendu : L'IA Face aux Surprises du Marché</h2>
-                <p>Découvrez comment des résultats d'entreprises exceptionnels ont défié les prévisions géopolitiques, propulsant les marchés. L'IA, votre atout majeur.</p>
-                <div class="card-meta">
-                    <time>9 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/alx-oncology-donnees-aspcn-09-impact-trading-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/alx-oncology-donnees-aspcn-09-impact-trading-ia-2026.png" alt="Alx Oncology : L'IA au chevet des données ASPEN-09 et du trading biotech" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Alx Oncology : L'IA au chevet des données ASPEN-09 et du trading biotech</h2>
-                <p>Les données intermédiaires d'Alx Oncology sur l'ASPEN-09 révèlent un PFS de 22 mois. Découvrez l'impact pour les investisseurs et le rôle de l'IA.</p>
-                <div class="card-meta">
-                    <time>9 mai 2026</time>
-                    <span>8 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/or-chinois-baisse-demande-investisseurs-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/or-chinois-baisse-demande-investisseurs-2026.png" alt="Or Chinois : Production en Baisse, Demande d'Investissement en Hausse" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Or Chinois : Production en Baisse, Demande d'Investissement en Hausse</h2>
-                <p>La production d'or chinoise recule au T1 2026. Analyse des raisons et implications pour les investisseurs et le marché de l'or.</p>
-                <div class="card-meta">
-                    <time>9 mai 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/petrole-hausse-tensions-us-iran-impact-marches-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/petrole-hausse-tensions-us-iran-impact-marches-2026.png" alt="Pétrole : tensions US-Iran, le prix du baril s'envole" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Pétrole : tensions US-Iran, le prix du baril s'envole</h2>
-                <p>Les tensions géopolitiques entre les États-Unis et l'Iran font grimper le prix du pétrole. Analyse de l'impact sur les marchés et le trading.</p>
-                <div class="card-meta">
-                    <time>9 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/scripps-cible-ebitda-croissance-ia-investissement-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/scripps-cible-ebitda-croissance-ia-investissement-2026.png" alt="Scripps vise 150M$ d'EBITDA d'ici 2026 : l'IA en renfort ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Scripps vise 150M$ d'EBITDA d'ici 2026 : l'IA en renfort ?</h2>
-                <p>Scripps anticipe une hausse d'EBITDA de 125M$-150M$ d'ici 2026. Découvrez l'analyse de cette stratégie et son impact sur les marchés et l'investissement.</p>
-                <div class="card-meta">
-                    <time>8 mai 2026</time>
-                    <span>21 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/atossa-therapeutics-pertes-ia-investissement-biotech-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/atossa-therapeutics-pertes-ia-investissement-biotech-2026.png" alt="Atossa Therapeutics: Les pertes et l'atout de l'IA en biotech" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Atossa Therapeutics: Les pertes et l'atout de l'IA en biotech</h2>
-                <p>Analyse des résultats d'Atossa Therapeutics et des pertes. Comment l'IA aide les investisseurs à naviguer la volatilité du secteur biotech.</p>
-                <div class="card-meta">
-                    <time>8 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/abacus-perspectives-financieres-optimisees-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/abacus-perspectives-financieres-optimisees-2026.png" alt="Abacus : Des Perspectives 2026 Radieuses – Un Signal Fort pour l'IA Financière ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Abacus : Des Perspectives 2026 Radieuses – Un Signal Fort pour l'IA Financière ?</h2>
-                <p>Abacus relève ses prévisions de bénéfices 2026 à 100-106 M$. Analyse des implications pour les investisseurs et le rôle de l'IA dans l'optimisation des portefeuilles.</p>
-                <div class="card-meta">
-                    <time>8 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ltc-investit-600m-dollars-dans-shop-une-strategie-ia-pour-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ltc-investit-600m-dollars-dans-shop-une-strategie-ia-pour-2026.png" alt="LTC : 600M$ dans SHOP, l'IA redéfinit l'investissement" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>LTC : 600M$ dans SHOP, l'IA redéfinit l'investissement</h2>
-                <p>Découvrez comment LTC cible 600M$ d'acquisitions SHOP, impactant les stratégies d'investissement et le trading par IA en 2026.</p>
-                <div class="card-meta">
-                    <time>8 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/arhaus-previsions-revenus-tarifs-impact-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/arhaus-previsions-revenus-tarifs-impact-2026.png" alt="Arhaus 2026 : Croissance Ambitieuse Face aux Tarifs Douaniers" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Arhaus 2026 : Croissance Ambitieuse Face aux Tarifs Douaniers</h2>
-                <p>Arhaus vise 1.47B$ en 2026 malgré 40M$ de tarifs. Analyse profonde des prévisions, défis et stratégies pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>8 mai 2026</time>
-                    <span>17 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/fnf-revenus-interets-investissements-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/fnf-revenus-interets-investissements-2026.png" alt="FNF Vise 95M$ Trimestriels en 2026 : Opportunités pour l'IA ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>FNF Vise 95M$ Trimestriels en 2026 : Opportunités pour l'IA ?</h2>
-                <p>FNF anticipe 90-95M$ de revenus trimestriels d'intérêts et d'investissements en 2026. Analyse pour les investisseurs et traders IA.</p>
-                <div class="card-meta">
-                    <time>7 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/investissement-ia-brandpilot-placement-prive-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/investissement-ia-brandpilot-placement-prive-2026.png" alt="BrandPilot AI lève 750K$ : Un Signal Fort pour l'IA en Finance" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>BrandPilot AI lève 750K$ : Un Signal Fort pour l'IA en Finance</h2>
-                <p>BrandPilot AI sécurise 750 000 $ en placement privé. Analyse de cette levée de fonds et de ses implications pour l'avenir de l'IA et du trading.</p>
-                <div class="card-meta">
-                    <time>7 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/microsoft-retarde-promesse-energie-centre-donnees-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/microsoft-retarde-promesse-energie-centre-donnees-2026.png" alt="Microsoft : la ruée vers l'IA met-elle en péril ses objectifs énergétiques ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Microsoft : la ruée vers l'IA met-elle en péril ses objectifs énergétiques ?</h2>
-                <p>Microsoft pourrait reporter ses engagements écologiques face à l'explosion des besoins énergétiques de ses data centers pour l'IA. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>7 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/remitly-ambitions-2026-IA-trading.html" class="blog-card">
-            <div class="card-image"><img src="images/remitly-ambitions-2026-IA-trading.png" alt="Remitly 2026 : Les ambitions qui font vibrer la bourse" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Remitly 2026 : Les ambitions qui font vibrer la bourse</h2>
-                <p>Remitly dévoile ses objectifs financiers 2026 et son expansion. Analyse pour les investisseurs et traders IA.</p>
-                <div class="card-meta">
-                    <time>7 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/airgain-anticipe-un-chiffre-daffaires-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/airgain-anticipe-un-chiffre-daffaires-2026.png" alt="Airgain : Prévisions T2 2026 et Impact sur les Investisseurs" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Airgain : Prévisions T2 2026 et Impact sur les Investisseurs</h2>
-                <p>Analyse des prévisions de ventes et de bénéfices d'Airgain pour le T2 2026. Pertinence pour le trading IA d'actions et d'ETF.</p>
-                <div class="card-meta">
-                    <time>7 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/chord-petrole-cashflow-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/chord-petrole-cashflow-2026.png" alt="Chord : 1,4 Md$ de cash-flow en 2026 à 80$ le baril" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Chord : 1,4 Md$ de cash-flow en 2026 à 80$ le baril</h2>
-                <p>Chord anticipe 1,4 milliard de dollars de flux de trésorerie disponible en 2026, avec une production de pétrole accrue. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>6 mai 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/el-financial-dividende-pour-investisseurs-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/el-financial-dividende-pour-investisseurs-2026.png" alt="E-L Financial : Un dividende qui résonne" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>E-L Financial : Un dividende qui résonne</h2>
-                <p>Analyse du dividende de E-L Financial Corporation Limited PFD 1ST SER 3. Opportunités pour les investisseurs et implications pour le trading par IA.</p>
-                <div class="card-meta">
-                    <time>6 mai 2026</time>
-                    <span>17 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/indices-boursiers-en-hausse-espoirs-ce-iran-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/indices-boursiers-en-hausse-espoirs-ce-iran-2026.png" alt="Indices Boursiers Portés par l'Espoir d'un Cessez-le-feu Iranien" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Indices Boursiers Portés par l'Espoir d'un Cessez-le-feu Iranien</h2>
-                <p>Les futures sur indices boursiers grimpent alors que les espoirs d'un cessez-le-feu en Iran s'intensifient. Analyse pour les traders IA.</p>
-                <div class="card-meta">
-                    <time>6 mai 2026</time>
-                    <span>4 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/suro-capital-devient-neostellar-avec-20m-magnetar-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/suro-capital-devient-neostellar-avec-20m-magnetar-2026.png" alt="Neostellar : Suro Capital se réinvente avec un soutien de 20M$" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Neostellar : Suro Capital se réinvente avec un soutien de 20M$</h2>
-                <p>Suro Capital devient Neostellar le 1er juillet, soutenu par 20M$ de Magnetar. Analyse de cette transition et ses implications pour le marché.</p>
-                <div class="card-meta">
-                    <time>6 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/tigo-energy-croissance-utile-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/tigo-energy-croissance-utile-2026.png" alt="Tigo Energy : Objectifs 2026 et potentiel pour les investisseurs" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Tigo Energy : Objectifs 2026 et potentiel pour les investisseurs</h2>
-                <p>Tigo Energy anticipe une forte croissance en 2026. Analyse de ses perspectives et implications pour le trading d'actions et d'ETF.</p>
-                <div class="card-meta">
-                    <time>6 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/idexx-2026-previsions-croissance-sante-animale-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/idexx-2026-previsions-croissance-sante-animale-2026.png" alt="IDEXX : La Santé Animale, un Pari Gagnant pour 2026 ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>IDEXX : La Santé Animale, un Pari Gagnant pour 2026 ?</h2>
-                <p>IDEXX vise haut pour 2026 avec des revenus et EPS en forte hausse. Analyse des moteurs de croissance et implications pour les investisseurs et l'IA trading.</p>
-                <div class="card-meta">
-                    <time>5 mai 2026</time>
-                    <span>8 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ameramex-bondit-nouvelles-commandes-boostent-ventes-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ameramex-bondit-nouvelles-commandes-boostent-ventes-2026.png" alt="AmeraMex: Nouvelles commandes, ventes en hausse, quel impact ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>AmeraMex: Nouvelles commandes, ventes en hausse, quel impact ?</h2>
-                <p>AmeraMex International voit son cours bondir suite à de nouvelles commandes d'équipements. Analyse et perspectives pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>5 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/mozambique-yuan-dette-dollar-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/mozambique-yuan-dette-dollar-2026.png" alt="Mozambique : Le Yuan remplace le Dollar dans la dette ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Mozambique : Le Yuan remplace le Dollar dans la dette ?</h2>
-                <p>Le Mozambique envisage de convertir sa dette en dollars envers la Chine en prêts en renminbi. Une tendance qui pourrait redessiner le paysage financier africain.</p>
-                <div class="card-meta">
-                    <time>5 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/iran-alerte-les-marches-crise-golfe-impact-bourse-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/iran-alerte-les-marches-crise-golfe-impact-bourse-2026.png" alt="Crise au Golfe : l'Iran met les marchés sous tension" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Crise au Golfe : l'Iran met les marchés sous tension</h2>
-                <p>L'Iran fait monter la pression au Golfe. Le Brent s'envole, les marchés s'inquiètent. Analyse des impacts pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>5 mai 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ia-revolutionne-cabinet-conseil-3-5-milliards-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ia-revolutionne-cabinet-conseil-3-5-milliards-2026.png" alt="IA : Alvarez &amp; Marsal vise 3,5 Mds $ d'ici 2028" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>IA : Alvarez &amp; Marsal vise 3,5 Mds $ d'ici 2028</h2>
-                <p>Alvarez &amp; Marsal parie sur l'IA pour générer la moitié de ses revenus d'ici 2028. Analyse de cette stratégie audacieuse pour le monde du conseil et ses implications.</p>
-                <div class="card-meta">
-                    <time>5 mai 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/nvidia-deepinfra-levee-fonds-ia-trading-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/nvidia-deepinfra-levee-fonds-ia-trading-2026.png" alt="Nvidia et DeepInfra : L'IA au cœur de la révolution du calcul" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>Nvidia et DeepInfra : L'IA au cœur de la révolution du calcul</h2>
-                <p>Nvidia soutient DeepInfra avec 107M$ pour l'IA. Impact sur le trading algorithmique, l'optimisation des performances boursières et l'avenir de la finance.</p>
-                <div class="card-meta">
-                    <time>4 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/anthropic-ia-entreprise-opportunites-marches-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/anthropic-ia-entreprise-opportunites-marches-2026.png" alt="Anthropic se lance dans l'IA d'entreprise : Révolution ou simple évolution ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Anthropic se lance dans l'IA d'entreprise : Révolution ou simple évolution ?</h2>
-                <p>Anthropic confirme son entrée sur le marché des services IA d'entreprise. Découvrez l'impact de cette stratégie sur l'investissement et les marchés financiers.</p>
-                <div class="card-meta">
-                    <time>4 mai 2026</time>
-                    <span>13 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/opec-chine-usa-volatilite-marches-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/opec-chine-usa-volatilite-marches-ia-2026.png" alt="OPEC+, Chine-USA : Naviguer la Volatilité des Marchés avec l'IA" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>OPEC+, Chine-USA : Naviguer la Volatilité des Marchés avec l'IA</h2>
-                <p>Analyse des défis macroéconomiques (OPEC+, tensions Chine-USA) et comment l'IA transforme le trading actions, ETF et indices boursiers.</p>
-                <div class="card-meta">
-                    <time>4 mai 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/gamestop-ebay-offre-acquisition-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/gamestop-ebay-offre-acquisition-2026.png" alt="GameStop et eBay: une OPA folle qui bouleverse la bourse" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>GameStop et eBay: une OPA folle qui bouleverse la bourse</h2>
-                <p>GameStop lance une OPA surprise de 56 milliards de dollars sur eBay. Analyse des implications pour les investisseurs et le trading IA.</p>
-                <div class="card-meta">
-                    <time>4 mai 2026</time>
-                    <span>12 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/uae-quitte-opep-impact-secteur-energetique-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/uae-quitte-opep-impact-secteur-energetique-2026.png" alt="Les EAU quittent l'OPEP : quel avenir pour l'énergie ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Les EAU quittent l'OPEP : quel avenir pour l'énergie ?</h2>
-                <p>L'Arabie Saoudite et ses alliés s'inquiètent : le départ des EAU de l'OPEP pourrait bouleverser le marché mondial de l'énergie. Analyse et implications.</p>
-                <div class="card-meta">
-                    <time>4 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/alimentation-ultra-transformee-regulation-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/alimentation-ultra-transformee-regulation-2026.png" alt="Alimentation ultra-transformée : le casse-tête réglementaire" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Alimentation ultra-transformée : le casse-tête réglementaire</h2>
-                <p>La définition des aliments ultra-transformés divise aux États-Unis, soulevant des questions pour les investisseurs et le secteur agroalimentaire.</p>
-                <div class="card-meta">
-                    <time>3 mai 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/secteur-sante-merck-eli-lilly-ge-healthcare-focus-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/secteur-sante-merck-eli-lilly-ge-healthcare-focus-2026.png" alt="Santé : Merck, Eli Lilly, GE HealthCare sous les projecteurs" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Santé : Merck, Eli Lilly, GE HealthCare sous les projecteurs</h2>
-                <p>Analyse des actualités marquantes du secteur de la santé avec Merck, Eli Lilly et GE HealthCare. Opportunités d'investissement et perspectives boursières.</p>
-                <div class="card-meta">
-                    <time>3 mai 2026</time>
-                    <span>12 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/impact-geopolitique-port-primorsk-marches-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/impact-geopolitique-port-primorsk-marches-2026.png" alt="Primorsk attaqué : les marchés pétroliers sous haute tension" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Primorsk attaqué : les marchés pétroliers sous haute tension</h2>
-                <p>L'attaque du port de Primorsk révèle la fragilité des marchés. Analyse de l'impact sur le pétrole et comment l'IA anticipe ces chocs pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>3 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/malaisie-rafizi-ramli-arm-holdings-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/malaisie-rafizi-ramli-arm-holdings-ia-2026.png" alt="Arm Holdings : L'IA au cœur d'une enquête en Malaisie" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>Arm Holdings : L'IA au cœur d'une enquête en Malaisie</h2>
-                <p>Une enquête malaisienne sur un accord impliquant Arm Holdings et l'IA soulève des questions pour les investisseurs et le secteur technologique.</p>
-                <div class="card-meta">
-                    <time>3 mai 2026</time>
-                    <span>17 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ia-hollywood-oscar-refus-ia-acteur-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ia-hollywood-oscar-refus-ia-acteur-2026.png" alt="IA et Oscars : Hollywood dit non aux acteurs et scénarios générés par IA" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>IA et Oscars : Hollywood dit non aux acteurs et scénarios générés par IA</h2>
-                <p>Hollywood ferme la porte aux créations 100% IA pour les Oscars. Analyse des implications pour la créativité et le marché du divertissement.</p>
-                <div class="card-meta">
-                    <time>3 mai 2026</time>
-                    <span>18 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/opec-plus-accord-principe-hausse-quota-juin-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/opec-plus-accord-principe-hausse-quota-juin-2026.png" alt="L'OPEP+ augmente ses quotas : ondes de choc pour vos portefeuilles ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>L'OPEP+ augmente ses quotas : ondes de choc pour vos portefeuilles ?</h2>
-                <p>L'OPEP+ s'accorde sur une hausse de quota en juin. Décryptage des impacts sur le pétrole, l'inflation, les actions et ETFs. Anticipez avec TradePilot AI.</p>
-                <div class="card-meta">
-                    <time>2 mai 2026</time>
-                    <span>19 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/benefices-q1-americains-defi-mur-inquietudes-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/benefices-q1-americains-defi-mur-inquietudes-ia-2026.png" alt="Bénéfices Américains Q1: L'IA Face au Mur d'Inquiétude de Wall Street" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Bénéfices Américains Q1: L'IA Face au Mur d'Inquiétude de Wall Street</h2>
-                <p>Découvrez comment les bénéfices surprise des entreprises US au T1 défient les craintes du marché. Analyse de l'impact sur actions, ETF et le rôle de l'IA.</p>
-                <div class="card-meta">
-                    <time>2 mai 2026</time>
-                    <span>15 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/inde-geopolitique-marches-emergents-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/inde-geopolitique-marches-emergents-ia-2026.png" alt="Inde : Plus qu'un Leader, un Défi Géopolitique et Financier" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Inde : Plus qu'un Leader, un Défi Géopolitique et Financier</h2>
-                <p>L'Inde face à ses défis continentaux. Comment la géopolitique complexe impacte les marchés émergents et le trading d'actions, d'ETF et d'indices.</p>
-                <div class="card-meta">
-                    <time>2 mai 2026</time>
-                    <span>12 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/liberty-global-ziggo-cash-flow-2028-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/liberty-global-ziggo-cash-flow-2028-2026.png" alt="Liberty Global : Ziggo vise 500M€ de cash-flow en 2028" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Liberty Global : Ziggo vise 500M€ de cash-flow en 2028</h2>
-                <p>Liberty Global détaille la trajectoire de free cash flow de Ziggo Group jusqu'en 2028, tout en confirmant ses objectifs pour 2026. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>2 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ishares-ibonds-2027-dividende-mensuel-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ishares-ibonds-2027-dividende-mensuel-ia-2026.png" alt="iShares iBonds 2027: Un Dividende Mensuel qui Interpelle le Marché" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>iShares iBonds 2027: Un Dividende Mensuel qui Interpelle le Marché</h2>
-                <p>L'ETF iShares iBonds 2027 déclare un dividende mensuel de 0,1126 $. Analyse de cette opportunité de revenu et du rôle de l'IA dans l'investissement obligataire.</p>
-                <div class="card-meta">
-                    <time>2 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/dominion-energy-croissance-verte-stockage-energie-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/dominion-energy-croissance-verte-stockage-energie-2026.png" alt="Dominion Energy: Croissance Verte et Stockage Massif en Virginie" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Dominion Energy: Croissance Verte et Stockage Massif en Virginie</h2>
-                <p>Dominion Energy réaffirme sa croissance EPS et investit massivement dans l'éolien offshore et le stockage d'énergie en Virginie.</p>
-                <div class="card-meta">
-                    <time>1 mai 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/doubleline-dividende-analyse-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/doubleline-dividende-analyse-ia-2026.png" alt="DoubleLine Déclare son Dividende : L'Œil Aiguisé de l'IA" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>DoubleLine Déclare son Dividende : L'Œil Aiguisé de l'IA</h2>
-                <p>DoubleLine Income Solutions annonce un dividende de 0,11 $. Découvrez comment l'IA analyse ces signaux pour optimiser les stratégies d'investissement en actions, ETF et indices.</p>
-                <div class="card-meta">
-                    <time>1 mai 2026</time>
-                    <span>15 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/futures-bourse-optimisme-debut-mai-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/futures-bourse-optimisme-debut-mai-2026.png" alt="Futures Boursiers : Un Optimisme Mesuré pour Début Mai" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Futures Boursiers : Un Optimisme Mesuré pour Début Mai</h2>
-                <p>Les marchés boursiers entament mai avec prudence. Analyse des futures sur indices et perspectives pour le trading par IA.</p>
-                <div class="card-meta">
-                    <time>1 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/spacex-valuation-1250-milliards-blue-owl-trading-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/spacex-valuation-1250-milliards-blue-owl-trading-ia-2026.png" alt="SpaceX à 1250 Mds $ : Une Évaluation Stratosphérique Révélée" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>SpaceX à 1250 Mds $ : Une Évaluation Stratosphérique Révélée</h2>
-                <p>L'évaluation colossale de SpaceX à 1250 milliards de dollars suite à la vente de Blue Owl interroge les marchés. Impact sur les investissements et le trading IA.</p>
-                <div class="card-meta">
-                    <time>1 mai 2026</time>
-                    <span>11 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/vistance-networks-perspectives-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/vistance-networks-perspectives-2026.png" alt="Vistance Networks : Objectifs ambitieux et vente stratégique en 2026" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Vistance Networks : Objectifs ambitieux et vente stratégique en 2026</h2>
-                <p>Vistance Networks dévoile ses objectifs EBITDA ajusté pour 2026 et planifie une vente majeure. Analyse pour les investisseurs et traders IA.</p>
-                <div class="card-meta">
-                    <time>1 mai 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/regency-immobilier-croissance-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/regency-immobilier-croissance-2026.png" alt="Regency : Croissance solide des revenus locatifs en vue" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Regency : Croissance solide des revenus locatifs en vue</h2>
-                <p>Regency anticipe une croissance de ses revenus locatifs pour 2026. Analyse pour les investisseurs et traders IA.</p>
-                <div class="card-meta">
-                    <time>30 avril 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/mastercard-resultats-solides-perspectives-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/mastercard-resultats-solides-perspectives-2026.png" alt="Mastercard : des résultats Q1 solides, quelles implications pour 2026 ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Mastercard : des résultats Q1 solides, quelles implications pour 2026 ?</h2>
-                <p>Mastercard dévoile des résultats trimestriels supérieurs aux attentes et ajuste ses prévisions pour 2026. Analyse pour les investisseurs et traders IA.</p>
-                <div class="card-meta">
-                    <time>30 avril 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/coalition-hormuz-ia-trading-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/coalition-hormuz-ia-trading-2026.png" alt="Crise à Hormuz : L'IA au secours de la navigation et des marchés" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Crise à Hormuz : L'IA au secours de la navigation et des marchés</h2>
-                <p>Tensions à Hormuz : Comment une nouvelle coalition pourrait impacter les marchés financiers et les stratégies de trading par IA.</p>
-                <div class="card-meta">
-                    <time>30 avril 2026</time>
-                    <span>13 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ategritys-objectifs-financiers-2026-analyse-ia-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ategritys-objectifs-financiers-2026-analyse-ia-2026.png" alt="Ategrity Vise Haut en 2026 : Analyse IA des Ambitions Financières" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Ategrity Vise Haut en 2026 : Analyse IA des Ambitions Financières</h2>
-                <p>Ategrity anticipe un ratio combiné de 87% et une croissance premium agressive pour 2026. Découvrez l'analyse de ces objectifs et leur impact potentiel sur les marchés.</p>
-                <div class="card-meta">
-                    <time>30 avril 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/lithia-pinewood-ia-strategie-2028-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/lithia-pinewood-ia-strategie-2028-2026.png" alt="Lithia : L'IA révolutionne le concessionnaire auto d'ici 2028" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Lithia : L'IA révolutionne le concessionnaire auto d'ici 2028</h2>
-                <p>Découvrez comment Lithia Motors déploie l'IA Pinewood pour transformer ses opérations et viser une croissance ambitieuse. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>30 avril 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/kone-tk-elevator-fusion-impact-marche-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/kone-tk-elevator-fusion-impact-marche-2026.png" alt="Kone-TK Elevator : Un Géant Émerge, Redéfinissant le Paysage Mondial" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Kone-TK Elevator : Un Géant Émerge, Redéfinissant le Paysage Mondial</h2>
-                <p>L'acquisition colossale de TK Elevator par Kone pour 34,4 milliards de dollars bouleverse le marché des ascenseurs. Analyse de l'impact financier et stratégique.</p>
-                <div class="card-meta">
-                    <time>29 avril 2026</time>
-                    <span>17 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/acquisition-bnccorp-par-oppfi-nouvel-horizon-financier-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/acquisition-bnccorp-par-oppfi-nouvel-horizon-financier-2026.png" alt="OppFi rachète BNCCORP: Que cachent les 130M$?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>OppFi rachète BNCCORP: Que cachent les 130M$?</h2>
-                <p>Analyse approfondie du rachat de BNCCORP par OppFi. Implications pour les investisseurs et le secteur financier. Opportunités pour le trading IA.</p>
-                <div class="card-meta">
-                    <time>29 avril 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/catl-levée-de-fonds-majeure-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/catl-levée-de-fonds-majeure-2026.png" alt="CATL lève 5 Md$ : les géants de la finance misent sur la batterie" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>CATL lève 5 Md$ : les géants de la finance misent sur la batterie</h2>
-                <p>CATL, leader mondial des batteries, réussit une levée de fonds de 5 milliards de dollars. Millennium et NBIM investissent. Analyse pour les traders IA.</p>
-                <div class="card-meta">
-                    <time>29 avril 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/kone-resultats-t1-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/kone-resultats-t1-2026.png" alt="KONE : Résultats T1, une performance sous haute surveillance" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>KONE : Résultats T1, une performance sous haute surveillance</h2>
-                <p>Analyse des résultats T1 de KONE Oyj : impacts pour les investisseurs et pertinence pour le trading algorithmique.</p>
-                <div class="card-meta">
-                    <time>29 avril 2026</time>
-                    <span>7 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/stride-ajuste-ses-previsions-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/stride-ajuste-ses-previsions-2026.png" alt="Stride : Prévisions 2026 revues à la baisse" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Stride : Prévisions 2026 revues à la baisse</h2>
-                <p>Stride ajuste ses prévisions de revenus et bénéfices pour 2026. Analyse des implications pour les investisseurs et le marché.</p>
-                <div class="card-meta">
-                    <time>29 avril 2026</time>
-                    <span>6 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/ia-google-pentagone-nouvelle-ere-securite-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/ia-google-pentagone-nouvelle-ere-securite-2026.png" alt="IA Google-Pentagone : Nouvel Accord Stratégique" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">intelligence artificielle</div>
-                <h2>IA Google-Pentagone : Nouvel Accord Stratégique</h2>
-                <p>Google renforce son partenariat avec le Pentagone pour l'IA, suite au refus d'Anthropic. Implications pour la sécurité et la finance.</p>
-                <div class="card-meta">
-                    <time>28 avril 2026</time>
-                    <span>14 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/data-centers-futur-bourse-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/data-centers-futur-bourse-2026.png" alt="Data Centers : Où vont-ils s'installer en 2026 ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Data Centers : Où vont-ils s'installer en 2026 ?</h2>
-                <p>Les data centers peinent à trouver leur place. Découvrez l'impact sur les investissements et le trading d'actions, ETF et indices par IA.</p>
-                <div class="card-meta">
-                    <time>28 avril 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/chomage-chine-q1-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/chomage-chine-q1-2026.png" alt="Chômage Chine : 5.3% en Q1, 2.99M d'emplois créés" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Chômage Chine : 5.3% en Q1, 2.99M d'emplois créés</h2>
-                <p>Emploi en Chine : le taux de chômage se stabilise à 5.3% avec 2.99 millions d'emplois créés au T1. Analyse pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>28 avril 2026</time>
-                    <span>10 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/kansas-city-life-dividende-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/kansas-city-life-dividende-2026.png" alt="Kansas City Life : Dividende Annonce, Que Savoir ?" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Kansas City Life : Dividende Annonce, Que Savoir ?</h2>
-                <p>Kansas City Life Insurance annonce un dividende de 0.18$. Analyse de cette décision et de ses implications pour les investisseurs.</p>
-                <div class="card-meta">
-                    <time>28 avril 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/petrole-or-noir-goldman-sachs-previsions-tension-golfe-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/petrole-or-noir-goldman-sachs-previsions-tension-golfe-2026.png" alt="Pétrole : Goldman Sachs revoit ses prévisions, l'IA anticipe" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Pétrole : Goldman Sachs revoit ses prévisions, l'IA anticipe</h2>
-                <p>Goldman Sachs relève ses prévisions pétrolières à 90$/baril pour le Brent face aux tensions du Golfe. Quelle stratégie pour les investisseurs IA?</p>
-                <div class="card-meta">
-                    <time>28 avril 2026</time>
-                    <span>9 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/norwood-financial-presence-bank-integration-marges-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/norwood-financial-presence-bank-integration-marges-2026.png" alt="Norwood Financial : Fusion Gagnante et Marges Boostées dès 2026" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Norwood Financial : Fusion Gagnante et Marges Boostées dès 2026</h2>
-                <p>Norwood Financial anticipe une augmentation de 2,2M$ de ses marges en 2026 grâce à l'intégration de Presence Bank. Analyse des synergies et perspectives.</p>
-                <div class="card-meta">
-                    <time>27 avril 2026</time>
-                    <span>12 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/microsoft-openai-partenariat-fin-partage-revenus-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/microsoft-openai-partenariat-fin-partage-revenus-2026.png" alt="Microsoft &amp; OpenAI: La fin d'un partage de revenus secoue la tech" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>Microsoft &amp; OpenAI: La fin d'un partage de revenus secoue la tech</h2>
-                <p>L'évolution du partenariat Microsoft-OpenAI et la fin du partage de revenus. Analyse de l'impact sur les actions et les stratégies d'investissement IA.</p>
-                <div class="card-meta">
-                    <time>27 avril 2026</time>
-                    <span>14 min</span>
-                </div>
-            </div>
-        </a>
-
-        <a href="articles/pound-incertitudes-traders-se-prot-gent-2026.html" class="blog-card">
-            <div class="card-image"><img src="images/pound-incertitudes-traders-se-prot-gent-2026.png" alt="La Livre Sterling Sous Tension : Risques Majeurs pour les Traders" loading="lazy"></div>
-            <div class="card-body">
-                <div class="card-category">investissement</div>
-                <h2>La Livre Sterling Sous Tension : Risques Majeurs pour les Traders</h2>
-                <p>La livre sterling fait face à des risques politiques, électoraux et géopolitiques. Analyse des stratégies de protection des traders.</p>
-                <div class="card-meta">
-                    <time>27 avril 2026</time>
-                    <span>5 min</span>
-                </div>
-            </div>
-        </a>
+<main class="wrap page-content">
+<div class="blog-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · Blog</nav>
+<span class="eyebrow">Notes &amp; analyses</span>
+<h1 style="margin-top:18px">Notre regard sur le <em style="font-style:italic;color:var(--navy-soft,#2E5A8C)">patrimoine</em>,<br/>l'épargne et les marchés.</h1>
+<p class="lede">Analyses, tendances de marché et décryptages des grandes décisions patrimoniales — par l'équipe de TradePilot AI.</p>
+</div>
+<div class="blog-grid"><a href="articles/politique-commerciale-trump-tarifs-boeuf-impact-marches-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>12 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Tarifs Bœuf: Le Retour de Trump et l'Onde de Choc des Marchés</h3>
+  <p class="blog-card-excerpt">L'administration Trump reporte l'allègement des tarifs sur le bœuf. Analyse des implications pour les marchés, l'économie et la pertinence d…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/canadian-natural-resources-dividende-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>12 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Dividende CNR : Signal IA pour les investisseurs</h3>
+  <p class="blog-card-excerpt">Canadian Natural Resources annonce un dividende. Analysez l'impact sur vos investissements actions, ETF et indices avec l'aide de l'IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/enviri-clean-earth-vente-juin-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>12 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Vente Clean Earth : Enviri confirme la clôture en juin</h3>
+  <p class="blog-card-excerpt">Enviri finalise la vente de Clean Earth en juin, confirmant une fourchette de conversion de 14,50$-16,50$ par action. Analyse pour les inves…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/united-airlines-dette-speculative-marche-tendu-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>11 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">United Airlines : Pari Risqué sur la Dette, Signe d'un Marché Tendu ?</h3>
+  <p class="blog-card-excerpt">United Airlines émet des obligations municipales spéculatives. Analyse des risques, du marché aérien et des stratégies d'investissement par …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/robostrategy-bot-nasdaq-ia-trading-actions-etf-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>11 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">RoboStrategy (BOT) au Nasdaq : L'IA redéfinit le trading</h3>
+  <p class="blog-card-excerpt">RoboStrategy (BOT) fait son entrée au Nasdaq, marquant une ère nouvelle pour l'IA dans le trading. Analyse de son impact sur actions, ETF et…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/politique-monetaire-chocs-offre-ia-trading-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>11 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Chocs d'offre : La BoE face au défi monétaire</h3>
+  <p class="blog-card-excerpt">Analyse de la politique monétaire face aux chocs d'offre, ses implications pour les marchés et le rôle de l'IA dans le trading.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/openai-employes-liquident-actions-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>11 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">OpenAI: Des employés empochent jusqu'à 30M$ dans une vente d'actions</h3>
+  <p class="blog-card-excerpt">OpenAI permet à ses employés de vendre des actions jusqu'à 30 millions de dollars chacun. Une étape clé pour la valorisation de l'entreprise…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/trump-xi-iran-commerce-impact-marches-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>11 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Sommet Trump-Xi : Entre Crise Iranienne et Guerre Commerciale, Quels Impacts pour Vos Investissements ?</h3>
+  <p class="blog-card-excerpt">Le sommet Trump-Xi en Chine, sur fond de tensions iraniennes, redessine le paysage commercial mondial. Découvrez l'impact sur les marchés et…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/l-envol-irresistible-des-semi-conducteurs-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>10 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">L'Envolée des Semi-conducteurs : Une Révolution Sans Fin ?</h3>
+  <p class="blog-card-excerpt">Le 'chip melt-up' transforme les marchés. Analyse des moteurs, risques et opportunités d'investissement dans les semi-conducteurs. L'IA au c…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/hantavirus-paquebot-canaries-impact-financier-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>10 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Hantavirus aux Canaries : Quel impact sur les marchés ?</h3>
+  <p class="blog-card-excerpt">Un paquebot touché par le Hantavirus aux Canaries déclenche une évacuation. Analyse des répercussions potentielles sur le tourisme et l'inve…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/armani-scinde-sa-vente-pour-ses-heritiers-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>10 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Armani : Vente de participation scindée pour respecter la volonté du fondateur</h3>
+  <p class="blog-card-excerpt">Le groupe Armani pourrait diviser sa participation de 15% mise en vente, une stratégie pour honorer les directives de Giorgio Armani. Analys…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/inde-ia-et-bourse-nouvel-acteur-politique-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>10 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Inde: IA, Bourse et la Nouvelle Ère Politique</h3>
+  <p class="blog-card-excerpt">Comment la montée d'un acteur politique en Inde, hub technologique, impacte les marchés actions, ETF et indices boursiers via l'IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/asie-prochaine-etape-rallye-boursier-mondial-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>10 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">L'Asie, Prochaine Étape du Rallye Boursier Mondial ? L'IA à l'Affût</h3>
+  <p class="blog-card-excerpt">Après les tensions géopolitiques, les investisseurs se tournent vers l'Asie pour le prochain rallye boursier. Découvrez où l'IA voit les opp…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/services-publics-euphorie-resultats-ia-trading-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>9 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Services Publics : 12/14 battent l'EPS, L'IA Décrypte le Succès</h3>
+  <p class="blog-card-excerpt">Performance inattendue des services publics avec 12/14 battant l'EPS. Découvrez comment l'IA analyse ces tendances pour optimiser votre trad…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/rallye-boursier-inattendu-ia-opportunites-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>9 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Rallye Boursier Inattendu : L'IA Face aux Surprises du Marché</h3>
+  <p class="blog-card-excerpt">Découvrez comment des résultats d'entreprises exceptionnels ont défié les prévisions géopolitiques, propulsant les marchés. L'IA, votre atou…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/alx-oncology-donnees-aspcn-09-impact-trading-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>9 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Alx Oncology : L'IA au chevet des données ASPEN-09 et du trading biotech</h3>
+  <p class="blog-card-excerpt">Les données intermédiaires d'Alx Oncology sur l'ASPEN-09 révèlent un PFS de 22 mois. Découvrez l'impact pour les investisseurs et le rôle de…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/or-chinois-baisse-demande-investisseurs-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>9 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Or Chinois : Production en Baisse, Demande d'Investissement en Hausse</h3>
+  <p class="blog-card-excerpt">La production d'or chinoise recule au T1 2026. Analyse des raisons et implications pour les investisseurs et le marché de l'or.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/petrole-hausse-tensions-us-iran-impact-marches-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>9 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Pétrole : tensions US-Iran, le prix du baril s'envole</h3>
+  <p class="blog-card-excerpt">Les tensions géopolitiques entre les États-Unis et l'Iran font grimper le prix du pétrole. Analyse de l'impact sur les marchés et le trading…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/scripps-cible-ebitda-croissance-ia-investissement-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>8 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Scripps vise 150M$ d'EBITDA d'ici 2026 : l'IA en renfort ?</h3>
+  <p class="blog-card-excerpt">Scripps anticipe une hausse d'EBITDA de 125M$-150M$ d'ici 2026. Découvrez l'analyse de cette stratégie et son impact sur les marchés et l'in…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/atossa-therapeutics-pertes-ia-investissement-biotech-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>8 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Atossa Therapeutics: Les pertes et l'atout de l'IA en biotech</h3>
+  <p class="blog-card-excerpt">Analyse des résultats d'Atossa Therapeutics et des pertes. Comment l'IA aide les investisseurs à naviguer la volatilité du secteur biotech.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/abacus-perspectives-financieres-optimisees-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>8 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Abacus : Des Perspectives 2026 Radieuses – Un Signal Fort pour l'IA Financière ?</h3>
+  <p class="blog-card-excerpt">Abacus relève ses prévisions de bénéfices 2026 à 100-106 M$. Analyse des implications pour les investisseurs et le rôle de l'IA dans l'optim…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ltc-investit-600m-dollars-dans-shop-une-strategie-ia-pour-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>8 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">LTC : 600M$ dans SHOP, l'IA redéfinit l'investissement</h3>
+  <p class="blog-card-excerpt">Découvrez comment LTC cible 600M$ d'acquisitions SHOP, impactant les stratégies d'investissement et le trading par IA en 2026.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/arhaus-previsions-revenus-tarifs-impact-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>8 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Arhaus 2026 : Croissance Ambitieuse Face aux Tarifs Douaniers</h3>
+  <p class="blog-card-excerpt">Arhaus vise 1.47B$ en 2026 malgré 40M$ de tarifs. Analyse profonde des prévisions, défis et stratégies pour les investisseurs.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/fnf-revenus-interets-investissements-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>7 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">FNF Vise 95M$ Trimestriels en 2026 : Opportunités pour l'IA ?</h3>
+  <p class="blog-card-excerpt">FNF anticipe 90-95M$ de revenus trimestriels d'intérêts et d'investissements en 2026. Analyse pour les investisseurs et traders IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/investissement-ia-brandpilot-placement-prive-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>7 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">BrandPilot AI lève 750K$ : Un Signal Fort pour l'IA en Finance</h3>
+  <p class="blog-card-excerpt">BrandPilot AI sécurise 750 000 $ en placement privé. Analyse de cette levée de fonds et de ses implications pour l'avenir de l'IA et du trad…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/microsoft-retarde-promesse-energie-centre-donnees-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>7 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Microsoft : la ruée vers l'IA met-elle en péril ses objectifs énergétiques ?</h3>
+  <p class="blog-card-excerpt">Microsoft pourrait reporter ses engagements écologiques face à l'explosion des besoins énergétiques de ses data centers pour l'IA. Analyse p…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/remitly-ambitions-2026-IA-trading" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>7 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Remitly 2026 : Les ambitions qui font vibrer la bourse</h3>
+  <p class="blog-card-excerpt">Remitly dévoile ses objectifs financiers 2026 et son expansion. Analyse pour les investisseurs et traders IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/airgain-anticipe-un-chiffre-daffaires-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>7 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Airgain : Prévisions T2 2026 et Impact sur les Investisseurs</h3>
+  <p class="blog-card-excerpt">Analyse des prévisions de ventes et de bénéfices d'Airgain pour le T2 2026. Pertinence pour le trading IA d'actions et d'ETF.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/chord-petrole-cashflow-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>6 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Chord : 1,4 Md$ de cash-flow en 2026 à 80$ le baril</h3>
+  <p class="blog-card-excerpt">Chord anticipe 1,4 milliard de dollars de flux de trésorerie disponible en 2026, avec une production de pétrole accrue. Analyse pour les inv…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/el-financial-dividende-pour-investisseurs-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>6 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">E-L Financial : Un dividende qui résonne</h3>
+  <p class="blog-card-excerpt">Analyse du dividende de E-L Financial Corporation Limited PFD 1ST SER 3. Opportunités pour les investisseurs et implications pour le trading…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/indices-boursiers-en-hausse-espoirs-ce-iran-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>6 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Indices Boursiers Portés par l'Espoir d'un Cessez-le-feu Iranien</h3>
+  <p class="blog-card-excerpt">Les futures sur indices boursiers grimpent alors que les espoirs d'un cessez-le-feu en Iran s'intensifient. Analyse pour les traders IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/suro-capital-devient-neostellar-avec-20m-magnetar-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>6 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Neostellar : Suro Capital se réinvente avec un soutien de 20M$</h3>
+  <p class="blog-card-excerpt">Suro Capital devient Neostellar le 1er juillet, soutenu par 20M$ de Magnetar. Analyse de cette transition et ses implications pour le marché…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/tigo-energy-croissance-utile-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>6 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Tigo Energy : Objectifs 2026 et potentiel pour les investisseurs</h3>
+  <p class="blog-card-excerpt">Tigo Energy anticipe une forte croissance en 2026. Analyse de ses perspectives et implications pour le trading d'actions et d'ETF.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/idexx-2026-previsions-croissance-sante-animale-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>5 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">IDEXX : La Santé Animale, un Pari Gagnant pour 2026 ?</h3>
+  <p class="blog-card-excerpt">IDEXX vise haut pour 2026 avec des revenus et EPS en forte hausse. Analyse des moteurs de croissance et implications pour les investisseurs …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ameramex-bondit-nouvelles-commandes-boostent-ventes-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>5 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">AmeraMex: Nouvelles commandes, ventes en hausse, quel impact ?</h3>
+  <p class="blog-card-excerpt">AmeraMex International voit son cours bondir suite à de nouvelles commandes d'équipements. Analyse et perspectives pour les investisseurs.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/mozambique-yuan-dette-dollar-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>5 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Mozambique : Le Yuan remplace le Dollar dans la dette ?</h3>
+  <p class="blog-card-excerpt">Le Mozambique envisage de convertir sa dette en dollars envers la Chine en prêts en renminbi. Une tendance qui pourrait redessiner le paysag…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/iran-alerte-les-marches-crise-golfe-impact-bourse-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>5 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Crise au Golfe : l'Iran met les marchés sous tension</h3>
+  <p class="blog-card-excerpt">L'Iran fait monter la pression au Golfe. Le Brent s'envole, les marchés s'inquiètent. Analyse des impacts pour les investisseurs.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ia-revolutionne-cabinet-conseil-3-5-milliards-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>5 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">IA : Alvarez & Marsal vise 3,5 Mds $ d'ici 2028</h3>
+  <p class="blog-card-excerpt">Alvarez & Marsal parie sur l'IA pour générer la moitié de ses revenus d'ici 2028. Analyse de cette stratégie audacieuse pour le monde du con…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/nvidia-deepinfra-levee-fonds-ia-trading-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>4 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Nvidia et DeepInfra : L'IA au cœur de la révolution du calcul</h3>
+  <p class="blog-card-excerpt">Nvidia soutient DeepInfra avec 107M$ pour l'IA. Impact sur le trading algorithmique, l'optimisation des performances boursières et l'avenir …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/anthropic-ia-entreprise-opportunites-marches-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>4 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Anthropic se lance dans l'IA d'entreprise : Révolution ou simple évolution ?</h3>
+  <p class="blog-card-excerpt">Anthropic confirme son entrée sur le marché des services IA d'entreprise. Découvrez l'impact de cette stratégie sur l'investissement et les …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/opec-chine-usa-volatilite-marches-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>4 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">OPEC+, Chine-USA : Naviguer la Volatilité des Marchés avec l'IA</h3>
+  <p class="blog-card-excerpt">Analyse des défis macroéconomiques (OPEC+, tensions Chine-USA) et comment l'IA transforme le trading actions, ETF et indices boursiers.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/gamestop-ebay-offre-acquisition-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>4 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">GameStop et eBay: une OPA folle qui bouleverse la bourse</h3>
+  <p class="blog-card-excerpt">GameStop lance une OPA surprise de 56 milliards de dollars sur eBay. Analyse des implications pour les investisseurs et le trading IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/uae-quitte-opep-impact-secteur-energetique-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>4 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Les EAU quittent l'OPEP : quel avenir pour l'énergie ?</h3>
+  <p class="blog-card-excerpt">L'Arabie Saoudite et ses alliés s'inquiètent : le départ des EAU de l'OPEP pourrait bouleverser le marché mondial de l'énergie. Analyse et i…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/alimentation-ultra-transformee-regulation-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>3 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Alimentation ultra-transformée : le casse-tête réglementaire</h3>
+  <p class="blog-card-excerpt">La définition des aliments ultra-transformés divise aux États-Unis, soulevant des questions pour les investisseurs et le secteur agroaliment…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/secteur-sante-merck-eli-lilly-ge-healthcare-focus-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>3 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Santé : Merck, Eli Lilly, GE HealthCare sous les projecteurs</h3>
+  <p class="blog-card-excerpt">Analyse des actualités marquantes du secteur de la santé avec Merck, Eli Lilly et GE HealthCare. Opportunités d'investissement et perspectiv…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/impact-geopolitique-port-primorsk-marches-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>3 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Primorsk attaqué : les marchés pétroliers sous haute tension</h3>
+  <p class="blog-card-excerpt">L'attaque du port de Primorsk révèle la fragilité des marchés. Analyse de l'impact sur le pétrole et comment l'IA anticipe ces chocs pour le…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/malaisie-rafizi-ramli-arm-holdings-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>3 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Arm Holdings : L'IA au cœur d'une enquête en Malaisie</h3>
+  <p class="blog-card-excerpt">Une enquête malaisienne sur un accord impliquant Arm Holdings et l'IA soulève des questions pour les investisseurs et le secteur technologiq…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ia-hollywood-oscar-refus-ia-acteur-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>3 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">IA et Oscars : Hollywood dit non aux acteurs et scénarios générés par IA</h3>
+  <p class="blog-card-excerpt">Hollywood ferme la porte aux créations 100% IA pour les Oscars. Analyse des implications pour la créativité et le marché du divertissement.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/opec-plus-accord-principe-hausse-quota-juin-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>2 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">L'OPEP+ augmente ses quotas : ondes de choc pour vos portefeuilles ?</h3>
+  <p class="blog-card-excerpt">L'OPEP+ s'accorde sur une hausse de quota en juin. Décryptage des impacts sur le pétrole, l'inflation, les actions et ETFs. Anticipez avec T…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/benefices-q1-americains-defi-mur-inquietudes-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>2 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Bénéfices Américains Q1: L'IA Face au Mur d'Inquiétude de Wall Street</h3>
+  <p class="blog-card-excerpt">Découvrez comment les bénéfices surprise des entreprises US au T1 défient les craintes du marché. Analyse de l'impact sur actions, ETF et le…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/inde-geopolitique-marches-emergents-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>2 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Inde : Plus qu'un Leader, un Défi Géopolitique et Financier</h3>
+  <p class="blog-card-excerpt">L'Inde face à ses défis continentaux. Comment la géopolitique complexe impacte les marchés émergents et le trading d'actions, d'ETF et d'ind…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/liberty-global-ziggo-cash-flow-2028-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>2 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Liberty Global : Ziggo vise 500M€ de cash-flow en 2028</h3>
+  <p class="blog-card-excerpt">Liberty Global détaille la trajectoire de free cash flow de Ziggo Group jusqu'en 2028, tout en confirmant ses objectifs pour 2026. Analyse p…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ishares-ibonds-2027-dividende-mensuel-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>2 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">iShares iBonds 2027: Un Dividende Mensuel qui Interpelle le Marché</h3>
+  <p class="blog-card-excerpt">L'ETF iShares iBonds 2027 déclare un dividende mensuel de 0,1126 $. Analyse de cette opportunité de revenu et du rôle de l'IA dans l'investi…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/dominion-energy-croissance-verte-stockage-energie-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>1 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Dominion Energy: Croissance Verte et Stockage Massif en Virginie</h3>
+  <p class="blog-card-excerpt">Dominion Energy réaffirme sa croissance EPS et investit massivement dans l'éolien offshore et le stockage d'énergie en Virginie.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/doubleline-dividende-analyse-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>1 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">DoubleLine Déclare son Dividende : L'Œil Aiguisé de l'IA</h3>
+  <p class="blog-card-excerpt">DoubleLine Income Solutions annonce un dividende de 0,11 $. Découvrez comment l'IA analyse ces signaux pour optimiser les stratégies d'inves…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/futures-bourse-optimisme-debut-mai-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>1 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Futures Boursiers : Un Optimisme Mesuré pour Début Mai</h3>
+  <p class="blog-card-excerpt">Les marchés boursiers entament mai avec prudence. Analyse des futures sur indices et perspectives pour le trading par IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/spacex-valuation-1250-milliards-blue-owl-trading-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>1 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">SpaceX à 1250 Mds $ : Une Évaluation Stratosphérique Révélée</h3>
+  <p class="blog-card-excerpt">L'évaluation colossale de SpaceX à 1250 milliards de dollars suite à la vente de Blue Owl interroge les marchés. Impact sur les investisseme…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/vistance-networks-perspectives-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>1 mai 2026</time>
+  </div>
+  <h3 class="blog-card-title">Vistance Networks : Objectifs ambitieux et vente stratégique en 2026</h3>
+  <p class="blog-card-excerpt">Vistance Networks dévoile ses objectifs EBITDA ajusté pour 2026 et planifie une vente majeure. Analyse pour les investisseurs et traders IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/regency-immobilier-croissance-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>30 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Regency : Croissance solide des revenus locatifs en vue</h3>
+  <p class="blog-card-excerpt">Regency anticipe une croissance de ses revenus locatifs pour 2026. Analyse pour les investisseurs et traders IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/mastercard-resultats-solides-perspectives-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>30 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Mastercard : des résultats Q1 solides, quelles implications pour 2026 ?</h3>
+  <p class="blog-card-excerpt">Mastercard dévoile des résultats trimestriels supérieurs aux attentes et ajuste ses prévisions pour 2026. Analyse pour les investisseurs et …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/coalition-hormuz-ia-trading-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>30 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Crise à Hormuz : L'IA au secours de la navigation et des marchés</h3>
+  <p class="blog-card-excerpt">Tensions à Hormuz : Comment une nouvelle coalition pourrait impacter les marchés financiers et les stratégies de trading par IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ategritys-objectifs-financiers-2026-analyse-ia-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>30 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Ategrity Vise Haut en 2026 : Analyse IA des Ambitions Financières</h3>
+  <p class="blog-card-excerpt">Ategrity anticipe un ratio combiné de 87% et une croissance premium agressive pour 2026. Découvrez l'analyse de ces objectifs et leur impact…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/lithia-pinewood-ia-strategie-2028-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>30 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Lithia : L'IA révolutionne le concessionnaire auto d'ici 2028</h3>
+  <p class="blog-card-excerpt">Découvrez comment Lithia Motors déploie l'IA Pinewood pour transformer ses opérations et viser une croissance ambitieuse. Analyse pour les i…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/kone-tk-elevator-fusion-impact-marche-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>29 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Kone-TK Elevator : Un Géant Émerge, Redéfinissant le Paysage Mondial</h3>
+  <p class="blog-card-excerpt">L'acquisition colossale de TK Elevator par Kone pour 34,4 milliards de dollars bouleverse le marché des ascenseurs. Analyse de l'impact fina…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/acquisition-bnccorp-par-oppfi-nouvel-horizon-financier-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>29 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">OppFi rachète BNCCORP: Que cachent les 130M$?</h3>
+  <p class="blog-card-excerpt">Analyse approfondie du rachat de BNCCORP par OppFi. Implications pour les investisseurs et le secteur financier. Opportunités pour le tradin…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/catl-levée-de-fonds-majeure-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>29 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">CATL lève 5 Md$ : les géants de la finance misent sur la batterie</h3>
+  <p class="blog-card-excerpt">CATL, leader mondial des batteries, réussit une levée de fonds de 5 milliards de dollars. Millennium et NBIM investissent. Analyse pour les …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/kone-resultats-t1-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>29 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">KONE : Résultats T1, une performance sous haute surveillance</h3>
+  <p class="blog-card-excerpt">Analyse des résultats T1 de KONE Oyj : impacts pour les investisseurs et pertinence pour le trading algorithmique.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/stride-ajuste-ses-previsions-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>29 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Stride : Prévisions 2026 revues à la baisse</h3>
+  <p class="blog-card-excerpt">Stride ajuste ses prévisions de revenus et bénéfices pour 2026. Analyse des implications pour les investisseurs et le marché.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/ia-google-pentagone-nouvelle-ere-securite-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">intelligence artificielle</span>
+    <time>28 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">IA Google-Pentagone : Nouvel Accord Stratégique</h3>
+  <p class="blog-card-excerpt">Google renforce son partenariat avec le Pentagone pour l'IA, suite au refus d'Anthropic. Implications pour la sécurité et la finance.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/data-centers-futur-bourse-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>28 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Data Centers : Où vont-ils s'installer en 2026 ?</h3>
+  <p class="blog-card-excerpt">Les data centers peinent à trouver leur place. Découvrez l'impact sur les investissements et le trading d'actions, ETF et indices par IA.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/chomage-chine-q1-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>28 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Chômage Chine : 5.3% en Q1, 2.99M d'emplois créés</h3>
+  <p class="blog-card-excerpt">Emploi en Chine : le taux de chômage se stabilise à 5.3% avec 2.99 millions d'emplois créés au T1. Analyse pour les investisseurs.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/kansas-city-life-dividende-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>28 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Kansas City Life : Dividende Annonce, Que Savoir ?</h3>
+  <p class="blog-card-excerpt">Kansas City Life Insurance annonce un dividende de 0.18$. Analyse de cette décision et de ses implications pour les investisseurs.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/petrole-or-noir-goldman-sachs-previsions-tension-golfe-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>28 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Pétrole : Goldman Sachs revoit ses prévisions, l'IA anticipe</h3>
+  <p class="blog-card-excerpt">Goldman Sachs relève ses prévisions pétrolières à 90$/baril pour le Brent face aux tensions du Golfe. Quelle stratégie pour les investisseur…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/norwood-financial-presence-bank-integration-marges-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>27 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Norwood Financial : Fusion Gagnante et Marges Boostées dès 2026</h3>
+  <p class="blog-card-excerpt">Norwood Financial anticipe une augmentation de 2,2M$ de ses marges en 2026 grâce à l'intégration de Presence Bank. Analyse des synergies et …</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/microsoft-openai-partenariat-fin-partage-revenus-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>27 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">Microsoft & OpenAI: La fin d'un partage de revenus secoue la tech</h3>
+  <p class="blog-card-excerpt">L'évolution du partenariat Microsoft-OpenAI et la fin du partage de revenus. Analyse de l'impact sur les actions et les stratégies d'investi…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a>
+<a href="articles/pound-incertitudes-traders-se-prot-gent-2026" class="blog-card">
+  <div class="blog-card-meta">
+    <span class="blog-card-cat">investissement</span>
+    <time>27 avril 2026</time>
+  </div>
+  <h3 class="blog-card-title">La Livre Sterling Sous Tension : Risques Majeurs pour les Traders</h3>
+  <p class="blog-card-excerpt">La livre sterling fait face à des risques politiques, électoraux et géopolitiques. Analyse des stratégies de protection des traders.…</p>
+  <span class="blog-card-link">Lire l'article <span class="arr">→</span></span>
+</a></div><style>
+.blog-hero{padding:80px 0 60px}
+.blog-hero .lede{margin-top:20px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:32px;padding-bottom:120px}
+.blog-card{display:flex;flex-direction:column;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);padding:32px;transition:all .25s ease;border-radius:2px}
+.blog-card:hover{border-color:var(--navy,#1B3A5C);transform:translateY(-2px)}
+.blog-card-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:16px}
+.blog-card-cat{color:var(--gold,#C8A560);font-weight:600}
+.blog-card-title{font-family:'Fraunces',serif;font-size:22px;line-height:1.25;color:var(--ink,#0F2238);font-weight:500;margin-bottom:14px}
+.blog-card-excerpt{font-size:15px;line-height:1.6;color:#3B4A60;flex:1;margin-bottom:20px}
+.blog-card-link{font-size:13px;letter-spacing:.04em;color:var(--navy,#1B3A5C);display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.blog-card:hover .arr{transform:translateX(3px)}
+@media(max-width:680px){.blog-grid{grid-template-columns:1fr;gap:20px}}
+</style>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Avertissement risque.</strong> Le trading d'actions, ETF et indices comporte un risque de perte en capital pouvant aller jusqu'au montant investi. Les performances passées ne préjugent pas des performances futures. Avant de commencer, assurez-vous de comprendre les risques et investissez uniquement les sommes que vous pouvez vous permettre de perdre. TradePilot AI n'est pas un conseiller en investissement et ne fournit pas de conseil personnalisé.
     </div>
-
-    <footer class="blog-footer">
-        <p>© 2026 TradePilot AI. Tous droits réservés.</p>
-        <p style="margin-top: 12px; font-size: 12px; opacity: 0.5;">
-            Nos partenaires : <a href="https://crypto-mind.net" rel="noopener">CryptoMind AI</a> · <a href="https://forexbotia.com" rel="noopener">ForexBot AI</a> · <a href="https://epargneia.com" rel="noopener">Epargne IA</a> · <a href="https://goldtradeia.com" rel="noopener">GoldTrade AI</a>
-        </p>
-    </footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="5" r="1.8" fill="#10B981"/></svg>
+          </span>
+          TradePilot<span style="color:var(--blue)">.AI</span>
+        </a>
+        <p>Le copilote IA qui trade les actions, ETF et indices boursiers à votre place. Discipline algorithmique, transparence totale.</p>
+      </div>
+      <div>
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#why">Pourquoi TradePilot</a></li>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#how">Fonctionnement</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Centre d'aide</a></li>
+          <li><a href="#">Sécurité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique de confidentialité</a></li>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 TradePilot AI · trade-pilot-ai.com — Tous droits réservés.</div>
+      <div>Fait avec rigueur à Paris &amp; Genève.</div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

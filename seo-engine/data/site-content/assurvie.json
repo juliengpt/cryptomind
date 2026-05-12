@@ -1,0 +1,18 @@
+{
+  "theme": {
+    "primary": "#1B3A5C",
+    "accent": "#C8A560",
+    "gradientStart": "#1B3A5C",
+    "gradientEnd": "#2E5A8C",
+    "glowRgb": "27,58,92",
+    "lightMode": true,
+    "bgColor": "#FBFAF7",
+    "bgCard": "#FFFFFF",
+    "textColor": "#1B3A5C",
+    "textDim": "#46556C",
+    "borderColor": "#E6E1D6",
+    "fontHeading": "'Fraunces', Georgia, serif",
+    "fontBody": "'DM Sans', system-ui, sans-serif",
+    "fontUrl": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap"
+  }
+}

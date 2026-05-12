@@ -246,12 +246,67 @@
       "CAC40"
     ],
     "rssFeeds": [
-      { "url": "https://feeds.bloomberg.com/markets/news.rss", "category": "actions", "lang": "en" },
-      { "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/", "category": "actions", "lang": "en" },
+      {
+        "url": "https://feeds.bloomberg.com/markets/news.rss",
+        "category": "actions",
+        "lang": "en"
+      },
+      {
+        "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/",
+        "category": "actions",
+        "lang": "en"
+      },
+      {
+        "url": "https://www.investing.com/rss/news_1.rss",
+        "category": "investissement",
+        "lang": "en"
+      },
+      {
+        "url": "https://seekingalpha.com/market_currents.xml",
+        "category": "actions",
+        "lang": "en"
+      },
+      {
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "category": "ia",
+        "lang": "en"
+      },
+      {
+        "url": "https://feeds.bloomberg.com/technology/news.rss",
+        "category": "ia",
+        "lang": "en"
+      }
+    ],
+    "active": true
+  },
+  {
+    "slug": "assurvie",
+    "domain": "assurviea.com",
+    "siteName": "Assurvie AI",
+    "niche": "assurance-vie et placements long terme optimisés par IA",
+    "lang": "fr",
+    "articlesPerDay": 5,
+    "productPitch": "L'agent IA qui optimise votre assurance-vie et vos placements long terme",
+    "minInvest": 500,
+    "currency": "€",
+    "ctaPrimary": "Optimiser mon assurance-vie",
+    "leadWebhook": "",
+    "telegramChatId": "",
+    "telegramBotToken": "",
+    "themes": [
+      "assurance-vie",
+      "placement-long-terme",
+      "fiscalite",
+      "patrimoine",
+      "PEA",
+      "unites-de-compte",
+      "investissement"
+    ],
+    "rssFeeds": [
       { "url": "https://www.investing.com/rss/news_1.rss", "category": "investissement", "lang": "en" },
-      { "url": "https://seekingalpha.com/market_currents.xml", "category": "actions", "lang": "en" },
-      { "url": "https://techcrunch.com/category/artificial-intelligence/feed/", "category": "ia", "lang": "en" },
-      { "url": "https://feeds.bloomberg.com/technology/news.rss", "category": "ia", "lang": "en" }
+      { "url": "https://feeds.bloomberg.com/markets/news.rss", "category": "investissement", "lang": "en" },
+      { "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/", "category": "investissement", "lang": "en" },
+      { "url": "https://feeds.bloomberg.com/wealth/news.rss", "category": "patrimoine", "lang": "en" }
     ],
     "active": true
   }

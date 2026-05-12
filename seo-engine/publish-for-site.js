@@ -201,11 +201,27 @@ async function publishOneArticle(site) {
     generatedAt: now,
   };
 
-  // 6. Write article HTML
+  // 6. Write article HTML — use landing's design if it has custom Claude Design
   if (!fs.existsSync(dirs.articlesDir)) fs.mkdirSync(dirs.articlesDir, { recursive: true });
-  const html = buildArticleHTML(articleObj, cfg, registry);
+  const indexPath = path.join(dirs.root, 'index.html');
+  const indexHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf-8') : '';
+  const hasCustomDesign = indexHtml.includes('nav-cta') || indexHtml.includes('--navy') || indexHtml.includes('--gold') || indexHtml.includes('--cream') || indexHtml.includes('Cormorant') || indexHtml.includes('Fraunces') || indexHtml.includes('Plus Jakarta');
+
+  let html;
+  if (hasCustomDesign) {
+    const { extractParts, buildArticlePage } = require('./build-site-pages');
+    const parts = extractParts(indexHtml);
+    const related = registry.filter(r => r.slug !== article.slug).map(r => ({ ...r, score: r.category === article.category ? 3 : 0 })).sort((a, b) => b.score - a.score).slice(0, 3);
+    html = buildArticlePage({
+      siteName: site.siteName, domain: site.domain, lang: site.lang || 'fr', parts,
+      article: { ...articleObj, _related: related },
+    });
+    console.log(`  Wrote ${article.slug}.html (custom design)`);
+  } else {
+    html = buildArticleHTML(articleObj, cfg, registry);
+    console.log(`  Wrote ${article.slug}.html`);
+  }
   fs.writeFileSync(path.join(dirs.articlesDir, `${article.slug}.html`), html, 'utf-8');
-  console.log(`  Wrote ${article.slug}.html`);
 
   // 7. Update registry
   registry.unshift({
@@ -220,8 +236,16 @@ async function publishOneArticle(site) {
   });
   saveRegistry(site.slug, registry);
 
-  // 8. Rebuild blog index + sitemap
-  fs.writeFileSync(path.join(dirs.blogDir, 'index.html'), buildBlogIndex(registry, cfg), 'utf-8');
+  // 8. Rebuild blog index + sitemap — use landing's design if it has custom Claude Design
+  if (hasCustomDesign) {
+    const { extractParts, buildBlogIndexPage } = require('./build-site-pages');
+    const parts = extractParts(indexHtml);
+    fs.writeFileSync(path.join(dirs.blogDir, 'index.html'),
+      buildBlogIndexPage({ siteName: site.siteName, domain: site.domain, lang: site.lang || 'fr', parts, articles: registry }),
+      'utf-8');
+  } else {
+    fs.writeFileSync(path.join(dirs.blogDir, 'index.html'), buildBlogIndex(registry, cfg), 'utf-8');
+  }
   fs.writeFileSync(dirs.sitemapPath, buildSitemap(registry, cfg), 'utf-8');
   console.log('  Rebuilt blog index + sitemap');
 

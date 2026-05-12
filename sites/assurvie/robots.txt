@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://assurviea.com/sitemap.xml
