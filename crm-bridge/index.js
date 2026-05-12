@@ -25,6 +25,7 @@ const {
   TRACKBOX_AI,                        // 2958129 (Affiliate ID)
   TRACKBOX_CI = '1',                  // Campaign ID
   TRACKBOX_GI,                        // 115 (Group ID)
+  TRACKBOX_FALLBACK_IP  = '8.8.8.8',  // IP par défaut si pas remontée dans la sheet
   GOOGLE_SHEET_ID,
   GOOGLE_SHEET_TAB      = 'Feuille 1',
   GOOGLE_SA_KEY_PATH    = './service-account.json',
@@ -136,6 +137,9 @@ function rowToLead(row) {
     ci: TRACKBOX_CI,
     gi: TRACKBOX_GI,
 
+    // IP visiteur (obligatoire selon Trackbox). Fallback si absente.
+    userip: TRACKBOX_FALLBACK_IP,
+
     // Données du lead
     firstname: v(COL.FIRST_NAME),
     lastname:  v(COL.LAST_NAME),
@@ -180,8 +184,32 @@ async function pushLeadToTrackbox(lead) {
     throw new Error(`HTTP ${res.status} — ${body.slice(0, 300)}`);
   }
 
-  try { return JSON.parse(body); }
+  let data;
+  try { data = JSON.parse(body); }
   catch (_) { return { raw: body }; }
+
+  // Trackbox renvoie HTTP 200 même en cas d'erreur de validation
+  // → on regarde le champ "status" du body pour savoir si le lead est passé
+  if (data.status === false) {
+    // Log brut pour debug — on voit tout ce que Trackbox a renvoyé
+    console.error('--- Trackbox response (status:false) ---');
+    console.error(JSON.stringify(data, null, 2));
+    console.error('----------------------------------------');
+
+    let errs = '';
+    if (Array.isArray(data.data) && data.data.length > 0) {
+      errs = data.data.map(e => e.message || JSON.stringify(e)).join('; ');
+    } else if (data.errorMessage) {
+      errs = data.errorMessage;
+    } else if (data.message) {
+      errs = data.message;
+    } else {
+      errs = body.slice(0, 500);
+    }
+    throw new Error(`Trackbox validation: ${errs}`);
+  }
+
+  return data;
 }
 
 
@@ -206,8 +234,12 @@ async function processOnce() {
 
     try {
       const result = await pushLeadToTrackbox(lead);
-      // Le retour Trackbox contient typiquement un customerId ou similar — adapte selon ce que tu vois
-      const customerId = result.customerId || result.id || result.customer_id || JSON.stringify(result).slice(0, 100);
+      // Trackbox renvoie addonData.data.id (vrai customer id) ou addonData.uniqueid
+      const customerId = result?.addonData?.data?.id
+        || result?.addonData?.uniqueid
+        || result?.uniqueid
+        || result?.id
+        || '';
       await writeStatus(sheets, sheetRow, 'OK', customerId);
       console.log(`OK row ${sheetRow} → ${lead.email} (funnel=${lead.so}) → ${customerId}`);
       sent++;
@@ -231,6 +263,7 @@ async function testSendLead() {
     ai: TRACKBOX_AI,
     ci: TRACKBOX_CI,
     gi: TRACKBOX_GI,
+    userip:    TRACKBOX_FALLBACK_IP,
     firstname: 'Jean',
     lastname:  'Test',
     email:     'jean.test+' + Date.now() + '@example.com',
