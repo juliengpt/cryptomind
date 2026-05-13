@@ -128,18 +128,23 @@
         });
         document.addEventListener('click', () => list.classList.remove('open'));
 
-        // On submit, prepend dial code if not already present
+        // On submit, format as <dialcode><number> with no '+' and no spaces (e.g. 33601020304)
         const form = phone.closest('form');
         if (form && !form.dataset.phoneCcWired) {
           form.dataset.phoneCcWired = '1';
           form.addEventListener('submit', () => {
-            const val = phone.value.trim();
-            const cc = phone.dataset.countryCode || '+33';
-            if (val && !val.startsWith('+') && !val.startsWith(cc)) {
-              // Remove leading 0 if FR-style
-              const clean = val.replace(/^0/, '').replace(/[^\d]/g, '');
-              phone.value = cc + ' ' + clean;
+            const raw = phone.value.trim();
+            if (!raw) return;
+            const ccDigits = (phone.dataset.countryCode || '+33').replace(/[^\d]/g, '');
+            let digits = raw.replace(/[^\d]/g, '');
+            if (digits.startsWith(ccDigits)) {
+              // already prefixed (e.g. user typed +33 6...)
+            } else {
+              // Strip leading 0 (FR-style) then prepend dial code
+              digits = digits.replace(/^0+/, '');
+              digits = ccDigits + digits;
             }
+            phone.value = digits;
           }, true);
         }
       });

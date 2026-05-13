@@ -132,12 +132,20 @@ function generateLeadPassword() {
   return pwd + 'A1!'; // garantit au moins 1 maj + 1 chiffre + 1 spécial
 }
 
-/** Normalise un téléphone FR (retire espaces, garde le + et les chiffres) */
+/** Normalise un téléphone FR vers format E.164 (+33...) */
 function normalizePhone(raw) {
   if (!raw) return '';
   let p = String(raw).replace(/[^\d+]/g, '');
-  // Si commence par "0" et qu'on est en France, remplace par "+33"
-  if (p.startsWith('0') && p.length === 10) p = '+33' + p.substring(1);
+  // Déjà international (+33, +44, +49...) → on garde tel quel
+  if (p.startsWith('+')) return p;
+  // Format 0XXXXXXXXX (10 chiffres FR) → +33 + suite
+  if (p.startsWith('0') && p.length === 10) return '+33' + p.substring(1);
+  // Format 33XXXXXXXXX (11 chiffres, sans +) → +33...
+  if (p.startsWith('33') && p.length === 11) return '+' + p;
+  // Format 9 chiffres FR sans 0 (cas du widget IntlTelInput cassé)
+  // commence par 6 ou 7 = mobile FR
+  if (p.length === 9 && /^[67]/.test(p)) return '+33' + p;
+  // Fallback : on retourne tel quel (Trackbox rejettera si invalide)
   return p;
 }
 
