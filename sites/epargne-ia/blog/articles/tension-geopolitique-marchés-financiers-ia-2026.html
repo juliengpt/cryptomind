@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA et Géopolitique : L'IA navigue les tensions USA-Chine — Epargne IA</title>
+<meta name="description" content="Comment l'IA, les tensions USA-Chine et les marchés financiers s'entremêlent. L'optimisation de votre épargne à l'ère de l'incertitude." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epargneia.com/ia-et-geopolitique---l-ia-navigue-les-tensions-usa-chine" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+        :root {
+            --primary: #008080 !important;
+            --accent: #FF7F50 !important;
+            --gradient: linear-gradient(135deg, #008080, #FFA07A) !important;
+            --gradient-text: linear-gradient(135deg, #008080, #FFA07A, #008080) !important;
+        }
+        .hero-glow { background: radial-gradient(circle, rgba(0,128,128,0.18) 0%, transparent 70%) !important; }
+        .hero-bg-grid {
+            background-image:
+                linear-gradient(rgba(0,128,128,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,128,128,0.05) 1px, transparent 1px) !important;
+        }
+        .nav-cta, .btn-primary { background: var(--gradient) !important; }
+        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
+            background: var(--gradient) !important;
+        }
+        .logo-icon, .logo-accent, .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .form-min-invest {
+            background: linear-gradient(135deg, rgba(0,128,128,0.15), rgba(0,128,128,0.05)) !important;
+            border-color: rgba(0,128,128,0.4) !important;
+        }
+        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
+        .hero-badge .pulse-dot { background: var(--primary) !important; }
+
+        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
+        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-actions { justify-content: center; }
+        .hero-trust { justify-content: center; }
+        .hero-stats { justify-content: center; }
+        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
+        .hero-subtitle { margin-left: auto; margin-right: auto; }
+
+        /* Feature icons: use gradient bg squares instead of emoji */
+        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+
+        /* Step numbers */
+        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+
+        /* Pricing card amounts keep value, currency small */
+        .pricing-card h3 { margin: 8px 0 12px; }
+        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
+        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
+        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
+        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+
+        /* Perf cards */
+        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
+        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* Signup benefits list */
+        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
+        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
+        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+
+        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
+        .hero-trust {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+        .trust-avatars { display: flex !important; flex-direction: row !important; }
+        .trust-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 14px;
+            border: 2px solid #0A0E1A;
+            margin-left: -10px;
+        }
+        .trust-avatar:first-child { margin-left: 0; }
+        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+
+        /* Fix hero-stats: value + suffix inline */
+        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
+        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
+        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
+        .hero-stat-divider { display: none; }
+    
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#features">Fonctionnalités</a></li>
+            <li><a href="#how-it-works">Comment ça marche</a></li>
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#testimonials">Témoignages</a></li>
+            <li><a href="#pricing">Tarifs</a></li>
+            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>13 mai 2026</time>
+  <span>10 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">IA et Géopolitique : L'IA navigue les tensions USA-Chine</h1>
+<p class="lede" style="margin-top:24px">Comment l'IA, les tensions USA-Chine et les marchés financiers s'entremêlent. L'optimisation de votre épargne à l'ère de l'incertitude.</p>
+<img class="article-hero-img" src="../images/tension-geopolitique-marchés-financiers-ia-2026.png" alt="Représentation abstraite de l'intelligence artificielle connectée à des graphiques boursiers et des drapeaux américains et chinois" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Quand la Géopolitique S'invite à la Bourse : Le Cas Nvidia et Tesla</h2>
+<p>Les marchés financiers mondiaux, véritables baromètres de l'humeur économique et politique, sont actuellement sous tension. L'actualité récente, marquée par les échanges entre les dirigeants américains et chinois, met en lumière la sensibilité des indices boursiers aux facteurs géopolitiques. Des géants technologiques comme <strong>Nvidia</strong>, acteur majeur dans le développement de l'intelligence artificielle et des semi-conducteurs, et <strong>Tesla</strong>, pionnier de la voiture électrique et de l'énergie durable, voient leurs actions réagir aux moindres signaux diplomatiques. L'annonce d'une potentielle rencontre entre le président américain Donald Trump et son homologue chinois Xi Jinping, dans un contexte de relations sino-américaines complexes, a immédiatement suscité des mouvements sur les marchés. Ces entreprises, souvent citées pour leurs performances record, sont particulièrement scrutées car elles incarnent des secteurs stratégiques, à la fois pour la croissance économique et pour la compétition technologique internationale. La Chine, marché colossal et concurrent redoutable, représente un enjeu majeur pour ces sociétés. Comprendre les dynamiques sous-jacentes à ces fluctuations devient essentiel, non seulement pour les investisseurs institutionnels, mais aussi pour ceux qui cherchent à optimiser leur épargne personnelle dans un environnement de plus en plus volatile. L'intelligence artificielle, au cœur des activités de Nvidia et moteur des innovations de Tesla, se trouve paradoxalement au centre des enjeux géopolitiques qui agitent les places financières.</p>
+
+<figure><img src="../images/tension-geopolitique-marchés-financiers-ia-2026-1.png" alt="L'IA, un Levier Stratégique au Cœur des Tensions Sino-Américaines" loading="lazy"><figcaption>L'IA, un Levier Stratégique au Cœur des Tensions Sino-Américaines</figcaption></figure>
+<h2>L'IA, un Levier Stratégique au Cœur des Tensions Sino-Américaines</h2>
+<p>L'intelligence artificielle n'est plus une simple technologie émergente ; elle est devenue un champ de bataille stratégique majeur entre les États-Unis et la Chine. Les deux superpuissances s'affrontent pour la suprématie dans ce domaine, conscients que le leadership en IA déterminera la puissance économique et militaire de demain. Nvidia, dont les puces graphiques (GPU) sont indispensables à l'entraînement des modèles d'IA les plus complexes, se retrouve ainsi au carrefour de cette rivalité. Ses succès boursiers sont intrinsèquement liés à la demande croissante en puissance de calcul pour l'IA, une demande alimentée par les deux côtés du Pacifique. Tesla, quant à elle, utilise l'IA de manière intensive pour ses systèmes de conduite autonome, l'optimisation de ses usines et la gestion de ses batteries. La capacité à innover et à déployer rapidement ces technologies est cruciale pour sa valorisation. Les tensions commerciales et technologiques entre Washington et Pékin créent un environnement d'incertitude qui peut affecter les chaînes d'approvisionnement, l'accès aux marchés et les réglementations. Pour un épargnant avisé, il est fascinant de constater comment des décisions politiques, même lointaines, peuvent avoir un impact direct sur la performance des actifs. C'est dans ce contexte que des solutions d'épargne intelligente, capables d'analyser en temps réel une multitude de facteurs, y compris géopolitiques, prennent tout leur sens.</p>
+
+<h2>Naviguer l'Incertitude : L'Apport de l'Automatisation Intelligente</h2>
+<p>Face à la complexité croissante des marchés financiers, où les facteurs géopolitiques s'ajoutent aux cycles économiques et aux innovations technologiques, la prise de décision devient un défi majeur. Les entreprises comme Nvidia et Tesla, bien que leaders dans leur domaine, ne sont pas immunisées contre les soubresauts du contexte international. Les investisseurs individuels, souvent moins bien équipés pour analyser cette multitude de variables, peuvent se sentir dépassés. C'est là qu'intervient la puissance de l'<strong>épargne intelligente</strong> et de l'investissement automatisé par IA. Imaginez un assistant personnel, disponible 24h/24 et 7j/7, capable de surveiller en permanence les indicateurs économiques, les nouvelles géopolitiques, les performances des entreprises et les tendances sectorielles. Un tel agent IA peut identifier des opportunités, évaluer les risques et ajuster automatiquement une stratégie d'investissement pour mieux s'adapter aux conditions changeantes. Il ne s'agit pas de prédire l'avenir, mais de construire une résilience. En intégrant des algorithmes sophistiqués, ces outils peuvent diversifier les portefeuilles, rééquilibrer les positions et même exploiter des inefficiences de marché que l'œil humain pourrait manquer. L'objectif est de maintenir le cap, même lorsque les vents géopolitiques soufflent fort, en optimisant en permanence la stratégie pour atteindre les objectifs d'épargne fixés.</p>
+
+<figure><img src="../images/tension-geopolitique-marchés-financiers-ia-2026-2.png" alt="Nvidia : Au-delà des Jeux Vidéo, le Cœur Battant de l'IA" loading="lazy"><figcaption>Nvidia : Au-delà des Jeux Vidéo, le Cœur Battant de l'IA</figcaption></figure>
+<h2>Nvidia : Au-delà des Jeux Vidéo, le Cœur Battant de l'IA</h2>
+<p>Nvidia a longtemps été synonyme de cartes graphiques haut de gamme pour les gamers. Cependant, sa transformation au cours des dernières années est spectaculaire. L'entreprise californienne est désormais le <strong>fournisseur incontournable de puces pour l'intelligence artificielle</strong>. Ses processeurs graphiques (GPU), conçus initialement pour le rendu graphique, se sont révélés exceptionnellement performants pour les calculs parallèles massifs requis par l'apprentissage profond (deep learning). Les centres de données du monde entier, des géants du cloud aux laboratoires de recherche, dépendent des technologies Nvidia pour entraîner leurs modèles d'IA, qu'il s'agisse de reconnaître des images, de traduire des langues ou de développer des voitures autonomes. Cette position dominante explique en grande partie l'envolée de son cours de bourse. Les investisseurs reconnaissent le potentiel de croissance exponentiel lié à la révolution de l'IA. Néanmoins, cette dépendance vis-à-vis d'un marché en pleine effervescence, combinée aux tensions géopolitiques mentionnées précédemment, crée une volatilité inhérente. L'accès aux usines de fabrication de semi-conducteurs avancés, souvent situées en Asie, et les restrictions potentielles à l'exportation vers certains marchés, sont autant de facteurs de risque que les observateurs attentifs, et surtout les systèmes d'IA dédiés à l'analyse financière, ne manquent pas de prendre en compte.</p>
+
+<h2>Tesla : L'Électrification et l'IA au Service d'une Vision</h2>
+<p>Tesla incarne une autre facette de l'innovation technologique qui captive les marchés. Bien plus qu'un simple constructeur automobile, l'entreprise dirigée par Elon Musk se positionne comme un acteur clé de la transition énergétique et de la révolution de la mobilité autonome, deux domaines où l'intelligence artificielle joue un rôle central. Ses véhicules électriques, de plus en plus performants et désirables, redéfinissent le secteur automobile. Mais c'est surtout le développement du <em>Full Self-Driving (FSD)</em>, le système de conduite entièrement autonome, qui suscite autant d'espoirs que de débats. L'IA de Tesla analyse en temps réel des quantités massives de données provenant des capteurs du véhicule pour naviguer dans des environnements complexes. Cette technologie, si elle atteint sa pleine maturité, pourrait transformer radicalement le transport et la logistique. La valorisation boursière de Tesla reflète largement ces ambitions futures, parfois au-delà de ses résultats financiers actuels. Comme pour Nvidia, la trajectoire de Tesla est influencée par des facteurs externes : la concurrence accrue dans le secteur des véhicules électriques, l'évolution des réglementations sur la conduite autonome, et bien sûr, le contexte géopolitique global qui peut impacter ses ventes, ses coûts de production et ses projets d'expansion, notamment en Chine où l'entreprise possède une usine majeure.</p>
+
+<figure><img src="../images/tension-geopolitique-marchés-financiers-ia-2026-3.png" alt="L'Impact des Rencontres Trump-Xi sur les Portefeuilles d'Investissement" loading="lazy"><figcaption>L'Impact des Rencontres Trump-Xi sur les Portefeuilles d'Investissement</figcaption></figure>
+<h2>L'Impact des Rencontres Trump-Xi sur les Portefeuilles d'Investissement</h2>
+<p>L'histoire récente des relations sino-américaines est jalonnée de négociations, de tensions et parfois de rapprochements. Les rencontres entre les présidents des deux plus grandes économies mondiales sont des événements particulièrement scrutés par les marchés financiers. Une réunion entre Donald Trump et Xi Jinping, dans le contexte actuel, pourrait potentiellement apaiser certaines inquiétudes ou, au contraire, accentuer les incertitudes. Les actions de sociétés fortement exposées aux marchés chinois ou dépendantes des chaînes d'approvisionnement asiatiques, comme Nvidia et Tesla, sont particulièrement sensibles à ces développements diplomatiques. Une amélioration des relations pourrait entraîner une détente sur les marchés, favorisant une reprise des investissements dans les valeurs technologiques. Inversement, une escalade des tensions pourrait provoquer de la volatilité et pousser les investisseurs à rechercher des actifs plus défensifs. Pour l'investisseur individuel, suivre ces développements au jour le jour est une tâche ardue. C'est pourquoi l'automatisation de l'analyse et de la gestion de portefeuille prend tout son sens. Un <strong>agent IA</strong> peut être programmé pour intégrer ces variables géopolitiques dans ses modèles d'évaluation des risques et d'allocation d'actifs, permettant ainsi de réagir plus rapidement et de manière plus objective aux changements de contexte.</p>
+
+<h2>Optimiser son Épargne à l'Ère de l'IA et de l'Incertitude Géopolitique</h2>
+<p>Dans un monde où les marchés financiers sont de plus en plus influencés par des facteurs complexes et interconnectés – technologie, géopolitique, économie –, l'approche traditionnelle de l'épargne peut montrer ses limites. L'idée d'une <em>épargne intelligente</em> prend tout son relief. Il ne s'agit plus seulement de placer de l'argent et d'attendre, mais d'adopter une stratégie dynamique, proactive et informée. L'intelligence artificielle offre des outils révolutionnaires pour atteindre cet objectif. Un agent IA peut analyser en permanence un volume de données bien supérieur à ce qu'un humain peut traiter : rapports financiers, actualités mondiales, indicateurs sectoriels, sentiment du marché, et même les signaux subtils émanant des relations internationales. Il peut ensuite utiliser ces informations pour :</p><ul><li>Identifier les opportunités d'investissement les plus prometteuses, en tenant compte des risques spécifiques liés à la technologie et à la géopolitique.</li><li>Ajuster dynamiquement l'allocation d'actifs pour mieux naviguer la volatilité.</li><li>Optimiser la diversification du portefeuille pour réduire l'exposition aux risques concentrés.</li><li>Automatiser les décisions d'achat et de vente selon des règles prédéfinies et des analyses en temps réel.</li></ul><p>L'objectif est de construire un patrimoine plus résilient, capable de mieux résister aux chocs et de saisir les opportunités, même dans un environnement incertain. C'est la promesse d'une gestion financière qui allie la puissance de calcul de l'IA à une stratégie d'investissement réfléchie.</p>
+
+<h2>L'Avenir de l'Investissement : Une Collaboration Homme-IA</h2>
+<p>L'idée que l'IA puisse remplacer entièrement les conseillers financiers ou les investisseurs humains relève souvent du fantasme. La réalité, du moins à moyen terme, est celle d'une <strong>collaboration synergique</strong>. L'intelligence artificielle excelle dans le traitement de données massives, l'identification de patterns complexes et l'exécution rapide d'ordres. Elle peut analyser les flux d'informations concernant Nvidia, Tesla, les négociations commerciales entre Trump et Xi, et des milliers d'autres facteurs, 24h/24, sans fatigue ni biais émotionnel. Cependant, la définition des objectifs d'épargne, la tolérance au risque, la compréhension des nuances culturelles et éthiques, ainsi que la vision stratégique à long terme, restent des domaines où l'intuition et le jugement humain sont primordiaux. Un agent IA optimisant votre épargne ne se contente pas de suivre des algorithmes ; il travaille en tandem avec une stratégie définie par l'utilisateur, ou avec des recommandations humaines éclairées. Il décharge l'investisseur des tâches répétitives et analytiques les plus lourdes, lui permettant de se concentrer sur les décisions de haut niveau. Cet agent IA devient ainsi un outil puissant pour démocratiser l'accès à une gestion d'actifs sophistiquée, rendant l'épargne intelligente accessible à tous, quel que soit le niveau de complexité des marchés ou des tensions géopolitiques mondiales.</p>
+
+<h2>Conclusion : L'IA, Votre Allié Face aux Défis Financiers Modernes</h2>
+<p>L'actualité économique est un flux constant d'informations, où les performances de géants comme Nvidia et Tesla se mêlent aux enjeux diplomatiques majeurs, tels que les relations entre les États-Unis et la Chine. Naviguer ce paysage complexe demande des outils performants et une stratégie adaptée. L'intelligence artificielle offre une réponse puissante à ce défi. En automatisant l'analyse des marchés, en identifiant les opportunités et en gérant les risques de manière proactive, un agent IA peut considérablement améliorer l'efficacité de votre stratégie d'épargne et d'investissement. Il ne s'agit pas de se fier aveuglément à la technologie, mais de l'utiliser comme un levier pour une prise de décision plus éclairée et plus réactive. L'épargne intelligente, propulsée par l'IA, vous permet de garder le contrôle tout en bénéficiant d'une expertise analytique de pointe, 24h/24. C'est l'assurance d'une gestion optimisée de votre patrimoine, même lorsque les marchés sont secoués par des événements géopolitiques majeurs ou des ruptures technologiques.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#IA</span> <span class="tag">#Géopolitique</span> <span class="tag">#Marchés Financiers</span> <span class="tag">#Nvidia</span> <span class="tag">#Tesla</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir Epargne IA <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="byd-europe-usines-strategie-investissement-ia-2026">BYD en Europe : Stratégie Chinoise, Opportunités d'Investissement et l'Œil de l'IA</a>
+<a href="petrole-stagne-conflit-moyen-orient-impact-investissements-2026">Pétrole : le conflit au Moyen-Orient freine les exportations</a>
+<a href="petrole-russe-stagne-2026-impact-investissements-ia">Pétrole Russe 2026 : Stagnation et Risques pour vos Placements</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
+                <p>Epargne IA : L'intelligence artificielle au service de votre patrimoine. Investissez plus intelligemment, vivez plus sereinement.</p>
+                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Epargne IA. Tous droits réservés.</p>
+            <p class="risk-warning">Les performances passées ne préjugent pas des performances futures. L'investissement comporte des risques de perte en capital. Les informations fournies sont à titre indicatif et ne constituent pas un conseil financier.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
