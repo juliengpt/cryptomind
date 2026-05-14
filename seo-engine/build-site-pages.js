@@ -505,10 +505,14 @@ function main() {
       const existingPath = path.join(articlesDir, reg.slug + '.html');
       if (fs.existsSync(existingPath)) {
         const existing = fs.readFileSync(existingPath, 'utf-8');
-        // Try to extract <article-content> or <section-body> or all <p>/<h2> between markers
-        const contentMatch = existing.match(/<div class="article-content"[^>]*>([\s\S]*?)<\/div>\s*<div class="article-tags/)
-          || existing.match(/<article[^>]*>([\s\S]*?)<\/article>/);
-        if (contentMatch) {
+        // Try multiple body container conventions across templates
+        const contentMatch =
+             existing.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>\s*<div class="article-tags/)
+          || existing.match(/<div class="article-content"[^>]*>([\s\S]*?)<\/div>\s*<div class="article-tags/)
+          || existing.match(/<article[^>]*>([\s\S]*?)<\/article>/)
+          || existing.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>\s*<style/)
+          || existing.match(/<div class="article-body"[^>]*>([\s\S]*?)<\/div>\s*<\/main>/);
+        if (contentMatch && contentMatch[1].trim().length > 40) {
           articleData.content = contentMatch[1].replace(/<!-- THEME_OVERRIDE_MARKER -->[\s\S]*?<\/style>/g, '');
         }
       }
