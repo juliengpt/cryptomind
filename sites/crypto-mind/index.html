@@ -1,6 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CryptoMind AI — L'agent IA qui trade les cryptos pour vous</title>
+<meta name="description" content="CryptoMind AI analyse les marchés crypto 24/7 et exécute vos arbitrages automatiquement. Pour les investisseurs qui veulent une exposition crypto sans gérer eux-mêmes, dès 250 €." />
+<meta name="robots" content="index, follow" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-748LF742E8"></script>
 <script>
@@ -10,905 +17,836 @@
   gtag('config', 'G-748LF742E8');
 </script>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoMind AI — Agent de Trading IA Autonome</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0F172A;--bg-elevated:#172238;--bg-glass:rgba(23,34,56,0.55);
+    --fg:#F8FAFC;--fg-muted:#94A3B8;--fg-dim:#64748B;
+    --gold:#F59E0B;--gold-soft:#FBBF24;--gold-glow:rgba(245,158,11,0.18);
+    --purple:#8B5CF6;--purple-glow:rgba(139,92,246,0.18);
+    --green:#10B981;--red:#EF4444;
+    --line:#1E293B;--line-strong:#334155;--muted:#272F42;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(245,158,11,0.08), transparent 50%),
+      radial-gradient(ellipse 700px 500px at 85% 30%, rgba(139,92,246,0.07), transparent 55%),
+      radial-gradient(ellipse 900px 700px at 50% 90%, rgba(245,158,11,0.05), transparent 55%);
+  }
+  main, nav, footer{position:relative;z-index:1}
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;letter-spacing:-.02em;color:var(--fg);font-weight:600}
+  h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:600}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-soft));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
+  h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:600}
+  h3{font-size:20px;line-height:1.3;font-weight:600}
+  p{color:var(--fg-muted)}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--gold)}
+  .lede{font-size:17px;line-height:1.6;color:var(--fg-muted);max-width:62ch}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0F172A;box-shadow:0 0 0 1px rgba(245,158,11,0.4), 0 8px 24px -8px var(--gold-glow)}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(245,158,11,0.6), 0 14px 36px -10px rgba(245,158,11,0.4)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:rgba(255,255,255,0.04);color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1)}
+  .btn:hover .arr{transform:translateX(3px)}
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:56px}
+  .section-head .lede{margin-top:18px}
+  @media(max-width:860px){.section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:42px}section{padding:80px 0}.wrap{padding:0 20px}}
+
+  .nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.72);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:11px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.01em}
+  .logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:grid;place-items:center;color:#0F172A;font-weight:800;font-size:13px;letter-spacing:-.04em;box-shadow:0 0 0 1px rgba(245,158,11,0.3), 0 6px 18px -6px var(--gold-glow)}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-muted)}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  .hero{padding:90px 0 100px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .hero .lede{margin:24px 0 32px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .hero-trust{display:flex;gap:20px;font-size:12.5px;color:var(--fg-dim);flex-wrap:wrap}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+  .hero-visual{position:relative;aspect-ratio:1/1}
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:56px}.hero{padding:60px 0 70px}}
+
+  .glass{background:var(--bg-glass);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--line-strong);border-radius:16px}
+
+  .dash{position:relative;padding:24px;height:100%;display:flex;flex-direction:column;gap:18px;box-shadow:0 0 0 1px rgba(245,158,11,0.06), 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04)}
+  .dash-head{display:flex;justify-content:space-between;align-items:center}
+  .dash-title{font-size:12px;color:var(--fg-dim);letter-spacing:.06em;text-transform:uppercase}
+  .dash-status{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);letter-spacing:.04em}
+  .dash-status::before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{opacity:.85;box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+  .dash-pnl{display:flex;align-items:baseline;gap:14px;margin:2px 0 4px}
+  .dash-pnl .v{font-size:38px;font-weight:700;letter-spacing:-.025em;color:var(--fg)}
+  .dash-pnl .d{font-size:13px;color:var(--green);padding:3px 10px;background:rgba(16,185,129,.12);border-radius:999px;font-weight:500}
+  .dash-sub{font-size:12px;color:var(--fg-dim)}
+  .dash-chart{position:relative;height:170px;margin-top:6px}
+  .dash-positions{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line-strong);padding-top:16px;margin-top:6px}
+  .pos{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+  .pos-left{display:flex;align-items:center;gap:10px}
+  .pos-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-.02em}
+  .pos-ic.btc{background:linear-gradient(135deg,#F7931A,#FFB347);color:#fff}
+  .pos-ic.eth{background:linear-gradient(135deg,#627EEA,#8B9CFF);color:#fff}
+  .pos-ic.sol{background:linear-gradient(135deg,#9945FF,#14F195);color:#fff}
+  .pos-name{color:var(--fg);font-weight:500}
+  .pos-pct{font-family:'JetBrains Mono',monospace;font-size:12px}
+  .pos-pct.up{color:var(--green)}
+
+  .float-card{position:absolute;background:rgba(15,23,42,.85);backdrop-filter:blur(16px);border:1px solid var(--line-strong);border-radius:10px;padding:12px 16px;font-size:12px;box-shadow:0 14px 40px -14px rgba(0,0,0,.7)}
+  .float-card.fc1{top:-12px;right:-12px;display:flex;gap:10px;align-items:center}
+  .float-card.fc1 .ic{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:grid;place-items:center;color:#0F172A;font-weight:800;font-size:11px}
+  .float-card.fc2{bottom:24px;left:-16px}
+  .float-card .lbl{color:var(--fg-dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+  .float-card .val{color:var(--fg);font-size:14px;font-weight:600}
+  @media(max-width:980px){.float-card.fc1{right:0}.float-card.fc2{left:0}}
+
+  .trust{padding:36px 0;background:rgba(255,255,255,.015);border-bottom:1px solid var(--line)}
+  .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+  .trust-label{font-size:11px;color:var(--fg-dim);letter-spacing:.18em;text-transform:uppercase}
+  .trust-logos{display:flex;gap:42px;align-items:center;flex-wrap:wrap}
+  .trust-logo{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--fg-muted);font-weight:600}
+  .trust-logo .big{font-size:16px;letter-spacing:.04em;color:var(--fg)}
+  .trust-logo .small{font-size:9.5px;color:var(--fg-dim);letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(180px,auto);gap:14px}
+  .bento-card{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s}
+  .bento-card:hover{transform:translateY(-2px);border-color:rgba(245,158,11,0.3)}
+  .bento-card::before{content:"";position:absolute;top:0;left:0;width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .bento-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:18px}
+  .bento-card h3{margin-bottom:8px;font-size:18px}
+  .bento-card p{font-size:13.5px;line-height:1.55;color:var(--fg-muted)}
+  .b-2{grid-column:span 2}
+  .b-3{grid-column:span 3}
+  .b-4{grid-column:span 4}
+  .b-6{grid-column:span 6}
+  .bento-card .big-num{font-size:48px;font-weight:700;letter-spacing:-.03em;color:var(--fg);font-family:'Inter',sans-serif;margin-bottom:4px}
+  .bento-card .big-num sup{font-size:18px;color:var(--gold);font-weight:500;vertical-align:top;margin-left:2px}
+  @media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.b-2,.b-3,.b-4{grid-column:span 1}.b-6{grid-column:span 2}}
+  @media(max-width:560px){.bento{grid-template-columns:1fr}.b-2,.b-3,.b-4,.b-6{grid-column:span 1}}
+
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step-card{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:36px 32px;position:relative}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:.08em;margin-bottom:24px;display:inline-flex;align-items:center;gap:10px}
+  .step-num::before{content:"";width:18px;height:1px;background:var(--gold)}
+  .step-card h3{margin-bottom:10px;font-size:20px}
+  .step-card p{font-size:14.5px;line-height:1.6}
+  .step-meta{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-strong);font-size:11.5px;color:var(--fg-dim);display:flex;justify-content:space-between;letter-spacing:.04em}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  .comp-table{width:100%;border-collapse:collapse;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--bg-glass);backdrop-filter:blur(20px)}
+  .comp-table th,.comp-table td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+  .comp-table tr:last-child th,.comp-table tr:last-child td{border-bottom:none}
+  .comp-table thead th{background:rgba(255,255,255,.03);font-weight:600;font-size:14px;color:var(--fg);border-bottom:1px solid var(--line-strong)}
+  .comp-table thead th.us{position:relative;color:var(--gold)}
+  .comp-table thead th.us::after{content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:2px;background:var(--gold)}
+  .comp-table tbody th{font-weight:500;color:var(--fg-muted);width:34%}
+  .comp-table .yes{color:var(--fg);font-weight:500}
+  .comp-table .yes::before{content:"✓ ";color:var(--green);margin-right:2px}
+  .comp-table .no{color:var(--fg-dim)}
+  .comp-table .no::before{content:"× ";color:var(--red);margin-right:2px}
+  .comp-table tbody tr:hover{background:rgba(255,255,255,.02)}
+  @media(max-width:760px){.comp-table th,.comp-table td{padding:13px 13px;font-size:13px}.comp-table tbody th{width:46%}}
+
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between}
+  .testi blockquote{font-size:16px;line-height:1.55;color:var(--fg);font-weight:400}
+  .testi blockquote::before{content:"";display:block;width:18px;height:14px;margin-bottom:14px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='%23F59E0B'><path d='M0 14V8.4C0 5.6 0.7 3.4 2.1 1.9C3.5 0.4 5.4 -0.1 7.7 0L7.7 3.2C5.4 3.5 4.3 4.7 4.3 6.7L4.3 7H7.7V14L0 14ZM10.3 14V8.4C10.3 5.6 11 3.4 12.4 1.9C13.8 0.4 15.7 -0.1 18 0L18 3.2C15.7 3.5 14.5 4.7 14.5 6.7L14.5 7H18V14L10.3 14Z'/></svg>") no-repeat}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-strong)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0F172A;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-size:12.5px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  .cta-section{background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(139,92,246,0.06));border-top:1px solid var(--gold);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-section::before,.cta-section::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+  .cta-section::before{top:-120px;right:-80px;width:340px;height:340px;background:var(--gold-glow)}
+  .cta-section::after{bottom:-160px;left:-100px;width:380px;height:380px;background:var(--purple-glow)}
+  .cta-inner{position:relative;text-align:center;max-width:760px;margin:0 auto;z-index:2}
+  .cta-section h2 em{font-style:normal;color:var(--gold);font-weight:600}
+  .cta-section p{color:var(--fg-muted);font-size:16px;margin:18px auto 30px;max-width:54ch}
+  .cta-meta{margin-top:28px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:17px;color:var(--fg);font-weight:500}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:24px;height:24px;flex-shrink:0;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--gold);font-size:14px}
+  details[open] summary .ico{background:var(--gold);color:#0F172A;transform:rotate(45deg);border-color:var(--gold)}
+  details p{margin-top:14px;font-size:14px;line-height:1.7;color:var(--fg-muted);max-width:62ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:40px}}
+
+  .signup{background:rgba(255,255,255,.012)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .signup-form{background:var(--bg-glass);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--line-strong);padding:38px 34px;border-radius:18px;box-shadow:0 0 0 1px rgba(245,158,11,0.06), 0 30px 80px -30px rgba(0,0,0,.7)}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  .field input,.field select{background:rgba(15,23,42,.6);border:1px solid var(--line-strong);padding:13px 14px;border-radius:10px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s, background .2s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(15,23,42,.85)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 16px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--gold)}
+  .signup-form .btn{width:100%;justify-content:center;padding:15px 24px;font-size:14px}
+  .signup-side h2{margin-bottom:18px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:22px}
+  .signup-side li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--fg-muted)}
+  .signup-side li svg{flex-shrink:0;margin-top:3px;color:var(--gold)}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:42px}.signup-form .row{grid-template-columns:1fr}}
+
+  .success-modal{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-elevated);border:1px solid var(--gold);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(245,158,11,0.2), 0 30px 80px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(16,185,129,.4)}
+  .success-card h3{font-size:24px;margin-bottom:10px}
+  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  footer{background:rgba(0,0,0,.18);padding:64px 0 32px;border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
+  .foot-col h4{font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--fg)}
+  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
+  .foot-social a:hover{border-color:var(--gold);color:var(--gold)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--fg-dim)}
+  .disclaimer{font-size:11px;line-height:1.65;color:var(--fg-dim);margin-top:16px;max-width:88ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .8s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.32s}
+  @keyframes drawline{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+  .anim-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawline 2.6s cubic-bezier(0.16,1,0.3,1) forwards}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">◆</span> CryptoMind<span class="logo-accent">AI</span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#features" data-i18n="nav.features">Fonctionnalités</a></li>
-                <li><a href="#how-it-works" data-i18n="nav.how">Comment ça Marche</a></li>
-                <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
-                <li><a href="#testimonials" data-i18n="nav.testimonials">Témoignages</a></li>
-                <li><a href="#pricing" data-i18n="nav.pricing">Tarifs</a></li>
-                <li><a href="#signup" class="nav-cta" data-i18n="nav.cta">Commencer Maintenant</a></li>
-            </ul>
-            <div class="lang-toggle" id="langToggle">
-                <button class="lang-btn active" data-lang="fr">FR</button>
-                <button class="lang-btn" data-lang="en">EN</button>
-            </div>
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-bg-image" style="background-image: url('images/hero-ai-trading.png');"></div>
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow"></div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="pulse-dot"></span> <span data-i18n="hero.badge">Trading Autonome 24/7</span>
-                </div>
-                <h1 data-i18n-html="hero.title">L'Agent IA qui<br><span class="gradient-text">Trade pour Vous</span></h1>
-                <p class="hero-subtitle" data-i18n="hero.subtitle">
-                    Notre agent IA analyse les marchés crypto en temps réel, exécute des trades avec une précision extrême
-                    et optimise votre portefeuille — 24h/24, sans aucune intervention humaine.
-                </p>
-                <div class="hero-actions">
-                    <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="hero.cta_primary">
-                        Commencez Maintenant
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="#how-it-works" class="btn btn-outline btn-lg" data-i18n="hero.cta_secondary">Voir Comment ça Marche</a>
-                </div>
-                <div class="hero-trust-row">
-                    <div class="hero-trust-avatars">
-                        <div class="trust-avatar" style="background: #6366f1;">J</div>
-                        <div class="trust-avatar" style="background: #06b6d4;">M</div>
-                        <div class="trust-avatar" style="background: #8b5cf6;">S</div>
-                        <div class="trust-avatar" style="background: #ec4899;">A</div>
-                        <div class="trust-avatar" style="background: #10b981;">K</div>
-                    </div>
-                    <span class="hero-trust-text" data-i18n-html="hero.trust">Rejoignez <strong>15 000+</strong> traders qui utilisent déjà CryptoMind AI</span>
-                </div>
-                <div class="hero-stats">
-                    <div class="hero-stat">
-                        <span class="hero-stat-value" data-count="97.3">0</span><span class="hero-stat-suffix">%</span>
-                        <span class="hero-stat-label" data-i18n="hero.stat1">Précision des Trades</span>
-                    </div>
-                    <div class="hero-stat-divider"></div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-value" data-count="24">0</span><span class="hero-stat-suffix">/7</span>
-                        <span class="hero-stat-label" data-i18n="hero.stat2">Surveillance Continue</span>
-                    </div>
-                    <div class="hero-stat-divider"></div>
-                    <div class="hero-stat">
-                        <span class="hero-stat-value" data-count="342">0</span><span class="hero-stat-suffix">%</span>
-                        <span class="hero-stat-label" data-i18n="hero.stat3">Rendement Annuel Moy.</span>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="trading-card">
-                    <div class="trading-card-header">
-                        <span class="trading-pair">BTC/USDT</span>
-                        <span class="trading-status live">LIVE</span>
-                    </div>
-                    <div class="trading-chart">
-                        <svg viewBox="0 0 400 200" class="chart-svg">
-                            <defs>
-                                <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.3"/>
-                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0"/>
-                                </linearGradient>
-                            </defs>
-                            <path class="chart-area" d="M0,150 Q50,140 80,120 T160,90 T240,60 T320,40 T400,20 L400,200 L0,200 Z" fill="url(#chartGradient)"/>
-                            <path class="chart-line" d="M0,150 Q50,140 80,120 T160,90 T240,60 T320,40 T400,20" fill="none" stroke="#6366f1" stroke-width="2.5"/>
-                        </svg>
-                    </div>
-                    <div class="trading-info">
-                        <div class="trading-price">
-                            <span class="price-label" data-i18n="card.price_label">Prix Actuel</span>
-                            <span class="price-value">$--,---.--</span>
-                        </div>
-                        <div class="trading-change positive">+12.4%</div>
-                    </div>
-                    <div class="trading-actions-preview">
-                        <div class="ai-action buy">
-                            <span class="action-icon">▲</span>
-                            <span data-i18n="card.buy">ACHAT exécuté — 0.045 BTC</span>
-                            <span class="action-time" data-i18n="card.time_ago">il y a 2 min</span>
-                        </div>
-                        <div class="ai-action analyze">
-                            <span class="action-icon">◉</span>
-                            <span data-i18n="card.analyze">Analyse des tendances en cours...</span>
-                            <span class="action-time" data-i18n="card.time_now">maintenant</span>
-                        </div>
-                    </div>
-                    <a href="#signup" class="btn btn-primary btn-full trading-card-cta" data-i18n-html="card.cta">
-                        Activez Votre Agent IA
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">CM</span>
+      CryptoMind<span style="color:var(--gold);font-weight:600;margin-left:4px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#pourquoi">Pourquoi</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#etapes">Méthode</a>
+      <a href="#performance">Comparaison</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
 
-    <!-- Trust Bar -->
-    <section class="trust-bar">
-        <div class="container">
-            <p class="trust-label" data-i18n="trust.label">Marchés et Technologies Supportés</p>
-            <div class="trust-logos">
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path d="M22.5 14.2c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.8-.2-1.3-.3l.7-2.7-1.6-.4-.7 2.7c-.4-.1-.7-.2-1-.2l-2.3-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .1 0l-.1 0-1.1 4.5c-.1.2-.3.5-.7.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.9.5 5.1.3 6-2.3.7-2.1 0-3.3-1.6-4.1 1.1-.3 1.9-1 2.2-2.5zm-3.9 5.5c-.5 2.1-4.1 1-5.3.7l.9-3.8c1.2.3 4.9.9 4.4 3.1zm.5-5.5c-.5 1.9-3.5.9-4.5.7l.8-3.4c1 .2 4.2.7 3.7 2.7z" fill="#fff"/></svg>
-                    Bitcoin
-                </div>
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path d="M16.5 4v8.9l7.5 3.3L16.5 4z" fill="#fff" opacity=".6"/><path d="M16.5 4L9 16.2l7.5-3.3V4z" fill="#fff"/><path d="M16.5 21.9v6.1l7.5-10.4-7.5 4.3z" fill="#fff" opacity=".6"/><path d="M16.5 28V22l-7.5-4.3L16.5 28z" fill="#fff"/><path d="M16.5 20.6l7.5-4.4-7.5-3.3v7.7z" fill="#fff" opacity=".2"/><path d="M9 16.2l7.5 4.4V13l-7.5 3.2z" fill="#fff" opacity=".6"/></svg>
-                    Ethereum
-                </div>
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#9945FF"/><path d="M9.5 19.8c.1-.1.3-.2.5-.2h12.8c.3 0 .4.3.2.5l-2.4 2.4c-.1.1-.3.2-.5.2H7.3c-.3 0-.4-.3-.2-.5l2.4-2.4zm0-10.3c.1-.1.3-.2.5-.2h12.8c.3 0 .4.3.2.5l-2.4 2.4c-.1.1-.3.2-.5.2H7.3c-.3 0-.4-.3-.2-.5l2.4-2.4zm13.1 5c-.1-.1-.3-.2-.5-.2H9.3c-.3 0-.4.3-.2.5l2.4 2.4c.1.1.3.2.5.2h12.8c.3 0 .4-.3.2-.5l-2.4-2.4z" fill="#fff"/></svg>
-                    Solana
-                </div>
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path d="M12.1 14.3L16 10.4l3.9 3.9 2.3-2.3L16 5.8 9.8 12l2.3 2.3zm-6.3 1.7l2.3-2.3 2.3 2.3-2.3 2.3-2.3-2.3zm6.3 1.7L16 21.6l3.9-3.9 2.3 2.3L16 26.2 9.8 20l2.3-2.3zm10.1-1.7l2.3-2.3 2.3 2.3-2.3 2.3-2.3-2.3zM18.8 16L16 13.2 13.8 15.4l-.3.3-.3.3L16 18.8l2.8-2.8z" fill="#fff"/></svg>
-                    Binance
-                </div>
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#E84142"/><path d="M20.5 17.7c.5-.9.5-1.9 0-2.8l-3-5.2c-.5-.9-1.5-1.4-2.5-1.4h-1c-1 0-2 .5-2.5 1.4l-3 5.2c-.5.9-.5 1.9 0 2.8l3 5.2c.5.9 1.5 1.4 2.5 1.4h1c1 0 2-.5 2.5-1.4l3-5.2z" fill="#fff"/></svg>
-                    Avalanche
-                </div>
-                <div class="trust-item">
-                    <svg class="crypto-icon" viewBox="0 0 32 32" width="24" height="24"><circle cx="16" cy="16" r="16" fill="#8247E5"/><path d="M21.2 13c-.4-.2-.9-.2-1.2 0l-2.8 1.7-1.9 1.1-2.8 1.7c-.4.2-.9.2-1.2 0l-2.2-1.3c-.4-.2-.6-.6-.6-1.1v-2.5c0-.4.2-.9.6-1.1l2.2-1.3c.4-.2.9-.2 1.2 0l2.2 1.3c.4.2.6.6.6 1.1v1.7l1.9-1.1v-1.7c0-.4-.2-.9-.6-1.1l-4-2.3c-.4-.2-.9-.2-1.2 0l-4.1 2.4c-.4.2-.6.6-.6 1v4.6c0 .4.2.9.6 1.1l4.1 2.3c.4.2.9.2 1.2 0l2.8-1.6 1.9-1.1 2.8-1.6c.4-.2.9-.2 1.2 0l2.2 1.3c.4.2.6.6.6 1.1v2.5c0 .4-.2.9-.6 1.1l-2.1 1.3c-.4.2-.9.2-1.2 0l-2.2-1.3c-.4-.2-.6-.6-.6-1.1v-1.7l-1.9 1.1v1.7c0 .4.2.9.6 1.1l4.1 2.3c.4.2.9.2 1.2 0l4.1-2.3c.4-.2.6-.6.6-1.1v-4.6c0-.4-.2-.9-.6-1.1l-4.2-2.5z" fill="#fff"/></svg>
-                    Polygon
-                </div>
-            </div>
-        </div>
-    </section>
+<main>
 
-    <!-- CTA Banner 1 -->
-    <section class="cta-banner">
-        <div class="container">
-            <div class="cta-banner-inner">
-                <div class="cta-banner-content">
-                    <h3 data-i18n="cta1.title">Arrêtez de perdre de l'argent en tradant manuellement.</h3>
-                    <p data-i18n="cta1.desc">Laissez notre agent IA gérer la complexité pendant que vous profitez des résultats.</p>
-                </div>
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="cta1.btn">
-                    Commencer Maintenant
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="feat.tag">Fonctionnalités</span>
-                <h2 data-i18n-html="feat.title">Pourquoi Choisir un <span class="gradient-text">Agent IA</span> pour Trader ?</h2>
-                <p data-i18n="feat.desc">Les agents IA sont le futur du trading. Découvrez pourquoi des milliers d'investisseurs font confiance à notre technologie pour faire croître leur capital.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Clock / 24-7 illustration -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="55" fill="url(#feat1)" stroke="#6366f1" stroke-width="1"/>
-                            <circle cx="60" cy="60" r="40" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 4" opacity="0.4"/>
-                            <circle cx="60" cy="60" r="4" fill="#6366f1"/>
-                            <line x1="60" y1="60" x2="60" y2="28" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
-                            <line x1="60" y1="60" x2="82" y2="52" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
-                            <text x="60" y="100" text-anchor="middle" fill="#818cf8" font-size="10" font-weight="700" font-family="Inter">24/7</text>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c1_title">Trading Non-Stop 24/7</h3>
-                    <p data-i18n="feat.c1_desc">L'agent IA ne dort jamais. Il surveille les marchés crypto en permanence et saisit chaque opportunité — jour, nuit, week-ends compris.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Lightning / Speed illustration -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat2" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="55" fill="url(#feat2)" stroke="#f59e0b" stroke-width="1" opacity="0.5"/>
-                            <polygon points="68,15 42,68 58,68 52,105 78,52 62,52" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
-                            <polygon points="66,22 46,64 58,64 54,98 76,56 63,56" fill="#f59e0b" opacity="0.15"/>
-                            <circle cx="60" cy="60" r="12" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.3" stroke-dasharray="3 3">
-                                <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="8s" repeatCount="indefinite"/>
-                            </circle>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c2_title">Exécution Ultra-Rapide</h3>
-                    <p data-i18n="feat.c2_desc">Décisions prises en millisecondes. L'IA analyse des milliers de signaux simultanément et exécute les trades avant que le marché ne bouge.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Shield / Risk Management -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat3" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M60 10 L100 30 L100 65 C100 85 80 100 60 110 C40 100 20 85 20 65 L20 30 Z" fill="url(#feat3)" stroke="#10b981" stroke-width="1.5"/>
-                            <path d="M60 25 L88 40 L88 62 C88 78 73 90 60 98 C47 90 32 78 32 62 L32 40 Z" fill="none" stroke="#10b981" stroke-width="1" opacity="0.4" stroke-dasharray="4 4"/>
-                            <polyline points="45,60 55,72 78,48" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c3_title">Gestion Intelligente des Risques</h3>
-                    <p data-i18n="feat.c3_desc">Des algorithmes avancés de gestion des risques protègent votre capital. Stop-loss dynamiques, diversification automatique et limites de pertes configurables.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Globe / Multi-market -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat4" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="50" fill="url(#feat4)" stroke="#06b6d4" stroke-width="1.5"/>
-                            <ellipse cx="60" cy="60" rx="50" ry="20" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.4"/>
-                            <ellipse cx="60" cy="60" rx="20" ry="50" fill="none" stroke="#06b6d4" stroke-width="1" opacity="0.4"/>
-                            <line x1="10" y1="60" x2="110" y2="60" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
-                            <line x1="60" y1="10" x2="60" y2="110" stroke="#06b6d4" stroke-width="0.8" opacity="0.3"/>
-                            <circle cx="35" cy="42" r="4" fill="#06b6d4" opacity="0.8">
-                                <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
-                            </circle>
-                            <circle cx="78" cy="55" r="4" fill="#8b5cf6" opacity="0.8">
-                                <animate attributeName="opacity" values="0.3;0.8;0.3" dur="2s" repeatCount="indefinite"/>
-                            </circle>
-                            <circle cx="55" cy="78" r="4" fill="#06b6d4" opacity="0.8">
-                                <animate attributeName="opacity" values="0.8;0.5;0.8" dur="3s" repeatCount="indefinite"/>
-                            </circle>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c4_title">Analyse Multi-Marchés</h3>
-                    <p data-i18n="feat.c4_desc">Surveillance simultanée de centaines de paires crypto. L'IA détecte les corrélations et tendances invisibles à l'œil humain.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Brain / Zero Emotion -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat5" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#ec4899;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="55" fill="url(#feat5)" stroke="#ec4899" stroke-width="1" opacity="0.5"/>
-                            <path d="M60 25 C40 25 30 40 30 55 C30 68 38 78 50 82 L50 95 L70 95 L70 82 C82 78 90 68 90 55 C90 40 80 25 60 25Z" fill="none" stroke="#ec4899" stroke-width="2"/>
-                            <line x1="60" y1="30" x2="60" y2="78" stroke="#ec4899" stroke-width="1.5" opacity="0.4"/>
-                            <path d="M60 38 C52 38 46 44 46 52" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.6"/>
-                            <path d="M60 38 C68 38 74 44 74 52" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.6"/>
-                            <path d="M60 52 C52 52 46 58 46 66" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.6"/>
-                            <path d="M60 52 C68 52 74 58 74 66" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.6"/>
-                            <circle cx="50" cy="98" r="2" fill="#ec4899" opacity="0.6"/>
-                            <circle cx="60" cy="100" r="2" fill="#ec4899" opacity="0.6"/>
-                            <circle cx="70" cy="98" r="2" fill="#ec4899" opacity="0.6"/>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c5_title">Zéro Émotion, 100% Logique</h3>
-                    <p data-i18n="feat.c5_desc">Aucune peur. Aucune avidité. L'agent IA prend ses décisions uniquement sur la base de données, de patterns et de modèles mathématiques.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon-large">
-                        <!-- SVG: Neural Network / Learning -->
-                        <svg viewBox="0 0 120 120" width="100" height="100">
-                            <defs>
-                                <linearGradient id="feat6" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.2"/>
-                                    <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.2"/>
-                                </linearGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="55" fill="url(#feat6)" stroke="#8b5cf6" stroke-width="1" opacity="0.5"/>
-                            <!-- Nodes layer 1 -->
-                            <circle cx="25" cy="35" r="6" fill="#8b5cf6" opacity="0.6"/><circle cx="25" cy="60" r="6" fill="#8b5cf6" opacity="0.6"/><circle cx="25" cy="85" r="6" fill="#8b5cf6" opacity="0.6"/>
-                            <!-- Nodes layer 2 -->
-                            <circle cx="60" cy="30" r="6" fill="#6366f1" opacity="0.7"/><circle cx="60" cy="55" r="6" fill="#6366f1" opacity="0.7"/><circle cx="60" cy="80" r="6" fill="#6366f1" opacity="0.7"/>
-                            <!-- Nodes layer 3 -->
-                            <circle cx="95" cy="45" r="6" fill="#06b6d4" opacity="0.8"/><circle cx="95" cy="75" r="6" fill="#06b6d4" opacity="0.8"/>
-                            <!-- Connections -->
-                            <line x1="31" y1="35" x2="54" y2="30" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="31" y1="35" x2="54" y2="55" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="31" y1="60" x2="54" y2="30" stroke="#818cf8" stroke-width="1" opacity="0.3"/><line x1="31" y1="60" x2="54" y2="55" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="31" y1="60" x2="54" y2="80" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="31" y1="85" x2="54" y2="55" stroke="#818cf8" stroke-width="1" opacity="0.3"/><line x1="31" y1="85" x2="54" y2="80" stroke="#818cf8" stroke-width="1" opacity="0.4"/>
-                            <line x1="66" y1="30" x2="89" y2="45" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="66" y1="30" x2="89" y2="75" stroke="#818cf8" stroke-width="1" opacity="0.3"/><line x1="66" y1="55" x2="89" y2="45" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="66" y1="55" x2="89" y2="75" stroke="#818cf8" stroke-width="1" opacity="0.4"/><line x1="66" y1="80" x2="89" y2="45" stroke="#818cf8" stroke-width="1" opacity="0.3"/><line x1="66" y1="80" x2="89" y2="75" stroke="#818cf8" stroke-width="1" opacity="0.4"/>
-                            <!-- Pulse animation -->
-                            <circle cx="60" cy="55" r="10" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.3">
-                                <animate attributeName="r" values="10;20;10" dur="3s" repeatCount="indefinite"/>
-                                <animate attributeName="opacity" values="0.3;0;0.3" dur="3s" repeatCount="indefinite"/>
-                            </circle>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="feat.c6_title">Apprentissage Continu</h3>
-                    <p data-i18n="feat.c6_desc">L'IA s'améliore constamment. Elle apprend de chaque trade, s'adapte aux nouvelles conditions de marché et affine ses stratégies automatiquement.</p>
-                </div>
-            </div>
-            <!-- CTA after features -->
-            <div class="section-cta">
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="feat.cta">
-                    Ouvrir un Compte
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <span class="section-cta-note" data-i18n="feat.cta_note">Dépôt minimum de 250€ seulement</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="steps.tag">Comment ça Marche</span>
-                <h2 data-i18n-html="steps.title">Commencez à Trader en <span class="gradient-text">3 Étapes Simples</span></h2>
-                <p data-i18n="steps.desc">Aucune expertise nécessaire. Notre agent IA gère tout.</p>
-            </div>
-            <div class="steps-visual">
-                <div class="step-card">
-                    <div class="step-illustration">
-                        <!-- SVG: Account creation illustration -->
-                        <svg viewBox="0 0 200 160" width="200" height="160">
-                            <rect x="40" y="20" width="120" height="120" rx="16" fill="#12121a" stroke="#2a2a3e" stroke-width="1.5"/>
-                            <circle cx="100" cy="60" r="22" fill="none" stroke="#6366f1" stroke-width="2"/>
-                            <circle cx="100" cy="55" r="8" fill="#6366f1" opacity="0.3"/>
-                            <path d="M82 75 C82 65 118 65 118 75" fill="none" stroke="#6366f1" stroke-width="2"/>
-                            <rect x="65" y="92" width="70" height="8" rx="4" fill="#1e1e2e"/>
-                            <rect x="65" y="92" width="45" height="8" rx="4" fill="#6366f1" opacity="0.4"/>
-                            <rect x="65" y="108" width="70" height="8" rx="4" fill="#1e1e2e"/>
-                            <rect x="65" y="108" width="30" height="8" rx="4" fill="#06b6d4" opacity="0.4"/>
-                            <circle cx="145" cy="35" r="12" fill="#10b981" opacity="0.15" stroke="#10b981" stroke-width="1"/>
-                            <polyline points="139,35 143,39 151,31" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <div class="step-number">01</div>
-                    <h3 data-i18n="steps.s1_title">Créez Votre Compte</h3>
-                    <p data-i18n="steps.s1_desc">Inscrivez-vous en quelques minutes. Vérification d'identité rapide et sécurisée pour commencer immédiatement.</p>
-                    <a href="#signup" class="step-link" data-i18n="steps.s1_link">Créer un Compte →</a>
-                </div>
-                <div class="step-card">
-                    <div class="step-illustration">
-                        <!-- SVG: Strategy configuration illustration -->
-                        <svg viewBox="0 0 200 160" width="200" height="160">
-                            <rect x="40" y="20" width="120" height="120" rx="16" fill="#12121a" stroke="#2a2a3e" stroke-width="1.5"/>
-                            <!-- Sliders -->
-                            <rect x="60" y="45" width="80" height="4" rx="2" fill="#1e1e2e"/>
-                            <rect x="60" y="45" width="55" height="4" rx="2" fill="#6366f1" opacity="0.6"/>
-                            <circle cx="115" cy="47" r="7" fill="#6366f1" stroke="#818cf8" stroke-width="1.5"/>
-                            <text x="58" y="40" fill="#64748b" font-size="7" font-family="Inter">Risk Level</text>
-
-                            <rect x="60" y="75" width="80" height="4" rx="2" fill="#1e1e2e"/>
-                            <rect x="60" y="75" width="40" height="4" rx="2" fill="#06b6d4" opacity="0.6"/>
-                            <circle cx="100" cy="77" r="7" fill="#06b6d4" stroke="#67e8f9" stroke-width="1.5"/>
-                            <text x="58" y="70" fill="#64748b" font-size="7" font-family="Inter">Target Return</text>
-
-                            <rect x="60" y="105" width="80" height="4" rx="2" fill="#1e1e2e"/>
-                            <rect x="60" y="105" width="65" height="4" rx="2" fill="#8b5cf6" opacity="0.6"/>
-                            <circle cx="125" cy="107" r="7" fill="#8b5cf6" stroke="#a78bfa" stroke-width="1.5"/>
-                            <text x="58" y="100" fill="#64748b" font-size="7" font-family="Inter">Diversity</text>
-
-                            <!-- Gear icon -->
-                            <circle cx="145" cy="35" r="12" fill="#f59e0b" opacity="0.15" stroke="#f59e0b" stroke-width="1"/>
-                            <circle cx="145" cy="35" r="5" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-                            <line x1="145" y1="26" x2="145" y2="29" stroke="#f59e0b" stroke-width="1.5"/><line x1="145" y1="41" x2="145" y2="44" stroke="#f59e0b" stroke-width="1.5"/>
-                            <line x1="136" y1="35" x2="139" y2="35" stroke="#f59e0b" stroke-width="1.5"/><line x1="151" y1="35" x2="154" y2="35" stroke="#f59e0b" stroke-width="1.5"/>
-                        </svg>
-                    </div>
-                    <div class="step-number">02</div>
-                    <h3 data-i18n="steps.s2_title">Configurez Votre Stratégie</h3>
-                    <p data-i18n="steps.s2_desc">Définissez votre profil de risque, vos cryptomonnaies préférées et vos objectifs de rendement. L'IA s'adapte à vous.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-illustration">
-                        <!-- SVG: AI Trading illustration -->
-                        <svg viewBox="0 0 200 160" width="200" height="160">
-                            <rect x="40" y="20" width="120" height="120" rx="16" fill="#12121a" stroke="#2a2a3e" stroke-width="1.5"/>
-                            <!-- Chart -->
-                            <polyline points="55,110 70,95 85,100 100,75 115,65 130,50 145,35" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <polygon points="55,110 70,95 85,100 100,75 115,65 130,50 145,35 145,110" fill="#10b981" opacity="0.08"/>
-                            <!-- Grid lines -->
-                            <line x1="55" y1="50" x2="145" y2="50" stroke="#1e1e2e" stroke-width="0.5"/><line x1="55" y1="70" x2="145" y2="70" stroke="#1e1e2e" stroke-width="0.5"/><line x1="55" y1="90" x2="145" y2="90" stroke="#1e1e2e" stroke-width="0.5"/>
-                            <!-- Buy signals -->
-                            <circle cx="85" cy="100" r="4" fill="#10b981" opacity="0.4"/><circle cx="85" cy="100" r="2" fill="#10b981"/>
-                            <circle cx="115" cy="65" r="4" fill="#10b981" opacity="0.4"/><circle cx="115" cy="65" r="2" fill="#10b981"/>
-                            <!-- Profit badge -->
-                            <rect x="108" y="25" width="48" height="20" rx="10" fill="#10b981" opacity="0.15" stroke="#10b981" stroke-width="1"/>
-                            <text x="132" y="38" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700" font-family="Inter">+342%</text>
-                            <!-- AI pulse -->
-                            <circle cx="100" cy="75" r="8" fill="none" stroke="#6366f1" stroke-width="1" opacity="0.5">
-                                <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite"/>
-                                <animate attributeName="opacity" values="0.5;0;0.5" dur="2s" repeatCount="indefinite"/>
-                            </circle>
-                        </svg>
-                    </div>
-                    <div class="step-number">03</div>
-                    <h3 data-i18n="steps.s3_title">Laissez l'IA Trader</h3>
-                    <p data-i18n="steps.s3_desc">L'agent IA commence à analyser et trader automatiquement. Suivez vos performances en temps réel depuis votre tableau de bord.</p>
-                    <a href="#signup" class="step-link" data-i18n="steps.s3_link">Commencer →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Advantage Section (NEW with illustration) -->
-    <section class="ai-advantage">
-        <div class="container">
-            <div class="advantage-grid">
-                <div class="advantage-visual">
-                    <img src="images/crypto-network.png" alt="AI-powered crypto network visualization" class="advantage-img">
-                </div>
-                <div class="advantage-content">
-                    <span class="section-tag" data-i18n="adv.tag">L'Avantage IA</span>
-                    <h2 data-i18n-html="adv.title">Le Futur du Trading<br>est <span class="gradient-text">Autonome</span></h2>
-                    <p data-i18n="adv.desc">Alors que les traders traditionnels se fient à leur instinct et à des données limitées, notre agent IA traite des millions de points de données par seconde — indicateurs techniques, analyses on-chain, sentiment social et microstructure du marché — pour identifier les opportunités avec une précision extrême.</p>
-                    <div class="advantage-list">
-                        <div class="advantage-item">
-                            <div class="advantage-item-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            </div>
-                            <div>
-                                <strong data-i18n="adv.i1_title">Modèles d'Apprentissage Profond</strong>
-                                <p data-i18n="adv.i1_desc">Réseaux neuronaux entraînés sur plus de 10 ans de données du marché crypto</p>
-                            </div>
-                        </div>
-                        <div class="advantage-item">
-                            <div class="advantage-item-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            </div>
-                            <div>
-                                <strong data-i18n="adv.i2_title">Analyse de Sentiment</strong>
-                                <p data-i18n="adv.i2_desc">Surveillance en temps réel des réseaux sociaux, actualités et signaux on-chain</p>
-                            </div>
-                        </div>
-                        <div class="advantage-item">
-                            <div class="advantage-item-icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            </div>
-                            <div>
-                                <strong data-i18n="adv.i3_title">Stratégies Adaptatives</strong>
-                                <p data-i18n="adv.i3_desc">Algorithmes auto-optimisants qui évoluent avec les conditions du marché</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="adv.cta">
-                        Découvrir le Trading IA
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Performance Section -->
-    <section class="performance" id="performance">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="perf.tag">Performance</span>
-                <h2 data-i18n-html="perf.title">Des Résultats qui <span class="gradient-text">Parlent d'Eux-Mêmes</span></h2>
-                <p data-i18n="perf.desc">Notre agent IA offre des performances de trading d'une qualité extrême, surpassant les méthodes traditionnelles.</p>
-            </div>
-            <div class="performance-grid">
-                <div class="perf-card">
-                    <div class="perf-value">+342%</div>
-                    <div class="perf-label" data-i18n="perf.l1">Rendement Annuel Moyen</div>
-                    <div class="perf-bar"><div class="perf-bar-fill" style="--fill: 85%"></div></div>
-                </div>
-                <div class="perf-card">
-                    <div class="perf-value">0.3s</div>
-                    <div class="perf-label" data-i18n="perf.l2">Temps d'Exécution Moyen</div>
-                    <div class="perf-bar"><div class="perf-bar-fill" style="--fill: 95%"></div></div>
-                </div>
-                <div class="perf-card">
-                    <div class="perf-value">2.1M+</div>
-                    <div class="perf-label" data-i18n="perf.l3">Trades Exécutés</div>
-                    <div class="perf-bar"><div class="perf-bar-fill" style="--fill: 78%"></div></div>
-                </div>
-                <div class="perf-card">
-                    <div class="perf-value">99.7%</div>
-                    <div class="perf-label" data-i18n="perf.l4">Disponibilité Système</div>
-                    <div class="perf-bar"><div class="perf-bar-fill" style="--fill: 99%"></div></div>
-                </div>
-            </div>
-            <!-- CTA after performance -->
-            <div class="section-cta">
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="perf.cta">
-                    Débloquez ces Rendements
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <span class="section-cta-note" data-i18n="perf.cta_note">Rejoignez 15 000+ traders profitables</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Comparison Section (NEW) -->
-    <section class="comparison">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="comp.tag">Comparaison</span>
-                <h2 data-i18n-html="comp.title">Trading Humain vs <span class="gradient-text">Trading IA</span></h2>
-                <p data-i18n="comp.desc">Découvrez pourquoi le trading IA est le futur de l'investissement crypto.</p>
-                <img src="images/ai-agent-robot.png" alt="AI Trading Agent" class="section-header-img">
-            </div>
-            <div class="comparison-table">
-                <div class="comparison-header">
-                    <div class="comparison-feature" data-i18n="comp.col_feat">Caractéristique</div>
-                    <div class="comparison-human" data-i18n="comp.col_human">Trader Humain</div>
-                    <div class="comparison-ai">CryptoMind AI</div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r1_feat">Disponibilité</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r1_human">4-8 heures/jour</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r1_ai">24/7 non-stop</span></div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r2_feat">Vitesse d'Exécution</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r2_human">Secondes à minutes</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r2_ai">Millisecondes</span></div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r3_feat">Émotions</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r3_human">Peur et avidité</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r3_ai">100% rationnel</span></div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r4_feat">Analyse de Données</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r4_human">Graphiques limités</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r4_ai">Millions de signaux</span></div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r5_feat">Constance</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r5_human">Variable</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r5_ai">Toujours discipliné</span></div>
-                </div>
-                <div class="comparison-row">
-                    <div class="comparison-feature" data-i18n="comp.r6_feat">Apprentissage</div>
-                    <div class="comparison-human"><span class="comp-bad" data-i18n="comp.r6_human">Lent et biaisé</span></div>
-                    <div class="comparison-ai"><span class="comp-good" data-i18n="comp.r6_ai">ML Continu</span></div>
-                </div>
-            </div>
-            <div class="section-cta">
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="comp.cta">
-                    Passez au Trading IA
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="test.tag">Témoignages</span>
-                <h2 data-i18n-html="test.title">Ce que Disent Nos <span class="gradient-text">Utilisateurs</span></h2>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p data-i18n="test.t1_text">« J'ai essayé le trading manuel pendant 2 ans sans succès. Depuis que j'utilise CryptoMind AI, mes résultats sont incomparables. L'IA détecte des opportunités que je n'aurais jamais vues. »</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">MR</div>
-                        <div>
-                            <div class="author-name">Michael R.</div>
-                            <div class="author-role" data-i18n="test.t1_role">Investisseur depuis 8 mois</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p data-i18n="test.t2_text">« Le trading 24/7 change tout. Pendant que je dors, l'IA continue de travailler. Les résultats sont impressionnants et la gestion des risques est excellente. Meilleur investissement que j'ai fait. »</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">SD</div>
-                        <div>
-                            <div class="author-name">Sarah D.</div>
-                            <div class="author-role" data-i18n="test.t2_role">Investisseur depuis 1 an</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-stars">★★★★★</div>
-                    <p data-i18n="test.t3_text">« En tant que développeur, j'étais sceptique. Mais la technologie derrière CryptoMind AI est solide. L'apprentissage continu produit des résultats de plus en plus précis au fil du temps. »</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">TK</div>
-                        <div>
-                            <div class="author-name">Thomas K.</div>
-                            <div class="author-role" data-i18n="test.t3_role">Investisseur depuis 6 mois</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- CTA after testimonials -->
-            <div class="section-cta">
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="test.cta">
-                    Rejoignez des Milliers de Traders Satisfaits
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section (NEW) -->
-    <section class="pricing" id="pricing">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag" data-i18n="price.tag">Tarifs</span>
-                <h2 data-i18n-html="price.title">Des Tarifs Simples et <span class="gradient-text">Transparents</span></h2>
-                <p data-i18n="price.desc">Commencez dès maintenant. Évoluez quand vous êtes prêt.</p>
-            </div>
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="pricing-name" data-i18n="price.s_name">Starter</div>
-                    <div class="pricing-price">250€</div>
-                    <div class="pricing-desc" data-i18n="price.s_desc">Parfait pour débuter le trading IA</div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.s_f1">Trading IA en direct</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.s_f2">10 paires crypto</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.s_f3">Stratégie IA basique</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.s_f4">Support par email</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.s_f5">Tableau de bord en temps réel</span></li>
-                    </ul>
-                    <a href="#signup" class="btn btn-outline btn-full" data-i18n="price.s_btn">Commencer</a>
-                </div>
-                <div class="pricing-card popular">
-                    <div class="pricing-badge" data-i18n="price.badge">Le Plus Populaire</div>
-                    <div class="pricing-name" data-i18n="price.p_name">Pro</div>
-                    <div class="pricing-price">500€</div>
-                    <div class="pricing-desc" data-i18n="price.p_desc">Pour les traders sérieux</div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.p_f1">Tout du pack Starter</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.p_f2">50+ paires crypto</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.p_f3">Stratégies IA avancées</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.p_f4">Support prioritaire 24/7</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.p_f5">Analyses avancées et alertes</span></li>
-                    </ul>
-                    <a href="#signup" class="btn btn-primary btn-full" data-i18n="price.p_btn">Commencer Maintenant</a>
-                </div>
-                <div class="pricing-card">
-                    <div class="pricing-name" data-i18n="price.e_name">Elite</div>
-                    <div class="pricing-price">1 000€</div>
-                    <div class="pricing-desc" data-i18n="price.e_desc">Performance maximale</div>
-                    <ul class="pricing-features">
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.e_f1">Tout du pack Pro</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.e_f2">Toutes les 100+ paires crypto</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.e_f3">Stratégies IA personnalisées</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.e_f4">Gestionnaire de compte dédié</span></li>
-                        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="price.e_f5">Accès API et signaux VIP</span></li>
-                    </ul>
-                    <a href="#signup" class="btn btn-outline btn-full" data-i18n="price.e_btn">Commencer</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Banner 2 (before signup) -->
-    <section class="cta-banner cta-banner-large">
-        <div class="container">
-            <div class="cta-banner-large-inner">
-                <img src="images/security-shield.png" alt="Secure AI Trading" class="cta-bg-img">
-                <div class="cta-large-content">
-                    <h2 data-i18n-html="cta2.title">Prêt à Laisser l'IA <span class="gradient-text">Faire Croître Votre Capital ?</span></h2>
-                    <p data-i18n="cta2.desc">Rejoignez la révolution. Notre agent IA est le futur du trading crypto — et le futur commence maintenant.</p>
-                    <div class="cta-large-actions">
-                        <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="cta2.btn">
-                            Créer un Compte
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                        <div class="cta-guarantee">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                            <span data-i18n="cta2.guarantee">Garantie satisfait ou remboursé 30 jours</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA / Signup Section -->
-    <section class="signup-section" id="signup">
-        <div class="container">
-            <div class="signup-wrapper">
-                <div class="signup-info">
-                    <h2 data-i18n-html="signup.title">Prêt à Laisser l'IA<br><span class="gradient-text">Trader pour Vous ?</span></h2>
-                    <p data-i18n="signup.desc">Rejoignez des milliers d'investisseurs qui font confiance à notre agent IA. Ouvrez votre compte et commencez à trader en quelques minutes.</p>
-                    <ul class="signup-benefits">
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span data-i18n="signup.b1">Inscription rapide, sans engagement</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span data-i18n="signup.b2">Support disponible 24/7</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span data-i18n="signup.b3">Support 24/7 de notre équipe</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span data-i18n="signup.b4">Retirez vos fonds à tout moment</span>
-                        </li>
-                        <li>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-                            <span data-i18n="signup.b5">Garantie satisfait ou remboursé 30 jours</span>
-                        </li>
-                    </ul>
-                    <!-- Dashboard illustration -->
-                    <div class="signup-illustration">
-                        <img src="images/trading-dashboard.png" alt="AI Trading Dashboard" class="signup-img">
-                    </div>
-                </div>
-                <div class="signup-form-wrapper">
-                    <form class="signup-form" id="signupForm">
-                        <h3 data-i18n="signup.form_title">Ouvrez Votre Compte</h3>
-                        <p class="form-subtitle" data-i18n="signup.form_sub">Commencez votre aventure de trading IA aujourd'hui</p>
-                        <div class="form-min-invest">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                            <span data-i18n-html="signup.min_invest">Investissement minimum : <strong>250 €</strong></span>
-                        </div>
-                        <div class="form-group">
-                            <label for="firstName" data-i18n="signup.lbl_first">Prénom</label>
-                            <input type="text" id="firstName" name="firstName" placeholder="Votre prénom" data-i18n-ph="signup.ph_first" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="lastName" data-i18n="signup.lbl_last">Nom</label>
-                            <input type="text" id="lastName" name="lastName" placeholder="Votre nom" data-i18n-ph="signup.ph_last" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" data-i18n="signup.lbl_email">Adresse Email</label>
-                            <input type="email" id="email" name="email" placeholder="vous@exemple.com" data-i18n-ph="signup.ph_email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="phone" data-i18n="signup.lbl_phone">Numéro de Téléphone</label>
-                            <input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00" data-i18n-ph="signup.ph_phone" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="experience" data-i18n="signup.lbl_exp">Expérience de Trading</label>
-                            <select id="experience" name="experience" required>
-                                <option value="" disabled selected data-i18n="signup.opt_default">Sélectionnez votre niveau</option>
-                                <option value="beginner" data-i18n="signup.opt_beginner">Débutant — Je commence</option>
-                                <option value="intermediate" data-i18n="signup.opt_inter">Intermédiaire — Quelques trades</option>
-                                <option value="advanced" data-i18n="signup.opt_adv">Avancé — Trader régulier</option>
-                                <option value="expert" data-i18n="signup.opt_expert">Expert — Trader professionnel</option>
-                            </select>
-                        </div>
-                        <div class="form-checkbox">
-                            <input type="checkbox" id="terms" name="terms" required>
-                            <label for="terms" data-i18n-html="signup.terms">J'accepte les <a href="terms.html" target="_blank">Conditions d'Utilisation</a> et la <a href="privacy.html" target="_blank">Politique de Confidentialité</a></label>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full" data-i18n-html="signup.submit">
-                            Créer Mon Compte
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </button>
-                        <p class="form-disclaimer" data-i18n="signup.disclaimer">Inscription en quelques minutes seulement</p>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="faq" id="faq">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">FAQ</span>
-                <h2 data-i18n-html="faq.title">Questions <span class="gradient-text">Fréquentes</span></h2>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span data-i18n="faq.q1">Qu'est-ce qu'un agent de trading IA ?</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq.a1">Un agent de trading IA est un programme d'intelligence artificielle autonome qui analyse les marchés financiers, identifie les opportunités de trading et exécute automatiquement des ordres d'achat et de vente. Il fonctionne 24h/24 et 7j/7 sans intervention humaine, en utilisant des algorithmes avancés de machine learning.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span data-i18n="faq.q2">Mon capital est-il en sécurité ?</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq.a2">Oui. Vos fonds sont stockés sur des plateformes d'échange réglementées et sécurisées. L'agent IA n'a accès qu'aux fonctions de trading, jamais aux retraits. De plus, nos algorithmes de gestion des risques incluent des stop-loss automatiques pour limiter les pertes potentielles.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span data-i18n="faq.q3">Quel est le montant minimum pour commencer ?</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq.a3">Le dépôt minimum est de seulement 250€. Aucun engagement et vous pouvez retirer vos fonds à tout moment.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span data-i18n="faq.q4">Ai-je besoin d'expérience en trading ?</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq.a4">Absolument pas. C'est la beauté d'un agent IA — il fait tout le travail d'analyse et de trading pour vous. Notre interface est conçue pour être intuitive, et notre équipe de support est disponible 24/7 pour vous aider à démarrer.</p>
-                    </div>
-                </div>
-                <div class="faq-item">
-                    <button class="faq-question">
-                        <span data-i18n="faq.q5">Comment l'IA prend-elle ses décisions de trading ?</span>
-                        <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-                    </button>
-                    <div class="faq-answer">
-                        <p data-i18n="faq.a5">Notre IA utilise une combinaison d'analyse technique avancée, d'analyse de sentiment du marché (réseaux sociaux, actualités), de modèles prédictifs basés sur le deep learning et d'analyses de données on-chain de la blockchain. Elle traite des millions de points de données par seconde pour identifier les meilleures opportunités.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="section-cta" style="margin-top: 48px;">
-                <p class="faq-cta-text" data-i18n="faq.cta_text">Encore des questions ?</p>
-                <a href="#signup" class="btn btn-primary btn-lg" data-i18n-html="faq.cta_btn">
-                    Contactez Notre Équipe
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final CTA (Sticky bottom bar on mobile) -->
-    <div class="sticky-cta" id="stickyCta">
-        <div class="container sticky-cta-inner">
-            <span class="sticky-cta-text" data-i18n="sticky.text">Commencez le trading IA aujourd'hui</span>
-            <a href="#signup" class="btn btn-primary" data-i18n-html="sticky.btn">
-                Ouvrir un Compte
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-        </div>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rise">Agent IA × Trading crypto autonome</span>
+      <h1 class="rise d1" style="margin-top:22px">
+        L'agent IA<br/>
+        qui trade les cryptos<br/>
+        <em>pendant que vous dormez.</em>
+      </h1>
+      <p class="lede rise d2">
+        CryptoMind&nbsp;AI analyse les marchés crypto 24/7, exécute vos arbitrages
+        selon votre profil de risque, et vous reverse les performances.
+        Pour les investisseurs qui veulent une exposition crypto sans la complexité.
+      </p>
+      <div class="hero-ctas rise d3">
+        <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+        <a href="#etapes" class="btn btn-ghost">Voir la méthode</a>
+      </div>
+      <div class="hero-trust rise d4">
+        <span><span class="dot"></span>Dépôt minimum 250&nbsp;€</span>
+        <span><span class="dot"></span>Retraits 24/7</span>
+        <span><span class="dot"></span>Frais 0,9 % tout compris</span>
+      </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <span class="logo-icon">◆</span> CryptoMind<span class="logo-accent">AI</span>
-                    </a>
-                    <p data-i18n="footer.desc">Le futur du trading est autonome. Notre agent IA nouvelle génération trade les cryptos avec une qualité et une précision extrêmes.</p>
-                    <a href="#signup" class="btn btn-outline footer-cta" data-i18n="footer.cta">Commencer Maintenant →</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p data-i18n="footer.copyright">&copy; 2026 CryptoMind AI. Tous droits réservés.</p>
-                <p class="risk-warning" data-i18n="footer.warning">Avertissement : Le trading de cryptomonnaies comporte des risques significatifs. Les performances passées ne garantissent pas les résultats futurs. N'investissez que ce que vous pouvez vous permettre de perdre.</p>
-            </div>
+    <div class="hero-visual rise d2">
+      <div class="dash glass">
+        <div class="dash-head">
+          <div class="dash-title">Portefeuille pilote · 7&nbsp;jours</div>
+          <div class="dash-status">LIVE</div>
         </div>
-    </footer>
+        <div>
+          <div class="dash-pnl">
+            <span class="v mono">€ 28&nbsp;417</span>
+            <span class="d">▲ +8,4 %</span>
+          </div>
+          <div class="dash-sub">Capital initial 25&nbsp;000 € · Net de frais</div>
+        </div>
 
-    <!-- Success Modal -->
-    <div class="modal-overlay" id="successModal">
-        <div class="modal">
-            <div class="modal-icon">✓</div>
-            <h3 data-i18n="modal.title">Inscription Réussie !</h3>
-            <p data-i18n="modal.desc">Bienvenue sur CryptoMind AI. Vérifiez votre email pour activer votre compte et commencer à trader avec notre agent IA.</p>
-            <button class="btn btn-primary" data-i18n="modal.btn" onclick="document.getElementById('successModal').classList.remove('active')">Compris</button>
+        <div class="dash-chart">
+          <svg viewBox="0 0 480 170" preserveAspectRatio="none" style="width:100%;height:100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="#1E293B" stroke-width="1">
+              <line x1="0" y1="42" x2="480" y2="42"/>
+              <line x1="0" y1="84" x2="480" y2="84"/>
+              <line x1="0" y1="126" x2="480" y2="126"/>
+            </g>
+            <path d="M0,130 C50,128 90,118 140,108 S230,75 280,58 S380,38 480,28"
+                  stroke="#F59E0B" stroke-width="2.2" fill="none" class="anim-line" stroke-linecap="round"/>
+            <path d="M0,130 C50,128 90,118 140,108 S230,75 280,58 S380,38 480,28 L480,170 L0,170 Z"
+                  fill="url(#cg)"/>
+            <circle cx="140" cy="108" r="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+            <circle cx="280" cy="58" r="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
+            <circle cx="480" cy="28" r="4" fill="#F59E0B"/>
+          </svg>
         </div>
+
+        <div class="dash-positions">
+          <div class="pos">
+            <div class="pos-left">
+              <div class="pos-ic btc">₿</div>
+              <span class="pos-name">Bitcoin</span>
+              <span style="color:var(--fg-dim);font-size:12px">42&nbsp;%</span>
+            </div>
+            <span class="pos-pct up mono">+ 5,2 %</span>
+          </div>
+          <div class="pos">
+            <div class="pos-left">
+              <div class="pos-ic eth">Ξ</div>
+              <span class="pos-name">Ethereum</span>
+              <span style="color:var(--fg-dim);font-size:12px">31&nbsp;%</span>
+            </div>
+            <span class="pos-pct up mono">+ 12,1 %</span>
+          </div>
+          <div class="pos">
+            <div class="pos-left">
+              <div class="pos-ic sol">◎</div>
+              <span class="pos-name">Solana</span>
+              <span style="color:var(--fg-dim);font-size:12px">12&nbsp;%</span>
+            </div>
+            <span class="pos-pct up mono">+ 18,7 %</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card fc1">
+        <div class="ic">AI</div>
+        <div>
+          <div class="lbl">Arbitrage</div>
+          <div class="val">Exécuté · 03:48 UTC</div>
+        </div>
+      </div>
+      <div class="float-card fc2">
+        <div class="lbl">YTD performance</div>
+        <div class="val mono">+ 67,2 %</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-inner">
+    <div class="trust-label">Exchanges connectés &amp; conformité</div>
+    <div class="trust-logos">
+      <div class="trust-logo"><span class="big">Binance</span><span class="small">Spot</span></div>
+      <div class="trust-logo"><span class="big">Kraken</span><span class="small">Pro</span></div>
+      <div class="trust-logo"><span class="big">Coinbase</span><span class="small">Advanced</span></div>
+      <div class="trust-logo"><span class="big">MiCA</span><span class="small">Conforme</span></div>
+      <div class="trust-logo"><span class="big">PSAN</span><span class="small">Enregistré AMF</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Pourquoi automatiser</span>
+        <h2 style="margin-top:14px">Le marché crypto ne dort jamais.<br/>Votre stratégie non plus.</h2>
+      </div>
+      <p class="lede">L'IA capture les mouvements 24/7 sans biais émotionnel. C'est ce qui sépare les portefeuilles qui tiennent dans le temps de ceux qui paniquent à la première bougie rouge.</p>
     </div>
 
-    <script src="script.js"></script>
+    <div class="bento">
+      <div class="bento-card b-3">
+        <div class="bento-num">— 01 / Surveillance continue</div>
+        <h3>800+ paires analysées chaque seconde</h3>
+        <p>Liquidité, volume, momentum, corrélation entre BTC et l'altseason. Pas de vacances, pas de FOMO, pas de panique.</p>
+      </div>
+      <div class="bento-card b-3">
+        <div class="bento-num">— 02 / Discipline algorithmique</div>
+        <h3>Aucune décision émotionnelle</h3>
+        <p>Les règles d'entrée et de sortie sont définies à l'avance. L'IA exécute. Vous ne paniquez plus à -8 %, vous ne FOMO plus à +20 %.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="big-num">+47,3<sup>%</sup></div>
+        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Performance moyenne nette /an. Cohorte 2023–2025.</div>
+      </div>
+      <div class="bento-card b-2">
+        <div class="big-num">0,9<sup>%</sup></div>
+        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Frais de gestion tout compris. Pas de commission cachée.</div>
+      </div>
+      <div class="bento-card b-2">
+        <div class="big-num">24/7</div>
+        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Retraits à tout moment. Vos clés, votre argent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctionnalites" style="background:rgba(255,255,255,.012)">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Fonctionnalités</span>
+        <h2 style="margin-top:14px">Six modules de trading,<br/>une seule décision : activer.</h2>
+      </div>
+      <p class="lede">Chaque module a été affiné sur 4 ans de données on-chain. Architecture conçue par d'anciens quants de fonds crypto institutionnels.</p>
+    </div>
+
+    <div class="bento">
+      <div class="bento-card b-2">
+        <div class="bento-num">DCA dynamique</div>
+        <h3>Achats programmés intelligents</h3>
+        <p>L'IA accélère les achats sur les zones de support, ralentit sur la peur extrême. Moyenne d'entrée optimisée vs DCA fixe.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="bento-num">Stop dynamique</div>
+        <h3>Protection capital</h3>
+        <p>Trailing stops ajustés à la volatilité réelle de chaque paire. Pas de stop fixe à -10 % qui se déclenche sur un wick.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="bento-num">Rotation alts</div>
+        <h3>Capture l'altseason</h3>
+        <p>Détection des phases où les alts surperforment BTC, rotation automatique vers les paires à fort momentum, retour BTC en risk-off.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="bento-num">Funding arbitrage</div>
+        <h3>Rendement marché-neutre</h3>
+        <p>Capte les funding rates positifs sur les perpétuels via stratégies delta-neutre. Rendement décorrélé du prix BTC.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="bento-num">Tax-loss harvesting</div>
+        <h3>Optimisation fiscale FR</h3>
+        <p>Réalise stratégiquement les moins-values pour compenser les gains. Compatible flat tax 30 % et option barème.</p>
+      </div>
+      <div class="bento-card b-2">
+        <div class="bento-num">Reporting clair</div>
+        <h3>Tableau de bord institutionnel</h3>
+        <p>P&amp;L réalisé / latent, attribution par stratégie, export comptable conforme déclaration crypto 2086/3916.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="etapes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Méthode</span>
+        <h2 style="margin-top:14px">Trois étapes,<br/>quinze minutes pour démarrer.</h2>
+      </div>
+      <p class="lede">Souscription 100 % en ligne. KYC vidéo conforme MiCA, signature électronique eIDAS, dépôt fiat ou crypto.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">ÉTAPE 01</div>
+        <h3>Profil de risque</h3>
+        <p>Questionnaire de 8 minutes pour définir votre horizon, votre tolérance au drawdown et vos objectifs. L'IA calibre ses paramètres en conséquence.</p>
+        <div class="step-meta"><span>8 min</span><span>KYC vidéo</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">ÉTAPE 02</div>
+        <h3>Allocation cible</h3>
+        <p>L'agent propose une répartition entre BTC core, ETH, alts sélectionnés et poche stable. Vous validez ou ajustez les pondérations.</p>
+        <div class="step-meta"><span>Sous 4 h</span><span>Validation manuelle</span></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">ÉTAPE 03</div>
+        <h3>Activation &amp; pilotage</h3>
+        <p>Dépôt fiat (virement SEPA) ou crypto (USDC, USDT, BTC). L'IA prend le relais. Suivi temps réel depuis votre dashboard mobile et web.</p>
+        <div class="step-meta"><span>Dès 250 €</span><span>24/7</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="performance" style="background:rgba(255,255,255,.012)">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Comparaison</span>
+        <h2 style="margin-top:14px">CryptoMind&nbsp;AI face<br/>aux stratégies courantes.</h2>
+      </div>
+      <p class="lede">À conditions de marché égales, ce qui distingue un agent IA discipliné d'un DCA passif ou d'un trading discrétionnaire.</p>
+    </div>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="us">CryptoMind AI</th>
+          <th>DCA manuel</th>
+          <th>Trading discrétionnaire</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>Présence marché 24/7</th><td class="yes">Continue</td><td class="no">Hebdomadaire</td><td class="no">Horaires de bureau</td></tr>
+        <tr><th>Biais émotionnel</th><td class="yes">Zéro</td><td class="yes">Limité</td><td class="no">Élevé</td></tr>
+        <tr><th>Stop-loss dynamiques</th><td class="yes">Inclus</td><td class="no">Absents</td><td class="no">Manuels</td></tr>
+        <tr><th>Frais totaux annuels</th><td class="yes">0,9 %</td><td class="yes">~ 0,5 %</td><td class="no">2–4 % en moyenne</td></tr>
+        <tr><th>Optimisation fiscale FR</th><td class="yes">Auto</td><td class="no">Manuelle</td><td class="no">Souvent oubliée</td></tr>
+        <tr><th>Reporting déclaration 2086</th><td class="yes">Export inclus</td><td class="no">Manuel</td><td class="no">Manuel</td></tr>
+        <tr><th>Custody</th><td class="yes">Self-custody possible</td><td class="yes">Exchange</td><td class="yes">Exchange</td></tr>
+        <tr><th>Dépôt minimum</th><td class="yes">250 €</td><td class="yes">1 €</td><td class="no">Variable</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Témoignages</span>
+        <h2 style="margin-top:14px">Trois profils,<br/>une même exigence.</h2>
+      </div>
+      <p class="lede">Ce que nos utilisateurs nous disent après 6 à 18 mois d'utilisation de l'agent.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi">
+        <blockquote>J'avais fait du DCA Bitcoin pendant trois ans. CryptoMind a battu ma moyenne d'entrée de 14 % en sept mois, juste en accélérant aux bons moments.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">TM</div>
+          <div class="testi-meta">
+            <div class="nm">Thomas Marchand</div>
+            <div class="role">Dev backend · 34 ans · Lyon</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <blockquote>Je voulais une exposition crypto sans avoir à checker mon téléphone à 3 h du matin. Mission accomplie. Et l'export 2086 m'a sauvé deux soirées en mai.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">ED</div>
+          <div class="testi-meta">
+            <div class="nm">Élodie Decourt</div>
+            <div class="role">Consultante · 41 ans · Paris</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <blockquote>Le module funding arbitrage tourne en marché-neutre. 8 % nets sur l'année dernière sans dépendre du prix BTC. Pour moi c'est de l'asset sérieux.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">YK</div>
+          <div class="testi-meta">
+            <div class="nm">Yann Karoui</div>
+            <div class="role">Trésorier d'entreprise · 47 ans · Toulouse</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap cta-inner">
+    <span class="eyebrow" style="color:var(--gold)">Activation en ligne · 15 minutes</span>
+    <h2 style="margin-top:18px">Laissez l'IA capturer les marchés<br/>pendant que vous <em>vivez votre vie.</em></h2>
+    <p>Dépôt initial dès 250 €. Sans engagement de durée. Retraits 24/7. Self-custody possible. Conformité MiCA &amp; PSAN.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#etapes" class="btn btn-ghost">Voir la méthode</a>
+    </div>
+    <div class="cta-meta">
+      <span>✓ Frais 0,9 % tout compris</span>
+      <span>✓ Sans engagement</span>
+      <span>✓ Retraits 24/7</span>
+      <span>✓ Export 2086 inclus</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-top:14px">Tout ce qu'il faut<br/>savoir avant d'activer.</h2>
+      <p class="lede" style="margin-top:16px">Six réponses claires. L'équipe support reste joignable pour tout approfondissement, sans bot.</p>
+    </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>L'IA peut-elle me faire perdre tout mon capital&nbsp;? <span class="ico">+</span></summary>
+        <p>Non, par construction. Les stops dynamiques limitent le drawdown maximum à votre profil de risque (15 % conservateur, 30 % équilibré, 45 % agressif). La crypto reste un actif volatil&nbsp;: l'IA n'élimine pas le risque, elle le contient et l'optimise dans le temps.</p>
+      </details>
+      <details>
+        <summary>Qui détient mes cryptos&nbsp;? <span class="ico">+</span></summary>
+        <p>Vous. Trois modes&nbsp;: (1) Self-custody via wallet hardware (Ledger), l'IA exécute via signature déléguée révocable. (2) Custody chez l'exchange (Binance/Kraken/Coinbase), nous n'avons jamais accès à vos clés privées. (3) Custody assurée chez un partenaire régulé (Hex Trust). Vous choisissez.</p>
+      </details>
+      <details>
+        <summary>Quels sont les vrais frais&nbsp;? <span class="ico">+</span></summary>
+        <p>0,9 %/an de frais de gestion, prélevés mensuellement sur la valeur du portefeuille. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance. Les frais d'exchange (~0,1 %/trade) sont répercutés à l'identique, sans markup.</p>
+      </details>
+      <details>
+        <summary>Fiscalement, comment ça se passe&nbsp;? <span class="ico">+</span></summary>
+        <p>En France, les plus-values crypto sont imposées au PFU 30 % (option barème possible). CryptoMind&nbsp;AI génère automatiquement les formulaires&nbsp;2086 (cessions) et&nbsp;3916-bis (déclaration de compte étranger). L'export est compatible avec les éditeurs (Waltio, Koinly) si vous préférez.</p>
+      </details>
+      <details>
+        <summary>Êtes-vous régulés&nbsp;? <span class="ico">+</span></summary>
+        <p>CryptoMind&nbsp;SAS est enregistrée PSAN auprès de l'AMF (sous-catégorie&nbsp;1 et&nbsp;2&nbsp;: garde et achat-vente). Nous appliquons le règlement MiCA depuis 2024, KYC/AML conforme aux directives européennes. Capital social et bilans publics au registre.</p>
+      </details>
+      <details>
+        <summary>Puis-je retirer à tout moment&nbsp;? <span class="ico">+</span></summary>
+        <p>Oui, retraits 24/7 sans préavis ni pénalité. Crypto&nbsp;: instantané sur wallet de votre choix. Fiat&nbsp;: SEPA sous 1 jour ouvré (gratuit), SEPA instantané (1&nbsp;€). Aucun engagement de durée minimum.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="inscription" class="signup">
+  <div class="wrap signup-grid">
+    <div class="signup-side">
+      <span class="eyebrow">Activation de votre agent</span>
+      <h2 style="margin-top:16px">Démarrez en 15 minutes.</h2>
+      <p class="lede" style="margin-top:16px">Un de nos analystes vous rappelle sous 24 heures pour finaliser votre profil de risque et valider votre allocation cible.</p>
+      <ul>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+          Dépôt initial dès 250&nbsp;€, fiat (SEPA) ou crypto (USDC/USDT/BTC)
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+          KYC vidéo conforme MiCA, signature électronique eIDAS
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+          Self-custody ou exchange — vos clés restent vos clés
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+          Retraits 24/7, sans engagement de durée
+        </li>
+      </ul>
+    </div>
+
+    <form class="signup-form" id="signupForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
+        <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
+      </div>
+      <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
+      <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+      <div class="field"><label for="experience">Capital à investir</label>
+        <select id="experience" name="experience" required>
+          <option value="" disabled selected>Sélectionnez une fourchette</option>
+          <option value="250-2500">250 – 2 500 €</option>
+          <option value="2500-10000">2 500 – 10 000 €</option>
+          <option value="10000-50000">10 000 – 50 000 €</option>
+          <option value="50000+">Plus de 50 000 €</option>
+        </select>
+      </div>
+      <label class="check" for="terms">
+        <input type="checkbox" id="terms" name="terms" required/>
+        J'accepte que mes données soient traitées pour me recontacter, conformément à la <a href="privacy.html" target="_blank" style="color:var(--gold);text-decoration:underline">politique RGPD</a> de CryptoMind&nbsp;AI.
+      </label>
+      <button class="btn btn-primary" type="submit">Recevoir mon allocation cible <span class="arr">→</span></button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<div class="success-modal" id="successModal">
+  <div class="success-card">
+    <div class="ic">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3>Demande reçue.</h3>
+    <p>Merci pour votre confiance. Un analyste vous recontacte sous 24 heures pour finaliser votre allocation cible.</p>
+    <button class="btn btn-ghost" onclick="document.getElementById('successModal').classList.remove('active')">Fermer</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">CM</span>
+          CryptoMind<span style="color:var(--gold);font-weight:600;margin-left:4px">AI</span>
+        </a>
+        <p>L'agent IA de trading crypto pour les investisseurs exigeants. Conçu en France, enregistré PSAN auprès de l'AMF.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#performance">Comparaison</a></li>
+          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="blog/">Actualités</a></li>
+          <li><a href="#faq">Glossaire crypto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique RGPD</a></li>
+          <li><a href="terms.html">Document MiCA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: CryptoMind&nbsp;AI est une marque commerciale de CryptoMind&nbsp;SAS, prestataire de services sur actifs numériques (PSAN) enregistré auprès de l'AMF. Les investissements en crypto-actifs sont soumis à un risque de perte en capital significatif&nbsp;: leur valeur peut varier fortement à la hausse comme à la baisse. Les performances passées ne préjugent pas des performances futures. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 CryptoMind AI · Tous droits réservés</span>
+      <span>PSAN AMF · Conformité MiCA · Conçu en France</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"L'IA peut-elle me faire perdre tout mon capital ?","acceptedAnswer":{"@type":"Answer","text":"Non par construction. Les stops dynamiques limitent le drawdown à votre profil de risque (15 % à 45 %). La crypto reste volatile : l'IA contient et optimise le risque, sans l'éliminer."}},
+    {"@type":"Question","name":"Qui détient mes cryptos ?","acceptedAnswer":{"@type":"Answer","text":"Vous. Trois modes : self-custody via hardware wallet, custody chez l'exchange, ou custody assurée chez un partenaire régulé. Nous n'avons jamais accès à vos clés privées."}},
+    {"@type":"Question","name":"Quels sont les vrais frais ?","acceptedAnswer":{"@type":"Answer","text":"0,9 %/an de frais de gestion, prélevés mensuellement. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance. Frais d'exchange (~0,1 %/trade) répercutés à l'identique sans markup."}},
+    {"@type":"Question","name":"Êtes-vous régulés ?","acceptedAnswer":{"@type":"Answer","text":"CryptoMind SAS est enregistrée PSAN auprès de l'AMF (catégories 1 et 2). Conforme MiCA depuis 2024, KYC/AML conforme aux directives européennes."}},
+    {"@type":"Question","name":"Puis-je retirer à tout moment ?","acceptedAnswer":{"@type":"Answer","text":"Oui, retraits 24/7 sans préavis ni pénalité. Crypto instantané, fiat SEPA sous 1 jour ouvré. Aucun engagement de durée."}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  const form = document.getElementById('signupForm');
+  const modal = document.getElementById('successModal');
+  if (!form) return;
+
+  const showError = (id, msg) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.borderColor = 'var(--red, #EF4444)';
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.focus();
+    const grp = el.closest('.field') || el.closest('.check') || el.parentElement;
+    let err = grp.querySelector('.field-error');
+    if (!err) { err = document.createElement('div'); err.className='field-error'; grp.appendChild(err); }
+    err.textContent = msg;
+    setTimeout(() => { el.style.borderColor=''; if (err) err.remove(); }, 5000);
+  };
+
+  window.__userIP = '';
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{ window.__userIP = d.ip||''; }).catch(()=>{});
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = 'Envoi…'; }
+    const restore = () => { if (btn) { btn.disabled=false; btn.innerHTML=orig; } };
+
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      console.log('[LEAD] submit start', {email:!!data.email, terms:document.getElementById('terms').checked});
+
+      if (!data.email) { console.log('[LEAD] rejected: missing email'); showError('email','E-mail requis'); restore(); return; }
+      if (!document.getElementById('terms').checked) { console.log('[LEAD] rejected: terms'); showError('terms','Veuillez accepter les conditions'); restore(); return; }
+
+      const lead = {
+        firstName: data.firstName || '',
+        lastName:  data.lastName  || '',
+        email:     data.email,
+        phone:     data.phone || '',
+        experience:data.experience || '',
+        date:      new Date().toLocaleString('fr-FR'),
+        source:    window.location.hostname,
+        userip:    window.__userIP || ''
+      };
+
+      const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+      const img = new Image();
+      img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+      console.log('[LEAD] sent to webhook');
+
+      try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
+
+      if (modal) modal.classList.add('active');
+      else if (btn) { btn.innerHTML='✓ Merci ! Nous vous recontactons sous 24 h'; btn.style.background='var(--green)'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background=''; }, 5000); }
+      form.reset();
+      restore();
+    } catch(err) {
+      console.error('[LEAD] submit error:', err);
+      restore();
+      if (btn) { btn.innerHTML='✗ Erreur — réessayez'; btn.style.background='var(--red)'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background=''; }, 4000); }
+    }
+  });
+
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal) modal.classList.remove('active'); });
+})();
+</script>
+
 <script src="phone-country.js"></script>
+
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbbca4ff9d5b4ca59a9794a75836049f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
