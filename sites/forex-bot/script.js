@@ -622,13 +622,52 @@ document.addEventListener('DOMContentLoaded', () => {
     const signupForm = document.getElementById('signupForm');
     const successModal = document.getElementById('successModal');
 
-    signupForm.addEventListener('submit', async (e) => {
+    if (!signupForm) {
+        console.warn('[LEAD] signupForm not found in DOM — page broken?');
+    } else signupForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const submitBtn = signupForm.querySelector('button[type="submit"]');
+        const origBtnText = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Envoi en cours...'; }
+        const restoreBtn = () => { if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnText; } };
+        try {
         const formData = new FormData(signupForm);
         const data = Object.fromEntries(formData);
 
-        if (!data.firstName || !data.lastName || !data.email || !data.experience) return;
-        if (!document.getElementById('terms').checked) return;
+        // Diagnostic trace — visible in browser console
+        console.log('[LEAD] submit start', { hasFirst: !!data.firstName, hasEmail: !!data.email, hasPhone: !!data.phone, hasTerms: document.getElementById('terms')?.checked });
+
+        // Show error helper
+        const showFieldError = (id, msg) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.borderColor = '#EF4444';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.focus();
+            const grp = el.closest('.form-group') || el.closest('.form-checkbox') || el.parentElement;
+            let err = grp.querySelector('.field-error');
+            if (!err) {
+                err = document.createElement('div');
+                err.className = 'field-error';
+                err.style.cssText = 'color:#EF4444;font-size:13px;margin-top:4px;';
+                grp.appendChild(err);
+            }
+            err.textContent = msg;
+            setTimeout(() => { el.style.borderColor = ''; if (err) err.remove(); }, 5000);
+        };
+
+        // Only block on the truly essential fields: email + terms.
+        // Missing firstName/lastName/phone/experience must NOT silently kill the lead.
+        if (!data.email) {
+            console.log('[LEAD] rejected: missing email');
+            showFieldError('email', 'Adresse email requise');
+            return;
+        }
+        if (!document.getElementById('terms').checked) {
+            console.log('[LEAD] rejected: terms not accepted');
+            showFieldError('terms', 'Veuillez accepter les conditions');
+            return;
+        }
 
         // ====== CONFIGURATION — Fill these 3 values ======
         const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
@@ -709,6 +748,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         signupForm.reset();
+        restoreBtn();
+        } catch (err) {
+            console.error('[LEAD] submit error:', err);
+            restoreBtn();
+            if (submitBtn) {
+                submitBtn.innerHTML = '✗ Erreur — réessayez';
+                submitBtn.style.background = '#EF4444';
+                setTimeout(() => { submitBtn.innerHTML = origBtnText; submitBtn.style.background = ''; }, 4000);
+            }
+        }
     });
 
     if (successModal) {
