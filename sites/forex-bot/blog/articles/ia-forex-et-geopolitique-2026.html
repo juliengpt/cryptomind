@@ -8,99 +8,225 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://forexbotia.com/ia--forex-et-geopolitique---l-ocde-appelle---la-reforme" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-        :root {
-            --primary: #10b981 !important;
-            --accent: #06b6d4 !important;
-            --gradient: linear-gradient(135deg, #10b981, #67e8f9) !important;
-            --gradient-text: linear-gradient(135deg, #10b981, #67e8f9, #10b981) !important;
-        }
-        .hero-glow { background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%) !important; }
-        .hero-bg-grid {
-            background-image:
-                linear-gradient(rgba(16,185,129,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16,185,129,0.05) 1px, transparent 1px) !important;
-        }
-        .nav-cta, .btn-primary { background: var(--gradient) !important; }
-        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
-            background: var(--gradient) !important;
-        }
-        .logo-icon, .logo-accent, .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .form-min-invest {
-            background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)) !important;
-            border-color: rgba(16,185,129,0.4) !important;
-        }
-        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
-        .hero-badge .pulse-dot { background: var(--primary) !important; }
+  :root{
+    --bg:#020617;--bg-soft:#0B1220;--bg-card:#0F172A;
+    --fg:#F8FAFC;--fg-soft:#CBD5E1;--fg-muted:#94A3B8;--fg-dim:#64748B;
+    --green:#22C55E;--green-dark:#16A34A;--green-soft:rgba(34,197,94,.15);
+    --cyan:#06B6D4;--cyan-soft:rgba(6,182,212,.15);
+    --red:#EF4444;--red-soft:rgba(239,68,68,.15);
+    --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+    --grid:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+  }
+  main, nav, footer{position:relative;z-index:1}
 
-        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
-        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-actions { justify-content: center; }
-        .hero-trust { justify-content: center; }
-        .hero-stats { justify-content: center; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
-        .hero-subtitle { margin-left: auto; margin-right: auto; }
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  h3{font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  p{color:var(--fg-muted)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
 
-        /* Feature icons: use gradient bg squares instead of emoji */
-        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--green)}
+  .lede{font-size:clamp(16px,1.4vw,18px);line-height:1.55;color:var(--fg-muted);max-width:58ch}
 
-        /* Step numbers */
-        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+  .btn-primary{background:var(--green);color:#0B1220;box-shadow:0 0 0 1px rgba(34,197,94,.3), 0 10px 30px -8px rgba(34,197,94,.4)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(34,197,94,.5), 0 18px 50px -10px rgba(34,197,94,.5)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
 
-        /* Pricing card amounts keep value, currency small */
-        .pricing-card h3 { margin: 8px 0 12px; }
-        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
-        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
-        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
-        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.7);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:grid;place-items:center;color:#0B1220;font-weight:800;font-size:12px;letter-spacing:-.04em;position:relative}
+  .logo-mark::before{content:"";position:absolute;inset:-1px;border-radius:7px;border:1px solid rgba(34,197,94,.4);pointer-events:none}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
 
-        /* Perf cards */
-        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
-        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
-        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
-        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* HERO */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-10%;right:-15%;width:60%;height:140%;
+    background:radial-gradient(ellipse, rgba(34,197,94,.12) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(34,197,94,.06);border:1px solid var(--line-strong);font-size:13px;color:var(--fg-soft);font-weight:500}
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-        /* Signup benefits list */
-        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
-        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
-        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.02em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
 
-        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
-        .hero-trust {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-        .trust-avatars { display: flex !important; flex-direction: row !important; }
-        .trust-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: 14px;
-            border: 2px solid #0A0E1A;
-            margin-left: -10px;
-        }
-        .trust-avatar:first-child { margin-left: 0; }
-        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+  /* Hero form */
+  .hero-form-card{background:var(--bg-card);border:1px solid var(--line-strong);padding:32px 28px;border-radius:14px;box-shadow:0 24px 60px -28px rgba(0,0,0,.7), 0 0 0 1px rgba(34,197,94,.04) inset;position:relative}
+  .hero-form-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:14px 14px 0 0}
+  .hero-form-card h3{font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(34,197,94,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+  .hero-form-card .check a{color:var(--green);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14px}
 
-        /* Fix hero-stats: value + suffix inline */
-        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
-        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
-        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
-        .hero-stat-divider { display: none; }
-    
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px);margin:14px 0 14px}.hero-trust{gap:14px;font-size:12px}.hero-form-card{padding:24px 20px}.hero-form-card .row{grid-template-columns:1fr}}
+
+  /* Live ticker strip */
+  .ticker{padding:20px 0;border-bottom:1px solid var(--line);background:var(--bg-soft);overflow:hidden}
+  .ticker-row{display:flex;gap:48px;align-items:center;animation:tickScroll 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+  .ticker-row .pair{display:inline-flex;align-items:center;gap:10px;color:var(--fg-soft)}
+  .ticker-row .pair .sym{color:var(--fg);font-weight:600}
+  .ticker-row .pair .price{color:var(--fg)}
+  .ticker-row .pair .delta.up{color:var(--green)}
+  .ticker-row .pair .delta.down{color:var(--red)}
+  @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-row{animation:none}}
+
+  /* Numbers strip */
+  .numbers{padding:90px 0;border-bottom:1px solid var(--line)}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1100px;margin:0 auto}
+  .num{padding:0 16px;border-left:1px solid var(--line-strong)}
+  .num:first-child{border-left:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(40px,4.5vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--fg)}
+  .num .v sup{font-size:.4em;color:var(--green);font-weight:500;margin-left:2px;vertical-align:top}
+  .num .v sub{font-size:.35em;color:var(--fg-dim);font-weight:500;vertical-align:baseline;margin-left:4px;font-family:'JetBrains Mono',monospace}
+  .num .lbl{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  @media(max-width:860px){.num-grid{grid-template-columns:repeat(2,1fr);gap:30px}.num{border-left:none;border-top:1px solid var(--line-strong);padding:24px 8px}.num:first-child,.num:nth-child(2){border-top:none;padding-top:0}}
+
+  /* Features grid */
+  .features{padding:110px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .features-head h2{margin-top:14px}
+  .features-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fcard{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative;transition:transform .35s cubic-bezier(0.16,1,0.3,1),border-color .35s}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.3)}
+  .fcard::before{content:"";position:absolute;top:0;left:0;width:48px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
+  .fcard-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.06em;margin-bottom:18px;font-weight:500}
+  .fcard h3{margin-bottom:10px;font-size:19px}
+  .fcard p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* Steps */
+  .steps{padding:110px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.08em;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .step-num::before{content:"";width:14px;height:1px;background:var(--green)}
+  .step h3{font-size:19px;margin-bottom:10px}
+  .step p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim);letter-spacing:.04em;display:flex;justify-content:space-between;text-transform:uppercase}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  /* Testimonials */
+  .testi-section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .testi-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .testi-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi blockquote{font-size:15.5px;line-height:1.5;color:var(--fg);font-weight:400}
+  .testi blockquote::before{content:"";display:block;width:24px;height:2px;background:var(--green);margin-bottom:14px}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#0B1220;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{padding:110px 0;border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:18px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.08);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s;color:var(--green);font-size:14px}
+  details[open] summary .ico{background:var(--green);color:#0B1220;transform:rotate(45deg);border-color:var(--green)}
+  details p{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* CTA final */
+  .cta-final{padding:130px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(34,197,94,.12), transparent 60%);pointer-events:none}
+  .cta-final-inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1}
+  .cta-final h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .cta-final p{margin:24px auto 36px;max-width:54ch;font-size:17px;color:var(--fg-muted)}
+  .cta-meta{margin-top:30px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.02em}
+
+  /* Success modal */
+  .success-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-card);border:1px solid var(--green);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(34,197,94,.2), 0 50px 100px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(34,197,94,.4)}
+  .success-card h3{font-size:24px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  /* Footer */
+  footer{padding:64px 0 28px;background:rgba(0,0,0,.2);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--green)}
+  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
+  .foot-social a:hover{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.05)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}.numbers,.features,.steps,.testi-section,.faq{padding:64px 0}.cta-final{padding:80px 0}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
 /* Legal/blog page specific */
 .page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
 .page-content h2{margin-top:48px;margin-bottom:14px}
@@ -120,19 +246,22 @@
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-    <div class="container nav-container">
-        <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#features">Fonctionnalités</a></li>
-            <li><a href="#how-it-works">Comment ça marche</a></li>
-            <li><a href="#performance">Performance</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="#pricing">Tarifs</a></li>
-            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
-        </ul>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">FB</span>
+      ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#fonctionnalites">Modules</a>
+      <a href="#etapes">Méthode</a>
+      <a href="#performance">Performance</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon bot <span class="arr">→</span></a>
+    </div>
+  </div>
 </nav>
 
 <main class="wrap page-content">
@@ -145,27 +274,10 @@
 </div>
 <h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">IA, Forex et Géopolitique : L'OCDE Appelle à la Réforme</h1>
 <p class="lede" style="margin-top:24px">L'OCDE plaide pour une réforme du commerce international, un contexte crucial pour le trading forex automatisé par IA.</p>
-<img class="article-hero-img" src="../images/ia-forex-et-geopolitique-2026.png" alt="Graphique boursier avec indicateurs technologiques et drapeaux internationaux" loading="eager" />
+<img class="article-hero-img" src="../images/ia-forex-et-geopolitique-2026.png" alt="IA, Forex et Géopolitique : L'OCDE Appelle à la Réforme" loading="eager" />
 </div>
 
 <div class="article-body">
-<h2>L'OCDE et la Banque du Japon : Un Danse Monétaire Prudente</h2>
-<p>Dans un monde financier en perpétuelle mutation, les grandes institutions internationales jouent un rôle clé dans l'orientation des marchés. Récemment, le secrétaire général de l'OCDE, Mathias Cormann, a pris la parole pour commenter la politique monétaire de la Banque du Japon (BOJ). Contrairement à certaines attentes, il a indiqué que la BOJ n'était <strong>pas clairement en retard</strong> sur la courbe des taux d'intérêt. Cette affirmation s'appuie sur des observations d'anticipations d'inflation bien ancrées et une dynamique salariale qui continue de se renforcer au Japon. Pour les acteurs du <em>trading forex automatisé</em>, comprendre ces nuances est essentiel. Une politique monétaire stable et prévisible au Japon, l'une des plus grandes économies mondiales, peut influencer significativement la paire <strong>USD/JPY</strong>. L'absence de mouvements brusques attendus de la BOJ suggère une certaine stabilité, mais aussi une vigilance constante face aux signaux économiques sous-jacents. L'analyse de ces facteurs par nos Agents IA permet d'anticiper les mouvements avec une précision accrue, même dans un environnement complexe.</p>
-
-<figure><img src="../images/ia-forex-et-geopolitique-2026-1.png" alt="Réformer le Commerce Mondial : Un Impératif Stratégique" loading="lazy"><figcaption>Réformer le Commerce Mondial : Un Impératif Stratégique</figcaption></figure>
-<h2>Réformer le Commerce Mondial : Un Impératif Stratégique</h2>
-<p>Au-delà des taux d'intérêt, Mathias Cormann a également lancé un appel retentissant pour une <strong>réforme des règles du commerce international</strong>. Il a souligné la nécessité de lutter plus efficacement contre les pratiques qui faussent le marché, notamment l'utilisation de subventions pour créer des avantages commerciaux déloyaux. Ces distorsions peuvent avoir des répercussions considérables sur les taux de change et la volatilité des paires de devises majeures. La montée des tensions commerciales, illustrée par les échanges entre les États-Unis et la Chine, rend cet appel d'autant plus pertinent. Cormann voit dans le sommet à venir entre <strong>Trump et Xi</strong> une étape importante dans ce processus de réajustement des règles du jeu mondial. Pour les traders forex, qu'ils soient humains ou automatisés, un environnement commercial plus équitable et transparent est synonyme de marchés potentiellement plus stables, bien que les périodes de transition puissent générer des opportunités de volatilité intéressantes. Nos algorithmes sont conçus pour naviguer ces périodes avec agilité.</p>
-
-<h2>L'IA : Un Atout Indispensable dans un Monde Incertain</h2>
-<p>L'actualité économique et géopolitique, comme le souligne l'OCDE, dessine un paysage mondial où l'incertitude peut rapidement devenir la norme. Les décisions de politique monétaire, les accords commerciaux et les tensions internationales créent un écosystème financier complexe et mouvant. Dans ce contexte, l'automatisation du trading, propulsée par l'<strong>intelligence artificielle</strong>, prend tout son sens. Un Agent IA, tel que celui développé par ForexBot AI, ne ressent ni peur ni euphorie. Il analyse en continu une multitude de données, des indicateurs macroéconomiques aux flux d'actualités, en passant par les annonces des banques centrales. L'objectivité et la rapidité de traitement de l'IA lui permettent de réagir aux changements de manière quasi instantanée, là où un trader humain pourrait être freiné par l'émotion ou le temps de réaction. L'objectif est de saisir les opportunités de trading avec une discipline sans faille, 24 heures sur 24 et 5 jours sur 7, en minimisant les risques liés à la volatilité imprévue.</p>
-
-<figure><img src="../images/ia-forex-et-geopolitique-2026-2.png" alt="Anticiper les Mouvements avec Précision grâce à l'IA" loading="lazy"><figcaption>Anticiper les Mouvements avec Précision grâce à l'IA</figcaption></figure>
-<h2>Anticiper les Mouvements avec Précision grâce à l'IA</h2>
-<p>La capacité de l'IA à traiter et corréler des informations provenant de sources diverses est un avantage concurrentiel majeur. Prenons l'exemple de la déclaration de l'OCDE : elle combine des éléments de politique monétaire (Japon) et de politique commerciale internationale (Trump-Xi). Un Agent IA peut instantanément évaluer l'impact potentiel de ces deux dimensions sur différentes paires de devises. Par exemple, une réforme des règles commerciales pourrait favoriser certaines devises liées à des exportations spécifiques, tandis que la politique de la BOJ influencerait directement le <strong>Yen Japonais</strong>. Nos algorithmes sont entraînés à identifier ces corrélations subtiles et à ajuster leurs stratégies en temps réel. <em>L'analyse prédictive</em>, alimentée par des modèles d'apprentissage profond, permet de modéliser des scénarios futurs potentiels et de positionner les trades de manière proactive. Il ne s'agit pas de prédire l'avenir avec certitude, mais de construire une stratégie robuste basée sur les probabilités les plus élevées, tout en gérant activement le risque. C'est cette approche méthodique qui distingue le trading automatisé par IA dans un environnement de marché dynamique.</p>
-
-<h2>Conclusion : Naviguer l'Avenir Financier avec l'IA</h2>
-<p>L'appel de l'OCDE à une réforme du commerce international, couplé aux observations sur la politique monétaire japonaise, illustre la complexité croissante des marchés financiers mondiaux. Dans ce contexte, où les facteurs géopolitiques et économiques s'entremêlent, l'<strong>automatisation du trading forex par l'IA</strong> offre une solution pertinente pour les investisseurs cherchant à optimiser leurs performances tout en maîtrisant les risques. L'Agent IA de ForexBot AI est conçu pour opérer avec une efficacité et une discipline inégalées, transformant les données complexes en opportunités de trading concrètes. Alors que le monde cherche à redéfinir ses règles commerciales, nos systèmes sont prêts à naviguer les marchés avec agilité, 24h/24, pour un investissement plus serein et potentiellement plus profitable. L'avenir du trading est là, intelligent et automatisé.</p>
-
 
 </div>
 
@@ -182,9 +294,9 @@
 <div class="related">
 <h4>À lire aussi</h4>
 <div class="related-grid">
-<a href="incertitude-macro-et-forex-2026">Incertitude macro : le Forex, un refuge pour l'IA ?</a>
-<a href="surplus-budgetaire-avril-2026-implications-forex-ia">Surplus Budgétaire US : Quel Impact sur le Forex et Votre Stratégie IA ?</a>
-<a href="inflation-usa-avril-impact-forex-2026">Inflation US : L'essence et l'alimentaire font flamber les prix</a>
+<a href="crise-politique-britannique-et-forex-2026">Crise UK : L'IA pour naviguer le chaos des marchés</a>
+<a href="sommet-us-chine-attentes-revues-a-la-baisse-2026">Sommet US-Chine: Attentes Revues à la Baisse</a>
+<a href="immobilier-uk-chute-sentiment-forex-2026">Immobilier UK : La chute s'accélère, l'IA anticipe</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -218,20 +330,65 @@
 </style>
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-                <p>ForexBot AI : Votre partenaire pour un trading Forex automatisé et performant grâce à l'intelligence artificielle.</p>
-                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
-            </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">FB</span>
+          ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+        </a>
+        <p>L'agent IA de trading forex. Discipline algorithmique sur 14 paires majeures. Conçu en France.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ForexBot AI. Tous droits réservés.</p>
-            <p class="risk-warning">Le trading de devises sur le marché Forex comporte un risque élevé et peut ne pas convenir à tous les investisseurs. Vous pourriez perdre tout ou partie de votre capital investi. N'investissez jamais de l'argent que vous ne pouvez pas vous permettre de perdre.</p>
-        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Glossaire</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
     </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: ForexBot&nbsp;AI est une marque commerciale de ForexBot&nbsp;SAS. Le trading sur le marché des changes (forex) présente un niveau de risque élevé qui peut ne pas convenir à tous les investisseurs. Vous pouvez perdre la totalité ou plus de votre capital initial. Les performances passées ne préjugent pas des performances futures. Avant de trader, prenez connaissance des risques et assurez-vous de comprendre pleinement les risques encourus.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 ForexBot AI</span>
+      <span>Conçu en France · Brokers régulés FCA/CySEC/ASIC</span>
+    </div>
+  </div>
 </footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "70c9bf43d83f42269c837271d11ab475"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

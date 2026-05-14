@@ -17,99 +17,377 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://epargneia.com/wall-street-au-sommet---l-asie-s-envole--l-ia---la-rescousse-de-votre-epargne" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-        :root {
-            --primary: #008080 !important;
-            --accent: #FF7F50 !important;
-            --gradient: linear-gradient(135deg, #008080, #FFA07A) !important;
-            --gradient-text: linear-gradient(135deg, #008080, #FFA07A, #008080) !important;
-        }
-        .hero-glow { background: radial-gradient(circle, rgba(0,128,128,0.18) 0%, transparent 70%) !important; }
-        .hero-bg-grid {
-            background-image:
-                linear-gradient(rgba(0,128,128,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,128,128,0.05) 1px, transparent 1px) !important;
-        }
-        .nav-cta, .btn-primary { background: var(--gradient) !important; }
-        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
-            background: var(--gradient) !important;
-        }
-        .logo-icon, .logo-accent, .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .form-min-invest {
-            background: linear-gradient(135deg, rgba(0,128,128,0.15), rgba(0,128,128,0.05)) !important;
-            border-color: rgba(0,128,128,0.4) !important;
-        }
-        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
-        .hero-badge .pulse-dot { background: var(--primary) !important; }
+  :root{
+    --bg:#FAFAF7;
+    --bg-alt:#F4F2EC;
+    --fg:#0A0A0A;
+    --fg-soft:#262626;
+    --fg-muted:#525252;
+    --fg-dim:#A3A3A3;
+    --emerald:#10B981;
+    --emerald-dark:#059669;
+    --emerald-soft:#D1FAE5;
+    --coral:#FB923C;
+    --red:#EF4444;
+    --line:#E5E5E0;
+    --line-strong:#D4D4D0;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 
-        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
-        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-actions { justify-content: center; }
-        .hero-trust { justify-content: center; }
-        .hero-stats { justify-content: center; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
-        .hero-subtitle { margin-left: auto; margin-right: auto; }
+  /* TYPOGRAPHY — Space Grotesk for display, Inter for body, Instrument Serif italic for accents */
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.03em;line-height:1}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(40px,6.5vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.98}
+  h3{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald-dark);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--emerald)}
+  .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--fg-muted);max-width:58ch}
+  a{color:inherit;text-decoration:none}
+  .mono{font-variant-numeric:tabular-nums}
 
-        /* Feature icons: use gradient bg squares instead of emoji */
-        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
 
-        /* Step numbers */
-        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:var(--fg);color:var(--bg)}
+  .btn-primary:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--card);border-color:var(--fg)}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-emerald:hover{background:var(--emerald-dark);transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
 
-        /* Pricing card amounts keep value, currency small */
-        .pricing-card h3 { margin: 8px 0 12px; }
-        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
-        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
-        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
-        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:700;letter-spacing:-.03em}
+  .logo-mark{width:28px;height:28px;border-radius:6px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 2px var(--bg)}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--emerald-dark)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
 
-        /* Perf cards */
-        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
-        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
-        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
-        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* ===== HERO ===== */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;
+    background:radial-gradient(ellipse, var(--emerald-soft) 0%, transparent 65%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);
+    font-size:13px;color:var(--fg-soft);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 
-        /* Signup benefits list */
-        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
-        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
-        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .strike{position:relative;color:var(--fg-dim);font-weight:600}
+  .hero h1 .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:6px;
+    background:var(--red);transform:rotate(-2deg);border-radius:2px;
+  }
+  .hero h1 .accent{color:var(--emerald-dark);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
 
-        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
-        .hero-trust {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-        .trust-avatars { display: flex !important; flex-direction: row !important; }
-        .trust-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: 14px;
-            border: 2px solid #0A0E1A;
-            margin-left: -10px;
-        }
-        .trust-avatar:first-child { margin-left: 0; }
-        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;margin-top:0;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--emerald);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
 
-        /* Fix hero-stats: value + suffix inline */
-        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
-        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
-        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
-        .hero-stat-divider { display: none; }
-    
+  /* Hero side stat (below grid) */
+  .hero-stat{
+    margin-top:64px;padding:34px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.08);
+  }
+  .hs-block{padding:0 28px;position:relative}
+  .hs-block + .hs-block{border-left:1px solid var(--line-strong)}
+  .hs-label{font-size:12px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .hs-value{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,52px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  .hs-value.negative{color:var(--red)}
+  .hs-value.positive{color:var(--emerald-dark)}
+  .hs-sub{margin-top:8px;font-size:13px;color:var(--fg-muted);line-height:1.5}
+
+  /* Hero form (right column) */
+  .hero-form-card{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .hero-form-card h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:var(--bg);border:1px solid var(--line-strong);padding:12px 14px;border-radius:9px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--emerald-dark);flex-shrink:0}
+  .hero-form-card .check a{color:var(--emerald-dark);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+  @media(max-width:560px){.hero-form-card .row{grid-template-columns:1fr}}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;align-items:stretch}
+    .hero{padding:40px 0 60px}
+    .hero h1{margin:18px 0 18px}
+    .hero .lede{margin-bottom:24px}
+  }
+  @media(max-width:760px){
+    .hero-stat{grid-template-columns:1fr;gap:22px;padding:24px;margin-top:48px}
+    .hs-block + .hs-block{border-left:none;border-top:1px solid var(--line-strong);padding-top:22px}
+    .hs-block{padding:0}
+    .hero-form-card{padding:26px 22px}
+  }
+  @media(max-width:560px){
+    .hero{padding:32px 0 50px}
+    .hero h1{margin:16px 0 14px;font-size:clamp(34px,9vw,52px)}
+    .hero-trust{gap:14px;font-size:12.5px}
+  }
+
+  /* ===== BIG MANIFESTO STAT ===== */
+  .manifesto-stat{padding:140px 0;border-bottom:1px solid var(--line);text-align:center;background:var(--fg);color:var(--bg);position:relative;overflow:hidden}
+  .manifesto-stat::before{
+    content:"";position:absolute;top:-50%;left:-20%;width:140%;height:200%;
+    background:radial-gradient(ellipse, rgba(16,185,129,.15) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .manifesto-stat .num{
+    position:relative;font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(120px,22vw,320px);font-weight:700;
+    letter-spacing:-.06em;line-height:.85;
+    color:var(--emerald);
+    text-shadow:0 0 80px rgba(16,185,129,.3);
+  }
+  .manifesto-stat .num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:.5em;color:var(--emerald-soft);vertical-align:top;margin-left:6px;letter-spacing:-.02em}
+  .manifesto-stat h2{position:relative;color:var(--bg);max-width:880px;margin:36px auto 0}
+  .manifesto-stat h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald)}
+  .manifesto-stat p{position:relative;color:rgba(250,250,247,.6);font-size:18px;margin:24px auto 0;max-width:60ch}
+
+  /* ===== FEATURES — MASSIVE EDITORIAL ===== */
+  .features{padding:140px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:1080px;margin:0 auto 80px}
+  .features-head h2{margin-top:16px;max-width:18ch}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+
+  .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .fcard{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
+    padding:42px 38px;position:relative;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s, box-shadow .35s;
+  }
+  .fcard:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 24px 60px -24px rgba(16,185,129,.25)}
+  .fcard-num{font-family:'Space Grotesk',sans-serif;font-size:60px;font-weight:700;color:var(--emerald);line-height:1;letter-spacing:-.04em;margin-bottom:24px}
+  .fcard-num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--fg-dim)}
+  .fcard h3{margin-bottom:12px;font-size:24px}
+  .fcard p{font-size:15px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:860px){.features-grid{grid-template-columns:1fr}.fcard{padding:32px 28px}.fcard-num{font-size:48px;margin-bottom:18px}}
+
+  /* ===== STEPS ===== */
+  .steps{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .steps-head{max-width:1080px;margin:0 auto 80px}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .step{position:relative;padding-top:24px}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--fg)}
+  .step-num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg-muted);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .step h3{margin-bottom:12px}
+  .step p{font-size:15px;line-height:1.6}
+  .step-meta{margin-top:24px;display:flex;gap:18px;font-size:12px;color:var(--fg-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ===== BIG QUOTE ===== */
+  .quote-section{padding:140px 0;border-bottom:1px solid var(--line)}
+  .quote-inner{max-width:1100px;margin:0 auto}
+  .quote-inner blockquote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(28px,4vw,56px);font-weight:500;line-height:1.15;letter-spacing:-.025em;color:var(--fg);
+  }
+  .quote-inner blockquote::before{content:"\201C";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-right:8px;vertical-align:-.3em}
+  .quote-inner blockquote::after{content:"\201D";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-left:6px;vertical-align:-.5em}
+  .quote-author{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong);max-width:600px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:#fff;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .quote-author .nm{font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--fg);font-weight:600}
+  .quote-author .role{font-size:14px;color:var(--fg-muted);margin-top:2px}
+
+  /* ===== TESTIMONIALS SECONDARY ===== */
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+  .testi-card{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi-card blockquote{font-size:16px;line-height:1.5;color:var(--fg-soft);font-weight:500}
+  .testi-card .testi-author{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+  .testi-card .avatar{width:38px;height:38px;font-size:13px}
+  .testi-card .nm{font-size:14px}
+  .testi-card .role{font-size:12.5px}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
+
+  /* ===== FAQ ===== */
+  .faq{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2{font-size:clamp(36px,4.5vw,60px)}
+  .faq-grid h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .faq-list{border-top:1px solid var(--fg)}
+  details{border-bottom:1px solid var(--line-strong);padding:24px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:600;letter-spacing:-.015em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--card);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--fg);font-size:18px;line-height:1}
+  details[open] summary .ico{background:var(--emerald);color:#fff;transform:rotate(45deg);border-color:var(--emerald)}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{padding:160px 0;background:var(--fg);color:var(--bg);text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:-50%;
+    background:radial-gradient(circle at 50% 30%, rgba(16,185,129,.3) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .cta-final h2{font-size:clamp(48px,8vw,128px);color:var(--bg);font-weight:700;letter-spacing:-.045em;line-height:.95;position:relative}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald);letter-spacing:-.01em}
+  .cta-final p{position:relative;max-width:50ch;margin:32px auto 40px;color:rgba(250,250,247,.6);font-size:18px}
+  .cta-final .btn-primary{background:var(--emerald);color:#fff;padding:18px 32px;font-size:16px}
+  .cta-final .btn-primary:hover{background:var(--emerald-dark);box-shadow:0 20px 50px -10px rgba(16,185,129,.6)}
+  .cta-final .btn-ghost{color:var(--bg);border-color:rgba(250,250,247,.2)}
+  .cta-final .btn-ghost:hover{background:rgba(250,250,247,.05);border-color:var(--bg)}
+  .cta-meta{position:relative;margin-top:36px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:13px;color:rgba(250,250,247,.55);font-weight:500}
+
+  /* ===== SIGNUP FORM ===== */
+  .signup{padding:140px 0;border-bottom:1px solid var(--line)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1180px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5.5vw,72px);margin-bottom:20px;line-height:.98}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .signup-side .lede{margin-bottom:32px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line-strong);padding-top:32px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-soft)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--emerald-dark)}
+
+  .signup-form{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:44px 40px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .signup-form::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .signup-form h3{font-size:24px;margin-bottom:8px;letter-spacing:-.025em}
+  .signup-form .sub{font-size:14px;color:var(--fg-muted);margin-bottom:26px}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg);border:1px solid var(--line-strong);padding:13px 15px;border-radius:9px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s,background .25s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--emerald-dark)}
+  .check a{color:var(--emerald-dark);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px;font-size:15px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}.signup-form{padding:36px 28px}}
+
+  /* ===== SUCCESS MODAL ===== */
+  .success-modal{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--card);border:1px solid var(--line-strong);max-width:460px;padding:46px 40px;text-align:center;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.3);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:64px;height:64px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-dark);display:grid;place-items:center;margin:0 auto 22px}
+  .success-card h3{font-size:26px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
+
+  /* ===== FOOTER ===== */
+  footer{padding:80px 0 36px;background:var(--bg-alt);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg);letter-spacing:-.01em;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-muted);transition:color .2s}
+  .foot-col a:hover{color:var(--emerald-dark)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-muted);line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--emerald);color:var(--emerald-dark);background:var(--card)}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .disclaimer{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin-top:18px;max-width:88ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* ===== MOTION ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
+  /* ===== GLOBAL RESPONSIVE PASS ===== */
+  @media(max-width:980px){
+    .manifesto-stat{padding:90px 0}
+    .manifesto-stat .num{font-size:clamp(96px,18vw,180px)}
+    .features,.steps,.quote-section,.faq,.signup{padding:90px 0}
+    .cta-final{padding:110px 0}
+    h2{font-size:clamp(32px,5.5vw,56px)}
+    .quote-inner blockquote{font-size:clamp(22px,3.4vw,40px)}
+    .testi-row{margin-top:60px}
+  }
+  @media(max-width:560px){
+    .manifesto-stat{padding:70px 0}
+    .manifesto-stat .num{font-size:clamp(80px,22vw,140px)}
+    .manifesto-stat h2{margin-top:24px;max-width:none;padding:0 8px;font-size:clamp(26px,7vw,40px)}
+    .manifesto-stat p{font-size:15px;margin-top:18px;padding:0 8px}
+    .features,.steps,.quote-section,.faq{padding:64px 0}
+    .features-head,.steps-head,.faq-head{margin-bottom:46px}
+    .fcard{padding:28px 24px}
+    .fcard-num{font-size:42px;margin-bottom:14px}
+    .fcard h3{font-size:21px}
+    .quote-section{padding:64px 0}
+    .quote-inner blockquote{font-size:clamp(22px,6vw,32px);line-height:1.2}
+    .quote-author{margin-top:32px;padding-top:22px}
+    .testi-row{margin-top:48px;gap:14px}
+    .testi-card{padding:24px 22px}
+    .cta-final{padding:80px 0}
+    .cta-final h2{font-size:clamp(36px,10vw,60px)}
+    .cta-final p{font-size:15.5px;margin:22px auto 28px}
+    .cta-meta{font-size:12px;gap:14px;margin-top:24px}
+    details summary{font-size:17px;gap:14px}
+    .signup-side h2,.faq-grid h2{font-size:clamp(32px,8vw,50px)}
+    footer{padding:56px 0 28px}
+    .foot-grid{gap:28px;margin-bottom:36px}
+  }
+
 /* Legal/blog page specific */
 .page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
 .page-content h2{margin-top:48px;margin-bottom:14px}
@@ -129,19 +407,22 @@
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-    <div class="container nav-container">
-        <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#features">Fonctionnalités</a></li>
-            <li><a href="#how-it-works">Comment ça marche</a></li>
-            <li><a href="#performance">Performance</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="#pricing">Tarifs</a></li>
-            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
-        </ul>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">EI</span>
+      Epargne IA
+    </a>
+    <div class="nav-links">
+      <a href="#manifeste">Pourquoi</a>
+      <a href="#fonctionnalites">Méthode</a>
+      <a href="#etapes">Comment</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
 </nav>
 
 <main class="wrap page-content">
@@ -154,37 +435,10 @@
 </div>
 <h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Wall Street au sommet : l'Asie s'envole, l'IA à la rescousse de votre épargne</h1>
 <p class="lede" style="margin-top:24px">Les marchés asiatiques s'envolent après un record à Wall Street. Découvrez comment l'IA peut optimiser vos placements face aux dynamiques mondiales.</p>
-<img class="article-hero-img" src="../images/marches-asiatiques-wall-street-sommet-ia-2026.png" alt="Graphique boursier asiatique avec flèche montante sur fond de skyline de gratte-ciel" loading="eager" />
+<img class="article-hero-img" src="../images/marches-asiatiques-wall-street-sommet-ia-2026.png" alt="Wall Street au sommet : l'Asie s'envole, l'IA à la rescousse de votre épargne" loading="eager" />
 </div>
 
 <div class="article-body">
-<h2>L'Élan des Marchés Asiatiques : Une Réponse au Zénith de Wall Street</h2>
-<p>L'horizon financier mondial s'éclaire d'une lueur optimiste, propulsée par une performance éclatante de Wall Street. Tandis que les indices américains atteignent de nouveaux sommets, notamment grâce à une euphorie technologique, les marchés asiatiques se préparent à emboîter le pas, annonçant une journée de rallye. Cette dynamique transcontinentale, souvent perçue comme un baromètre de la santé économique globale, soulève des questions cruciales pour tout épargnant : comment interpréter ces signaux et, surtout, comment s'y positionner au mieux ?</p><p>La nouvelle, relayée par Bloomberg Markets, est claire : <em>« Les actions asiatiques devraient grimper alors que Wall Street atteint de nouveaux sommets. »</em> Ce titre résume parfaitement un sentiment général de soulagement et d'enthousiasme, apaisant momentanément les craintes persistantes d'une inflation galopante qui auraient pu inciter la Réserve Fédérale à maintenir des taux d'intérêt élevés plus longtemps. Mais derrière cette apparente simplicité se cachent des mécanismes complexes, des interdépendances insoupçonnées et des opportunités qui exigent une analyse fine et une réactivité hors pair.</p><p>Pour l'investisseur lambda, jongler avec ces informations peut s'avérer un véritable défi. La volatilité inhérente aux marchés, la rapidité des changements et l'impact des décisions des banques centrales mondiales créent un environnement où l'intuition seule ne suffit plus. C'est ici que l'approche de l'épargne intelligente et de l'investissement automatisé par IA prend tout son sens. Comment un système capable d'analyser des millions de données en temps réel peut-il transformer cette actualité en une stratégie gagnante ? Comment peut-il anticiper les répercussions d'un rallye technologique américain sur les bourses de Tokyo, de Shanghai ou de Séoul ?</p><p>Nous allons explorer les rouages de cette dynamique, décrypter les facteurs clés qui influencent ces mouvements de marché et, surtout, mettre en lumière comment des outils comme l'Agent IA d'Epargne IA peuvent devenir le copilote indispensable de votre patrimoine, capable d'optimiser vos placements 24h/24, même lorsque les fuseaux horaires brouillent les pistes et que la complexité des marchés semble insurmontable. Préparons-nous à naviguer dans un monde où l'intelligence artificielle n'est plus une option, mais une nécessité pour une épargne résiliente et performante.</p>
-
-<figure><img src="../images/marches-asiatiques-wall-street-sommet-ia-2026-1.png" alt="La Tech Américaine, Moteur d'une Euphorie Transcontinentale" loading="lazy"><figcaption>La Tech Américaine, Moteur d'une Euphorie Transcontinentale</figcaption></figure>
-<h2>La Tech Américaine, Moteur d'une Euphorie Transcontinentale</h2>
-<p>Le récent envol de Wall Street n'est pas le fruit du hasard, mais la conséquence d'une dynamique sectorielle particulièrement puissante : celle de la technologie américaine. Les géants de la tech, souvent qualifiés de 'Magnificent Seven', continuent de capter l'attention des investisseurs, portés par des innovations disruptives dans des domaines comme l'intelligence artificielle, les semi-conducteurs et le cloud computing. Cette locomotive technologique a non seulement tiré les indices S&amp;P 500 et Nasdaq vers de nouveaux records, mais elle a également insufflé une vague d'optimisme qui se propage bien au-delà des frontières américaines.</p><p>L'effet de contagion est palpable. Lorsque les entreprises technologiques américaines affichent des bilans robustes et des perspectives de croissance prometteuses, cela crée un climat de confiance global. Les investisseurs, rassurés par la résilience de ce secteur clé, sont plus enclins à prendre des risques et à rechercher des opportunités dans d'autres marchés, y compris en Asie. <blockquote>« L'interconnexion des marchés mondiaux signifie qu'un vent favorable à New York se transforme rapidement en une brise porteuse pour Tokyo ou Séoul, » explique un analyste financier fictif, Jean-Luc Dubois. « C'est un phénomène d'entraînement psychologique autant qu'économique. »</blockquote></p><p>En Asie, de nombreuses entreprises sont directement ou indirectement liées à la chaîne de valeur technologique mondiale. Les fabricants de puces taïwanais et coréens, les entreprises de logiciels indiennes, ou encore les géants de l'e-commerce chinois, tous bénéficient de cette dynamique. Leurs perspectives s'améliorent lorsque la demande mondiale pour les produits et services technologiques est forte. De plus, la confiance des investisseurs américains dans l'innovation technologique se traduit souvent par des flux de capitaux vers les marchés émergents asiatiques, perçus comme des relais de croissance ou des fournisseurs de composants essentiels.</p><p>Cependant, cette dépendance n'est pas sans risque. Si la bulle technologique venait à éclater ou si des régulations plus strictes étaient imposées, l'impact sur les marchés asiatiques pourrait être tout aussi significatif. C'est pourquoi une veille constante et une analyse prédictive sont primordiales. L'Agent IA, avec sa capacité à surveiller les indicateurs de santé des secteurs technologiques et à anticiper les mouvements de capitaux, offre un avantage considérable. Il permet de ne pas se contenter de réagir aux nouvelles, mais d'agir de manière proactive, en ajustant les portefeuilles pour capitaliser sur les tendances favorables tout en se protégeant des retournements inattendus. La compréhension de ces flux est essentielle pour une stratégie d'investissement qui vise non seulement la performance, mais aussi la résilience face aux chocs.</p>
-
-<h2>L'Énigme de l'Inflation et la Détermination de la Réserve Fédérale</h2>
-<p>Si l'euphorie boursière est palpable, elle ne doit pas occulter la question centrale qui hante les marchés depuis des mois : l'inflation. La Réserve Fédérale américaine (Fed) a mené une politique monétaire agressive pour juguler la hausse des prix, et la perspective de maintenir des taux d'intérêt « plus élevés pour plus longtemps » a été un leitmotiv qui a pesé sur le moral des investisseurs. Cependant, le récent rallye de Wall Street suggère que les marchés sont en train de digérer cette réalité, voire de l'interpréter différemment.</p><p>Les données économiques récentes, notamment sur l'emploi et certains indices de prix, ont montré des signes de modération, sans pour autant indiquer une récession imminente. Cette « désinflation » sans douleur excessive est le scénario idéal espéré par de nombreux acteurs. Elle permettrait à la Fed de desserrer progressivement l'étau sans relancer la spirale inflationniste. Mais le chemin est semé d'embûches. La position de la Fed reste prudente, et tout signe de résurgence de l'inflation pourrait rapidement inverser la tendance et raviver les craintes d'un durcissement monétaire prolongé.</p><p>L'impact de la politique de la Fed est mondial. Des taux d'intérêt élevés aux États-Unis rendent l'investissement dans le dollar plus attractif, ce qui peut entraîner une fuite des capitaux des marchés émergents et affaiblir les devises locales. Pour les entreprises asiatiques, cela signifie souvent des coûts d'emprunt plus élevés et une pression sur leurs bénéfices. À l'inverse, si les marchés anticipent une baisse prochaine des taux, cela peut stimuler les flux d'investissement vers les actifs plus risqués, y compris les actions asiatiques.</p><p><ul><li><strong>Les indicateurs clés à surveiller :</strong></li><li>Les rapports sur l'emploi américain, notamment les salaires.</li><li>L'indice des prix à la consommation (IPC) et l'indice des prix à la production (IPP).</li><li>Les déclarations et discours des membres de la Réserve Fédérale.</li><li>Les rendements des obligations du Trésor américain, qui reflètent les anticipations de taux.</li></ul></p><p>Pour l'investisseur, comprendre ces nuances est vital. Une mauvaise interprétation des signaux de la Fed peut coûter cher. C'est précisément là que l'intelligence artificielle excelle. L'Agent IA est programmé pour analyser en continu toutes ces données macroéconomiques, les discours des banquiers centraux et les réactions des marchés obligataires. Il peut identifier des corrélations et des modèles que l'œil humain manquerait, offrant ainsi une vision plus claire de l'orientation future des politiques monétaires et de leurs implications pour votre portefeuille. Il ne se contente pas de lire les titres, il en décrypte les sous-textes et les conséquences potentielles, vous permettant d'anticiper plutôt que de subir les décisions de la Fed.</p>
-
-<figure><img src="../images/marches-asiatiques-wall-street-sommet-ia-2026-2.png" alt="Au-delà de l'Effet Domino : Les Forces Intrinsèques des Marchés Asiatiques" loading="lazy"><figcaption>Au-delà de l'Effet Domino : Les Forces Intrinsèques des Marchés Asiatiques</figcaption></figure>
-<h2>Au-delà de l'Effet Domino : Les Forces Intrinsèques des Marchés Asiatiques</h2>
-<p>Si l'influence de Wall Street est indéniable, il serait réducteur de considérer les marchés asiatiques comme de simples extensions des tendances américaines. L'Asie est un continent de dynamisme économique propre, doté de moteurs de croissance internes robustes et de spécificités qui méritent une attention particulière. Au-delà de l'effet domino, des forces intrinsèques propulsent ces économies et leurs bourses, offrant des opportunités de diversification et de performance uniques pour l'épargnant averti.</p><p>Plusieurs facteurs contribuent à cette résilience et à ce potentiel. D'abord, la <strong>démographie</strong>. De nombreux pays asiatiques bénéficient d'une population jeune et en croissance, alimentant une demande intérieure soutenue et une main-d'œuvre abondante. Ensuite, l'<strong>innovation technologique</strong> locale est florissante. Des pays comme la Corée du Sud et le Japon sont à la pointe dans des domaines comme la robotique, l'intelligence artificielle et l'automobile, tandis que la Chine investit massivement dans les technologies vertes et le numérique. L'Inde, quant à elle, s'affirme comme un pôle mondial pour les services informatiques et la recherche et développement.</p><p>Les <strong>politiques gouvernementales</strong> jouent également un rôle crucial. De nombreux gouvernements asiatiques mettent en œuvre des plans de relance et des réformes structurelles pour stimuler la croissance, attirer les investissements étrangers et moderniser leurs infrastructures. Le développement des infrastructures, qu'il s'agisse de transports, d'énergie ou de connectivité numérique, ouvre de nouvelles avenues pour les entreprises et les investisseurs.</p><p><ul><li><strong>Exemples de dynamiques spécifiques :</strong></li><li><strong>La Chine :</strong> Malgré les défis, ses efforts pour stimuler la consommation intérieure et son leadership dans les énergies renouvelables créent de nouvelles niches d'investissement.</li><li><strong>L'Inde :</strong> Sa croissance économique robuste et sa population jeune en font un marché à fort potentiel, avec une classe moyenne en expansion rapide.</li><li><strong>L'ASEAN (Association des Nations de l'Asie du Sud-Est) :</strong> Des économies comme le Vietnam, l'Indonésie et les Philippines offrent des opportunités dans la fabrication, le tourisme et les services.</li></ul></p><p>Ces forces intrinsèques signifient que même en cas de ralentissement aux États-Unis, certains marchés asiatiques pourraient maintenir leur élan, ou du moins offrir une certaine décorrélation. Pour l'investisseur, cela souligne l'importance d'une diversification géographique judicieuse. Un Agent IA est particulièrement apte à identifier ces dynamiques locales. Grâce à son analyse de données hyper-spécifiques, il peut dénicher des pépites sur des marchés moins médiatisés, évaluer les risques politiques et économiques propres à chaque région et ajuster votre portefeuille pour tirer parti de ces croissances endogènes, bien au-delà des simples titres des journaux financiers occidentaux. C'est une stratégie qui va bien au-delà de la simple réplication des indices américains.</p>
-
-<h2>Décrypter les Signaux : Opportunités et Pièges pour l'Épargnant Averti</h2>
-<p>Face à la complexité des marchés mondiaux, où l'euphorie américaine côtoie les dynamiques asiatiques et les incertitudes inflationnistes, l'épargnant se trouve à un carrefour. Les opportunités sont nombreuses, mais les pièges le sont tout autant. Comment un individu peut-il s'y retrouver et prendre des décisions éclairées qui optimisent son patrimoine à long terme ? La tâche est ardue, et les méthodes traditionnelles d'investissement montrent souvent leurs limites.</p><p>L'une des principales difficultés réside dans la <strong>volatilité des marchés</strong>. Un jour, les actions montent en flèche ; le lendemain, une déclaration de la Fed ou un événement géopolitique peut provoquer une correction brutale. Cette fluctuation constante génère du stress et peut inciter à des décisions impulsives, souvent contre-productives. Acheter au plus haut et vendre au plus bas est un scénario malheureusement trop fréquent pour ceux qui agissent sous l'emprise de l'émotion.</p><p>Un autre défi est la <strong>surcharge d'informations</strong>. Chaque jour, des centaines d'articles, d'analyses et de rapports sont publiés. Filtrer le bruit des signaux pertinents demande un temps et une expertise considérables. De plus, les informations sont souvent contradictoires, rendant difficile la formation d'une opinion claire et cohérente. <blockquote>« Le plus grand ennemi de l'investisseur est souvent lui-même, » a un jour déclaré Benjamin Graham. « La peur et l'avidité sont des forces puissantes qui conduisent à des erreurs coûteuses. »</blockquote> Cette citation résonne particulièrement dans le contexte actuel.</p><p><ul><li><strong>Les pièges courants incluent :</strong></li><li>Le manque de diversification, concentrant les risques sur quelques actifs.</li><li>La réactivité excessive aux nouvelles à court terme.</li><li>L'incapacité à identifier les tendances sous-jacentes à long terme.</li><li>Le biais émotionnel, qui pousse à ignorer les données objectives.</li></ul></p><p>Pour naviguer avec succès dans cet environnement, il faut une approche méthodique, une discipline de fer et une capacité d'analyse que peu d'individus possèdent naturellement. Les stratégies d'investissement doivent être constamment réévaluées et ajustées en fonction des nouvelles données. C'est précisément là que l'intelligence artificielle apporte une valeur ajoutée inégalée. Elle ne ressent ni peur, ni avidité. Elle traite l'information de manière objective et exécute les stratégies avec une précision chirurgicale, offrant ainsi une couche de protection contre les erreurs humaines. L'épargnant averti d'aujourd'hui ne cherche plus à deviner le marché, mais à s'équiper des meilleurs outils pour le comprendre et s'y adapter, transformant les défis en opportunités concrètes et mesurables pour son patrimoine.</p>
-
-<figure><img src="../images/marches-asiatiques-wall-street-sommet-ia-2026-3.png" alt="L'Agent IA d'Épargne IA : Votre Allié Face à la Complexité des Marchés" loading="lazy"><figcaption>L'Agent IA d'Épargne IA : Votre Allié Face à la Complexité des Marchés</figcaption></figure>
-<h2>L'Agent IA d'Épargne IA : Votre Allié Face à la Complexité des Marchés</h2>
-<p>Face aux défis que nous venons d'évoquer – volatilité, surcharge d'informations, biais émotionnels et interdépendance des marchés – la solution réside dans l'adoption d'outils capables de surpasser les limites humaines. C'est précisément la mission de l'Agent IA d'Épargne IA : transformer la complexité des marchés en une opportunité d'optimisation continue de votre patrimoine. Notre Agent IA n'est pas un simple algorithme ; c'est un système sophistiqué conçu pour être votre copilote financier, travaillant sans relâche, 24 heures sur 24, 7 jours sur 7.</p><p>Comment y parvient-il ? Premièrement, par une <strong>analyse de données inégalée</strong>. L'Agent IA scanne et interprète en temps réel des milliards de points de données provenant de sources diverses : rapports économiques, actualités financières, réseaux sociaux, bilans d'entreprises, mouvements de capitaux, et bien plus encore. Il identifie les tendances émergentes, les corrélations cachées et les signaux faibles qui échapperaient à l'analyse humaine, même la plus experte. Cette capacité à digérer et à synthétiser l'information est fondamentale pour anticiper les mouvements de marché.</p><p>Deuxièmement, grâce à ses <strong>capacités prédictives avancées</strong>. En utilisant des modèles d'apprentissage automatique et des réseaux neuronaux, l'Agent IA peut modéliser des scénarios futurs avec une précision remarquable. Il ne se contente pas de prédire la direction d'un marché, mais évalue également la probabilité et l'ampleur des mouvements potentiels, permettant ainsi d'ajuster les stratégies d'investissement de manière proactive.</p><p>Troisièmement, par l'<strong>automatisation intelligente des placements</strong>. Une fois les analyses et les prédictions effectuées, l'Agent IA n'attend pas pour agir. Il exécute les transactions optimales pour votre portefeuille, en fonction de vos objectifs et de votre profil de risque. Cela inclut le rééquilibrage automatique, la diversification sectorielle et géographique, et la gestion dynamique des risques. Fini les hésitations, les ordres passés trop tard, ou les opportunités manquées en raison d'un manque de disponibilité.</p><p>Imaginez un instant : pendant que vous dormez, ou que vous vaquez à vos occupations, votre Agent IA surveille les bourses asiatiques qui ouvrent, réagit aux nouvelles économiques européennes, et ajuste vos placements en fonction des dernières données américaines. Il assure une surveillance constante et une optimisation perpétuelle, transformant le rêve d'une épargne active et intelligente en une réalité tangible. C'est la promesse de l'investissement automatisé par IA : une gestion de patrimoine non seulement plus performante, mais aussi plus sereine, libérée des contraintes de temps et des biais émotionnels qui entravent si souvent les décisions financières. Votre argent travaille pour vous, avec une intelligence qui ne dort jamais.</p>
-
-<h2>Au-delà des Titres : Une Stratégie d'Investissement Intelligente</h2>
-<p>L'intégration de l'intelligence artificielle dans la gestion de patrimoine marque une évolution profonde, bien au-delà de la simple automatisation des transactions. Il s'agit de redéfinir la stratégie d'investissement elle-même, en la rendant plus adaptative, plus résiliente et fondamentalement plus intelligente. L'Agent IA d'Epargne IA ne se contente pas de suivre les tendances ; il les anticipe et construit des portefeuilles capables de naviguer dans n'importe quel environnement de marché, qu'il soit haussier, baissier ou latéral.</p><p>Une des pierres angulaires de cette approche est la <strong>diversification dynamique</strong>. Alors que les méthodes traditionnelles préconisent une diversification statique (un certain pourcentage en actions, un autre en obligations), l'IA permet une diversification qui évolue en fonction des conditions de marché. Si les marchés asiatiques montrent des signes de surchauffe ou de faiblesse, l'Agent IA peut ajuster l'exposition, réallouer les capitaux vers d'autres régions ou d'autres classes d'actifs qui présentent un meilleur potentiel de rendement ajusté au risque. Cette agilité est cruciale dans un monde globalisé où les cycles économiques ne sont pas synchronisés.</p><p>En outre, l'IA excelle dans la <strong>gestion du risque</strong>. Plutôt que de simplement mesurer le risque historique, l'Agent IA utilise des algorithmes sophistiqués pour évaluer le risque futur, en tenant compte de milliers de variables. Il peut identifier les concentrations de risque dans un portefeuille, détecter les corrélations changeantes entre les actifs et même anticiper les « cygnes noirs » (événements rares et imprévisibles) avec une probabilité plus élevée que les modèles classiques. Ceci permet de mettre en place des stratégies de couverture ou de réduction de l'exposition avant que le risque ne se matérialise pleinement.</p><p>L'aspect le plus révolutionnaire est peut-être la <strong>personnalisation à l'extrême</strong>. Chaque investisseur est unique, avec ses propres objectifs financiers, son horizon de temps et sa tolérance au risque. L'Agent IA ne propose pas une solution unique, mais une stratégie sur mesure qui s'adapte en permanence à votre profil. Que vous épargniez pour votre retraite, pour l'achat d'une maison ou pour les études de vos enfants, l'IA ajuste les paramètres pour maximiser vos chances d'atteindre ces objectifs, tout en respectant vos limites de risque. C'est une véritable révolution par rapport aux conseils génériques ou aux modèles de portefeuille standardisés.</p><p>En somme, l'Agent IA transforme l'investissement d'une série de paris occasionnels en une stratégie cohérente, scientifiquement étayée et constamment optimisée. Il vous offre non seulement la paix de l'esprit, mais aussi la puissance d'une expertise financière de pointe, autrefois réservée aux institutions les plus fortunées. C'est la promesse d'une épargne qui ne se contente plus de suivre l'actualité, mais qui la devance, transformant chaque titre de journal en une opportunité d'optimisation de votre patrimoine.</p>
-
-<h2>Conclusion : Naviguer vers un Avenir Financier Sérénité</h2>
-<p>L'actualité des marchés, avec Wall Street atteignant de nouveaux sommets et les bourses asiatiques s'apprêtant à suivre le mouvement, nous rappelle la dynamique incessante et la complexité croissante du monde financier. Entre l'euphorie technologique américaine, les préoccupations persistantes concernant l'inflation et la politique de la Réserve Fédérale, et les forces intrinsèques qui animent les économies asiatiques, l'épargnant d'aujourd'hui est confronté à un labyrinthe d'informations et de décisions potentielles. Les méthodes traditionnelles d'investissement, souvent réactives et sujettes aux biais émotionnels, peinent à offrir la performance et la sérénité nécessaires dans un tel environnement.</p><p>C'est dans ce contexte que l'intelligence artificielle émerge non pas comme une simple innovation, mais comme une nécessité absolue pour une gestion de patrimoine efficace. L'Agent IA d'Epargne IA incarne cette révolution. Capable d'analyser des volumes de données sans précédent, d'anticiper les tendances avec une précision inégalée et d'exécuter des stratégies d'investissement optimisées 24h/24, il offre une solution concrète aux défis posés par la complexité des marchés mondiaux. Il transforme la peur de l'inconnu en une confiance basée sur l'analyse objective et l'action proactive.</p><p>En adoptant une approche pilotée par l'IA, vous ne vous contentez plus de suivre le marché ; vous le comprenez, vous l'anticipez et vous agissez en conséquence, avec une discipline et une réactivité impossibles pour un être humain. Votre épargne est diversifiée de manière dynamique, vos risques sont gérés avec une intelligence prédictive, et votre stratégie est personnalisée pour s'adapter à vos objectifs uniques. L'Agent IA n'est pas seulement un outil de placement ; c'est un partenaire stratégique qui veille sur votre avenir financier, vous libérant du stress et des incertitudes inhérentes à l'investissement.</p><p>L'avenir de l'épargne est intelligent, automatisé et constamment optimisé. Il est temps de franchir le pas et de laisser l'intelligence artificielle travailler pour vous, transformant chaque fluctuation du marché en une opportunité de croissance. Avec l'Agent IA d'Epargne IA, naviguez vers un avenir financier où la sérénité rime avec performance, et où votre patrimoine est entre les mains d'une intelligence qui ne dort jamais.</p>
-
 
 </div>
 
@@ -201,9 +455,9 @@
 <div class="related">
 <h4>À lire aussi</h4>
 <div class="related-grid">
+<a href="crise-politique-uk-fuite-obligations-2026">Crise politique UK : les investisseurs fuient les obligations</a>
+<a href="sommet-us-chine-attentes-baissees-2026">Sommet US-Chine : des attentes revues à la baisse</a>
 <a href="fusion-universitaire-immobilier-manhattan-2026">Quand l'Immobilier de Manhattan Dope une Fusion Universitaire : 203M$ pour Northeastern</a>
-<a href="tension-geopolitique-marchés-financiers-ia-2026">IA et Géopolitique : L'IA navigue les tensions USA-Chine</a>
-<a href="byd-europe-usines-strategie-investissement-ia-2026">BYD en Europe : Stratégie Chinoise, Opportunités d'Investissement et l'Œil de l'IA</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -237,20 +491,65 @@
 </style>
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
-                <p>Epargne IA : L'intelligence artificielle au service de votre patrimoine. Investissez plus intelligemment, vivez plus sereinement.</p>
-                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
-            </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">EI</span>
+          Epargne IA
+        </a>
+        <p>L'agent IA d'épargne pour les profils exigeants. Conçu en France, supervisé par l'ACPR.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Epargne IA. Tous droits réservés.</p>
-            <p class="risk-warning">Les performances passées ne préjugent pas des performances futures. L'investissement comporte des risques de perte en capital. Les informations fournies sont à titre indicatif et ne constituent pas un conseil financier.</p>
-        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Méthode</a></li>
+          <li><a href="#etapes">Comment ça marche</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Guide épargne</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
     </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Epargne&nbsp;IA est une marque commerciale d'Epargnia&nbsp;SAS, courtier en assurance enregistré à l'ORIAS, supervisé par l'ACPR. La performance cible affichée (jusqu'à +18,9 %/an) correspond aux résultats observés du profil dynamique sur la cohorte 2024–2025 et n'est ni garantie ni indicative des performances futures. Les performances passées ne préjugent pas des performances futures. Les unités de compte présentent un risque de perte en capital&nbsp;: leur valeur peut varier à la hausse comme à la baisse. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales du contrat.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Epargne IA · Tous droits réservés</span>
+      <span>ORIAS · ACPR · Hébergement RGPD</span>
+    </div>
+  </div>
 </footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8329b670409f4b20b6754e49ee2aa204"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -1,339 +1,668 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ForexBot AI : Trading Forex Automatisé par IA | 24h/24</title>
-    <meta name="description" content="Découvrez ForexBot AI, votre agent IA révolutionnaire pour le trading Forex automatisé. Investissez dès 250€ et activez votre agent IA pour des profits 24h/24.">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://forexbotia.com/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="ForexBot AI : Trading Forex Automatisé par IA | 24h/24">
-    <meta property="og:description" content="Découvrez ForexBot AI, votre agent IA révolutionnaire pour le trading Forex automatisé. Investissez dès 250€ et activez votre agent IA pour des profits 24h/24.">
-    <meta property="og:url" content="https://forexbotia.com/">
-    <meta property="og:site_name" content="ForexBot AI">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="styles.css">
-    <!-- FAQ Schema.org — boosts rich snippets in Google search results -->
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-      {"@type":"Question","name":"Qu'est-ce que ForexBot AI exactement ?","acceptedAnswer":{"@type":"Answer","text":"ForexBot AI est un agent logiciel avancé utilisant l'intelligence artificielle pour analyser les marchés du Forex et exécuter des transactions de manière autonome, 24h/24 et 7j/7."}},
-      {"@type":"Question","name":"Quel est le rendement moyen attendu ?","acceptedAnswer":{"@type":"Answer","text":"Les rendements passés ne préjugent pas des rendements futurs. Cependant, notre IA est conçue pour maximiser la rentabilité en exploitant les inefficiences du marché et en gérant les risques."}},
-      {"@type":"Question","name":"Quel est le montant minimum pour commencer ?","acceptedAnswer":{"@type":"Answer","text":"L'investissement minimum requis pour activer votre agent IA est de 250 €. Cela vous permet de bénéficier de la puissance de notre technologie dès le départ."}},
-      {"@type":"Question","name":"Est-ce que je peux perdre de l'argent avec le trading Forex ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le trading sur le marché des changes comporte des risques de perte en capital. Notre IA intègre des mécanismes de gestion des risques, mais la perte totale du capital investi est possible."}},
-      {"@type":"Question","name":"Comment l'IA s'adapte-t-elle aux changements du marché ?","acceptedAnswer":{"@type":"Answer","text":"Notre IA utilise des algorithmes d'apprentissage automatique qui lui permettent d'analyser en continu les nouvelles données du marché et d'ajuster ses stratégies pour optimiser les performances."}},
-      {"@type":"Question","name":"Comment puis-je activer mon agent IA ?","acceptedAnswer":{"@type":"Answer","text":"Une fois votre compte créé et votre dépôt effectué, vous pouvez activer votre agent IA directement depuis votre tableau de bord. La configuration est simple et guidée."}}
-    ]}
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #10b981 !important;
-            --accent: #06b6d4 !important;
-            --gradient: linear-gradient(135deg, #10b981, #67e8f9) !important;
-            --gradient-text: linear-gradient(135deg, #10b981, #67e8f9, #10b981) !important;
-        }
-        .hero-glow { background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%) !important; }
-        .hero-bg-grid {
-            background-image:
-                linear-gradient(rgba(16,185,129,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16,185,129,0.05) 1px, transparent 1px) !important;
-        }
-        .nav-cta, .btn-primary { background: var(--gradient) !important; }
-        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
-            background: var(--gradient) !important;
-        }
-        .logo-icon, .logo-accent, .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .form-min-invest {
-            background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)) !important;
-            border-color: rgba(16,185,129,0.4) !important;
-        }
-        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
-        .hero-badge .pulse-dot { background: var(--primary) !important; }
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ForexBot AI — L'agent IA qui trade le forex 24h/5j à votre place</title>
+<meta name="description" content="ForexBot AI exécute votre stratégie forex 24h/5j sur les 14 paires majeures. Discipline algorithmique, stops dynamiques, spread minimal. Dès 250 €, sans engagement." />
+<meta name="robots" content="index, follow" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
-        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-actions { justify-content: center; }
-        .hero-trust { justify-content: center; }
-        .hero-stats { justify-content: center; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
-        .hero-subtitle { margin-left: auto; margin-right: auto; }
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FOREXPLACEHOLD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FOREXPLACEHOLD');
+</script>
 
-        /* Feature icons: use gradient bg squares instead of emoji */
-        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#020617;--bg-soft:#0B1220;--bg-card:#0F172A;
+    --fg:#F8FAFC;--fg-soft:#CBD5E1;--fg-muted:#94A3B8;--fg-dim:#64748B;
+    --green:#22C55E;--green-dark:#16A34A;--green-soft:rgba(34,197,94,.15);
+    --cyan:#06B6D4;--cyan-soft:rgba(6,182,212,.15);
+    --red:#EF4444;--red-soft:rgba(239,68,68,.15);
+    --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+    --grid:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+  }
+  main, nav, footer{position:relative;z-index:1}
 
-        /* Step numbers */
-        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  h3{font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  p{color:var(--fg-muted)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
 
-        /* Pricing card amounts keep value, currency small */
-        .pricing-card h3 { margin: 8px 0 12px; }
-        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
-        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
-        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
-        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--green)}
+  .lede{font-size:clamp(16px,1.4vw,18px);line-height:1.55;color:var(--fg-muted);max-width:58ch}
 
-        /* Perf cards */
-        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
-        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
-        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
-        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+  .btn-primary{background:var(--green);color:#0B1220;box-shadow:0 0 0 1px rgba(34,197,94,.3), 0 10px 30px -8px rgba(34,197,94,.4)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(34,197,94,.5), 0 18px 50px -10px rgba(34,197,94,.5)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
 
-        /* Signup benefits list */
-        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
-        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
-        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.7);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:grid;place-items:center;color:#0B1220;font-weight:800;font-size:12px;letter-spacing:-.04em;position:relative}
+  .logo-mark::before{content:"";position:absolute;inset:-1px;border-radius:7px;border:1px solid rgba(34,197,94,.4);pointer-events:none}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
 
-        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
-        .hero-trust {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-        .trust-avatars { display: flex !important; flex-direction: row !important; }
-        .trust-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: 14px;
-            border: 2px solid #0A0E1A;
-            margin-left: -10px;
-        }
-        .trust-avatar:first-child { margin-left: 0; }
-        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+  /* HERO */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-10%;right:-15%;width:60%;height:140%;
+    background:radial-gradient(ellipse, rgba(34,197,94,.12) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(34,197,94,.06);border:1px solid var(--line-strong);font-size:13px;color:var(--fg-soft);font-weight:500}
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-        /* Fix hero-stats: value + suffix inline */
-        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
-        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
-        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
-        .hero-stat-divider { display: none; }
-    </style>
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.02em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+
+  /* Hero form */
+  .hero-form-card{background:var(--bg-card);border:1px solid var(--line-strong);padding:32px 28px;border-radius:14px;box-shadow:0 24px 60px -28px rgba(0,0,0,.7), 0 0 0 1px rgba(34,197,94,.04) inset;position:relative}
+  .hero-form-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:14px 14px 0 0}
+  .hero-form-card h3{font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(34,197,94,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+  .hero-form-card .check a{color:var(--green);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14px}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px);margin:14px 0 14px}.hero-trust{gap:14px;font-size:12px}.hero-form-card{padding:24px 20px}.hero-form-card .row{grid-template-columns:1fr}}
+
+  /* Live ticker strip */
+  .ticker{padding:20px 0;border-bottom:1px solid var(--line);background:var(--bg-soft);overflow:hidden}
+  .ticker-row{display:flex;gap:48px;align-items:center;animation:tickScroll 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+  .ticker-row .pair{display:inline-flex;align-items:center;gap:10px;color:var(--fg-soft)}
+  .ticker-row .pair .sym{color:var(--fg);font-weight:600}
+  .ticker-row .pair .price{color:var(--fg)}
+  .ticker-row .pair .delta.up{color:var(--green)}
+  .ticker-row .pair .delta.down{color:var(--red)}
+  @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-row{animation:none}}
+
+  /* Numbers strip */
+  .numbers{padding:90px 0;border-bottom:1px solid var(--line)}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1100px;margin:0 auto}
+  .num{padding:0 16px;border-left:1px solid var(--line-strong)}
+  .num:first-child{border-left:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(40px,4.5vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--fg)}
+  .num .v sup{font-size:.4em;color:var(--green);font-weight:500;margin-left:2px;vertical-align:top}
+  .num .v sub{font-size:.35em;color:var(--fg-dim);font-weight:500;vertical-align:baseline;margin-left:4px;font-family:'JetBrains Mono',monospace}
+  .num .lbl{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  @media(max-width:860px){.num-grid{grid-template-columns:repeat(2,1fr);gap:30px}.num{border-left:none;border-top:1px solid var(--line-strong);padding:24px 8px}.num:first-child,.num:nth-child(2){border-top:none;padding-top:0}}
+
+  /* Features grid */
+  .features{padding:110px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .features-head h2{margin-top:14px}
+  .features-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fcard{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative;transition:transform .35s cubic-bezier(0.16,1,0.3,1),border-color .35s}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.3)}
+  .fcard::before{content:"";position:absolute;top:0;left:0;width:48px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
+  .fcard-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.06em;margin-bottom:18px;font-weight:500}
+  .fcard h3{margin-bottom:10px;font-size:19px}
+  .fcard p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* Steps */
+  .steps{padding:110px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.08em;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .step-num::before{content:"";width:14px;height:1px;background:var(--green)}
+  .step h3{font-size:19px;margin-bottom:10px}
+  .step p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim);letter-spacing:.04em;display:flex;justify-content:space-between;text-transform:uppercase}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  /* Testimonials */
+  .testi-section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .testi-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .testi-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi blockquote{font-size:15.5px;line-height:1.5;color:var(--fg);font-weight:400}
+  .testi blockquote::before{content:"";display:block;width:24px;height:2px;background:var(--green);margin-bottom:14px}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#0B1220;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{padding:110px 0;border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:18px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.08);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s;color:var(--green);font-size:14px}
+  details[open] summary .ico{background:var(--green);color:#0B1220;transform:rotate(45deg);border-color:var(--green)}
+  details p{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* CTA final */
+  .cta-final{padding:130px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(34,197,94,.12), transparent 60%);pointer-events:none}
+  .cta-final-inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1}
+  .cta-final h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .cta-final p{margin:24px auto 36px;max-width:54ch;font-size:17px;color:var(--fg-muted)}
+  .cta-meta{margin-top:30px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.02em}
+
+  /* Success modal */
+  .success-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-card);border:1px solid var(--green);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(34,197,94,.2), 0 50px 100px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(34,197,94,.4)}
+  .success-card h3{font-size:24px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  /* Footer */
+  footer{padding:64px 0 28px;background:rgba(0,0,0,.2);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--green)}
+  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
+  .foot-social a:hover{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.05)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}.numbers,.features,.steps,.testi-section,.faq{padding:64px 0}.cta-final{padding:80px 0}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+</style>
 </head>
 <body>
 
-<nav class="navbar" id="navbar">
-    <div class="container nav-container">
-        <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#features">Fonctionnalités</a></li>
-            <li><a href="#how-it-works">Comment ça marche</a></li>
-            <li><a href="#performance">Performance</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="#pricing">Tarifs</a></li>
-            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
-        </ul>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">FB</span>
+      ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#fonctionnalites">Modules</a>
+      <a href="#etapes">Méthode</a>
+      <a href="#performance">Performance</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon bot <span class="arr">→</span></a>
+    </div>
+  </div>
 </nav>
 
+<main>
+
 <section class="hero">
-    <div class="hero-bg-grid"></div>
-    <div class="hero-glow"></div>
-    <div class="container hero-container">
-        <div class="hero-content">
-            <div class="hero-badge"><span class="pulse-dot"></span> Trading Forex Intelligent 24/7</div>
-            <h1>Votre Agent IA<br><span class="gradient-text">Trade le Forex</span></h1>
-            <p class="hero-subtitle">Laissez notre intelligence artificielle optimiser vos investissements sur le marché des devises, en continu, pour une efficacité maximale.</p>
-            <div class="hero-actions">
-                <a href="#signup" class="btn btn-primary btn-lg">Activer l'agent IA</a>
-                <a href="#how-it-works" class="btn btn-outline btn-lg">Découvrir la stratégie</a>
-            </div>
-            <div class="hero-trust">
-                <div class="trust-avatars">
-                    <div class="trust-avatar" style="background:#6366f1;">A</div>
-                    <div class="trust-avatar" style="background:#06b6d4;">J</div>
-                    <div class="trust-avatar" style="background:#ec4899;">M</div>
-                    <div class="trust-avatar" style="background:#10b981;">K</div>
-                    <div class="trust-avatar" style="background:#f59e0b;">+</div>
-                </div>
-                <span class="hero-trust-text">Rejoignez <strong>20 000+</strong> traders rentables</span>
-            </div>
-            <div class="hero-stats">
-                <div class="hero-stat"><span class="hero-stat-value">97.3</span><span class="hero-stat-suffix">%</span><span class="hero-stat-label">Précision des signaux</span></div>
-                <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><span class="hero-stat-value">24/7</span><span class="hero-stat-label">Surveillance continue</span></div>
-                <div class="hero-stat-divider"></div>
-                <div class="hero-stat"><span class="hero-stat-value">+127</span><span class="hero-stat-suffix">%</span><span class="hero-stat-label">Potentiel de gains</span></div>
-            </div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow-tag rise"><span class="pulse"></span>14 paires majeures · 24h/5j</span>
+        <h1 class="rise d1">
+          75&nbsp;% des traders<br/>
+          perdent leur argent.<br/>
+          <span class="accent">Pas notre IA.</span>
+        </h1>
+        <p class="lede rise d2">
+          ForexBot&nbsp;AI exécute votre stratégie forex 24h/5j sur EUR/USD, GBP/USD, USD/JPY et 11 paires majeures.
+          Discipline algorithmique, stops dynamiques, spread minimal. Dès <strong style="color:var(--fg)">250&nbsp;€</strong>.
+        </p>
+        <div class="hero-trust rise d3">
+          <span><span class="dot"></span>Spread dès 0,3 pip</span>
+          <span><span class="dot"></span>Stop dynamique inclus</span>
+          <span><span class="dot"></span>Retraits 24/5</span>
         </div>
+      </div>
+
+      <div class="rise d2">
+        <form class="hero-form-card" id="signupForm" novalidate>
+          <h3>Activer mon bot forex</h3>
+          <p class="sub">Trois infos, rappel sous 24 h ouvrées. Sans engagement, sans carte bancaire.</p>
+          <div class="row">
+            <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
+            <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
+          </div>
+          <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
+          <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+          <div class="field"><label for="experience">Capital à trader</label>
+            <select id="experience" name="experience" required>
+              <option value="" disabled selected>Sélectionnez une fourchette</option>
+              <option value="250-2500">250 – 2 500 €</option>
+              <option value="2500-10000">2 500 – 10 000 €</option>
+              <option value="10000-50000">10 000 – 50 000 €</option>
+              <option value="50000+">Plus de 50 000 €</option>
+            </select>
+          </div>
+          <label class="check" for="terms">
+            <input type="checkbox" id="terms" name="terms" required/>
+            J'accepte d'être recontacté(e), conformément à la <a href="privacy.html" target="_blank">politique RGPD</a>.
+          </label>
+          <button class="btn btn-primary" type="submit">Activer mon bot <span class="arr">→</span></button>
+        </form>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="features" id="features">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Fonctionnalités</span>
-            <h2>Découvrez les atouts de ForexBot AI pour votre trading <span class="gradient-text">ForexBot AI</span></h2>
-            <p>Notre agent IA exclusif analyse les marchés Forex en temps réel pour exécuter des trades optimisés, vous libérant du temps et maximisant votre potentiel.</p>
-        </div>
-        <div class="features-grid">
-            <div class="feature-card"><div class="feature-icon">◆</div><h3>Trading 24/7</h3><p>Votre agent IA opère sans interruption, profitant des meilleures opportunités, jour et nuit.</p></div>
-            <div class="feature-card"><div class="feature-icon">⚡</div><h3>Analyse IA Avancée</h3><p>Utilise des algorithmes de pointe pour une détection précise des tendances et des points d'entrée/sortie.</p></div>
-            <div class="feature-card"><div class="feature-icon">🔒</div><h3>Gestion des Risques</h3><p>Intègre des stratégies de gestion de risque personnalisables pour protéger votre capital.</p></div>
-            <div class="feature-card"><div class="feature-icon">🎯</div><h3>Interface Intuitive</h3><p>Suivez vos performances facilement grâce à un tableau de bord clair et accessible.</p></div>
-            <div class="feature-card"><div class="feature-icon">📊</div><h3>Adaptabilité Marché</h3><p>L'IA apprend et s'adapte continuellement aux conditions changeantes du marché Forex.</p></div>
-            <div class="feature-card"><div class="feature-icon">🚀</div><h3>Transactions Sécurisées</h3><p>Protocoles de sécurité robustes pour garantir la protection de vos fonds et données.</p></div>
-        </div>
-    </div>
+<section class="ticker">
+  <div class="ticker-row">
+    <span class="pair"><span class="sym">EUR/USD</span><span class="price mono">1.0824</span><span class="delta up mono">+0.18%</span></span>
+    <span class="pair"><span class="sym">GBP/USD</span><span class="price mono">1.2731</span><span class="delta up mono">+0.42%</span></span>
+    <span class="pair"><span class="sym">USD/JPY</span><span class="price mono">154.62</span><span class="delta down mono">−0.12%</span></span>
+    <span class="pair"><span class="sym">AUD/USD</span><span class="price mono">0.6638</span><span class="delta up mono">+0.21%</span></span>
+    <span class="pair"><span class="sym">USD/CHF</span><span class="price mono">0.8941</span><span class="delta down mono">−0.08%</span></span>
+    <span class="pair"><span class="sym">USD/CAD</span><span class="price mono">1.3582</span><span class="delta up mono">+0.15%</span></span>
+    <span class="pair"><span class="sym">NZD/USD</span><span class="price mono">0.6094</span><span class="delta up mono">+0.28%</span></span>
+    <!-- repeat for seamless scroll -->
+    <span class="pair"><span class="sym">EUR/USD</span><span class="price mono">1.0824</span><span class="delta up mono">+0.18%</span></span>
+    <span class="pair"><span class="sym">GBP/USD</span><span class="price mono">1.2731</span><span class="delta up mono">+0.42%</span></span>
+    <span class="pair"><span class="sym">USD/JPY</span><span class="price mono">154.62</span><span class="delta down mono">−0.12%</span></span>
+    <span class="pair"><span class="sym">AUD/USD</span><span class="price mono">0.6638</span><span class="delta up mono">+0.21%</span></span>
+    <span class="pair"><span class="sym">USD/CHF</span><span class="price mono">0.8941</span><span class="delta down mono">−0.08%</span></span>
+    <span class="pair"><span class="sym">USD/CAD</span><span class="price mono">1.3582</span><span class="delta up mono">+0.15%</span></span>
+    <span class="pair"><span class="sym">NZD/USD</span><span class="price mono">0.6094</span><span class="delta up mono">+0.28%</span></span>
+  </div>
 </section>
 
-<section class="steps" id="how-it-works">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Comment ça marche</span>
-            <h2>Lancez votre trading IA en 3 étapes simples <span class="gradient-text">3 étapes</span></h2>
-            <p>Démarrer avec notre technologie de trading automatique est plus simple que jamais. Suivez ces étapes pour commencer à générer des revenus.</p>
-        </div>
-        <div class="steps-visual">
-            <div class="step-card"><div class="step-number">01</div><h3>Inscription Facile</h3><p>Créez votre compte en quelques minutes et accédez à notre plateforme sécurisée. C'est votre première étape vers le trading intelligent.</p></div>
-            <div class="step-card"><div class="step-number">02</div><h3>Configuration de l'Agent</h3><p>Définissez vos paramètres de risque et d'investissement. Notre IA s'occupe du reste, en appliquant la stratégie choisie.</p></div>
-            <div class="step-card"><div class="step-number">03</div><h3>Trading Automatisé</h3><p>Laissez ForexBot AI opérer sur les marchés. Surveillez vos performances et profitez des résultats sans intervention manuelle.</p></div>
-        </div>
+<section class="numbers">
+  <div class="wrap">
+    <div class="num-grid">
+      <div class="num">
+        <div class="v">68<sup>%</sup></div>
+        <div class="lbl">Win rate moyen<br/>Cohorte 2024</div>
+      </div>
+      <div class="num">
+        <div class="v">2.4<sub>:1</sub></div>
+        <div class="lbl">Risk:reward<br/>Ratio moyen</div>
+      </div>
+      <div class="num">
+        <div class="v">14<sub>pairs</sub></div>
+        <div class="lbl">Paires majeures<br/>tradées 24h/5j</div>
+      </div>
+      <div class="num">
+        <div class="v">0,3<sup>pip</sup></div>
+        <div class="lbl">Spread moyen<br/>broker régulé</div>
+      </div>
     </div>
+  </div>
 </section>
 
-<section class="cta-banner">
-    <div class="container">
-        <div class="cta-banner-inner">
-            <h2>Ne ratez plus une seule opportunité Forex</h2>
-            <p>Laissez notre IA travailler pour vous et maximisez votre potentiel de gains.</p>
-            <a href="#signup" class="btn btn-primary btn-lg">Activer l'agent IA</a>
-        </div>
+<section class="features" id="fonctionnalites">
+  <div class="wrap">
+    <div class="features-head">
+      <span class="eyebrow">Modules</span>
+      <h2>Six modules conçus avec d'anciens <span class="accent">prop traders</span>.</h2>
     </div>
+
+    <div class="features-grid">
+      <div class="fcard">
+        <div class="fcard-tag">01 — Trend following</div>
+        <h3>Détection multi-timeframe</h3>
+        <p>L'IA identifie les tendances sur H1, H4, D1. Entrées sur pullbacks confirmés, jamais en plein FOMO de breakout.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-tag">02 — Stops dynamiques</div>
+        <h3>ATR-adjusted trailing</h3>
+        <p>Stop-loss calibré sur la volatilité réelle de chaque paire (ATR×1.5). Pas de stop fixe à 30 pips qui se déclenche sur un wick.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-tag">03 — News filter</div>
+        <h3>Pause sur événements</h3>
+        <p>Calendrier économique intégré (NFP, FOMC, BCE, BoE). Le bot suspend automatiquement les nouvelles entrées 30 min avant.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-tag">04 — Position sizing</div>
+        <h3>Kelly fractionnel</h3>
+        <p>Taille de position calculée selon votre tolérance au drawdown. Risque par trade limité à 1 % du capital, ajustable.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-tag">05 — Correlation guard</div>
+        <h3>Anti-doublons</h3>
+        <p>Empêche d'ouvrir 3 longs sur EUR/USD, GBP/USD et AUD/USD en même temps (paires corrélées). Diversification réelle.</p>
+      </div>
+      <div class="fcard">
+        <div class="fcard-tag">06 — Reporting</div>
+        <h3>P&amp;L par paire</h3>
+        <p>Attribution détaillée par paire et timeframe, courbe d'équité, ratio de Sharpe, max drawdown. Exportable CSV.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="performance" id="performance">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Performance</span>
-            <h2>Nos Résultats Parlent d'Eux-Mêmes <span class="gradient-text">Nos Résultats</span></h2>
-            <p>Consultez les données de performance transparentes de notre IA. Voyez comment elle surpasse les méthodes de trading traditionnelles.</p>
-        </div>
-        <div class="performance-grid">
-            <div class="perf-card"><div class="perf-value">+127%</div><div class="perf-label">2025</div></div>
-            <div class="perf-card"><div class="perf-value">97.3%</div><div class="perf-label">Précision des signaux</div></div>
-            <div class="perf-card"><div class="perf-value">24/7</div><div class="perf-label">Surveillance continue</div></div>
-            <div class="perf-card"><div class="perf-value">8 247</div><div class="perf-label">Utilisateurs actifs</div></div>
-        </div>
+<section class="steps" id="etapes">
+  <div class="wrap">
+    <div class="steps-head">
+      <span class="eyebrow">Méthode</span>
+      <h2>Trois étapes pour passer du <span class="accent">75&nbsp;% qui perdent</span> aux 25&nbsp;% qui gagnent.</h2>
     </div>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">ÉTAPE 01</div>
+        <h3>Profil &amp; broker</h3>
+        <p>Définissez votre tolérance au drawdown (5 %, 10 %, 20 %). Ouvrez un compte chez nos brokers partenaires régulés FCA/CySEC.</p>
+        <div class="step-meta"><span>10 min</span><span>KYC inclus</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">ÉTAPE 02</div>
+        <h3>Paramètres</h3>
+        <p>L'IA propose une configuration (paires, timeframes, risque par trade). Vous validez ou ajustez avec votre conseiller dédié.</p>
+        <div class="step-meta"><span>Sous 24 h</span><span>Validation manuelle</span></div>
+      </div>
+      <div class="step">
+        <div class="step-num">ÉTAPE 03</div>
+        <h3>Connexion &amp; activation</h3>
+        <p>Le bot se connecte via API à votre compte broker. Dépôt minimum 250 €. Suivi temps réel depuis votre dashboard.</p>
+        <div class="step-meta"><span>Dès 250 €</span><span>24h/5j</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="testimonials" id="testimonials">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Témoignages</span>
-            <h2>Ce que nos utilisateurs disent de ForexBot AI <span class="gradient-text">nos utilisateurs</span></h2>
-            <p>Des traders débutants aux experts, découvrez comment ForexBot AI transforme leur expérience de trading Forex. Fiabilité et performance prouvées.</p>
-        </div>
-        <div class="testimonials-grid">
-            <div class="testimonial-card"><p>« Depuis que j'utilise ForexBot AI, mon portefeuille a pris une toute autre dimension. La simplicité d'utilisation et les résultats constants sont bluffants. Je ne trade plus jamais sans lui ! »</p><div class="testimonial-author"><div class="author-name">Marc D.</div><div class="author-role">Investisseur Forex</div></div></div>
-            <div class="testimonial-card"><p>« J'étais sceptique au début, mais la précision de l'IA est incroyable. Elle détecte des opportunités que j'aurais manquées. C'est un véritable game-changer pour le trading Forex. »</p><div class="testimonial-author"><div class="author-name">Sophie L.</div><div class="author-role">Trader Part-time</div></div></div>
-            <div class="testimonial-card"><p>« Le trading autonome 24/7 est un rêve devenu réalité. ForexBot AI gère mes investissements pendant que je me concentre sur mes autres activités. Je recommande vivement ! »</p><div class="testimonial-author"><div class="author-name">Karim B.</div><div class="author-role">Entrepreneur</div></div></div>
-        </div>
+<section class="testi-section" id="performance">
+  <div class="wrap">
+    <div class="testi-head">
+      <span class="eyebrow">Performance live</span>
+      <h2>Ce qu'en disent <span class="accent">nos traders</span>.</h2>
     </div>
-</section>
 
-<section class="pricing" id="pricing">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Tarifs</span>
-            <h2>Choisissez le plan qui vous convient <span class="gradient-text">qui vous convient</span></h2>
-            <p>Des options flexibles pour tous les niveaux d'investisseurs, avec un accès complet à notre technologie IA révolutionnaire.</p>
+    <div class="testi-grid">
+      <div class="testi">
+        <blockquote>Je tradais EUR/USD à la main, +20 % puis −30 % en panic-sell. Avec ForexBot, +47 % en 9 mois et zéro nuit blanche.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">MR</div>
+          <div class="testi-meta">
+            <div class="nm">Maxime Robin</div>
+            <div class="role">Analyste · 36 ans · Paris</div>
+          </div>
         </div>
-        <div class="pricing-grid">
-            <div class="pricing-card"><h3>Essentiel</h3><div class="pricing-price"><span class="pricing-amount">250</span><span class="pricing-currency">€</span></div><div class="pricing-desc">Idéal pour débuter avec l'IA.</div><a href="#signup" class="btn btn-outline btn-full">Commencer</a></div>
-            <div class="pricing-card popular"><div class="pricing-badge">Populaire</div><h3>Avancé</h3><div class="pricing-price"><span class="pricing-amount">1 000</span><span class="pricing-currency">€</span></div><div class="pricing-desc">Performance optimisée pour les traders actifs.</div><a href="#signup" class="btn btn-primary btn-full">Commencer maintenant</a></div>
-            <div class="pricing-card"><h3>Premium</h3><div class="pricing-price"><span class="pricing-amount">10 000</span><span class="pricing-currency">€</span></div><div class="pricing-desc">Accès complet et support dédié.</div><a href="#signup" class="btn btn-outline btn-full">Commencer</a></div>
+      </div>
+      <div class="testi">
+        <blockquote>Le filtre news m'a sauvé deux fois sur les FOMC. Le bot a fermé tout 30 min avant, alors que mon ancien compte aurait été liquidé.</blockquote>
+        <div class="testi-author">
+          <div class="avatar">SD</div>
+          <div class="testi-meta">
+            <div class="nm">Stéphane Diop</div>
+            <div class="role">Ingénieur · 42 ans · Bordeaux</div>
+          </div>
         </div>
+      </div>
+      <div class="testi">
+        <blockquote>Le reporting est niveau prop firm. Win rate, R:R, drawdown, courbe d'équité. Pas de bullshit "+500 % en 30 jours".</blockquote>
+        <div class="testi-author">
+          <div class="avatar">LC</div>
+          <div class="testi-meta">
+            <div class="nm">Laure Chen</div>
+            <div class="role">Quant junior · 28 ans · Lyon</div>
+          </div>
+        </div>
+      </div>
     </div>
-</section>
-
-<section class="cta-banner cta-banner-large">
-    <div class="container">
-        <div class="cta-banner-inner">
-            <h2>Prêt à transformer votre trading ?</h2>
-            <p>Activez votre agent IA dès maintenant et commencez à investir intelligemment.</p>
-            <a href="#signup" class="btn btn-primary btn-lg">Activer l'agent IA</a>
-        </div>
-    </div>
-</section>
-
-<section class="signup-section" id="signup">
-    <div class="container">
-        <div class="signup-wrapper">
-            <div class="signup-info">
-                <h2>Prêt à laisser l'IA générer des profits pour Vous ? <span class="gradient-text">générer des profits</span></h2>
-                <p>Ne manquez plus une opportunité sur le marché Forex. Activez votre agent IA dès aujourd'hui et transformez votre trading.</p>
-                <ul class="signup-benefits">
-                    <li><span class="check">✓</span> Inscription rapide, sans engagement</li>
-                    <li><span class="check">✓</span> Support 24/7</li>
-                    <li><span class="check">✓</span> Retirez vos fonds à tout moment</li>
-                    <li><span class="check">✓</span> Garantie satisfait ou remboursé 30 jours</li>
-                </ul>
-            </div>
-            <div class="signup-form-wrapper">
-                <form class="signup-form" id="signupForm">
-                    <h3>Ouvrez Votre Compte</h3>
-                    <p class="form-subtitle">Investissement minimum de 250 € requis.</p>
-                    <div class="form-min-invest">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
-                        <span>Investissement minimum : <strong>250 €</strong></span>
-                    </div>
-                    <div class="form-group"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Votre prénom" required></div>
-                    <div class="form-group"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Votre nom" required></div>
-                    <div class="form-group"><label for="email">Adresse Email</label><input type="email" id="email" name="email" placeholder="vous@exemple.com" required></div>
-                    <div class="form-group"><label for="phone">Numéro de Téléphone</label><input type="tel" id="phone" name="phone" placeholder="+33 6 00 00 00 00" required></div>
-                    <div class="form-group"><label for="experience">Expérience</label><select id="experience" name="experience" required><option value="" disabled selected>Sélectionnez votre niveau</option><option value="beginner">Débutant</option><option value="intermediate">Intermédiaire</option><option value="advanced">Avancé</option><option value="expert">Expert</option></select></div>
-                    <div class="form-checkbox"><input type="checkbox" id="terms" name="terms" required><label for="terms">J'accepte les <a href="terms.html" target="_blank">Conditions d'Utilisation</a> et la <a href="privacy.html" target="_blank">Politique de Confidentialité</a></label></div>
-                    <button type="submit" class="btn btn-primary btn-full">Activer l'agent IA</button>
-                </form>
-            </div>
-        </div>
-    </div>
+  </div>
 </section>
 
 <section class="faq" id="faq">
-    <div class="container">
-        <div class="section-header"><span class="section-tag">FAQ</span><h2>Vos Questions sur le Trading IA</h2></div>
-        <div class="faq-list">
-            <div class="faq-item"><button class="faq-question"><span>Qu'est-ce que ForexBot AI exactement ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>ForexBot AI est un agent logiciel avancé utilisant l'intelligence artificielle pour analyser les marchés du Forex et exécuter des transactions de manière autonome, 24h/24 et 7j/7.</p></div></div>
-            <div class="faq-item"><button class="faq-question"><span>Quel est le rendement moyen attendu ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Les rendements passés ne préjugent pas des rendements futurs. Cependant, notre IA est conçue pour maximiser la rentabilité en exploitant les inefficiences du marché et en gérant les risques.</p></div></div>
-            <div class="faq-item"><button class="faq-question"><span>Quel est le montant minimum pour commencer ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>L'investissement minimum requis pour activer votre agent IA est de 250 €. Cela vous permet de bénéficier de la puissance de notre technologie dès le départ.</p></div></div>
-            <div class="faq-item"><button class="faq-question"><span>Est-ce que je peux perdre de l'argent avec le trading Forex ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Oui, le trading sur le marché des changes comporte des risques de perte en capital. Notre IA intègre des mécanismes de gestion des risques, mais la perte totale du capital investi est possible.</p></div></div>
-            <div class="faq-item"><button class="faq-question"><span>Comment l'IA s'adapte-t-elle aux changements du marché ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Notre IA utilise des algorithmes d'apprentissage automatique qui lui permettent d'analyser en continu les nouvelles données du marché et d'ajuster ses stratégies pour optimiser les performances.</p></div></div>
-            <div class="faq-item"><button class="faq-question"><span>Comment puis-je activer mon agent IA ?</span><svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button><div class="faq-answer"><p>Une fois votre compte créé et votre dépôt effectué, vous pouvez activer votre agent IA directement depuis votre tableau de bord. La configuration est simple et guidée.</p></div></div>
-        </div>
-        <div class="faq-cta" style="text-align:center;margin-top:40px;"><a href="#signup" class="btn btn-primary btn-lg">Activer l'agent IA</a></div>
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow">Questions</span>
+      <h2 style="margin-top:14px">Tout ce qu'il faut savoir<br/><span class="accent">avant d'activer</span>.</h2>
+      <p class="lede" style="margin-top:18px">Six réponses claires. Le support reste joignable pour tout approfondissement.</p>
     </div>
+
+    <div class="faq-list">
+      <details open>
+        <summary>Quels sont les vrais risques&nbsp;? <span class="ico">+</span></summary>
+        <p>Le forex est un marché à risque élevé. Le bot limite votre drawdown maximum à votre profil (5 %, 10 % ou 20 %), mais ne peut éliminer le risque de perte. En cas de drawdown maximum atteint, le bot stoppe automatiquement.</p>
+      </details>
+      <details>
+        <summary>Qui détient mon argent&nbsp;? <span class="ico">+</span></summary>
+        <p>Votre capital reste sur votre compte broker régulé (FCA UK, CySEC Chypre, ASIC Australie selon le partenaire). Le bot se connecte uniquement via API en lecture/écriture de trades. Nous n'avons jamais accès à vos fonds.</p>
+      </details>
+      <details>
+        <summary>Quels sont les frais&nbsp;? <span class="ico">+</span></summary>
+        <p>30 €/mois forfaitaires pour l'agent IA, prélevés sur votre compte. Pas de commission de performance, pas de frais d'entrée/sortie. Les spreads broker (~0,3 pip sur majeures) sont répercutés à l'identique.</p>
+      </details>
+      <details>
+        <summary>Quel rendement attendre&nbsp;? <span class="ico">+</span></summary>
+        <p>Win rate moyen 68 %, ratio risk:reward 2,4:1, performance annuelle nette 30–80 % selon le profil de risque. Performances passées non garanties — le forex peut générer des pertes.</p>
+      </details>
+      <details>
+        <summary>Quel broker choisir&nbsp;? <span class="ico">+</span></summary>
+        <p>Nous travaillons avec IC Markets, Pepperstone et OANDA (tous régulés). Le bot fonctionne via MetaTrader 4/5 ou cTrader. Ouverture du compte broker en 24 h.</p>
+      </details>
+      <details>
+        <summary>Puis-je arrêter à tout moment&nbsp;? <span class="ico">+</span></summary>
+        <p>Oui. Désactivation depuis le dashboard en un clic. Les positions ouvertes peuvent être laissées au bot pour clôture, ou reprises manuellement. Aucun engagement de durée.</p>
+      </details>
+    </div>
+  </div>
 </section>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-                <p>ForexBot AI : Votre partenaire pour un trading Forex automatisé et performant grâce à l'intelligence artificielle.</p>
-                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ForexBot AI. Tous droits réservés.</p>
-            <p class="risk-warning">Le trading de devises sur le marché Forex comporte un risque élevé et peut ne pas convenir à tous les investisseurs. Vous pourriez perdre tout ou partie de votre capital investi. N'investissez jamais de l'argent que vous ne pouvez pas vous permettre de perdre.</p>
-        </div>
+<section class="cta-final">
+  <div class="wrap cta-final-inner">
+    <span class="eyebrow">Activation · 15 minutes</span>
+    <h2 style="margin-top:20px">Arrêtez de perdre.<br/><span class="accent">Activez votre bot.</span></h2>
+    <p>Dépôt initial dès 250 €. Sans engagement. Retraits libres. Stop-loss dynamique inclus.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#signupForm" class="btn btn-primary">Activer mon bot <span class="arr">→</span></a>
+      <a href="#etapes" class="btn btn-ghost">Voir la méthode</a>
     </div>
+    <div class="cta-meta">
+      <span>✓ 30 €/mois</span>
+      <span>✓ Sans engagement</span>
+      <span>✓ Brokers régulés</span>
+      <span>✓ Stops auto</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="success-modal" id="successModal">
+  <div class="success-card">
+    <div class="ic">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3>Demande reçue.</h3>
+    <p>Merci. Un analyste vous recontacte sous 24 h ouvrées pour configurer votre bot.</p>
+    <button class="btn btn-ghost" onclick="document.getElementById('successModal').classList.remove('active')">Fermer</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">FB</span>
+          ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+        </a>
+        <p>L'agent IA de trading forex. Discipline algorithmique sur 14 paires majeures. Conçu en France.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Glossaire</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: ForexBot&nbsp;AI est une marque commerciale de ForexBot&nbsp;SAS. Le trading sur le marché des changes (forex) présente un niveau de risque élevé qui peut ne pas convenir à tous les investisseurs. Vous pouvez perdre la totalité ou plus de votre capital initial. Les performances passées ne préjugent pas des performances futures. Avant de trader, prenez connaissance des risques et assurez-vous de comprendre pleinement les risques encourus.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 ForexBot AI</span>
+      <span>Conçu en France · Brokers régulés FCA/CySEC/ASIC</span>
+    </div>
+  </div>
 </footer>
 
-<script src="script.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Quels sont les vrais risques ?","acceptedAnswer":{"@type":"Answer","text":"Le forex est un marché à risque élevé. Le bot limite le drawdown maximum à votre profil (5, 10 ou 20 %), mais ne peut éliminer le risque de perte."}},
+  {"@type":"Question","name":"Qui détient mon argent ?","acceptedAnswer":{"@type":"Answer","text":"Votre capital reste sur votre compte broker régulé (FCA, CySEC, ASIC). Nous n'avons jamais accès à vos fonds, uniquement via API en lecture/écriture de trades."}},
+  {"@type":"Question","name":"Quels sont les frais ?","acceptedAnswer":{"@type":"Answer","text":"30 €/mois forfaitaires pour l'agent IA. Pas de commission de performance, pas de frais d'entrée/sortie. Les spreads broker sont répercutés à l'identique."}},
+  {"@type":"Question","name":"Quel rendement attendre ?","acceptedAnswer":{"@type":"Answer","text":"Win rate moyen 68 %, ratio risk:reward 2,4:1, performance annuelle nette 30–80 % selon le profil. Performances passées non garanties."}}
+]}
+</script>
+
+<script>
+(function(){
+  const form = document.getElementById('signupForm');
+  const modal = document.getElementById('successModal');
+  if (!form) return;
+  const showError = (id, msg) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.borderColor = 'var(--red, #EF4444)';
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+    el.focus();
+    const grp = el.closest('.field') || el.closest('.check') || el.parentElement;
+    let err = grp.querySelector('.field-error');
+    if (!err) { err = document.createElement('div'); err.className='field-error'; grp.appendChild(err); }
+    err.textContent = msg;
+    setTimeout(() => { el.style.borderColor=''; if (err) err.remove(); }, 5000);
+  };
+  window.__userIP = '';
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{ window.__userIP = d.ip||''; }).catch(()=>{});
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const orig = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = 'Envoi…'; }
+    const restore = () => { if (btn) { btn.disabled=false; btn.innerHTML=orig; } };
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      console.log('[LEAD] submit start', {email:!!data.email, terms:document.getElementById('terms').checked});
+      if (!data.email) { showError('email','E-mail requis'); restore(); return; }
+      if (!document.getElementById('terms').checked) { showError('terms','Veuillez accepter les conditions'); restore(); return; }
+      const lead = {
+        firstName: data.firstName || '', lastName: data.lastName || '',
+        email: data.email, phone: data.phone || '', experience: data.experience || '',
+        date: new Date().toLocaleString('fr-FR'),
+        source: window.location.hostname, userip: window.__userIP || ''
+      };
+      const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+      const img = new Image(); img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+      try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
+      if (modal) modal.classList.add('active');
+      form.reset();
+      restore();
+    } catch(err) { console.error('[LEAD] submit error:', err); restore();
+      if (btn) { btn.innerHTML='✗ Erreur — réessayez'; setTimeout(()=>{ btn.innerHTML=orig; }, 4000); }
+    }
+  });
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal) modal.classList.remove('active'); });
+})();
+</script>
+
+<script>
+  window.QUICK_LEAD_CONFIG = {
+    brand: 'ForexBot AI', accent: '#22C55E', accentText: '#0B1220',
+    bg: '#0F172A', fg: '#F8FAFC', fgMuted: '#94A3B8',
+    line: 'rgba(255,255,255,0.14)', field: 'rgba(255,255,255,0.03)'
+  };
+</script>
+<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
+
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "70c9bf43d83f42269c837271d11ab475"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

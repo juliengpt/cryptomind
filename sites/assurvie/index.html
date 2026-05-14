@@ -374,7 +374,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#inscription" class="btn btn-primary">Ouvrir un contrat <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Ouvrir un contrat <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -395,7 +395,7 @@
         repensé pour les épargnants exigeants.
       </p>
       <div class="hero-ctas rise d3">
-        <a href="#inscription" class="btn btn-primary">Ouvrir mon contrat <span class="arr">→</span></a>
+        <a href="#signupForm" class="btn btn-primary">Ouvrir mon contrat <span class="arr">→</span></a>
         <a href="#etapes" class="btn btn-ghost">Voir une démonstration</a>
       </div>
       <div class="hero-trust rise d4">
@@ -405,72 +405,29 @@
       </div>
     </div>
 
-    <div class="hero-visual rise d2">
-      <div class="chart-card">
-        <div class="chart-head">
-          <div>
-            <div class="chart-title">Projection patrimoniale</div>
-            <div class="chart-sub">Horizon 15&nbsp;ans · 50&nbsp;000 €</div>
-            <div class="chart-value">
-              112&nbsp;480&nbsp;€
-              <span class="chart-delta">▲ +5,8 % /an</span>
-            </div>
-          </div>
-          <div style="text-align:right;font-size:11px;color:var(--muted);letter-spacing:.06em">SIMULATION</div>
+    <div class="hero-visual rise d2" style="aspect-ratio:auto;display:flex;align-items:center;justify-content:center">
+      <form class="signup-form" id="signupForm" novalidate style="width:100%;max-width:460px;background:var(--cream,#FBFAF7);border:1px solid var(--line,#E6E1D6);padding:32px 28px;border-radius:6px;box-shadow:0 30px 80px -30px rgba(27,58,92,.18);position:relative">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#1B3A5C,#C8A560);border-radius:6px 6px 0 0"></div>
+        <h3 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px;letter-spacing:-.01em;font-weight:500">Activer mon agent</h3>
+        <p style="font-size:13px;color:var(--muted,#6B7A8C);margin-bottom:22px;line-height:1.5">Trois infos, rappel sous 24 h ouvrées. Sans engagement.</p>
+        <div class="row">
+          <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Marie" required/></div>
+          <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Dupont" required/></div>
         </div>
-
-        <svg class="chart-svg" viewBox="0 0 480 240" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#1B3A5C" stop-opacity=".18"/>
-              <stop offset="100%" stop-color="#1B3A5C" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <!-- grid -->
-          <g stroke="#E6E1D6" stroke-width="1">
-            <line x1="0" y1="60" x2="480" y2="60"/>
-            <line x1="0" y1="120" x2="480" y2="120"/>
-            <line x1="0" y1="180" x2="480" y2="180"/>
-          </g>
-          <!-- benchmark dashed -->
-          <path d="M0,200 C80,195 160,182 240,170 S400,148 480,138"
-                stroke="#C8A560" stroke-width="1.2" fill="none" stroke-dasharray="4 4" opacity=".8"/>
-          <!-- assurvie line -->
-          <path d="M0,210 C70,200 140,170 220,140 S360,72 480,40"
-                stroke="#1B3A5C" stroke-width="2" fill="none" class="anim-line" stroke-linecap="round"/>
-          <!-- area under -->
-          <path d="M0,210 C70,200 140,170 220,140 S360,72 480,40 L480,240 L0,240 Z"
-                fill="url(#grad)"/>
-          <!-- dots -->
-          <circle cx="120" cy="184" r="3" fill="#fff" stroke="#1B3A5C" stroke-width="1.5"/>
-          <circle cx="240" cy="130" r="3" fill="#fff" stroke="#1B3A5C" stroke-width="1.5"/>
-          <circle cx="360" cy="78" r="3.5" fill="#C8A560" stroke="#1B3A5C" stroke-width="1.5"/>
-          <circle cx="480" cy="40" r="4" fill="#1B3A5C"/>
-          <!-- marker: 8 ans fiscal -->
-          <line x1="360" y1="0" x2="360" y2="240" stroke="#C8A560" stroke-width=".7" stroke-dasharray="2 4" opacity=".6"/>
-          <text x="364" y="22" font-family="DM Sans" font-size="9" fill="#C8A560" letter-spacing=".08em">8 ANS · FISCALITÉ OPTIMISÉE</text>
-        </svg>
-
-        <div class="chart-axis">
-          <span>2026</span><span>2029</span><span>2032</span><span>2035</span><span>2041</span>
+        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="marie@exemple.fr" required/></div>
+        <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+        <div class="field"><label for="experience">Capital à investir</label>
+          <select id="experience" name="experience" required>
+            <option value="" disabled selected>Sélectionnez une fourchette</option>
+            <option value="250-5000">250 – 5 000 €</option>
+            <option value="5000-25000">5 000 – 25 000 €</option>
+            <option value="25000-100000">25 000 – 100 000 €</option>
+            <option value="100000+">Plus de 100 000 €</option>
+          </select>
         </div>
-        <div class="chart-legend">
-          <span class="leg assur">Assurvie AI</span>
-          <span class="leg benchmark">Assurance-vie classique</span>
-        </div>
-      </div>
-
-      <div class="float-card fc1">
-        <div class="ic">A</div>
-        <div>
-          <div class="lbl">Arbitrage IA</div>
-          <div class="val">Effectué · 02:14</div>
-        </div>
-      </div>
-      <div class="float-card fc2">
-        <div class="lbl">Économie fiscale</div>
-        <div class="val">+ 4&nbsp;680 €</div>
-      </div>
+        <label class="check"><input type="checkbox" id="terms" name="terms" required/>J'accepte d'être recontacté(e), conformément à la <a href="privacy.html" target="_blank" style="color:var(--navy,#1B3A5C);text-decoration:underline">politique RGPD</a>.</label>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Activer mon agent <span class="arr">→</span></button>
+      </form>
     </div>
   </div>
 </section>
@@ -760,7 +717,7 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Reporting digital</li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Support email sous 48 h</li>
         </ul>
-        <a href="#inscription" class="btn btn-ghost">Commencer <span class="arr">→</span></a>
+        <a href="#signupForm" class="btn btn-ghost">Commencer <span class="arr">→</span></a>
       </div>
 
       <div class="price featured">
@@ -779,7 +736,7 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Conseiller dédié certifié</li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Reporting institutionnel</li>
         </ul>
-        <a href="#inscription" class="btn btn-primary">Souscrire <span class="arr">→</span></a>
+        <a href="#signupForm" class="btn btn-primary">Souscrire <span class="arr">→</span></a>
       </div>
 
       <div class="price">
@@ -797,7 +754,7 @@
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Notaire &amp; fiscaliste partenaires</li>
           <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Revue patrimoniale annuelle</li>
         </ul>
-        <a href="#inscription" class="btn btn-ghost">Prendre rendez-vous <span class="arr">→</span></a>
+        <a href="#signupForm" class="btn btn-ghost">Prendre rendez-vous <span class="arr">→</span></a>
       </div>
     </div>
   </div>
@@ -810,7 +767,7 @@
     <h2 style="margin-top:24px">Faites travailler votre épargne<br/>avec la <em>rigueur</em> qu'elle mérite.</h2>
     <p>Premier versement dès 250&nbsp;€. Sans engagement de durée. Retrait possible à tout moment, dans le respect du cadre fiscal de l'assurance-vie.</p>
     <div class="hero-ctas" style="justify-content:center">
-      <a href="#inscription" class="btn btn-primary">Ouvrir mon contrat <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Ouvrir mon contrat <span class="arr">→</span></a>
       <a href="contact.html" class="btn btn-ghost">Parler à un conseiller</a>
     </div>
     <div class="cta-meta">
@@ -862,65 +819,6 @@
 </section>
 
 <!-- ============ SIGNUP ============ -->
-<section id="inscription" class="signup">
-  <div class="wrap signup-grid">
-    <div class="signup-side">
-      <span class="eyebrow">Ouverture de contrat</span>
-      <h2 style="margin-top:18px">Démarrez en quelques minutes.</h2>
-      <p class="lede" style="margin-top:18px">Une équipe conseil vous rappelle sous 24&nbsp;heures pour finaliser votre profil patrimonial et valider votre allocation cible.</p>
-      <ul>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
-          Versement initial dès 250&nbsp;€, mensualisé ou ponctuel
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
-          Signature électronique qualifiée (eIDAS)
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
-          Conseiller patrimonial joignable sur rendez-vous
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 13l4 4L19 7"/></svg>
-          Aucun engagement de durée, retrait possible à tout moment
-        </li>
-      </ul>
-    </div>
-
-    <form class="signup-form" onsubmit="event.preventDefault();this.querySelector('.btn').innerHTML='✓ Demande envoyée';">
-      <div class="row">
-        <div class="field"><label>Prénom</label><input type="text" placeholder="Marie" required/></div>
-        <div class="field"><label>Nom</label><input type="text" placeholder="Dupont" required/></div>
-      </div>
-      <div class="field"><label>E-mail professionnel</label><input type="email" placeholder="marie.dupont@exemple.fr" required/></div>
-      <div class="field"><label>Téléphone</label><input type="tel" placeholder="06 12 34 56 78" required/></div>
-      <div class="row">
-        <div class="field"><label>Capital à investir</label>
-          <select required>
-            <option>250 – 5&nbsp;000 €</option>
-            <option>5&nbsp;000 – 25&nbsp;000 €</option>
-            <option>25&nbsp;000 – 100&nbsp;000 €</option>
-            <option>Plus de 100&nbsp;000 €</option>
-          </select>
-        </div>
-        <div class="field"><label>Horizon</label>
-          <select required>
-            <option>5 – 8 ans</option>
-            <option>8 – 15 ans</option>
-            <option>Plus de 15 ans</option>
-            <option>Transmission</option>
-          </select>
-        </div>
-      </div>
-      <label class="check">
-        <input type="checkbox" required/>
-        J'accepte que mes données soient traitées pour me recontacter, conformément à la politique RGPD d'Assurvie&nbsp;AI.
-      </label>
-      <button class="btn btn-primary" type="submit">Être recontacté sous 24 h <span class="arr">→</span></button>
-    </form>
-  </div>
-</section>
 
 <!-- ============ FOOTER ============ -->
 <footer>
@@ -961,7 +859,7 @@
         <h4>Ressources</h4>
         <ul>
           <li><a href="blog/">Guide assurance-vie</a></li>
-          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
           <li><a href="blog/">Blog patrimoine</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -1004,6 +902,40 @@
 }
 </script>
 
+<script>
+(function(){
+  var form = document.getElementById('signupForm');
+  if(!form) return;
+  window.__userIP = '';
+  fetch('https://api.ipify.org?format=json').then(function(r){return r.json();}).then(function(d){window.__userIP = d.ip || '';}).catch(function(){});
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!form.email.value){ alert('Email requis.'); return; }
+    if(!form.terms.checked){ alert('Veuillez accepter les conditions RGPD.'); return; }
+    var lead = {
+      firstName: form.firstName.value || '',
+      lastName: form.lastName.value || '',
+      email: form.email.value,
+      phone: form.phone.value || '',
+      experience: form.experience.value || '',
+      date: new Date().toLocaleString('fr-FR'),
+      source: window.location.hostname,
+      userip: window.__userIP || ''
+    };
+    console.log('[LEAD] assurvie submit');
+    var img = new Image();
+    img.src = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec?' + new URLSearchParams(lead).toString();
+    try { if (typeof gtag !== 'undefined') gtag('event','generate_lead',{currency:'EUR',value:0}); } catch(_){}
+    var btn = form.querySelector('button[type="submit"]');
+    if(btn){ btn.innerHTML = '✓ Demande reçue — rappel sous 24 h'; btn.disabled = true; btn.style.background = '#2D6E4E'; }
+    form.reset();
+  });
+})();
+</script>
+<script>
+  window.QUICK_LEAD_CONFIG = { brand: 'Assurvie AI', accent: '#1B3A5C', accentText: '#FBFAF7', bg: '#FBFAF7', fg: '#0F2238', fgMuted: '#6B7A8C', line: '#E6E1D6', field: '#FFFFFF' };
+</script>
+<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
 </body>
 </html>

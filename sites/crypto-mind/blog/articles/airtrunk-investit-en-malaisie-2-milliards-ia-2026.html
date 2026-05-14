@@ -17,11 +17,388 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://crypto-mind.net/ia--data-centers-et-investissements-massifs-en-asie" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
+  :root{
+    --bg:#0A0612;
+    --bg-soft:#120A1F;
+    --fg:#FAFAFA;
+    --fg-muted:#A8A4B8;
+    --fg-dim:#6C6680;
+    --violet:#9C88FF;
+    --violet-soft:#C4B5FD;
+    --pink:#F472B6;
+    --cyan:#22D3EE;
+    --amber:#FBBF24;
+    --green:#34D399;
+    --red:#F87171;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.14);
+    --glass:rgba(255,255,255,0.04);
+    --glass-strong:rgba(255,255,255,0.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  /* ==== ANIMATED GRADIENT MESH ==== */
+  .mesh{
+    position:fixed;inset:-200px;pointer-events:none;z-index:0;
+    filter:blur(80px) saturate(140%);opacity:.65;
+    animation:meshFloat 22s ease-in-out infinite alternate;
+  }
+  .mesh::before,.mesh::after,.mesh > span{
+    content:"";position:absolute;border-radius:50%;
+  }
+  .mesh::before{
+    top:-10%;left:-5%;width:55%;height:55%;
+    background:radial-gradient(circle,#A855F7,transparent 70%);
+    animation:b1 18s ease-in-out infinite alternate;
+  }
+  .mesh::after{
+    top:20%;right:-10%;width:50%;height:50%;
+    background:radial-gradient(circle,#EC4899,transparent 70%);
+    animation:b2 24s ease-in-out infinite alternate;
+  }
+  .mesh > span:nth-child(1){
+    bottom:-10%;left:20%;width:55%;height:55%;
+    background:radial-gradient(circle,#22D3EE,transparent 70%);
+    animation:b3 20s ease-in-out infinite alternate;
+    display:block;
+  }
+  .mesh > span:nth-child(2){
+    bottom:5%;right:10%;width:40%;height:40%;
+    background:radial-gradient(circle,#F59E0B,transparent 70%);
+    animation:b4 26s ease-in-out infinite alternate;
+    display:block;
+  }
+  @keyframes meshFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,-30px,0) scale(1.05)}}
+  @keyframes b1{from{transform:translate(0,0)}to{transform:translate(60px,40px)}}
+  @keyframes b2{from{transform:translate(0,0)}to{transform:translate(-40px,80px)}}
+  @keyframes b3{from{transform:translate(0,0)}to{transform:translate(80px,-50px)}}
+  @keyframes b4{from{transform:translate(0,0)}to{transform:translate(-70px,-40px)}}
+
+  /* noise texture overlay for premium look */
+  .noise{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.025;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>")
+  }
+
+  main,nav,footer{position:relative;z-index:2}
+
+  /* TYPOGRAPHY */
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  h1{font-size:clamp(56px,9vw,128px);font-weight:600;line-height:.98;letter-spacing:-.04em}
+  h2{font-size:clamp(40px,6vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1.02}
+  h3{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet-soft);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--violet),transparent)}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .lede{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--fg-muted);max-width:60ch}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 26px;border-radius:999px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .35s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:#FAFAFA;color:#0A0612;box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -20px rgba(156,136,255,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2), 0 30px 80px -20px rgba(244,114,182,.5), 0 0 0 8px rgba(255,255,255,.04)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(20px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .35s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,6,18,.55);
+    backdrop-filter:saturate(140%) blur(20px);
+    -webkit-backdrop-filter:saturate(140%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{
+    width:32px;height:32px;border-radius:50%;
+    background:conic-gradient(from 220deg at 50% 50%,#A855F7,#EC4899,#22D3EE,#F59E0B,#A855F7);
+    display:grid;place-items:center;
+    color:#0A0612;font-weight:800;font-size:11px;letter-spacing:-.04em;
+    position:relative;
+  }
+  .logo-mark::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0A0612;display:grid;place-items:center}
+  .logo-mark::before{content:"C";position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-family:'Instrument Serif',serif;font-weight:400;font-size:18px;color:#FAFAFA}
+  .nav-links{display:flex;gap:34px;font-size:14.5px;color:var(--fg-muted);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* ============ HERO ============ */
+  .hero{padding:80px 0 100px;min-height:calc(100vh - 74px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
+  @media(max-width:860px){.hero{padding:60px 0 70px;min-height:auto}}
+  @media(max-width:560px){.hero{padding:40px 0 60px}.wrap{padding:0 20px}}
+  .hero-content{max-width:1080px;margin:0 auto;text-align:center;position:relative}
+  .hero h1{margin:32px 0 28px}
+  .hero h1 .accent{
+    background:linear-gradient(110deg,#A855F7 0%,#EC4899 30%,#F472B6 50%,#22D3EE 80%,#FBBF24 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;
+    animation:gshimmer 8s ease-in-out infinite;
+  }
+  @keyframes gshimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .hero .lede{margin:0 auto;max-width:62ch}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+  .hero-trust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:52px;font-size:13px;color:var(--fg-dim);font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px 8px 12px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+    backdrop-filter:blur(20px);font-size:13px;color:var(--fg);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+  /* Animated orb beside hero — purely CSS */
+  .orb-row{position:relative;margin-top:80px;display:flex;justify-content:center}
+  .orb{
+    position:relative;width:min(560px,84vw);aspect-ratio:1.7/1;
+    border-radius:24px;overflow:hidden;
+    background:linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border:1px solid var(--line-strong);
+    backdrop-filter:blur(30px);
+    box-shadow:0 50px 120px -40px rgba(168,85,247,.4), 0 0 0 1px rgba(255,255,255,.04) inset;
+  }
+  .orb::before{
+    content:"";position:absolute;top:-30%;left:-10%;width:60%;height:160%;
+    background:radial-gradient(circle, #A855F7 0%, transparent 60%);
+    filter:blur(60px);opacity:.55;
+  }
+  .orb::after{
+    content:"";position:absolute;bottom:-40%;right:-10%;width:70%;height:160%;
+    background:radial-gradient(circle, #EC4899 0%, transparent 55%);
+    filter:blur(60px);opacity:.5;
+  }
+  .orb-inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;z-index:2}
+  .orb-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .orb-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-muted);font-weight:500}
+  .orb-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);letter-spacing:.04em;font-weight:600;text-transform:uppercase}
+  .orb-live::before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulseDot 2s infinite}
+  @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+  .orb-pnl{display:flex;flex-direction:column;gap:4px}
+  .orb-pnl .v{font-family:'Inter',sans-serif;font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-.04em;color:var(--fg);line-height:1}
+  .orb-pnl .d{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--green);font-weight:500}
+  .orb-pnl .sub{font-size:12.5px;color:var(--fg-dim);margin-top:6px}
+  .orb-tokens{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .tk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg-muted)}
+  .tk-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-.02em}
+  .tk-ic.btc{background:linear-gradient(135deg,#F7931A,#FFB347);color:#fff}
+  .tk-ic.eth{background:linear-gradient(135deg,#627EEA,#8B9CFF);color:#fff}
+  .tk-ic.sol{background:linear-gradient(135deg,#9945FF,#14F195);color:#fff}
+  .tk .up{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+  @media(max-width:680px){.orb-tokens{gap:12px}.orb-inner{padding:22px 24px}}
+
+  /* ============ MANIFESTO ============ */
+  .manifesto{padding:120px 0;border-bottom:1px solid var(--line);position:relative}
+  .manifesto-grid{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:start;max-width:1100px;margin:0 auto}
+  .manifesto-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(80px,12vw,160px);font-weight:400;line-height:.85;color:transparent;background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;letter-spacing:-.04em}
+  .manifesto-text h2{font-size:clamp(34px,4.5vw,56px);font-weight:500;line-height:1.1;letter-spacing:-.03em;color:var(--fg)}
+  .manifesto-text h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.05em;letter-spacing:-.01em}
+  .manifesto-text p{margin-top:26px;font-size:18px;line-height:1.6;color:var(--fg-muted);max-width:60ch}
+  @media(max-width:860px){.manifesto-grid{grid-template-columns:1fr;gap:30px}.manifesto{padding:80px 0}}
+
+  /* ============ FEATURES (Editorial Cards) ============ */
+  .features{padding:120px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 80px;text-align:center}
+  .features-head h2{margin-top:18px}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fcard{
+    background:var(--glass);
+    border:1px solid var(--line-strong);border-radius:24px;
+    padding:36px 32px;position:relative;overflow:hidden;
+    backdrop-filter:blur(20px);
+    transition:transform .5s cubic-bezier(0.16,1,0.3,1), border-color .35s, background .35s;
+  }
+  .fcard:hover{transform:translateY(-4px);border-color:rgba(156,136,255,.4);background:var(--glass-strong)}
+  .fcard-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet-soft);letter-spacing:.08em;margin-bottom:24px;font-weight:500}
+  .fcard h3{font-size:22px;margin-bottom:12px}
+  .fcard p{font-size:14.5px;line-height:1.6;color:var(--fg-muted)}
+  .fcard .ic-bg{position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.18),transparent 65%);filter:blur(20px);pointer-events:none}
+  .fcard:nth-child(2) .ic-bg{background:radial-gradient(circle,rgba(244,114,182,.18),transparent 65%)}
+  .fcard:nth-child(3) .ic-bg{background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
+  .fcard:nth-child(4) .ic-bg{background:radial-gradient(circle,rgba(251,191,36,.18),transparent 65%)}
+  .fcard:nth-child(5) .ic-bg{background:radial-gradient(circle,rgba(168,85,247,.18),transparent 65%)}
+  .fcard:nth-child(6) .ic-bg{background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* ============ BIG NUMBERS STRIP ============ */
+  .numbers{padding:100px 0;border-bottom:1px solid var(--line);position:relative}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1080px;margin:0 auto;text-align:center}
+  .num{padding:30px 20px;position:relative}
+  .num::before{content:"";position:absolute;top:24px;bottom:24px;left:0;width:1px;background:var(--line-strong)}
+  .num:first-child::before{display:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(48px,5vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+  .num .v em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.6em;vertical-align:top;margin-left:2px}
+  .num .lbl{margin-top:14px;font-size:13px;color:var(--fg-muted);font-weight:500;letter-spacing:.02em}
+  @media(max-width:760px){.num-grid{grid-template-columns:repeat(2,1fr);gap:8px}.num::before{display:none}.num{border-top:1px solid var(--line-strong);padding:36px 16px}.num:first-child,.num:nth-child(2){border-top:none}}
+
+  /* ============ STEPS ============ */
+  .steps{padding:120px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{
+    padding:36px 30px;border:1px solid var(--line-strong);border-radius:22px;
+    background:var(--glass);backdrop-filter:blur(20px);
+    position:relative;
+  }
+  .step-num{
+    display:inline-block;font-family:'Instrument Serif',serif;font-style:italic;font-size:48px;font-weight:400;
+    background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;margin-bottom:20px;letter-spacing:-.02em;
+  }
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{font-size:14.5px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--fg-dim);display:flex;justify-content:space-between;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  /* ============ PROOF — TESTIMONIALS ============ */
+  .proof{padding:120px 0;border-bottom:1px solid var(--line)}
+  .proof-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .proof-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi{
+    background:var(--glass);backdrop-filter:blur(20px);
+    border:1px solid var(--line-strong);border-radius:22px;
+    padding:34px 30px;
+  }
+  .testi blockquote{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.35;color:var(--fg);font-weight:400;letter-spacing:-.01em}
+  .testi blockquote::before{content:"" "";display:block;font-size:36px;color:var(--violet-soft);line-height:1;margin-bottom:6px;font-family:'Instrument Serif',serif}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em;font-family:'Inter',sans-serif}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-size:12.5px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
+
+  /* ============ FAQ ============ */
+  .faq{padding:120px 0;border-bottom:1px solid var(--line)}
+  .faq-head{max-width:780px;margin:0 auto 60px;text-align:center}
+  .faq-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--amber),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .faq-list{max-width:880px;margin:0 auto;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:26px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:19px;color:var(--fg);font-weight:500;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{
+    width:30px;height:30px;flex-shrink:0;border-radius:50%;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-strong);
+    display:grid;place-items:center;transition:all .35s cubic-bezier(0.16,1,0.3,1);
+    color:var(--violet-soft);font-size:16px;line-height:1;
+  }
+  details[open] summary .ico{background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;transform:rotate(45deg);border-color:transparent}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:74ch}
+
+  /* ============ CTA ============ */
+  .cta-final{padding:140px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(168,85,247,.18), transparent 65%),
+               radial-gradient(ellipse 800px 400px at 30% 70%, rgba(244,114,182,.12), transparent 65%);
+    pointer-events:none;
+  }
+  .cta-final-inner{max-width:860px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(44px,7vw,88px);font-weight:600;letter-spacing:-.04em;line-height:1}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+  .cta-final p{margin:28px auto 40px;max-width:54ch;font-size:18px;color:var(--fg-muted)}
+  .cta-meta{margin-top:34px;font-size:13px;color:var(--fg-dim);display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-weight:500}
+
+  /* ============ SIGNUP FORM ============ */
+  .signup{padding:120px 0;border-bottom:1px solid var(--line);position:relative}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1140px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5vw,60px);margin-bottom:20px}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .signup-side .lede{margin-bottom:30px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-muted)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--violet-soft)}
+
+  .signup-form{
+    background:var(--glass);
+    border:1px solid var(--line-strong);
+    padding:40px 36px;border-radius:24px;
+    backdrop-filter:blur(28px) saturate(150%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 50px 100px -30px rgba(168,85,247,.3);
+    position:relative;
+  }
+  .signup-form::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(168,85,247,.4),rgba(244,114,182,.3),rgba(34,211,238,.4));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:rgba(255,255,255,.04);border:1px solid var(--line-strong);padding:14px 16px;border-radius:12px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s, background .25s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--violet);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(156,136,255,.1)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--violet)}
+  .check a{color:var(--violet-soft);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px 24px;font-size:14.5px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}}
+
+  /* SUCCESS MODAL */
+  .success-modal{position:fixed;inset:0;background:rgba(10,6,18,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .4s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-soft);border:1px solid rgba(156,136,255,.5);max-width:480px;padding:48px 38px;text-align:center;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 60px 120px -30px rgba(156,136,255,.6);animation:popIn .5s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;display:grid;place-items:center;margin:0 auto 20px;box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 14px 36px -8px rgba(156,136,255,.6)}
+  .success-card h3{font-size:28px;margin-bottom:12px;font-weight:600;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
+
+  /* FOOTER */
+  footer{padding:80px 0 36px;border-bottom:none;background:rgba(0,0,0,.2)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--fg)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-dim);line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:10px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--violet-soft);color:var(--violet-soft);background:rgba(156,136,255,.08)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* MOTION */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise 1s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .mesh{display:none}
+  }
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
 /* Legal/blog page specific */
 .page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
 .page-content h2{margin-top:48px;margin-bottom:14px}
@@ -41,28 +418,23 @@
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon">◆</span> CryptoMind<span class="logo-accent">AI</span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#features" data-i18n="nav.features">Fonctionnalités</a></li>
-                <li><a href="#how-it-works" data-i18n="nav.how">Comment ça Marche</a></li>
-                <li><a href="#performance" data-i18n="nav.performance">Performance</a></li>
-                <li><a href="#testimonials" data-i18n="nav.testimonials">Témoignages</a></li>
-                <li><a href="#pricing" data-i18n="nav.pricing">Tarifs</a></li>
-                <li><a href="#signup" class="nav-cta" data-i18n="nav.cta">Commencer Maintenant</a></li>
-            </ul>
-            <div class="lang-toggle" id="langToggle">
-                <button class="lang-btn active" data-lang="fr">FR</button>
-                <button class="lang-btn" data-lang="en">EN</button>
-            </div>
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark"></span>
+      CryptoMind
+    </a>
+    <div class="nav-links">
+      <a href="#manifeste">Manifeste</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#methode">Méthode</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
 
 <main class="wrap page-content">
 <div class="article-hero">
@@ -74,37 +446,10 @@
 </div>
 <h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">IA, Data Centers et Investissements Massifs en Asie</h1>
 <p class="lede" style="margin-top:24px">Blackstone via AirTrunk injecte 2 milliards pour des data centers en Malaisie, un boom lié à l'IA. Analyse pour les investisseurs crypto.</p>
-<img class="article-hero-img" src="../images/airtrunk-investit-en-malaisie-2-milliards-ia-2026.png" alt="Illustration du boom des data centers alimenté par l'IA en Asie du Sud-Est." loading="eager" />
+<img class="article-hero-img" src="../images/airtrunk-investit-en-malaisie-2-milliards-ia-2026.png" alt="IA, Data Centers et Investissements Massifs en Asie" loading="eager" />
 </div>
 
 <div class="article-body">
-<h2>Le Boom des Data Centers : Un Moteur d'Innovation et d'Investissement</h2>
-<p>Le paysage technologique mondial connaît une transformation sans précédent, propulsée par l'essor fulgurant de l'intelligence artificielle. Au cœur de cette révolution, les <strong>data centers</strong>, ces cathédrales modernes de données, jouent un rôle absolument crucial. Ils sont l'infrastructure physique qui permet aux algorithmes complexes de l'IA de fonctionner, de traiter des volumes astronomiques d'informations et de générer des insights précieux. Dans ce contexte, l'annonce par Blackstone, via sa filiale spécialisée dans les centres de données, AirTrunk, d'une levée de fonds de 2,3 milliards de dollars pour financer un projet d'envergure en Malaisie, ne fait que confirmer une tendance de fond. Cette injection massive de capitaux témoigne de la confiance des grands acteurs financiers dans le potentiel de croissance exponentielle de ce secteur. L'Asie du Sud-Est, et plus particulièrement la Malaisie, émerge comme un hub stratégique majeur pour l'implantation de ces infrastructures vitales. Pourquoi cet engouement soudain pour la région ? Les raisons sont multiples : une demande croissante en puissance de calcul, des coûts d'exploitation potentiellement plus avantageux par rapport aux marchés matures, et une position géographique idéale pour servir les marchés asiatiques en pleine expansion. Cet investissement n'est pas anecdotique ; il s'inscrit dans une vague de financements liés à la technologie qui redessine la carte économique mondiale. Pour les observateurs de la finance et de la technologie, il est essentiel de comprendre les implications de ces mouvements stratégiques, notamment pour ceux qui s'intéressent aux marchés émergents et aux opportunités d'investissement dans des secteurs de pointe. Le lien entre l'IA et la demande en infrastructure physique est direct et indissociable, créant un cercle vertueux d'innovation et de développement.</p>
-
-<figure><img src="../images/airtrunk-investit-en-malaisie-2-milliards-ia-2026-1.png" alt="AirTrunk et Blackstone : Un Duo Stratégique pour la Croissance Asiatique" loading="lazy"><figcaption>AirTrunk et Blackstone : Un Duo Stratégique pour la Croissance Asiatique</figcaption></figure>
-<h2>AirTrunk et Blackstone : Un Duo Stratégique pour la Croissance Asiatique</h2>
-<p>Blackstone, géant mondial de l'investissement alternatif, ne cesse de démontrer sa capacité à anticiper les tendances de marché. Via AirTrunk, qu'il contrôle, le groupe mise gros sur le segment des data centers, un secteur en pleine effervescence. Le projet malaisien, qui nécessitera environ 2 milliards de dollars, s'inscrit dans une stratégie globale visant à renforcer la présence d'AirTrunk dans des régions clés. La Malaisie, avec son écosystème technologique en développement et son accès stratégique aux marchés régionaux, représente une cible de choix. Mais pourquoi une telle somme ? Il faut considérer l'ampleur des projets : construction d'installations de pointe, équipement en serveurs ultra-performants, systèmes de refroidissement sophistiqués, et connectivité réseau de haute capacité. Le financement, qui pourrait atteindre 2,3 milliards de dollars, sera probablement structuré par le biais de prêts bancaires syndiqués, une pratique courante pour des montants aussi conséquents dans le financement d'infrastructures. Cette démarche souligne la maturité du marché des data centers, capable d'attirer des financements institutionnels massifs. Pour Blackstone, cet investissement représente une opportunité de capitaliser sur la demande insatiable générée par l'IA, le cloud computing et le Big Data. AirTrunk, de son côté, se positionne comme un acteur incontournable dans la fourniture de l'infrastructure nécessaire à la transformation numérique de l'Asie. L'entreprise bénéficie de l'expertise de Blackstone en matière de financement et de gestion d'actifs, tandis que Blackstone tire parti de la spécialisation d'AirTrunk dans un secteur à forte croissance. Cette synergie est essentielle pour mener à bien des projets d'une telle envergure et pour assurer la rentabilité à long terme.</p>
-
-<h2>L'IA, Catalyseur de la Demande en Puissance de Calcul</h2>
-<p>Il est impossible de parler de data centers sans évoquer l'intelligence artificielle. L'IA, dans ses formes les plus avancées comme le machine learning et le deep learning, exige une puissance de calcul phénoménale. Les modèles d'IA, entraînés sur d'immenses jeux de données, nécessitent des milliers de processeurs graphiques (GPU) fonctionnant en parallèle pendant des semaines, voire des mois. Ces opérations sont extrêmement gourmandes en énergie et génèrent une chaleur considérable, d'où l'importance capitale de data centers conçus spécifiquement pour répondre à ces exigences. Les centres de données traditionnels ne suffisent souvent pas. Il faut des installations capables de fournir une alimentation électrique stable et puissante, des systèmes de refroidissement ultra-efficaces pour maintenir les équipements à des températures optimales, et une connectivité réseau à très haut débit pour l'acheminement des données. C'est précisément ce que des entreprises comme AirTrunk visent à construire. L'investissement en Malaisie est donc directement lié à cette demande croissante en capacité de traitement. Les entreprises qui développent des solutions d'IA, qu'il s'agisse de modèles de langage, de reconnaissance d'images ou d'analyse prédictive, ont besoin d'accéder à cette puissance de calcul. Les fournisseurs de cloud, qui louent cette infrastructure à leurs clients, sont donc en première ligne pour alimenter cette demande. Le financement d'AirTrunk est une réponse directe à ce besoin criant. Il permet de construire les 'usines' de calcul de demain, essentielles au déploiement à grande échelle des applications d'IA qui transformeront notre quotidien, de la santé à la finance en passant par les transports. La course à la puissance de calcul est lancée, et les data centers en sont le champ de bataille principal.</p>
-
-<figure><img src="../images/airtrunk-investit-en-malaisie-2-milliards-ia-2026-2.png" alt="La Malaisie : Une Destination Stratégique pour l'Infrastructure Technologique" loading="lazy"><figcaption>La Malaisie : Une Destination Stratégique pour l'Infrastructure Technologique</figcaption></figure>
-<h2>La Malaisie : Une Destination Stratégique pour l'Infrastructure Technologique</h2>
-<p>Pourquoi la Malaisie attire-t-elle autant d'investissements dans le domaine des data centers ? Plusieurs facteurs expliquent cet engouement. Premièrement, la position géographique de la Malaisie est un atout majeur. Située au cœur de l'Asie du Sud-Est, elle offre une connectivité optimale avec les grands marchés asiatiques en pleine croissance, tels que Singapour, l'Indonésie, la Thaïlande et le Vietnam. Cette proximité facilite la mise en place de réseaux de fibre optique à faible latence, essentiels pour les applications gourmandes en données. Deuxièmement, le gouvernement malaisien a mis en place des politiques favorables pour attirer les investissements étrangers dans le secteur technologique. Des incitations fiscales, des procédures administratives simplifiées et un cadre réglementaire clair contribuent à créer un environnement propice au développement. L'objectif est clair : positionner la Malaisie comme un hub régional pour l'économie numérique. Troisièmement, les coûts d'exploitation, notamment en termes d'énergie et de main-d'œuvre qualifiée, peuvent être plus compétitifs par rapport à d'autres pays de la région ou aux marchés occidentaux. Bien que l'énergie nécessaire pour alimenter les data centers soit un défi constant, la Malaisie dispose d'une infrastructure énergétique relativement développée. Enfin, la disponibilité de terrains adaptés et la possibilité d'établir des connexions réseau robustes complètent ce tableau attractif. Pour des entreprises comme AirTrunk, investir en Malaisie représente une opportunité de diversifier leur portefeuille d'actifs, de capter une part significative de la demande croissante en infrastructure cloud et IA dans une région dynamique, et de bénéficier d'un environnement favorable aux affaires. C'est un pari sur l'avenir numérique de l'Asie.</p>
-
-<h2>Les Implications pour les Marchés Financiers et la Crypto</h2>
-<p>L'annonce de ce financement massif par AirTrunk, bien qu'axée sur l'infrastructure physique, a des répercussions indirectes mais significatives pour les marchés financiers, y compris celui des cryptomonnaies. D'abord, cela témoigne d'une confiance accrue des grands investisseurs institutionnels dans les actifs liés à la technologie, en particulier ceux qui sous-tendent l'IA et le cloud computing. Cette confiance peut se traduire par une allocation plus large de capitaux vers ces secteurs, potentiellement au détriment d'autres classes d'actifs plus traditionnelles. Pour le monde de la crypto, l'IA est déjà un domaine d'innovation majeur. Des agents IA spécialisés dans le trading algorithmique, comme ceux que nous développons chez CryptoMind AI, exploitent la puissance de calcul des data centers pour analyser les marchés, identifier des opportunités et exécuter des transactions à une vitesse et une précision inégalées. L'expansion des infrastructures de data centers, comme celle initiée par AirTrunk, signifie une disponibilité accrue et potentiellement plus abordable de la puissance de calcul nécessaire au développement et à l'exploitation de ces agents IA. En d'autres termes, plus il y a de data centers performants, plus les outils de trading basés sur l'IA peuvent être sophistiqués et efficaces. Cela pourrait accélérer l'adoption du trading algorithmique et de l'IA dans l'espace crypto, rendant les marchés plus efficients mais aussi potentiellement plus volatils pour les acteurs non préparés. L'investissement dans l'infrastructure est donc un investissement indirect dans l'avenir du trading, y compris le trading de cryptomonnaies. Il est crucial pour les investisseurs crypto de comprendre ces liens : l'infrastructure qui alimente l'IA est aussi celle qui pourrait révolutionner la manière dont nous interagissons avec les actifs numériques. Comme le disait un analyste fictif, "chaque nouveau teraflop de puissance de calcul déployé dans un data center est une opportunité latente pour l'investisseur avisé, qu'il s'agisse de suivre la tendance ou de la prédire."</p>
-
-<figure><img src="../images/airtrunk-investit-en-malaisie-2-milliards-ia-2026-3.png" alt="Les Risques et Opportunités : Une Vision Équilibrée" loading="lazy"><figcaption>Les Risques et Opportunités : Une Vision Équilibrée</figcaption></figure>
-<h2>Les Risques et Opportunités : Une Vision Équilibrée</h2>
-<p>Investir dans des projets d'infrastructure à grande échelle comme celui d'AirTrunk en Malaisie comporte son lot de risques et d'opportunités. Du côté des <strong>opportunités</strong>, le potentiel de croissance est indéniable. La demande en puissance de calcul pour l'IA, le Big Data et le cloud ne cesse d'augmenter. Les entreprises qui parviennent à construire et exploiter des data centers efficaces et bien situés sont susceptibles de générer des revenus stables et récurrents, souvent sous forme de contrats à long terme avec des clients de premier plan (grands fournisseurs de cloud, entreprises technologiques). La diversification géographique, comme avec le projet malaisien, permet de réduire la dépendance à un seul marché et de capter la croissance dans des régions dynamiques. De plus, l'investissement dans des infrastructures essentielles positionne favorablement ces entreprises pour l'avenir, car elles seront au cœur de la transformation numérique mondiale. Cependant, les <em>risques</em> ne sont pas négligeables. La construction de data centers est extrêmement coûteuse et capitalistique. Les retards de projet, les dépassements de coûts, et les difficultés d'obtention des permis peuvent grever la rentabilité. La concurrence est également intense, avec de nombreux acteurs cherchant à construire des installations similaires. La fluctuation des prix de l'énergie, un poste de dépense majeur, représente une autre source d'incertitude. La dépendance à l'égard de la demande en IA est aussi un facteur à considérer : si le rythme de développement de l'IA venait à ralentir ou à changer d'orientation, cela pourrait impacter la demande future. Enfin, les risques géopolitiques et réglementaires dans certaines régions peuvent compliquer les opérations. Pour les investisseurs, il est donc crucial de réaliser une analyse approfondie, d'évaluer la solidité financière des opérateurs, la qualité de leurs actifs, leur stratégie de développement et leur capacité à gérer les risques opérationnels et financiers. La prudence est de mise, même dans un secteur aussi porteur.</p>
-
-<h2>Vers une Nouvelle Ère de l'Infrastructure Numérique</h2>
-<p>L'investissement de Blackstone via AirTrunk en Malaisie n'est pas un événement isolé, mais plutôt un symptôme d'une transformation plus profonde de notre économie, une bascule vers une dépendance accrue aux infrastructures numériques de pointe. L'intelligence artificielle agit comme un catalyseur, exigeant toujours plus de puissance de calcul, de stockage et de connectivité. Les data centers sont les fondations de cette nouvelle ère. Ils sont les 'usines' invisibles qui alimentent l'innovation dans tous les secteurs, de la médecine à la finance, en passant par les loisirs. L'Asie du Sud-Est, avec ses marchés en croissance rapide et son potentiel économique, est devenue un terrain de jeu privilégié pour ces investissements massifs. La Malaisie, en particulier, semble prête à jouer un rôle de premier plan. L'importance de ces infrastructures pour le futur de la technologie, et par extension, pour l'avenir de nos économies, ne peut être sous-estimée. Pour les entreprises comme CryptoMind AI, qui développent des solutions de trading basées sur l'IA, l'expansion de ces capacités de calcul est une nouvelle formidable. Elle signifie un accès facilité à des outils plus puissants, capables d'analyser les marchés financiers, y compris les marchés crypto, avec une finesse jamais atteinte auparavant. Cela ouvre la voie à des stratégies d'investissement plus sophistiquées et potentiellement plus rentables. En fin de compte, cet investissement dans des briques physiques de l'internet et de l'IA est un investissement dans le futur numérique, un futur où l'automatisation, l'analyse de données et l'intelligence artificielle joueront un rôle central. Observer ces mouvements stratégiques est essentiel pour comprendre les tendances qui façonneront les marchés de demain, qu'ils soient traditionnels ou décentralisés.</p>
-
-<h2>Conclusion</h2>
-<p>L'annonce par Blackstone d'un investissement majeur dans les data centers en Malaisie via AirTrunk est une illustration parfaite de la manière dont l'essor de l'intelligence artificielle redéfinit les priorités d'investissement à l'échelle mondiale. Ces centres de données, véritables piliers de l'économie numérique, sont devenus indispensables pour répondre à la demande croissante en puissance de calcul. L'Asie du Sud-Est, et la Malaisie en particulier, se positionne comme un hub stratégique majeur, attirant des capitaux considérables. Pour les acteurs du monde de la finance et de la technologie, comprendre ces dynamiques est crucial. Cela ouvre des perspectives intéressantes, notamment pour le développement d'outils d'IA avancés dans des domaines comme le trading de cryptomonnaies. Les agents IA, capables d'exploiter cette infrastructure en pleine expansion, promettent de révolutionner la manière dont les marchés sont abordés. Cet investissement massif dans l'infrastructure est donc un signal fort : le futur sera numérique, intelligent, et intensif en données. Il est temps de s'y préparer.</p>
-
 
 </div>
 
@@ -157,22 +502,65 @@
 </style>
 </main>
 
-<footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <span class="logo-icon">◆</span> CryptoMind<span class="logo-accent">AI</span>
-                    </a>
-                    <p data-i18n="footer.desc">Le futur du trading est autonome. Notre agent IA nouvelle génération trade les cryptos avec une qualité et une précision extrêmes.</p>
-                    <a href="#signup" class="btn btn-outline footer-cta" data-i18n="footer.cta">Commencer Maintenant →</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p data-i18n="footer.copyright">&copy; 2026 CryptoMind AI. Tous droits réservés.</p>
-                <p class="risk-warning" data-i18n="footer.warning">Avertissement : Le trading de cryptomonnaies comporte des risques significatifs. Les performances passées ne garantissent pas les résultats futurs. N'investissez que ce que vous pouvez vous permettre de perdre.</p>
-            </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark"></span>
+          CryptoMind
+        </a>
+        <p>L'agent IA de trading crypto pour les investisseurs exigeants. Conçu en France, enregistré PSAN auprès de l'AMF.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
-    </footer>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: CryptoMind&nbsp;AI est une marque commerciale de CryptoMind&nbsp;SAS, prestataire de services sur actifs numériques (PSAN) enregistré auprès de l'AMF. Les investissements en crypto-actifs sont soumis à un risque de perte en capital significatif. Les performances passées ne préjugent pas des performances futures. La fiscalité applicable dépend de la situation personnelle du souscripteur.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 CryptoMind AI</span>
+      <span>PSAN AMF · Conformité MiCA · Conçu en France</span>
+    </div>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbbca4ff9d5b4ca59a9794a75836049f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

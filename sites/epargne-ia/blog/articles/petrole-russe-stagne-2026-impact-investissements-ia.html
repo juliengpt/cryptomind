@@ -17,99 +17,377 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://epargneia.com/petrole-russe-2026---stagnation-et-risques-pour-vos-placements" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-        :root {
-            --primary: #008080 !important;
-            --accent: #FF7F50 !important;
-            --gradient: linear-gradient(135deg, #008080, #FFA07A) !important;
-            --gradient-text: linear-gradient(135deg, #008080, #FFA07A, #008080) !important;
-        }
-        .hero-glow { background: radial-gradient(circle, rgba(0,128,128,0.18) 0%, transparent 70%) !important; }
-        .hero-bg-grid {
-            background-image:
-                linear-gradient(rgba(0,128,128,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,128,128,0.05) 1px, transparent 1px) !important;
-        }
-        .nav-cta, .btn-primary { background: var(--gradient) !important; }
-        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
-            background: var(--gradient) !important;
-        }
-        .logo-icon, .logo-accent, .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .form-min-invest {
-            background: linear-gradient(135deg, rgba(0,128,128,0.15), rgba(0,128,128,0.05)) !important;
-            border-color: rgba(0,128,128,0.4) !important;
-        }
-        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
-        .hero-badge .pulse-dot { background: var(--primary) !important; }
+  :root{
+    --bg:#FAFAF7;
+    --bg-alt:#F4F2EC;
+    --fg:#0A0A0A;
+    --fg-soft:#262626;
+    --fg-muted:#525252;
+    --fg-dim:#A3A3A3;
+    --emerald:#10B981;
+    --emerald-dark:#059669;
+    --emerald-soft:#D1FAE5;
+    --coral:#FB923C;
+    --red:#EF4444;
+    --line:#E5E5E0;
+    --line-strong:#D4D4D0;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 
-        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
-        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-actions { justify-content: center; }
-        .hero-trust { justify-content: center; }
-        .hero-stats { justify-content: center; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
-        .hero-subtitle { margin-left: auto; margin-right: auto; }
+  /* TYPOGRAPHY — Space Grotesk for display, Inter for body, Instrument Serif italic for accents */
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.03em;line-height:1}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(40px,6.5vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.98}
+  h3{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald-dark);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--emerald)}
+  .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--fg-muted);max-width:58ch}
+  a{color:inherit;text-decoration:none}
+  .mono{font-variant-numeric:tabular-nums}
 
-        /* Feature icons: use gradient bg squares instead of emoji */
-        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
 
-        /* Step numbers */
-        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:var(--fg);color:var(--bg)}
+  .btn-primary:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--card);border-color:var(--fg)}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-emerald:hover{background:var(--emerald-dark);transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
 
-        /* Pricing card amounts keep value, currency small */
-        .pricing-card h3 { margin: 8px 0 12px; }
-        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
-        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
-        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
-        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:700;letter-spacing:-.03em}
+  .logo-mark{width:28px;height:28px;border-radius:6px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 2px var(--bg)}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--emerald-dark)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
 
-        /* Perf cards */
-        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
-        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
-        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
-        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* ===== HERO ===== */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;
+    background:radial-gradient(ellipse, var(--emerald-soft) 0%, transparent 65%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);
+    font-size:13px;color:var(--fg-soft);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 
-        /* Signup benefits list */
-        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
-        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
-        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .strike{position:relative;color:var(--fg-dim);font-weight:600}
+  .hero h1 .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:6px;
+    background:var(--red);transform:rotate(-2deg);border-radius:2px;
+  }
+  .hero h1 .accent{color:var(--emerald-dark);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
 
-        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
-        .hero-trust {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-        .trust-avatars { display: flex !important; flex-direction: row !important; }
-        .trust-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: 14px;
-            border: 2px solid #0A0E1A;
-            margin-left: -10px;
-        }
-        .trust-avatar:first-child { margin-left: 0; }
-        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;margin-top:0;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--emerald);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
 
-        /* Fix hero-stats: value + suffix inline */
-        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
-        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
-        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
-        .hero-stat-divider { display: none; }
-    
+  /* Hero side stat (below grid) */
+  .hero-stat{
+    margin-top:64px;padding:34px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.08);
+  }
+  .hs-block{padding:0 28px;position:relative}
+  .hs-block + .hs-block{border-left:1px solid var(--line-strong)}
+  .hs-label{font-size:12px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .hs-value{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,52px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  .hs-value.negative{color:var(--red)}
+  .hs-value.positive{color:var(--emerald-dark)}
+  .hs-sub{margin-top:8px;font-size:13px;color:var(--fg-muted);line-height:1.5}
+
+  /* Hero form (right column) */
+  .hero-form-card{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .hero-form-card h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:var(--bg);border:1px solid var(--line-strong);padding:12px 14px;border-radius:9px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--emerald-dark);flex-shrink:0}
+  .hero-form-card .check a{color:var(--emerald-dark);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+  @media(max-width:560px){.hero-form-card .row{grid-template-columns:1fr}}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;align-items:stretch}
+    .hero{padding:40px 0 60px}
+    .hero h1{margin:18px 0 18px}
+    .hero .lede{margin-bottom:24px}
+  }
+  @media(max-width:760px){
+    .hero-stat{grid-template-columns:1fr;gap:22px;padding:24px;margin-top:48px}
+    .hs-block + .hs-block{border-left:none;border-top:1px solid var(--line-strong);padding-top:22px}
+    .hs-block{padding:0}
+    .hero-form-card{padding:26px 22px}
+  }
+  @media(max-width:560px){
+    .hero{padding:32px 0 50px}
+    .hero h1{margin:16px 0 14px;font-size:clamp(34px,9vw,52px)}
+    .hero-trust{gap:14px;font-size:12.5px}
+  }
+
+  /* ===== BIG MANIFESTO STAT ===== */
+  .manifesto-stat{padding:140px 0;border-bottom:1px solid var(--line);text-align:center;background:var(--fg);color:var(--bg);position:relative;overflow:hidden}
+  .manifesto-stat::before{
+    content:"";position:absolute;top:-50%;left:-20%;width:140%;height:200%;
+    background:radial-gradient(ellipse, rgba(16,185,129,.15) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .manifesto-stat .num{
+    position:relative;font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(120px,22vw,320px);font-weight:700;
+    letter-spacing:-.06em;line-height:.85;
+    color:var(--emerald);
+    text-shadow:0 0 80px rgba(16,185,129,.3);
+  }
+  .manifesto-stat .num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:.5em;color:var(--emerald-soft);vertical-align:top;margin-left:6px;letter-spacing:-.02em}
+  .manifesto-stat h2{position:relative;color:var(--bg);max-width:880px;margin:36px auto 0}
+  .manifesto-stat h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald)}
+  .manifesto-stat p{position:relative;color:rgba(250,250,247,.6);font-size:18px;margin:24px auto 0;max-width:60ch}
+
+  /* ===== FEATURES — MASSIVE EDITORIAL ===== */
+  .features{padding:140px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:1080px;margin:0 auto 80px}
+  .features-head h2{margin-top:16px;max-width:18ch}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+
+  .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .fcard{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
+    padding:42px 38px;position:relative;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s, box-shadow .35s;
+  }
+  .fcard:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 24px 60px -24px rgba(16,185,129,.25)}
+  .fcard-num{font-family:'Space Grotesk',sans-serif;font-size:60px;font-weight:700;color:var(--emerald);line-height:1;letter-spacing:-.04em;margin-bottom:24px}
+  .fcard-num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--fg-dim)}
+  .fcard h3{margin-bottom:12px;font-size:24px}
+  .fcard p{font-size:15px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:860px){.features-grid{grid-template-columns:1fr}.fcard{padding:32px 28px}.fcard-num{font-size:48px;margin-bottom:18px}}
+
+  /* ===== STEPS ===== */
+  .steps{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .steps-head{max-width:1080px;margin:0 auto 80px}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .step{position:relative;padding-top:24px}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--fg)}
+  .step-num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg-muted);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .step h3{margin-bottom:12px}
+  .step p{font-size:15px;line-height:1.6}
+  .step-meta{margin-top:24px;display:flex;gap:18px;font-size:12px;color:var(--fg-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ===== BIG QUOTE ===== */
+  .quote-section{padding:140px 0;border-bottom:1px solid var(--line)}
+  .quote-inner{max-width:1100px;margin:0 auto}
+  .quote-inner blockquote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(28px,4vw,56px);font-weight:500;line-height:1.15;letter-spacing:-.025em;color:var(--fg);
+  }
+  .quote-inner blockquote::before{content:"\201C";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-right:8px;vertical-align:-.3em}
+  .quote-inner blockquote::after{content:"\201D";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-left:6px;vertical-align:-.5em}
+  .quote-author{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong);max-width:600px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:#fff;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .quote-author .nm{font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--fg);font-weight:600}
+  .quote-author .role{font-size:14px;color:var(--fg-muted);margin-top:2px}
+
+  /* ===== TESTIMONIALS SECONDARY ===== */
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+  .testi-card{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi-card blockquote{font-size:16px;line-height:1.5;color:var(--fg-soft);font-weight:500}
+  .testi-card .testi-author{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+  .testi-card .avatar{width:38px;height:38px;font-size:13px}
+  .testi-card .nm{font-size:14px}
+  .testi-card .role{font-size:12.5px}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
+
+  /* ===== FAQ ===== */
+  .faq{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2{font-size:clamp(36px,4.5vw,60px)}
+  .faq-grid h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .faq-list{border-top:1px solid var(--fg)}
+  details{border-bottom:1px solid var(--line-strong);padding:24px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:600;letter-spacing:-.015em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--card);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--fg);font-size:18px;line-height:1}
+  details[open] summary .ico{background:var(--emerald);color:#fff;transform:rotate(45deg);border-color:var(--emerald)}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{padding:160px 0;background:var(--fg);color:var(--bg);text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:-50%;
+    background:radial-gradient(circle at 50% 30%, rgba(16,185,129,.3) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .cta-final h2{font-size:clamp(48px,8vw,128px);color:var(--bg);font-weight:700;letter-spacing:-.045em;line-height:.95;position:relative}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald);letter-spacing:-.01em}
+  .cta-final p{position:relative;max-width:50ch;margin:32px auto 40px;color:rgba(250,250,247,.6);font-size:18px}
+  .cta-final .btn-primary{background:var(--emerald);color:#fff;padding:18px 32px;font-size:16px}
+  .cta-final .btn-primary:hover{background:var(--emerald-dark);box-shadow:0 20px 50px -10px rgba(16,185,129,.6)}
+  .cta-final .btn-ghost{color:var(--bg);border-color:rgba(250,250,247,.2)}
+  .cta-final .btn-ghost:hover{background:rgba(250,250,247,.05);border-color:var(--bg)}
+  .cta-meta{position:relative;margin-top:36px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:13px;color:rgba(250,250,247,.55);font-weight:500}
+
+  /* ===== SIGNUP FORM ===== */
+  .signup{padding:140px 0;border-bottom:1px solid var(--line)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1180px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5.5vw,72px);margin-bottom:20px;line-height:.98}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .signup-side .lede{margin-bottom:32px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line-strong);padding-top:32px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-soft)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--emerald-dark)}
+
+  .signup-form{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:44px 40px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .signup-form::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .signup-form h3{font-size:24px;margin-bottom:8px;letter-spacing:-.025em}
+  .signup-form .sub{font-size:14px;color:var(--fg-muted);margin-bottom:26px}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg);border:1px solid var(--line-strong);padding:13px 15px;border-radius:9px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s,background .25s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--emerald-dark)}
+  .check a{color:var(--emerald-dark);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px;font-size:15px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}.signup-form{padding:36px 28px}}
+
+  /* ===== SUCCESS MODAL ===== */
+  .success-modal{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--card);border:1px solid var(--line-strong);max-width:460px;padding:46px 40px;text-align:center;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.3);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:64px;height:64px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-dark);display:grid;place-items:center;margin:0 auto 22px}
+  .success-card h3{font-size:26px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
+
+  /* ===== FOOTER ===== */
+  footer{padding:80px 0 36px;background:var(--bg-alt);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg);letter-spacing:-.01em;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-muted);transition:color .2s}
+  .foot-col a:hover{color:var(--emerald-dark)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-muted);line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--emerald);color:var(--emerald-dark);background:var(--card)}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .disclaimer{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin-top:18px;max-width:88ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* ===== MOTION ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
+  /* ===== GLOBAL RESPONSIVE PASS ===== */
+  @media(max-width:980px){
+    .manifesto-stat{padding:90px 0}
+    .manifesto-stat .num{font-size:clamp(96px,18vw,180px)}
+    .features,.steps,.quote-section,.faq,.signup{padding:90px 0}
+    .cta-final{padding:110px 0}
+    h2{font-size:clamp(32px,5.5vw,56px)}
+    .quote-inner blockquote{font-size:clamp(22px,3.4vw,40px)}
+    .testi-row{margin-top:60px}
+  }
+  @media(max-width:560px){
+    .manifesto-stat{padding:70px 0}
+    .manifesto-stat .num{font-size:clamp(80px,22vw,140px)}
+    .manifesto-stat h2{margin-top:24px;max-width:none;padding:0 8px;font-size:clamp(26px,7vw,40px)}
+    .manifesto-stat p{font-size:15px;margin-top:18px;padding:0 8px}
+    .features,.steps,.quote-section,.faq{padding:64px 0}
+    .features-head,.steps-head,.faq-head{margin-bottom:46px}
+    .fcard{padding:28px 24px}
+    .fcard-num{font-size:42px;margin-bottom:14px}
+    .fcard h3{font-size:21px}
+    .quote-section{padding:64px 0}
+    .quote-inner blockquote{font-size:clamp(22px,6vw,32px);line-height:1.2}
+    .quote-author{margin-top:32px;padding-top:22px}
+    .testi-row{margin-top:48px;gap:14px}
+    .testi-card{padding:24px 22px}
+    .cta-final{padding:80px 0}
+    .cta-final h2{font-size:clamp(36px,10vw,60px)}
+    .cta-final p{font-size:15.5px;margin:22px auto 28px}
+    .cta-meta{font-size:12px;gap:14px;margin-top:24px}
+    details summary{font-size:17px;gap:14px}
+    .signup-side h2,.faq-grid h2{font-size:clamp(32px,8vw,50px)}
+    footer{padding:56px 0 28px}
+    .foot-grid{gap:28px;margin-bottom:36px}
+  }
+
 /* Legal/blog page specific */
 .page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
 .page-content h2{margin-top:48px;margin-bottom:14px}
@@ -129,19 +407,22 @@
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-    <div class="container nav-container">
-        <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#features">Fonctionnalités</a></li>
-            <li><a href="#how-it-works">Comment ça marche</a></li>
-            <li><a href="#performance">Performance</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="#pricing">Tarifs</a></li>
-            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
-        </ul>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">EI</span>
+      Epargne IA
+    </a>
+    <div class="nav-links">
+      <a href="#manifeste">Pourquoi</a>
+      <a href="#fonctionnalites">Méthode</a>
+      <a href="#etapes">Comment</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
 </nav>
 
 <main class="wrap page-content">
@@ -154,40 +435,10 @@
 </div>
 <h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Pétrole Russe 2026 : Stagnation et Risques pour vos Placements</h1>
 <p class="lede" style="margin-top:24px">La production pétrolière russe attendue stable en 2026 face aux attaques de drones. Comment l'IA optimise votre stratégie d'investissement.</p>
-<img class="article-hero-img" src="../images/petrole-russe-stagne-2026-impact-investissements-ia.png" alt="Carte du monde montrant les flux de pétrole avec des icônes de drones russes et ukrainiens." loading="eager" />
+<img class="article-hero-img" src="../images/petrole-russe-stagne-2026-impact-investissements-ia.png" alt="Pétrole Russe 2026 : Stagnation et Risques pour vos Placements" loading="eager" />
 </div>
 
 <div class="article-body">
-<h2>Le Baril Russe Face à l'Épreuve des Drones : Une Stagnation Annoncée</h2>
-<p>L'actualité économique mondiale est souvent marquée par des fluctuations imprévues, et le secteur de l'énergie ne fait pas exception. Selon les dernières analyses, la Russie anticipe une <strong>production pétrolière stable en 2026</strong>, avec une croissance modeste prévue pour les deux années précédentes. Cette prévision, loin d'être anodine, découle directement des tensions géopolitiques croissantes et, plus spécifiquement, de l'intensification des <em>attaques de drones ukrainiens</em> visant les infrastructures énergétiques russes. Ces assauts ciblés perturbent non seulement les opérations d'extraction et de raffinage, mais engendrent également une incertitude majeure quant à la fiabilité des approvisionnements futurs. Pour les marchés financiers, une telle situation est synonyme de volatilité accrue. Les prix du pétrole, déjà sensibles aux moindres déséquilibres entre l'offre et la demande, pourraient réagir vivement à toute escalade ou à des dommages plus significatifs sur les installations clés. La Russie, acteur majeur sur la scène énergétique mondiale, voit ainsi sa capacité à maintenir, voire augmenter, sa production mise à mal par des menaces asymétriques. Cette réalité pose des questions fondamentales sur la résilience des grandes puissances face à des tactiques de guerre non conventionnelles et sur les répercussions économiques globales, allant bien au-delà des simples fluctuations de prix du baril.</p>
-
-<figure><img src="../images/petrole-russe-stagne-2026-impact-investissements-ia-1.png" alt="Impact des Frappes sur l'Infrastructure Énergétique Russe" loading="lazy"><figcaption>Impact des Frappes sur l'Infrastructure Énergétique Russe</figcaption></figure>
-<h2>Impact des Frappes sur l'Infrastructure Énergétique Russe</h2>
-<p>Les attaques de drones menées par l'Ukraine contre les installations pétrolières et gazières russes ne sont pas de simples incidents isolés ; elles représentent une stratégie délibérée visant à affaiblir l'économie russe, dont les revenus issus de l'énergie constituent une source de financement cruciale pour l'effort de guerre. Ces frappes, souvent menées avec une précision remarquable, ciblent des raffineries, des dépôts de carburant et des oléoducs, des points névralgiques de la chaîne d'approvisionnement énergétique. Les conséquences sont multiples : d'une part, une <strong>diminution directe de la capacité de production et de raffinage</strong>, entraînant une baisse des exportations et donc des revenus pour Moscou. D'autre part, ces attaques génèrent des <em>coûts de maintenance et de réparation considérables</em>, mobilisant des ressources qui pourraient être allouées ailleurs. La Russie est contrainte de renforcer la sécurité de ses installations, un effort coûteux et complexe, tout en essayant de compenser les pertes de production. Cette situation crée un cercle vicieux où l'instabilité sécuritaire nourrit l'instabilité économique. Pour les opérateurs et les investisseurs du secteur, la <strong>visibilité sur la production future devient floue</strong>, rendant la planification à long terme périlleuse. L'efficacité de ces attaques, bien que localisée, a un écho mondial, rappelant la fragilité des infrastructures critiques dans un contexte de tensions géopolitiques exacerbées. La résilience de l'appareil énergétique russe est ainsi mise à rude épreuve, avec des répercussions potentielles sur les marchés mondiaux de l'énergie.</p>
-
-<h2>Perspectives Économiques et Volatilité des Prix du Pétrole</h2>
-<p>La prévision d'une production pétrolière russe stagnante en 2026, couplée à une croissance modeste dans les années précédant cette échéance, jette une ombre sur les perspectives économiques globales, particulièrement dans le secteur de l'énergie. Si la Russie ne peut augmenter sa production, cela limite sa capacité à répondre à une demande mondiale croissante, ou même à maintenir ses parts de marché actuelles. Cette contrainte physique, aggravée par les risques sécuritaires, est un facteur clé de la <strong>volatilité attendue sur les prix du pétrole</strong>. Les marchés financiers scrutent attentivement l'évolution de la situation, prêts à réagir à la moindre nouvelle. Une perturbation majeure pourrait entraîner une flambée des prix, affectant l'inflation mondiale et le pouvoir d'achat des consommateurs. Inversement, une désescalade ou une amélioration de la sécurité des infrastructures pourrait stabiliser les cours. Pour les investisseurs, cette incertitude représente à la fois un risque et une opportunité. L'analyse des flux pétroliers, des capacités de production alternatives et des stratégies des acteurs majeurs devient essentielle. Dans ce contexte, il est crucial de comprendre comment ces événements géopolitiques se traduisent concrètement dans les décisions d'investissement. La capacité à anticiper ces mouvements, à diversifier ses portefeuilles et à s'adapter rapidement aux nouvelles réalités du marché est primordiale pour préserver et faire fructifier son capital.</p>
-
-<figure><img src="../images/petrole-russe-stagne-2026-impact-investissements-ia-2.png" alt="Diversification et Résilience : L'Enjeu pour les Investisseurs" loading="lazy"><figcaption>Diversification et Résilience : L'Enjeu pour les Investisseurs</figcaption></figure>
-<h2>Diversification et Résilience : L'Enjeu pour les Investisseurs</h2>
-<p>Face à un environnement géopolitique instable et à la volatilité des marchés de l'énergie, la <strong>diversification des investissements</strong> n'est plus une option, mais une nécessité absolue. Les événements récents autour de la production pétrolière russe soulignent l'importance de ne pas concentrer son épargne sur un seul secteur ou une seule région géographique. Un portefeuille bien construit doit intégrer des actifs variés, capables de résister aux chocs externes. Cela peut inclure des investissements dans des secteurs moins sensibles aux fluctuations des prix des matières premières, comme les technologies de l'information, la santé ou les énergies renouvelables, qui présentent un potentiel de croissance à long terme. De plus, la diversification géographique permet de <em>mitiger les risques liés aux tensions politiques locales</em>. En répartissant ses placements à l'international, on réduit l'impact négatif d'un événement spécifique à un pays ou une région. La résilience d'un portefeuille d'investissement dépend de sa capacité à absorber les chocs et à continuer à générer des rendements, même dans des conditions de marché difficiles. Il est donc essentiel d'adopter une approche stratégique, anticipant les risques potentiels et construisant un patrimoine solide, capable de traverser les tempêtes économiques et géopolitiques. La prudence et l'anticipation sont les maîtres mots d'une gestion de patrimoine avisée.</p>
-
-<h2>L'Intelligence Artificielle au Service de l'Optimisation de l'Épargne</h2>
-<p>Dans un monde financier de plus en plus complexe et volatile, l'<strong>intelligence artificielle (IA)</strong> offre des outils révolutionnaires pour optimiser la gestion de l'épargne et des placements. Les agents IA, capables d'analyser en temps réel d'énormes volumes de données – incluant les rapports de marché, les indicateurs économiques, les événements géopolitiques comme ceux affectant le secteur pétrolier russe, et les performances des entreprises –, peuvent identifier des opportunités d'investissement et des risques potentiels avec une rapidité et une précision inégalées par l'analyse humaine seule. Ces systèmes apprennent et s'adaptent en continu, ajustant les stratégies d'investissement pour <em>maximiser les rendements tout en minimisant les risques</em>. Pour l'investisseur individuel, cela se traduit par une gestion automatisée et personnalisée, disponible 24h/24 et 7j/7. L'IA peut prendre en compte les objectifs financiers spécifiques de chacun, son horizon de placement et son profil de risque pour construire un portefeuille sur mesure. Elle permet de réagir instantanément aux changements du marché, d'exécuter des transactions de manière efficiente et d'éviter les décisions impulsives souvent dictées par l'émotion. C'est une véritable révolution dans l'accès à une gestion de patrimoine sophistiquée et performante, démocratisant des stratégies auparavant réservées aux grands fonds d'investissement.</p>
-
-<figure><img src="../images/petrole-russe-stagne-2026-impact-investissements-ia-3.png" alt="Comment l'IA Anticipe les Risques Géopolitiques sur les Marchés" loading="lazy"><figcaption>Comment l'IA Anticipe les Risques Géopolitiques sur les Marchés</figcaption></figure>
-<h2>Comment l'IA Anticipe les Risques Géopolitiques sur les Marchés</h2>
-<p>La capacité de l'intelligence artificielle à traiter et analyser des données complexes est particulièrement pertinente face aux risques géopolitiques, tels que ceux illustrés par la situation du pétrole russe. Un agent IA peut surveiller en permanence une multitude de sources : <em>actualités mondiales, rapports des services de renseignement (lorsqu'ils sont disponibles publiquement ou via des flux spécialisés), analyses d'experts, et même les mouvements sur les marchés des matières premières et des devises</em>. En croisant ces informations, l'IA peut détecter des schémas et des corrélations que l'œil humain pourrait manquer. Par exemple, une augmentation soudaine des tensions dans une région productrice de pétrole, couplée à des rapports sur des exercices militaires ou des cyberattaques potentielles, pourrait déclencher des alertes précoces. L'IA peut alors évaluer l'impact potentiel sur les prix du pétrole, les chaînes d'approvisionnement, et, par extension, sur les portefeuilles d'investissement exposés. Elle peut suggérer des ajustements proactifs : <strong>réduire l'exposition à certains actifs, augmenter la part des valeurs refuges, ou diversifier vers des marchés moins affectés</strong>. Cette anticipation permet de passer d'une gestion réactive, souvent coûteuse en termes de pertes, à une gestion proactive, visant à préserver le capital et à saisir les opportunités qui émergent même dans l'incertitude. L'IA devient ainsi un outil essentiel pour naviguer dans un monde de plus en plus imprévisible.</p>
-
-<h2>Stratégies d'Investissement Adaptatives grâce à l'IA</h2>
-<p>L'un des avantages majeurs de l'utilisation de l'IA dans la gestion de patrimoine réside dans sa capacité à mettre en œuvre des <strong>stratégies d'investissement adaptatives</strong>. Contrairement aux approches traditionnelles qui peuvent reposer sur des modèles figés, un agent IA apprend et s'ajuste en temps réel. Prenons l'exemple des fluctuations du prix du pétrole : si l'IA détecte une tendance haussière persistante due à des perturbations de l'offre (comme le cas russe), elle peut automatiquement ajuster l'allocation du portefeuille. Cela pourrait signifier <em>augmenter temporairement l'exposition aux actions de compagnies pétrolières performantes ou aux fonds spéculatifs sur les matières premières</em>, tout en restant vigilant quant aux signaux de retournement du marché. Inversement, si l'IA anticipe une baisse due à une récession mondiale ou à une résolution des tensions géopolitiques, elle pourrait réduire ces positions pour privilégier des actifs plus défensifs. Cette agilité permet de tirer parti des dynamiques de marché sans intervention manuelle constante. De plus, l'IA peut gérer des opérations complexes comme le <strong>rebalancement automatique du portefeuille</strong>, s'assurant qu'il reste aligné sur les objectifs initiaux et le profil de risque de l'investisseur, même lorsque les conditions de marché changent radicalement. C'est une approche dynamique qui vise à optimiser la performance sur le long terme.</p>
-
-<h2>L'Avenir de l'Épargne Intelligente : IA et Marchés Énergétiques</h2>
-<p>L'évolution de la production pétrolière russe, confrontée aux défis des attaques de drones et aux incertitudes géopolitiques, n'est qu'un exemple parmi d'autres des complexités auxquelles les investisseurs sont confrontés aujourd'hui. Dans ce contexte, l'<strong>épargne intelligente</strong>, propulsée par l'IA, prend tout son sens. Les agents IA offrent une capacité sans précédent à décrypter ces dynamiques complexes, à évaluer les risques et à identifier les opportunités. Ils permettent une gestion de portefeuille qui n'est pas seulement réactive, mais proactive et prédictive. Imaginez un système qui, en analysant les flux de trafic maritime des pétroliers, les données satellitaires sur les stocks, et les dernières déclarations politiques, puisse anticiper les mouvements de prix bien avant qu'ils ne deviennent évidents pour le marché. C'est la promesse de l'investissement automatisé par IA. Pour l'épargnant, cela signifie un accès à des stratégies d'optimisation sophistiquées, conçues pour naviguer dans la volatilité, <em>protéger le capital contre les chocs imprévus</em>, et saisir les rendements potentiels là où ils se trouvent. L'objectif n'est pas de prédire l'avenir avec certitude, mais de construire des stratégies robustes et flexibles, capables de s'adapter à un environnement en perpétuelle mutation. L'IA transforme ainsi la manière dont nous percevons et gérons notre épargne, la rendant plus résiliente, plus performante et, finalement, plus intelligente.</p>
-
-<h2>Conclusion : Naviguer dans l'Incertitude avec Confiance grâce à l'IA</h2>
-<p>La stagnation attendue de la production pétrolière russe en 2026, accentuée par les attaques de drones ukrainiens, illustre parfaitement la complexité et l'imprévisibilité des marchés financiers actuels. Ces événements géopolitiques majeurs ont des répercussions directes sur les prix de l'énergie et, par extension, sur la performance des portefeuilles d'investissement. Face à cette volatilité croissante, la <strong>diversification et la résilience</strong> deviennent des piliers essentiels d'une stratégie d'épargne réussie. C'est ici que l'intelligence artificielle intervient comme un levier puissant. Les agents IA offrent la capacité d'analyser en profondeur les données complexes, d'anticiper les risques géopolitiques et économiques, et d'ajuster dynamiquement les stratégies d'investissement. Ils permettent une gestion automatisée, disponible 24h/24, qui optimise la recherche de rendements tout en maîtrisant les risques. En adoptant une approche d'épargne intelligente, basée sur l'IA, les investisseurs peuvent naviguer dans l'incertitude avec une plus grande confiance, protégeant leur capital et saisissant les opportunités émergentes. L'investissement automatisé par IA n'est pas seulement une tendance technologique ; c'est une évolution fondamentale vers une gestion financière plus performante et mieux adaptée aux défis du XXIe siècle.</p>
-
 
 </div>
 
@@ -204,9 +455,9 @@
 <div class="related">
 <h4>À lire aussi</h4>
 <div class="related-grid">
-<a href="baissede-premarche-usa-mai-2026">Marchés US : Retrait des valeurs tech, que faire en 2026 ?</a>
-<a href="regulateur-allemand-pousse-assureurs-credits-prives-defaillances-2026">Crédit Privé : L'Allemagne serre la vis aux assureurs</a>
-<a href="ia-nouvelle-frontiere-fraude-financiere-2026">IA et Fraude Financière : L'Australie Tire la Sonnette d'Alarme</a>
+<a href="crise-politique-uk-fuite-obligations-2026">Crise politique UK : les investisseurs fuient les obligations</a>
+<a href="sommet-us-chine-attentes-baissees-2026">Sommet US-Chine : des attentes revues à la baisse</a>
+<a href="marches-asiatiques-wall-street-sommet-ia-2026">Wall Street au sommet : l'Asie s'envole, l'IA à la rescousse de votre épargne</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -240,20 +491,65 @@
 </style>
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="#" class="logo"><span class="logo-icon">◆</span> Epargne<span class="logo-accent">IA</span></a>
-                <p>Epargne IA : L'intelligence artificielle au service de votre patrimoine. Investissez plus intelligemment, vivez plus sereinement.</p>
-                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
-            </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">EI</span>
+          Epargne IA
+        </a>
+        <p>L'agent IA d'épargne pour les profils exigeants. Conçu en France, supervisé par l'ACPR.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Epargne IA. Tous droits réservés.</p>
-            <p class="risk-warning">Les performances passées ne préjugent pas des performances futures. L'investissement comporte des risques de perte en capital. Les informations fournies sont à titre indicatif et ne constituent pas un conseil financier.</p>
-        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Méthode</a></li>
+          <li><a href="#etapes">Comment ça marche</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Guide épargne</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
     </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Epargne&nbsp;IA est une marque commerciale d'Epargnia&nbsp;SAS, courtier en assurance enregistré à l'ORIAS, supervisé par l'ACPR. La performance cible affichée (jusqu'à +18,9 %/an) correspond aux résultats observés du profil dynamique sur la cohorte 2024–2025 et n'est ni garantie ni indicative des performances futures. Les performances passées ne préjugent pas des performances futures. Les unités de compte présentent un risque de perte en capital&nbsp;: leur valeur peut varier à la hausse comme à la baisse. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales du contrat.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Epargne IA · Tous droits réservés</span>
+      <span>ORIAS · ACPR · Hébergement RGPD</span>
+    </div>
+  </div>
 </footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8329b670409f4b20b6754e49ee2aa204"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -779,7 +779,7 @@ p{ margin:0 0 1em; color:var(--ink) }
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav__cta">
-      <a href="#signup" class="btn btn--gold btn--sm">Commencer</a>
+      <a href="#signupForm" class="btn btn--gold btn--sm">Commencer</a>
       <button class="nav__toggle" aria-label="Menu" id="navToggle"><span></span></button>
     </div>
   </div>
@@ -793,7 +793,7 @@ p{ margin:0 0 1em; color:var(--ink) }
       <h1>L'or travaille pour vous, <em>même quand vous dormez.</em></h1>
       <p class="hero__sub">GoldTrade AI est un agent d'intelligence artificielle autonome qui analyse, décide et exécute des positions sur l'or, l'argent, le platine et le palladium — avec la discipline d'un gérant institutionnel.</p>
       <div class="hero__cta">
-        <a href="#signup" class="btn btn--primary btn--lg">Ouvrir un compte <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a href="#signupForm" class="btn btn--primary btn--lg">Ouvrir un compte <span class="btn__arrow" aria-hidden="true">→</span></a>
         <a href="#comment" class="btn btn--ghost btn--lg">Comment ça fonctionne</a>
       </div>
       <div class="hero__stats">
@@ -812,40 +812,31 @@ p{ margin:0 0 1em; color:var(--ink) }
       </div>
     </div>
 
-    <div class="hero__visual reveal">
-      <div class="price-chip" aria-hidden="true">
-        <div class="price-chip__row">
-          <span class="price-chip__label">XAU / EUR</span>
-          <span style="font-size:10px; color:var(--muted); letter-spacing:.15em">LIVE</span>
+    <div class="hero__visual reveal" style="display:flex;align-items:center;justify-content:center">
+      <form class="form" id="signupForm" novalidate style="width:100%;max-width:480px;background:var(--ivory,#FBFAF7);border:1px solid var(--line,#E6E1D6);padding:32px 28px;border-radius:8px;box-shadow:0 30px 80px -30px rgba(27,58,92,.2);position:relative">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#C5A55A,#FBEEC6);border-radius:8px 8px 0 0"></div>
+        <div class="form__success" id="formSuccess" role="status" style="display:none">Merci. Votre demande a été enregistrée — un analyste vous recontacte sous 24 h.</div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:24px;margin-bottom:6px;letter-spacing:-.01em">Activer mon agent or</h3>
+        <p style="font-size:13.5px;color:var(--muted,#6B7A8C);margin-bottom:22px;line-height:1.5">Trois infos, rappel sous 24 h ouvrées. Sans engagement.</p>
+        <div class="form__row">
+          <div class="field"><label for="firstname">Prénom<span class="req">*</span></label><input id="firstname" name="firstname" type="text" autocomplete="given-name" required placeholder="Jean"/><span class="field__error">Ce champ est requis.</span></div>
+          <div class="field"><label for="lastname">Nom<span class="req">*</span></label><input id="lastname" name="lastname" type="text" autocomplete="family-name" required placeholder="Dubois"/><span class="field__error">Ce champ est requis.</span></div>
         </div>
-        <div class="price-chip__val">2 318,40</div>
-        <div class="price-chip__delta">▲ +0,82 % aujourd'hui</div>
-        <svg class="price-chip__spark" viewBox="0 0 200 28" preserveAspectRatio="none">
-          <polyline fill="none" stroke="#C5A55A" stroke-width="1.5" points="0,20 15,18 30,22 45,14 60,16 80,10 100,12 120,7 140,9 160,5 180,6 200,3"/>
-        </svg>
-      </div>
-
-      <div class="ingot-card">
-        <div class="ingot-card__shine"></div>
-        <div class="ingot-card__label">
-          <span>Fine Gold 999.9</span>
-          <span>Placeholder</span>
+        <div class="field"><label for="email">E-mail<span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required placeholder="jean@exemple.fr"/><span class="field__error">Adresse email invalide.</span></div>
+        <div class="field"><label for="phone">Téléphone<span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="6 12 34 56 78"/><span class="field__error">Numéro requis.</span></div>
+        <div class="field"><label for="experience">Capital à investir<span class="req">*</span></label>
+          <select id="experience" name="experience" required>
+            <option value="">Sélectionnez une fourchette</option>
+            <option value="250-5000">250 – 5 000 €</option>
+            <option value="5000-25000">5 000 – 25 000 €</option>
+            <option value="25000-100000">25 000 – 100 000 €</option>
+            <option value="100000+">Plus de 100 000 €</option>
+          </select>
+          <span class="field__error">Merci de sélectionner.</span>
         </div>
-        <div class="ingot-card__weight">
-          1 kg
-          <span>LBMA Certified</span>
-        </div>
-        <div class="ingot-card__serial">
-          <span>N° AI–2026–0420</span>
-          <span>XAU</span>
-        </div>
-      </div>
-
-      <div class="coin coin--1" aria-hidden="true">AVRVM</div>
-      <div class="coin coin--2" aria-hidden="true">XAG</div>
-      <div class="coin coin--3" aria-hidden="true">PT</div>
-
-      <div class="hero__placeholder-note">Visuel — lingot 1 kg &amp; pièces (à remplacer par photo produit)</div>
+        <label class="checkbox"><input type="checkbox" id="cgu" name="cgu" required/><span>J'accepte les <a href="terms.html">CGU</a> et la <a href="privacy.html">politique RGPD</a>.</span></label>
+        <button type="submit" class="btn btn--primary form__submit" style="width:100%;justify-content:center;margin-top:6px">Activer mon agent <span class="btn__arrow" aria-hidden="true">→</span></button>
+      </form>
     </div>
   </div>
 </section>
@@ -1101,7 +1092,7 @@ p{ margin:0 0 1em; color:var(--ink) }
           <li>Retrait gratuit sous 48 h</li>
           <li>Support par email</li>
         </ul>
-        <a href="#signup" class="btn btn--ghost">Commencer</a>
+        <a href="#signupForm" class="btn btn--ghost">Commencer</a>
       </div>
 
       <!-- Premium (featured) -->
@@ -1120,7 +1111,7 @@ p{ margin:0 0 1em; color:var(--ink) }
           <li>Support prioritaire 7j/7</li>
           <li>Fiscalité pré-remplie</li>
         </ul>
-        <a href="#signup" class="btn btn--gold">Ouvrir un compte Premium</a>
+        <a href="#signupForm" class="btn btn--gold">Ouvrir un compte Premium</a>
       </div>
 
       <!-- VIP -->
@@ -1138,7 +1129,7 @@ p{ margin:0 0 1em; color:var(--ink) }
           <li>Reporting quotidien</li>
           <li>Livraison physique sur demande</li>
         </ul>
-        <a href="#signup" class="btn btn--ghost">Demander un entretien</a>
+        <a href="#signupForm" class="btn btn--ghost">Demander un entretien</a>
       </div>
     </div>
   </div>
@@ -1153,7 +1144,7 @@ p{ margin:0 0 1em; color:var(--ink) }
       <p class="cta-banner__lead">Ouvrez votre compte en quelques minutes. Notre équipe vérifie votre dossier sous 24 heures, et l'agent prend le relais.</p>
     </div>
     <div class="cta-banner__actions reveal">
-      <a href="#signup" class="btn btn--gold btn--lg">Ouvrir un compte — 250 € <span class="btn__arrow" aria-hidden="true">→</span></a>
+      <a href="#signupForm" class="btn btn--gold btn--lg">Ouvrir un compte — 250 € <span class="btn__arrow" aria-hidden="true">→</span></a>
       <p class="cta-banner__fine">Aucun engagement. Retrait libre. Fonds ségrégués.</p>
     </div>
   </div>
@@ -1196,80 +1187,7 @@ p{ margin:0 0 1em; color:var(--ink) }
 </section>
 
 <!-- SIGNUP -->
-<section class="signup section" id="signup">
-  <div class="container">
-    <div class="signup__grid">
-      <div class="signup__info reveal">
-        <span class="eyebrow">Inscription</span>
-        <h2>Ouvrez votre compte en 4 minutes.</h2>
-        <p class="lead">Votre dossier est vérifié par un analyste sous 24 heures ouvrées. Une fois validé, il vous suffit d'effectuer votre premier dépôt pour que l'agent démarre.</p>
-        <ul class="signup__checks">
-          <li>Inscription 100 % en ligne, sans rendez-vous</li>
-          <li>Conforme à la réglementation européenne (KYC)</li>
-          <li>Aucun prélèvement automatique</li>
-          <li>Résiliation libre, à tout moment</li>
-        </ul>
-        <div class="signup__contact">
-          <div>
-            <span>Une question ?</span>
-            <strong>conseil@goldtradeia.com</strong>
-          </div>
-        </div>
-      </div>
-
-      <form class="form reveal" id="signupForm" action="#signup" method="POST" novalidate>
-        <div class="form__success" id="formSuccess" role="status">
-          Merci. Votre demande a été enregistrée — un analyste vous recontacte sous 24 heures ouvrées.
-        </div>
-
-        <div class="form__row">
-          <div class="field">
-            <label for="firstname">Prénom<span class="req">*</span></label>
-            <input id="firstname" name="firstname" type="text" autocomplete="given-name" required />
-            <span class="field__error">Ce champ est requis.</span>
-          </div>
-          <div class="field">
-            <label for="lastname">Nom<span class="req">*</span></label>
-            <input id="lastname" name="lastname" type="text" autocomplete="family-name" required />
-            <span class="field__error">Ce champ est requis.</span>
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="email">Adresse email<span class="req">*</span></label>
-          <input id="email" name="email" type="email" autocomplete="email" required placeholder="prenom.nom@exemple.com" />
-          <span class="field__error">Merci d'indiquer une adresse email valide.</span>
-        </div>
-
-        <div class="field">
-          <label for="phone">Téléphone<span class="req">*</span></label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+33 6 00 00 00 00" />
-          <span class="field__error">Merci d'indiquer un numéro de téléphone.</span>
-        </div>
-
-        <div class="field">
-          <label for="experience">Expérience des marchés<span class="req">*</span></label>
-          <select id="experience" name="experience" required>
-            <option value="">Sélectionnez votre profil</option>
-            <option value="debutant">Débutant — je découvre</option>
-            <option value="intermediaire">Intermédiaire — j'investis occasionnellement</option>
-            <option value="avance">Avancé — j'ai une allocation diversifiée</option>
-            <option value="pro">Professionnel — je gère à titre professionnel</option>
-          </select>
-          <span class="field__error">Merci de sélectionner un profil.</span>
-        </div>
-
-        <label class="checkbox">
-          <input type="checkbox" id="cgu" name="cgu" required />
-          <span>J'accepte les <a href="terms.html">conditions générales</a> et la <a href="privacy.html">politique de confidentialité</a>. Je reconnais avoir pris connaissance des risques liés au trading de métaux précieux.</span>
-        </label>
-
-        <button type="submit" class="btn btn--primary form__submit">Créer mon compte <span class="btn__arrow" aria-hidden="true">→</span></button>
-        <p class="form__meta">Vos données sont chiffrées et hébergées dans l'UE. Nous ne les cédons à aucun tiers.</p>
-      </form>
-    </div>
-  </div>
-</section>
+<!-- moved to hero -->
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -1369,11 +1287,13 @@ p{ margin:0 0 1em; color:var(--ink) }
     reveals.forEach(function(el){ io.observe(el); });
   })();
 
-  // Form validation
+  // Form validation + real webhook submission
   (function(){
     var form = document.getElementById('signupForm');
     if(!form) return;
     var success = document.getElementById('formSuccess');
+    window.__userIP = '';
+    fetch('https://api.ipify.org?format=json').then(function(r){return r.json();}).then(function(d){window.__userIP = d.ip || '';}).catch(function(){});
     form.addEventListener('submit', function(e){
       e.preventDefault();
       var valid = true;
@@ -1384,19 +1304,26 @@ p{ margin:0 0 1em; color:var(--ink) }
         if(f.type === 'checkbox'){ ok = f.checked; }
         else if(f.type === 'email'){ ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value); }
         else { ok = f.value.trim().length > 0; }
-        if(!ok){
-          valid = false;
-          if(wrap) wrap.classList.add('invalid');
-        } else if(wrap){
-          wrap.classList.remove('invalid');
-        }
+        if(!ok){ valid = false; if(wrap) wrap.classList.add('invalid'); }
+        else if(wrap){ wrap.classList.remove('invalid'); }
       });
       var cgu = document.getElementById('cgu');
-      if(!cgu.checked){ valid = false; cgu.focus(); }
+      if(cgu && !cgu.checked){ valid = false; cgu.focus(); }
       if(valid){
-        success.classList.add('is-visible');
+        console.log('[LEAD] gold-trade submit');
+        var lead = {
+          firstName: form.firstname.value || '', lastName: form.lastname.value || '',
+          email: form.email.value || '', phone: form.phone.value || '',
+          experience: form.experience.value || '',
+          date: new Date().toLocaleString('fr-FR'),
+          source: window.location.hostname, userip: window.__userIP || ''
+        };
+        var WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+        var img = new Image(); img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+        try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
+        if(success){ success.style.display='block'; success.classList.add('is-visible'); }
         form.reset();
-        setTimeout(function(){ success.classList.remove('is-visible'); }, 6000);
+        setTimeout(function(){ if(success){ success.style.display='none'; success.classList.remove('is-visible'); } }, 7000);
       }
     });
     // clear error on input
@@ -1447,6 +1374,10 @@ p{ margin:0 0 1em; color:var(--ink) }
     });
   })();
 </script>
+<script>
+  window.QUICK_LEAD_CONFIG = { brand: "GoldTrade AI", accent: "#C5A55A", accentText: "#1A1410", bg: "#FBFAF7", fg: "#1B1107", fgMuted: "#6B7A8C", line: "#E6E1D6", field: "#FFFFFF" };
+</script>
+<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4e4ea84da8b444f683d0cf3e69648a0f"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

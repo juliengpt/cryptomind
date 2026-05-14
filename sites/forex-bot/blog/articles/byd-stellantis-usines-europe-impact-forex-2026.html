@@ -8,99 +8,225 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://forexbotia.com/byd-en-europe---l-assaut-chinois-sur-l-industrie-auto-et-le-forex" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-        :root {
-            --primary: #10b981 !important;
-            --accent: #06b6d4 !important;
-            --gradient: linear-gradient(135deg, #10b981, #67e8f9) !important;
-            --gradient-text: linear-gradient(135deg, #10b981, #67e8f9, #10b981) !important;
-        }
-        .hero-glow { background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 70%) !important; }
-        .hero-bg-grid {
-            background-image:
-                linear-gradient(rgba(16,185,129,0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16,185,129,0.05) 1px, transparent 1px) !important;
-        }
-        .nav-cta, .btn-primary { background: var(--gradient) !important; }
-        .feature-icon, .step-number, .pricing-card.popular, .faq-cta .btn-primary {
-            background: var(--gradient) !important;
-        }
-        .logo-icon, .logo-accent, .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .form-min-invest {
-            background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05)) !important;
-            border-color: rgba(16,185,129,0.4) !important;
-        }
-        .form-min-invest svg, .form-min-invest strong { color: var(--primary) !important; }
-        .hero-badge .pulse-dot { background: var(--primary) !important; }
+  :root{
+    --bg:#020617;--bg-soft:#0B1220;--bg-card:#0F172A;
+    --fg:#F8FAFC;--fg-soft:#CBD5E1;--fg-muted:#94A3B8;--fg-dim:#64748B;
+    --green:#22C55E;--green-dark:#16A34A;--green-soft:rgba(34,197,94,.15);
+    --cyan:#06B6D4;--cyan-soft:rgba(6,182,212,.15);
+    --red:#EF4444;--red-soft:rgba(239,68,68,.15);
+    --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+    --grid:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+  }
+  main, nav, footer{position:relative;z-index:1}
 
-        /* Layout overrides for v2 template (single-column hero, no trading-card visual) */
-        .hero-container { grid-template-columns: 1fr !important; max-width: 900px; margin: 0 auto; text-align: center; }
-        .hero-content { max-width: 800px; margin: 0 auto; }
-        .hero-actions { justify-content: center; }
-        .hero-trust { justify-content: center; }
-        .hero-stats { justify-content: center; }
-        .hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.1; }
-        .hero-subtitle { margin-left: auto; margin-right: auto; }
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  h3{font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  p{color:var(--fg-muted)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
 
-        /* Feature icons: use gradient bg squares instead of emoji */
-        .feature-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #fff; margin-bottom: 20px; -webkit-text-fill-color: #fff; }
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--green)}
+  .lede{font-size:clamp(16px,1.4vw,18px);line-height:1.55;color:var(--fg-muted);max-width:58ch}
 
-        /* Step numbers */
-        .step-number { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; margin-bottom: 16px; -webkit-text-fill-color: #fff; }
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+  .btn-primary{background:var(--green);color:#0B1220;box-shadow:0 0 0 1px rgba(34,197,94,.3), 0 10px 30px -8px rgba(34,197,94,.4)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(34,197,94,.5), 0 18px 50px -10px rgba(34,197,94,.5)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
 
-        /* Pricing card amounts keep value, currency small */
-        .pricing-card h3 { margin: 8px 0 12px; }
-        .pricing-price { display: flex; align-items: baseline; gap: 6px; margin: 16px 0; }
-        .pricing-amount { font-size: 2.5rem; font-weight: 800; }
-        .pricing-currency { font-size: 1.5rem; color: var(--text-dim, #94A3B8); }
-        .pricing-desc { color: var(--text-dim, #94A3B8); margin-bottom: 20px; }
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.7);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:grid;place-items:center;color:#0B1220;font-weight:800;font-size:12px;letter-spacing:-.04em;position:relative}
+  .logo-mark::before{content:"";position:absolute;inset:-1px;border-radius:7px;border:1px solid rgba(34,197,94,.4);pointer-events:none}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
 
-        /* Perf cards */
-        .perf-card { text-align: center; padding: 24px; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
-        .perf-value { font-size: 2.2rem; font-weight: 800; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
-        .perf-label { color: var(--text-dim, #94A3B8); font-size: 0.9rem; }
-        .performance-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        @media (max-width: 768px) { .performance-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* HERO */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-10%;right:-15%;width:60%;height:140%;
+    background:radial-gradient(ellipse, rgba(34,197,94,.12) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(34,197,94,.06);border:1px solid var(--line-strong);font-size:13px;color:var(--fg-soft);font-weight:500}
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-        /* Signup benefits list */
-        .signup-benefits { list-style: none; padding: 0; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; }
-        .signup-benefits li { display: flex; align-items: center; gap: 10px; color: var(--text-dim, #CBD5E1); }
-        .signup-benefits .check { color: var(--primary); font-weight: 700; font-size: 1.2rem; }
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.02em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
 
-        /* Fix hero-trust layout (template-v2 uses trust-avatars not hero-trust-avatars) */
-        .hero-trust {
-            display: flex !important;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-        }
-        .trust-avatars { display: flex !important; flex-direction: row !important; }
-        .trust-avatar {
-            width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 700; font-size: 14px;
-            border: 2px solid #0A0E1A;
-            margin-left: -10px;
-        }
-        .trust-avatar:first-child { margin-left: 0; }
-        .hero-trust-text { color: #94A3B8; font-size: 0.9rem; }
+  /* Hero form */
+  .hero-form-card{background:var(--bg-card);border:1px solid var(--line-strong);padding:32px 28px;border-radius:14px;box-shadow:0 24px 60px -28px rgba(0,0,0,.7), 0 0 0 1px rgba(34,197,94,.04) inset;position:relative}
+  .hero-form-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:14px 14px 0 0}
+  .hero-form-card h3{font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(34,197,94,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+  .hero-form-card .check a{color:var(--green);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14px}
 
-        /* Fix hero-stats: value + suffix inline */
-        .hero-stat { flex-direction: row !important; align-items: baseline !important; flex-wrap: wrap; justify-content: center; gap: 4px; }
-        .hero-stat-label { flex-basis: 100%; text-align: center; color: #94A3B8; font-size: 0.85rem; margin-top: 4px; }
-        .hero-stats { display: flex; gap: 40px; align-items: flex-start; justify-content: center; margin-top: 30px; }
-        .hero-stat-divider { display: none; }
-    
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px);margin:14px 0 14px}.hero-trust{gap:14px;font-size:12px}.hero-form-card{padding:24px 20px}.hero-form-card .row{grid-template-columns:1fr}}
+
+  /* Live ticker strip */
+  .ticker{padding:20px 0;border-bottom:1px solid var(--line);background:var(--bg-soft);overflow:hidden}
+  .ticker-row{display:flex;gap:48px;align-items:center;animation:tickScroll 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+  .ticker-row .pair{display:inline-flex;align-items:center;gap:10px;color:var(--fg-soft)}
+  .ticker-row .pair .sym{color:var(--fg);font-weight:600}
+  .ticker-row .pair .price{color:var(--fg)}
+  .ticker-row .pair .delta.up{color:var(--green)}
+  .ticker-row .pair .delta.down{color:var(--red)}
+  @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-row{animation:none}}
+
+  /* Numbers strip */
+  .numbers{padding:90px 0;border-bottom:1px solid var(--line)}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1100px;margin:0 auto}
+  .num{padding:0 16px;border-left:1px solid var(--line-strong)}
+  .num:first-child{border-left:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(40px,4.5vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--fg)}
+  .num .v sup{font-size:.4em;color:var(--green);font-weight:500;margin-left:2px;vertical-align:top}
+  .num .v sub{font-size:.35em;color:var(--fg-dim);font-weight:500;vertical-align:baseline;margin-left:4px;font-family:'JetBrains Mono',monospace}
+  .num .lbl{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  @media(max-width:860px){.num-grid{grid-template-columns:repeat(2,1fr);gap:30px}.num{border-left:none;border-top:1px solid var(--line-strong);padding:24px 8px}.num:first-child,.num:nth-child(2){border-top:none;padding-top:0}}
+
+  /* Features grid */
+  .features{padding:110px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .features-head h2{margin-top:14px}
+  .features-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fcard{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative;transition:transform .35s cubic-bezier(0.16,1,0.3,1),border-color .35s}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.3)}
+  .fcard::before{content:"";position:absolute;top:0;left:0;width:48px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
+  .fcard-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.06em;margin-bottom:18px;font-weight:500}
+  .fcard h3{margin-bottom:10px;font-size:19px}
+  .fcard p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* Steps */
+  .steps{padding:110px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.08em;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .step-num::before{content:"";width:14px;height:1px;background:var(--green)}
+  .step h3{font-size:19px;margin-bottom:10px}
+  .step p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim);letter-spacing:.04em;display:flex;justify-content:space-between;text-transform:uppercase}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  /* Testimonials */
+  .testi-section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .testi-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .testi-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi blockquote{font-size:15.5px;line-height:1.5;color:var(--fg);font-weight:400}
+  .testi blockquote::before{content:"";display:block;width:24px;height:2px;background:var(--green);margin-bottom:14px}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#0B1220;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{padding:110px 0;border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:18px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.08);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s;color:var(--green);font-size:14px}
+  details[open] summary .ico{background:var(--green);color:#0B1220;transform:rotate(45deg);border-color:var(--green)}
+  details p{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* CTA final */
+  .cta-final{padding:130px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(34,197,94,.12), transparent 60%);pointer-events:none}
+  .cta-final-inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1}
+  .cta-final h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .cta-final p{margin:24px auto 36px;max-width:54ch;font-size:17px;color:var(--fg-muted)}
+  .cta-meta{margin-top:30px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.02em}
+
+  /* Success modal */
+  .success-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-card);border:1px solid var(--green);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(34,197,94,.2), 0 50px 100px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(34,197,94,.4)}
+  .success-card h3{font-size:24px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  /* Footer */
+  footer{padding:64px 0 28px;background:rgba(0,0,0,.2);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--green)}
+  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
+  .foot-social a:hover{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.05)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}.numbers,.features,.steps,.testi-section,.faq{padding:64px 0}.cta-final{padding:80px 0}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
 /* Legal/blog page specific */
 .page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
 .page-content h2{margin-top:48px;margin-bottom:14px}
@@ -120,19 +246,22 @@
 </style>
 </head>
 <body>
-<nav class="navbar" id="navbar">
-    <div class="container nav-container">
-        <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#features">Fonctionnalités</a></li>
-            <li><a href="#how-it-works">Comment ça marche</a></li>
-            <li><a href="#performance">Performance</a></li>
-            <li><a href="#testimonials">Témoignages</a></li>
-            <li><a href="#pricing">Tarifs</a></li>
-            <li><a href="#signup" class="nav-cta">Activer l'agent IA</a></li>
-        </ul>
-        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">FB</span>
+      ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#fonctionnalites">Modules</a>
+      <a href="#etapes">Méthode</a>
+      <a href="#performance">Performance</a>
+      <a href="#faq">FAQ</a>
     </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon bot <span class="arr">→</span></a>
+    </div>
+  </div>
 </nav>
 
 <main class="wrap page-content">
@@ -145,34 +274,10 @@
 </div>
 <h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">BYD en Europe : l'assaut chinois sur l'industrie auto et le Forex</h1>
 <p class="lede" style="margin-top:24px">BYD négocie des usines en Europe, bouleversant le marché auto. Découvrez l'impact sur l'économie européenne et les opportunités pour le trading forex IA.</p>
-<img class="article-hero-img" src="../images/byd-stellantis-usines-europe-impact-forex-2026.png" alt="Usine automobile moderne avec des logos BYD et Stellantis en arrière-plan et des robots" loading="eager" />
+<img class="article-hero-img" src="../images/byd-stellantis-usines-europe-impact-forex-2026.png" alt="BYD en Europe : l'assaut chinois sur l'industrie auto et le Forex" loading="eager" />
 </div>
 
 <div class="article-body">
-<h2>L'Écho de l'Est : BYD à la Conquête de l'Europe</h2>
-<p>Le paysage automobile mondial est en pleine mutation, et les récents développements concernant BYD Co., le géant chinois des véhicules électriques, en sont une illustration frappante. Selon des informations révélées par Bloomberg Markets, BYD est actuellement en pourparlers avancés avec Stellantis NV et d'autres constructeurs automobiles européens. L'objectif ? Reprendre des usines sous-utilisées sur le continent. Cette nouvelle n'est pas anodine ; elle marque une étape significative dans l'expansion agressive de BYD, qui a déjà supplanté Tesla en tant que premier vendeur mondial de véhicules électriques au dernier trimestre 2023. Mais pourquoi l'Europe ? La réponse est multiple et stratégique. D'une part, l'accès au marché européen est crucial pour la croissance globale de BYD. D'autre part, la production locale permettrait de contourner d'éventuels tarifs douaniers, de réduire les coûts logistiques et d'apposer le précieux label « Made in Europe », souvent gage de qualité et de confiance pour les consommateurs locaux. Cette démarche audacieuse de BYD est perçue par certains comme une bouffée d'oxygène pour des sites industriels européens en difficulté, tandis que d'autres y voient une menace existentielle pour l'industrie automobile traditionnelle du continent. Les gouvernements européens, pris entre la nécessité de maintenir l'emploi et la volonté de protéger leurs champions nationaux, observent ces négociations avec une attention particulière. Les marchés financiers, quant à eux, ont déjà commencé à réagir. Les actions de Stellantis ont fluctué à l'annonce de ces discussions, et les paires de devises comme l'EUR/CNY ou l'EUR/USD ont enregistré des mouvements, reflétant l'incertitude et les nouvelles perspectives économiques. C'est un rappel que chaque grande manœuvre industrielle a des répercussions directes sur le marché des changes, créant des opportunités pour ceux qui savent interpréter ces signaux.</p>
-
-<figure><img src="../images/byd-stellantis-usines-europe-impact-forex-2026-1.png" alt="Stellantis et les Géants Européens Face au Dilemme Stratégique" loading="lazy"><figcaption>Stellantis et les Géants Européens Face au Dilemme Stratégique</figcaption></figure>
-<h2>Stellantis et les Géants Européens Face au Dilemme Stratégique</h2>
-<p>Pour Stellantis, la situation est complexe. Le groupe, né de la fusion de PSA et Fiat Chrysler, possède plusieurs usines dont la capacité de production n'est pas pleinement exploitée. Céder une partie de ces actifs à un acteur comme BYD pourrait sembler une solution pragmatique pour générer des revenus, optimiser ses structures et potentiellement nouer des partenariats technologiques bénéfiques à long terme. Mais ce choix est loin d'être simple. Il soulève des questions fondamentales sur l'avenir de l'industrie automobile européenne. Les constructeurs traditionnels, de Volkswagen à Renault en passant par Mercedes, sont confrontés à un défi colossal : des coûts de production élevés, une transition vers l'électrique plus lente que leurs rivaux asiatiques, et une concurrence chinoise de plus en plus féroce, non seulement sur les prix, mais aussi sur l'innovation et la vitesse de déploiement. Ce que certains appellent le « dilemme de Faust » se pose : faut-il collaborer avec le concurrent, risquant de renforcer son emprise, ou tenter de résister seul, au risque de perdre du terrain ?</p><blockquote>« L'Europe doit faire face à une réalité industrielle brutale : soit elle s'adapte en intégrant de nouveaux acteurs et modèles, soit elle risque de voir son leadership historique s'éroder irrémédiablement, » a récemment souligné un analyste industriel de premier plan lors d'un forum économique.</blockquote><p>Les implications économiques pour les régions concernées par ces usines sont également majeures. L'arrivée de BYD pourrait signifier de nouveaux investissements, la création ou le maintien d'emplois, mais aussi une pression accrue sur les fournisseurs locaux et une potentielle redéfinition des chaînes de valeur. Sur le marché des changes, ces mouvements ont un impact direct. Les actions des grands groupes européens sont scrutées, influençant les indices boursiers et, par ricochet, la perception de la santé économique de la zone euro. Les devises comme l'euro sont sensibles à ces annonces, car elles reflètent la confiance des investisseurs dans la capacité de l'Europe à maintenir sa compétitivité industrielle. Une fluctuation significative peut créer des opportunités de trading à court terme, que seuls des systèmes d'analyse rapide peuvent exploiter pleinement.</p>
-
-<h2>La Stratégie de BYD : Plus qu'une Simple Acquisition Industrielle</h2>
-<p>L'ambition de BYD dépasse largement la simple acquisition d'usines. La stratégie du constructeur chinois est celle d'une <em>intégration verticale</em> impressionnante, contrôlant l'ensemble de sa chaîne de valeur, des batteries (avec sa technologie Blade Battery) aux semi-conducteurs, en passant par la production de véhicules. En s'implantant directement en Europe, BYD cherche à consolider sa position de leader mondial et à s'affranchir des barrières logistiques et tarifaires. L'avantage d'une production « Made in Europe » est double : cela réduit les délais de livraison et les coûts de transport, mais cela confère également une légitimité et une acceptation accrues auprès des consommateurs européens, souvent sensibles à l'origine des produits. C'est une stratégie similaire à celle adoptée par d'autres géants asiatiques dans d'autres secteurs il y a quelques décennies, mais avec une rapidité d'exécution sans précédent.</p><p>BYD ne serait d'ailleurs pas le seul acteur chinois à lorgner sur le continent. D'autres constructeurs comme SAIC (avec MG), Nio ou Xpeng ont également des ambitions européennes, mais l'approche de BYD, axée sur l'acquisition d'infrastructures existantes, est particulièrement agressive. Cette stratégie pourrait potentiellement entraîner un transfert de technologie, mais surtout une accélération de la transition vers l'électrique en Europe, en injectant des capitaux et des méthodes de production éprouvées. La question demeure : ce transfert sera-t-il à sens unique, ou les entreprises européennes parviendront-elles à tirer parti de cette collaboration pour innover à leur tour ? Sur les marchés financiers, ces mouvements stratégiques de grande envergure sont des indicateurs clés. Ils influencent les flux de capitaux internationaux et peuvent modifier les balances commerciales à long terme. Un renforcement de la présence industrielle chinoise en Europe pourrait, par exemple, avoir un impact sur la demande d'euro, ou sur les devises des pays fournisseurs de matières premières si les chaînes d'approvisionnement sont réorientées. Les traders avisés surveillent ces tendances pour anticiper les mouvements des paires de devises, car les décisions prises dans les conseils d'administration des multinationales résonnent directement sur les graphiques du Forex.</p>
-
-<figure><img src="../images/byd-stellantis-usines-europe-impact-forex-2026-2.png" alt="Impact Économique et Géopolitique : Un Nouveau Paradigme Industriel" loading="lazy"><figcaption>Impact Économique et Géopolitique : Un Nouveau Paradigme Industriel</figcaption></figure>
-<h2>Impact Économique et Géopolitique : Un Nouveau Paradigme Industriel</h2>
-<p>L'implantation de BYD en Europe n'est pas seulement une transaction commerciale ; elle incarne un changement de paradigme économique et géopolitique profond. Pour l'Union Européenne, c'est un test majeur de sa politique industrielle et de sa capacité à gérer la concurrence mondiale. Comment concilier l'objectif de souveraineté industrielle avec la nécessité d'attirer des investissements étrangers créateurs d'emplois ? La transition verte, avec l'électrification des transports, est une priorité, mais elle s'accompagne de tensions. Des voix s'élèvent déjà pour demander des mesures de protectionnisme, à l'image des États-Unis, craignant une « inondation » du marché européen par des véhicules chinois à bas coût. D'autres plaident pour une ouverture et une collaboration, arguant que la concurrence stimule l'innovation. C'est un véritable bras de fer idéologique qui se joue en arrière-plan de ces négociations.</p><p>Les gouvernements européens sont face à un dilemme : offrir des incitations à l'investissement pour BYD, ou au contraire, renforcer les régulations pour protéger les acteurs locaux ? La décision aura des répercussions bien au-delà du secteur automobile, influençant les relations commerciales entre l'Europe et la Chine, et potentiellement la stabilité de l'ordre économique mondial. La chaîne d'approvisionnement automobile globale, déjà fragilisée par les crises récentes, pourrait être profondément remodelée. Cette relocalisation de la production de véhicules chinois en Europe pourrait, à terme, réduire la dépendance à l'égard de l'importation directe, mais créer de nouvelles dépendances en amont, notamment pour les composants critiques. « <em>Nous assistons à une redéfinition des cartes de la production mondiale. Chaque usine acquise par un acteur étranger est un point de bascule qui peut altérer les flux commerciaux pour des décennies,</em> » observe Dr. Isabelle Dubois, spécialiste des relations économiques internationales. Ces changements macroéconomiques sont des catalyseurs majeurs pour le marché des changes. Les annonces politiques, les décisions sur les tarifs douaniers, ou même les rumeurs d'investissements massifs peuvent provoquer des mouvements brusques sur des paires comme l'EUR/USD ou l'EUR/GBP. Pour les traders, la capacité à analyser ces informations en temps réel et à anticiper leurs conséquences sur les devises est cruciale. C'est précisément là que l'avantage d'un agent IA de trading forex, capable de digérer et d'interpréter d'énormes volumes de données économiques et géopolitiques, devient manifeste.</p>
-
-<h2>Conséquences sur le Marché de l'Emploi et l'Innovation Technologique</h2>
-<p>L'une des préoccupations majeures entourant l'arrivée de BYD dans les usines européennes concerne l'emploi. Que deviendront les travailleurs de Stellantis et des autres constructeurs ? Si l'acquisition peut stabiliser des sites menacés de fermeture, elle soulève aussi la question de la nature des emplois maintenus ou créés. Assisterons-nous à une simple reprise d'activités, ou à une transformation profonde nécessitant de nouvelles compétences ? La formation et la reconversion des employés européens vers les métiers de l'électrique et de l'automatisation seront des enjeux centraux. Il est probable que BYD apporte ses propres méthodes de production et technologies, ce qui pourrait dynamiser l'innovation locale, mais aussi poser des défis en termes d'intégration culturelle et industrielle.</p><blockquote>« Cette dynamique est un test décisif pour la capacité de l'Europe à intégrer l'innovation étrangère tout en protégeant ses propres intérêts stratégiques et en valorisant ses talents, » a récemment noté Dr. Elara Vance, économiste industrielle.</blockquote><p>L'innovation est un autre aspect crucial. L'Europe a longtemps été un berceau d'innovation automobile. L'arrivée de BYD pourrait-elle stimuler la R&D locale, ou au contraire, la marginaliser en important des technologies déjà matures de Chine ? L'analogie est tentante : après le « Made in China », allons-nous vers un « Made in Europe by China Inc. » ? Ce scénario pourrait transformer l'Europe d'un centre d'ingénierie et de conception en un simple pôle de production. Cependant, la cohabitation forcée pourrait aussi générer des synergies inattendues, poussant les acteurs européens à innover plus rapidement pour rester compétitifs. Sur le plan financier, les données relatives à l'emploi (taux de chômage, créations d'emplois) et à la production industrielle sont des indicateurs économiques majeurs qui influencent directement la confiance des investisseurs et, par conséquent, la valeur des devises. Un marché de l'emploi stable et une industrie dynamique renforcent généralement l'euro. À l'inverse, l'incertitude ou une baisse de l'activité peuvent affaiblir la monnaie unique. Les traders sur le Forex doivent être constamment à l'affût de ces annonces, car elles peuvent déclencher des mouvements de prix significatifs. La capacité à analyser rapidement ces données et à réagir en conséquence est une compétence essentielle dans le trading moderne, d'où l'intérêt croissant pour les solutions automatisées.</p>
-
-<figure><img src="../images/byd-stellantis-usines-europe-impact-forex-2026-3.png" alt="L'Ère de la Volatilité : Pourquoi le Forex Réagit aux Mouvements Industriels" loading="lazy"><figcaption>L'Ère de la Volatilité : Pourquoi le Forex Réagit aux Mouvements Industriels</figcaption></figure>
-<h2>L'Ère de la Volatilité : Pourquoi le Forex Réagit aux Mouvements Industriels</h2>
-<p>Ces grandes manœuvres industrielles, telles que les négociations entre BYD et Stellantis, sont des vecteurs de volatilité majeurs sur le marché des changes. Mais pourquoi le Forex, un marché apparemment lointain, réagit-il avec une telle sensibilité à des décisions d'investissement industriel ? La réponse réside dans la nature interdépendante de l'économie mondiale. Chaque acquisition, chaque fermeture d'usine, chaque partenariat stratégique a des répercussions sur les flux de capitaux, les balances commerciales, les perspectives de croissance économique et la confiance des investisseurs. Par exemple, une injection de capitaux étrangers en Europe pour une nouvelle usine BYD peut augmenter la demande d'euros, renforçant potentiellement la devise. À l'inverse, des inquiétudes sur la compétitivité de l'industrie européenne face à cette nouvelle concurrence peuvent affaiblir la monnaie unique.</p><p>Des paires de devises comme l'EUR/USD, l'EUR/JPY, et même des paires plus exotiques impliquant le yuan chinois (EUR/CNY) sont directement impactées. Les traders doivent surveiller non seulement les annonces officielles, mais aussi les rumeurs, les déclarations des responsables politiques et les analyses d'experts pour anticiper les mouvements. La vitesse à laquelle ces informations circulent et la complexité de leurs implications économiques rendent l'analyse humaine de plus en plus difficile. C'est un véritable déluge de données, où chaque tweet, chaque rapport économique peut potentiellement faire bouger des milliards. La capacité à traiter ces informations en temps réel, à identifier des corrélations subtiles et à exécuter des transactions à la vitesse de l'éclair devient un avantage concurrentiel décisif. C'est précisément dans ces contextes de forte incertitude et de mouvements rapides que les outils d'analyse avancée et les agents IA de trading forex démontrent leur valeur inestimable. Un agent IA peut surveiller des milliers de sources d'information simultanément, analyser le sentiment du marché, identifier des patterns complexes et exécuter des ordres basés sur des stratégies prédéfinies, le tout sans émotion ni fatigue. Il ne s'agit plus seulement de suivre l'actualité, mais de la comprendre et d'agir en conséquence, avec une précision et une réactivité impossibles pour un trader humain, même le plus aguerri. L'ère de la volatilité exige des outils à la hauteur de ses défis.</p>
-
-<h2>Conclusion : Naviguer dans les Courants du Changement avec l'IA</h2>
-<p>L'incursion de BYD en Europe, marquée par ses négociations pour des usines Stellantis, est bien plus qu'une simple transaction industrielle. C'est un symbole puissant de la redéfinition des équilibres économiques mondiaux et de l'accélération de la transition vers l'électrique. Pour l'Europe, c'est un moment charnière, entre la nécessité de s'adapter à une concurrence féroce et la volonté de préserver son héritage industriel. Les implications sont profondes, touchant l'emploi, l'innovation, la géopolitique et, inévitablement, les marchés financiers.</p><p>Pour les investisseurs et les traders sur le marché du Forex, ces événements créent un environnement de volatilité accrue et d'opportunités sans précédent. Comprendre les dynamiques sous-jacentes – de l'expansion chinoise aux dilemmes européens – est essentiel. Cependant, la vitesse et la complexité de ces informations dépassent souvent les capacités d'analyse humaine. C'est là que l'intelligence artificielle entre en jeu, offrant une capacité inégalée à traiter, interpréter et agir sur les données du marché en temps réel. Un agent IA de trading forex, opérant 24h/24, peut identifier les signaux faibles, anticiper les mouvements de devises influencés par ces changements macroéconomiques et exécuter des stratégies avec une efficacité redoutable. Dans un monde où les frontières industrielles s'estompent et où les marchés réagissent à la vitesse de l'éclair, l'IA n'est plus un simple outil, mais un partenaire indispensable pour naviguer et prospérer dans les courants du changement.</p>
-
 
 </div>
 
@@ -189,9 +294,9 @@
 <div class="related">
 <h4>À lire aussi</h4>
 <div class="related-grid">
-<a href="ia-forex-et-geopolitique-2026">IA, Forex et Géopolitique : L'OCDE Appelle à la Réforme</a>
-<a href="incertitude-macro-et-forex-2026">Incertitude macro : le Forex, un refuge pour l'IA ?</a>
-<a href="surplus-budgetaire-avril-2026-implications-forex-ia">Surplus Budgétaire US : Quel Impact sur le Forex et Votre Stratégie IA ?</a>
+<a href="crise-politique-britannique-et-forex-2026">Crise UK : L'IA pour naviguer le chaos des marchés</a>
+<a href="sommet-us-chine-attentes-revues-a-la-baisse-2026">Sommet US-Chine: Attentes Revues à la Baisse</a>
+<a href="immobilier-uk-chute-sentiment-forex-2026">Immobilier UK : La chute s'accélère, l'IA anticipe</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -225,20 +330,65 @@
 </style>
 </main>
 
-<footer class="footer">
-    <div class="container">
-        <div class="footer-top">
-            <div class="footer-brand">
-                <a href="#" class="logo"><span class="logo-icon">◆</span> ForexBot<span class="logo-accent">AI</span></a>
-                <p>ForexBot AI : Votre partenaire pour un trading Forex automatisé et performant grâce à l'intelligence artificielle.</p>
-                <a href="#signup" class="btn btn-outline footer-cta">Activer l'agent IA →</a>
-            </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">FB</span>
+          ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+        </a>
+        <p>L'agent IA de trading forex. Discipline algorithmique sur 14 paires majeures. Conçu en France.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 ForexBot AI. Tous droits réservés.</p>
-            <p class="risk-warning">Le trading de devises sur le marché Forex comporte un risque élevé et peut ne pas convenir à tous les investisseurs. Vous pourriez perdre tout ou partie de votre capital investi. N'investissez jamais de l'argent que vous ne pouvez pas vous permettre de perdre.</p>
-        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Glossaire</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
     </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: ForexBot&nbsp;AI est une marque commerciale de ForexBot&nbsp;SAS. Le trading sur le marché des changes (forex) présente un niveau de risque élevé qui peut ne pas convenir à tous les investisseurs. Vous pouvez perdre la totalité ou plus de votre capital initial. Les performances passées ne préjugent pas des performances futures. Avant de trader, prenez connaissance des risques et assurez-vous de comprendre pleinement les risques encourus.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 ForexBot AI</span>
+      <span>Conçu en France · Brokers régulés FCA/CySEC/ASIC</span>
+    </div>
+  </div>
 </footer>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "70c9bf43d83f42269c837271d11ab475"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

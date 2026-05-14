@@ -369,7 +369,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
     </nav>
     <div class="nav-cta">
       <button class="btn btn-ghost">Connexion</button>
-      <a href="#signup" class="btn btn-primary">Démarrer</a>
+      <a href="#signupForm" class="btn btn-primary">Démarrer</a>
     </div>
   </div>
 </header>
@@ -385,7 +385,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
       </h1>
       <p class="lead">TradePilot AI analyse en continu les actions, ETF et indices boursiers, puis exécute les trades à votre place. Aucun écran, aucune émotion — juste une stratégie disciplinée pilotée par l'intelligence artificielle.</p>
       <div class="hero-ctas">
-        <a href="#signup" class="btn btn-primary btn-lg">Ouvrir mon compte
+        <a href="#signupForm" class="btn btn-primary btn-lg">Ouvrir mon compte
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="#how" class="btn btn-outline btn-lg">
@@ -404,65 +404,33 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
       </div>
     </div>
 
-    <!-- Dashboard mock -->
-    <div class="dash" aria-hidden="true">
-      <div class="dash-head">
-        <div class="dash-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#0F172A" stroke-width="1.5"/><path d="M7 14l3-3 3 2 4-5" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Tableau de bord
+    <!-- Hero form -->
+    <div class="form-card reveal" id="signupForm-wrap" style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:32px 28px;box-shadow:0 30px 80px -30px rgba(15,23,42,.25);position:relative">
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:16px 16px 0 0"></div>
+      <h3 style="font-size:22px;margin-bottom:6px;letter-spacing:-.02em;line-height:1.2">Activer mon copilote</h3>
+      <div class="sub" style="font-size:13.5px;color:var(--slate,#64748B);margin-bottom:22px;line-height:1.5">Trois infos, rappel sous 24 h ouvrées. Sans engagement, sans CB.</div>
+      <form id="signupForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name" placeholder="Thomas"/></div>
+          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required autocomplete="family-name" placeholder="Marchand"/></div>
         </div>
-        <span class="ai-badge"><span class="pulse"></span> IA Active</span>
-      </div>
-      <div style="padding:14px 0 4px">
-        <div style="font-size:12px;color:var(--slate)">Valeur du portefeuille</div>
-        <div class="dash-portfolio">€ 24 873,40 <small>+ 2,14 % aujourd'hui</small></div>
-      </div>
-      <div class="dash-chart">
-        <svg viewBox="0 0 320 120" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stop-color="#10B981" stop-opacity=".22"/>
-              <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M0,90 L25,82 L50,86 L75,72 L100,76 L125,60 L150,68 L175,52 L200,56 L225,42 L250,48 L275,30 L300,36 L320,18"
-                fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M0,90 L25,82 L50,86 L75,72 L100,76 L125,60 L150,68 L175,52 L200,56 L225,42 L250,48 L275,30 L300,36 L320,18 L320,120 L0,120 Z" fill="url(#grad)"/>
-          <g font-family="JetBrains Mono" font-size="9" fill="#94A3B8">
-            <text x="0" y="115">09:30</text>
-            <text x="155" y="115">12:00</text>
-            <text x="290" y="115">16:00</text>
-          </g>
-        </svg>
-      </div>
-      <div class="dash-positions">
-        <h4>Positions ouvertes</h4>
-        <div class="pos">
-          <div class="tk">AAPL</div>
-          <div class="nm">Apple Inc. <small>12 actions</small></div>
-          <div class="px">$ 234,18</div>
-          <div class="ch up">+2,4 %</div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="thomas@exemple.fr"/></div>
+        <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="6 12 34 56 78"/></div>
+        <div class="field"><label for="exp">Capital à investir</label>
+          <select id="exp" name="exp" required>
+            <option value="">Sélectionnez —</option>
+            <option value="250-2500">250 – 2 500 €</option>
+            <option value="2500-10000">2 500 – 10 000 €</option>
+            <option value="10000-50000">10 000 – 50 000 €</option>
+            <option value="50000+">Plus de 50 000 €</option>
+          </select>
         </div>
-        <div class="pos">
-          <div class="tk">MSFT</div>
-          <div class="nm">Microsoft <small>8 actions</small></div>
-          <div class="px">$ 421,06</div>
-          <div class="ch up">+1,8 %</div>
-        </div>
-        <div class="pos">
-          <div class="tk">NVDA</div>
-          <div class="nm">NVIDIA <small>5 actions</small></div>
-          <div class="px">$ 118,42</div>
-          <div class="ch dn">-0,3 %</div>
-        </div>
-      </div>
-      <div class="dash-foot">
-        <span><strong>3 trades</strong> exécutés aujourd'hui</span>
-        <span style="display:flex;align-items:center;gap:6px">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 5v5l3 2" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/></svg>
-          Mis à jour il y a 8 s
-        </span>
-      </div>
+        <label class="cgu"><input type="checkbox" id="cgu" required/><span>J'accepte les <a href="terms.html" target="_blank">CGU</a> et la <a href="privacy.html">politique RGPD</a>. Le trading comporte un risque de perte en capital.</span></label>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Activer mon copilote
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="form-msg" id="formMsg" style="margin-top:10px;font-size:13px"></div>
+      </form>
     </div>
   </div>
 
@@ -776,7 +744,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Reporting mensuel</li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support par email</li>
         </ul>
-        <a href="#signup" class="btn btn-outline btn-lg">Démarrer avec 250 €</a>
+        <a href="#signupForm" class="btn btn-outline btn-lg">Démarrer avec 250 €</a>
       </div>
       <div class="plan recommended reveal">
         <span class="plan-badge">Recommandé</span>
@@ -790,7 +758,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Alertes intelligentes &amp; insights</li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support prioritaire 7j/7</li>
         </ul>
-        <a href="#signup" class="btn btn-outline btn-lg">Choisir Pro</a>
+        <a href="#signupForm" class="btn btn-outline btn-lg">Choisir Pro</a>
       </div>
       <div class="plan reveal">
         <h3>VIP</h3>
@@ -803,7 +771,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Accès marchés EM &amp; small caps</li>
           <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Optimisation fiscale sur-mesure</li>
         </ul>
-        <a href="#signup" class="btn btn-outline btn-lg">Demander un accès</a>
+        <a href="#signupForm" class="btn btn-outline btn-lg">Demander un accès</a>
       </div>
     </div>
   </div>
@@ -818,7 +786,7 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
         <p>Ouvrez votre compte en moins de 5 minutes et commencez à trader dès aujourd'hui, à partir de 250 €.</p>
       </div>
       <div class="cta-actions">
-        <a href="#signup" class="btn btn-primary btn-lg">Démarrer maintenant
+        <a href="#signupForm" class="btn btn-primary btn-lg">Démarrer maintenant
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="#how" class="btn btn-outline btn-lg">Parler à un conseiller</a>
@@ -870,66 +838,6 @@ footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--
           <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>
         <div class="faq-a"><div class="faq-a-inner">Elle combine analyse technique multi-timeframes, données fondamentales (résultats, valorisations), flux de news en temps réel et sentiment de marché. Chaque ordre est validé par un module de gestion du risque avant exécution.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SIGNUP -->
-<section id="signup" class="section-soft">
-  <div class="container">
-    <div class="form-grid">
-      <div class="copy reveal">
-        <span class="kicker" style="display:inline-block;padding:5px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px">Inscription</span>
-        <h2>Créez votre compte. <span class="accent">L'IA s'occupe du reste.</span></h2>
-        <p>Activation immédiate, configuration en 5 minutes, premier trade dans la journée. Aucune carte bancaire requise pour démarrer.</p>
-        <ul class="benefits">
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Compte chez un courtier régulé en Europe</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Capital protégé jusqu'à 100 000 € (FGD)</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Retraits SEPA en 1 à 3 jours ouvrés</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Aucun engagement, résiliation en 1 clic</li>
-        </ul>
-      </div>
-      <div class="form-card reveal">
-        <h3>Ouvrir mon compte</h3>
-        <div class="sub">Démarrez avec 250 € — annulable à tout moment.</div>
-        <form id="signupForm" novalidate>
-          <div class="row2">
-            <div class="field">
-              <label for="prenom">Prénom</label>
-              <input id="prenom" name="prenom" type="text" required autocomplete="given-name" />
-            </div>
-            <div class="field">
-              <label for="nom">Nom</label>
-              <input id="nom" name="nom" type="text" required autocomplete="family-name" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.com" />
-          </div>
-          <div class="field">
-            <label for="phone">Téléphone</label>
-            <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+33 6 12 34 56 78" />
-          </div>
-          <div class="field">
-            <label for="exp">Expérience en trading</label>
-            <select id="exp" name="exp" required>
-              <option value="">Sélectionnez —</option>
-              <option>Débutant — première fois</option>
-              <option>Intermédiaire — quelques années</option>
-              <option>Avancé — investisseur régulier</option>
-            </select>
-          </div>
-          <label class="cgu">
-            <input type="checkbox" id="cgu" required />
-            <span>J'accepte les <a href="terms.html" target="_blank">Conditions Générales d'Utilisation</a> et la <a href="privacy.html">Politique de confidentialité</a>. Je comprends que le trading comporte un risque de perte en capital.</span>
-          </label>
-          <button type="submit" class="btn btn-primary btn-lg">Créer mon compte
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="form-msg" id="formMsg"></div>
-        </form>
       </div>
     </div>
   </div>
@@ -1043,36 +951,48 @@ if (faqItems[0]) {
   faqItems[0].querySelector('.faq-q').click();
 }
 
-// Form validation
+// Form validation + real webhook submission
 const form = document.getElementById('signupForm');
 const msg = document.getElementById('formMsg');
 const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-form.addEventListener('submit', (e) => {
+window.__userIP = '';
+fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.__userIP=d.ip||'';}).catch(()=>{});
+if(form) form.addEventListener('submit', (e) => {
   e.preventDefault();
   msg.className = 'form-msg';
   msg.textContent = '';
   let ok = true;
-  const fields = ['prenom','nom','email','phone','exp'];
-  fields.forEach(id => {
+  ['prenom','nom','email','phone','exp'].forEach(id => {
     const el = document.getElementById(id);
     el.classList.remove('invalid');
-    if (!el.value || (id === 'email' && !emailRx.test(el.value))) {
-      el.classList.add('invalid');
-      ok = false;
-    }
+    if (!el.value || (id === 'email' && !emailRx.test(el.value))) { el.classList.add('invalid'); ok = false; }
   });
-  const cgu = document.getElementById('cgu');
-  if (!cgu.checked) ok = false;
-  if (!ok) {
-    msg.classList.add('err');
-    msg.textContent = 'Veuillez vérifier les champs en rouge et accepter les CGU.';
-    return;
-  }
+  if (!document.getElementById('cgu').checked) ok = false;
+  if (!ok) { msg.classList.add('err'); msg.textContent = 'Vérifiez les champs et acceptez les CGU.'; return; }
+
+  const lead = {
+    firstName: document.getElementById('prenom').value || '',
+    lastName: document.getElementById('nom').value || '',
+    email: document.getElementById('email').value || '',
+    phone: document.getElementById('phone').value || '',
+    experience: document.getElementById('exp').value || '',
+    date: new Date().toLocaleString('fr-FR'),
+    source: window.location.hostname, userip: window.__userIP || ''
+  };
+  console.log('[LEAD] trade-pilot submit', lead);
+  const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+  const img = new Image(); img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+  try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
+
   msg.classList.add('ok');
-  msg.textContent = 'Merci ! Vérifiez votre boîte mail pour valider votre compte.';
+  msg.textContent = '✓ Demande reçue. Un analyste vous rappelle sous 24 h.';
   form.reset();
 });
 </script>
+<script>
+  window.QUICK_LEAD_CONFIG = { brand: "TradePilot AI", accent: "#2563EB", accentText: "#FFFFFF", bg: "#0F172A", fg: "#F8FAFC", fgMuted: "#94A3B8", line: "rgba(255,255,255,0.14)", field: "rgba(255,255,255,0.04)" };
+</script>
+<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "05c97faece574304ac034993686fc3c1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
