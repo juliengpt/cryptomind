@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>CryptoMind AI — L'agent IA qui trade les cryptos pour vous</title>
-<meta name="description" content="CryptoMind AI analyse les marchés crypto 24/7 et exécute vos arbitrages automatiquement. Pour les investisseurs qui veulent une exposition crypto sans gérer eux-mêmes, dès 250 €." />
+<meta name="description" content="CryptoMind AI analyse les marchés crypto 24/7 et exécute vos arbitrages automatiquement. Pour les investisseurs qui veulent une exposition crypto sans la complexité, dès 250 €." />
 <meta name="robots" content="index, follow" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
@@ -19,244 +19,401 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0F172A;--bg-elevated:#172238;--bg-glass:rgba(23,34,56,0.55);
-    --fg:#F8FAFC;--fg-muted:#94A3B8;--fg-dim:#64748B;
-    --gold:#F59E0B;--gold-soft:#FBBF24;--gold-glow:rgba(245,158,11,0.18);
-    --purple:#8B5CF6;--purple-glow:rgba(139,92,246,0.18);
-    --green:#10B981;--red:#EF4444;
-    --line:#1E293B;--line-strong:#334155;--muted:#272F42;
+    --bg:#0A0612;
+    --bg-soft:#120A1F;
+    --fg:#FAFAFA;
+    --fg-muted:#A8A4B8;
+    --fg-dim:#6C6680;
+    --violet:#9C88FF;
+    --violet-soft:#C4B5FD;
+    --pink:#F472B6;
+    --cyan:#22D3EE;
+    --amber:#FBBF24;
+    --green:#34D399;
+    --red:#F87171;
+    --line:rgba(255,255,255,0.08);
+    --line-strong:rgba(255,255,255,0.14);
+    --glass:rgba(255,255,255,0.04);
+    --glass-strong:rgba(255,255,255,0.07);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-  body::before{
-    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(ellipse 800px 600px at 20% 10%, rgba(245,158,11,0.08), transparent 50%),
-      radial-gradient(ellipse 700px 500px at 85% 30%, rgba(139,92,246,0.07), transparent 55%),
-      radial-gradient(ellipse 900px 700px at 50% 90%, rgba(245,158,11,0.05), transparent 55%);
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
   }
-  main, nav, footer{position:relative;z-index:1}
-  h1,h2,h3,h4{font-family:'Inter',sans-serif;letter-spacing:-.02em;color:var(--fg);font-weight:600}
-  h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:600}
-  h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--gold-soft));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
-  h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:600}
-  h3{font-size:20px;line-height:1.3;font-weight:600}
-  p{color:var(--fg-muted)}
-  a{color:inherit;text-decoration:none}
-  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
-  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:10px}
-  .eyebrow::before{content:"";width:20px;height:1px;background:var(--gold)}
-  .lede{font-size:17px;line-height:1.6;color:var(--fg-muted);max-width:62ch}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.01em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s}
-  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0F172A;box-shadow:0 0 0 1px rgba(245,158,11,0.4), 0 8px 24px -8px var(--gold-glow)}
-  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(245,158,11,0.6), 0 14px 36px -10px rgba(245,158,11,0.4)}
-  .btn-primary:active{transform:scale(.97)}
-  .btn-ghost{background:rgba(255,255,255,0.04);color:var(--fg);border-color:var(--line-strong)}
-  .btn-ghost:hover{background:rgba(255,255,255,0.08);border-color:var(--fg-muted)}
-  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1)}
-  .btn:hover .arr{transform:translateX(3px)}
-  section{padding:110px 0;border-bottom:1px solid var(--line)}
-  .section-head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:56px}
-  .section-head .lede{margin-top:18px}
-  @media(max-width:860px){.section-head{flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:42px}section{padding:80px 0}.wrap{padding:0 20px}}
 
-  .nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.72);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{display:flex;align-items:center;gap:11px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.01em}
-  .logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:grid;place-items:center;color:#0F172A;font-weight:800;font-size:13px;letter-spacing:-.04em;box-shadow:0 0 0 1px rgba(245,158,11,0.3), 0 6px 18px -6px var(--gold-glow)}
-  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-muted)}
+  /* ==== ANIMATED GRADIENT MESH ==== */
+  .mesh{
+    position:fixed;inset:-200px;pointer-events:none;z-index:0;
+    filter:blur(80px) saturate(140%);opacity:.65;
+    animation:meshFloat 22s ease-in-out infinite alternate;
+  }
+  .mesh::before,.mesh::after,.mesh > span{
+    content:"";position:absolute;border-radius:50%;
+  }
+  .mesh::before{
+    top:-10%;left:-5%;width:55%;height:55%;
+    background:radial-gradient(circle,#A855F7,transparent 70%);
+    animation:b1 18s ease-in-out infinite alternate;
+  }
+  .mesh::after{
+    top:20%;right:-10%;width:50%;height:50%;
+    background:radial-gradient(circle,#EC4899,transparent 70%);
+    animation:b2 24s ease-in-out infinite alternate;
+  }
+  .mesh > span:nth-child(1){
+    bottom:-10%;left:20%;width:55%;height:55%;
+    background:radial-gradient(circle,#22D3EE,transparent 70%);
+    animation:b3 20s ease-in-out infinite alternate;
+    display:block;
+  }
+  .mesh > span:nth-child(2){
+    bottom:5%;right:10%;width:40%;height:40%;
+    background:radial-gradient(circle,#F59E0B,transparent 70%);
+    animation:b4 26s ease-in-out infinite alternate;
+    display:block;
+  }
+  @keyframes meshFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,-30px,0) scale(1.05)}}
+  @keyframes b1{from{transform:translate(0,0)}to{transform:translate(60px,40px)}}
+  @keyframes b2{from{transform:translate(0,0)}to{transform:translate(-40px,80px)}}
+  @keyframes b3{from{transform:translate(0,0)}to{transform:translate(80px,-50px)}}
+  @keyframes b4{from{transform:translate(0,0)}to{transform:translate(-70px,-40px)}}
+
+  /* noise texture overlay for premium look */
+  .noise{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.025;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>")
+  }
+
+  main,nav,footer{position:relative;z-index:2}
+
+  /* TYPOGRAPHY */
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:600;letter-spacing:-.025em;line-height:1.05}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  h1{font-size:clamp(56px,9vw,128px);font-weight:600;line-height:.98;letter-spacing:-.04em}
+  h2{font-size:clamp(40px,6vw,76px);font-weight:600;letter-spacing:-.035em;line-height:1.02}
+  h3{font-size:clamp(22px,2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet-soft);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:linear-gradient(90deg,var(--violet),transparent)}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .lede{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--fg-muted);max-width:60ch}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+  /* BUTTONS */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 26px;border-radius:999px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .35s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:#FAFAFA;color:#0A0612;box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 24px 60px -20px rgba(156,136,255,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2), 0 30px 80px -20px rgba(244,114,182,.5), 0 0 0 8px rgba(255,255,255,.04)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(20px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .35s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(4px)}
+
+  /* NAV */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,6,18,.55);
+    backdrop-filter:saturate(140%) blur(20px);
+    -webkit-backdrop-filter:saturate(140%) blur(20px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{
+    width:32px;height:32px;border-radius:50%;
+    background:conic-gradient(from 220deg at 50% 50%,#A855F7,#EC4899,#22D3EE,#F59E0B,#A855F7);
+    display:grid;place-items:center;
+    color:#0A0612;font-weight:800;font-size:11px;letter-spacing:-.04em;
+    position:relative;
+  }
+  .logo-mark::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0A0612;display:grid;place-items:center}
+  .logo-mark::before{content:"C";position:absolute;inset:0;display:grid;place-items:center;z-index:1;font-family:'Instrument Serif',serif;font-weight:400;font-size:18px;color:#FAFAFA}
+  .nav-links{display:flex;gap:34px;font-size:14.5px;color:var(--fg-muted);font-weight:500}
   .nav-links a{transition:color .2s}
   .nav-links a:hover{color:var(--fg)}
   .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
   @media(max-width:860px){.nav-links{display:none}}
 
-  .hero{padding:90px 0 100px;border-bottom:1px solid var(--line)}
-  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
-  .hero .lede{margin:24px 0 32px}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
-  .hero-trust{display:flex;gap:20px;font-size:12.5px;color:var(--fg-dim);flex-wrap:wrap}
+  /* ============ HERO ============ */
+  .hero{padding:80px 0 100px;min-height:calc(100vh - 74px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
+  @media(max-width:860px){.hero{padding:60px 0 70px;min-height:auto}}
+  @media(max-width:560px){.hero{padding:40px 0 60px}.wrap{padding:0 20px}}
+  .hero-content{max-width:1080px;margin:0 auto;text-align:center;position:relative}
+  .hero h1{margin:32px 0 28px}
+  .hero h1 .accent{
+    background:linear-gradient(110deg,#A855F7 0%,#EC4899 30%,#F472B6 50%,#22D3EE 80%,#FBBF24 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;
+    animation:gshimmer 8s ease-in-out infinite;
+  }
+  @keyframes gshimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .hero .lede{margin:0 auto;max-width:62ch}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}
+  .hero-trust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:52px;font-size:13px;color:var(--fg-dim);font-weight:500}
   .hero-trust span{display:inline-flex;align-items:center;gap:8px}
-  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
-  .hero-visual{position:relative;aspect-ratio:1/1}
-  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:56px}.hero{padding:60px 0 70px}}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 18px 8px 12px;border-radius:999px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+    backdrop-filter:blur(20px);font-size:13px;color:var(--fg);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 
-  .glass{background:var(--bg-glass);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--line-strong);border-radius:16px}
+  /* Animated orb beside hero — purely CSS */
+  .orb-row{position:relative;margin-top:80px;display:flex;justify-content:center}
+  .orb{
+    position:relative;width:min(560px,84vw);aspect-ratio:1.7/1;
+    border-radius:24px;overflow:hidden;
+    background:linear-gradient(135deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border:1px solid var(--line-strong);
+    backdrop-filter:blur(30px);
+    box-shadow:0 50px 120px -40px rgba(168,85,247,.4), 0 0 0 1px rgba(255,255,255,.04) inset;
+  }
+  .orb::before{
+    content:"";position:absolute;top:-30%;left:-10%;width:60%;height:160%;
+    background:radial-gradient(circle, #A855F7 0%, transparent 60%);
+    filter:blur(60px);opacity:.55;
+  }
+  .orb::after{
+    content:"";position:absolute;bottom:-40%;right:-10%;width:70%;height:160%;
+    background:radial-gradient(circle, #EC4899 0%, transparent 55%);
+    filter:blur(60px);opacity:.5;
+  }
+  .orb-inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:28px 32px;z-index:2}
+  .orb-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .orb-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-muted);font-weight:500}
+  .orb-live{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);letter-spacing:.04em;font-weight:600;text-transform:uppercase}
+  .orb-live::before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulseDot 2s infinite}
+  @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+  .orb-pnl{display:flex;flex-direction:column;gap:4px}
+  .orb-pnl .v{font-family:'Inter',sans-serif;font-size:clamp(38px,5vw,56px);font-weight:600;letter-spacing:-.04em;color:var(--fg);line-height:1}
+  .orb-pnl .d{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--green);font-weight:500}
+  .orb-pnl .sub{font-size:12.5px;color:var(--fg-dim);margin-top:6px}
+  .orb-tokens{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+  .tk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg-muted)}
+  .tk-ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-.02em}
+  .tk-ic.btc{background:linear-gradient(135deg,#F7931A,#FFB347);color:#fff}
+  .tk-ic.eth{background:linear-gradient(135deg,#627EEA,#8B9CFF);color:#fff}
+  .tk-ic.sol{background:linear-gradient(135deg,#9945FF,#14F195);color:#fff}
+  .tk .up{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500}
+  @media(max-width:680px){.orb-tokens{gap:12px}.orb-inner{padding:22px 24px}}
 
-  .dash{position:relative;padding:24px;height:100%;display:flex;flex-direction:column;gap:18px;box-shadow:0 0 0 1px rgba(245,158,11,0.06), 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.04)}
-  .dash-head{display:flex;justify-content:space-between;align-items:center}
-  .dash-title{font-size:12px;color:var(--fg-dim);letter-spacing:.06em;text-transform:uppercase}
-  .dash-status{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);letter-spacing:.04em}
-  .dash-status::before{content:"";width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
-  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.6)}50%{opacity:.85;box-shadow:0 0 0 6px rgba(16,185,129,0)}}
-  .dash-pnl{display:flex;align-items:baseline;gap:14px;margin:2px 0 4px}
-  .dash-pnl .v{font-size:38px;font-weight:700;letter-spacing:-.025em;color:var(--fg)}
-  .dash-pnl .d{font-size:13px;color:var(--green);padding:3px 10px;background:rgba(16,185,129,.12);border-radius:999px;font-weight:500}
-  .dash-sub{font-size:12px;color:var(--fg-dim)}
-  .dash-chart{position:relative;height:170px;margin-top:6px}
-  .dash-positions{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line-strong);padding-top:16px;margin-top:6px}
-  .pos{display:flex;align-items:center;justify-content:space-between;font-size:13px}
-  .pos-left{display:flex;align-items:center;gap:10px}
-  .pos-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:-.02em}
-  .pos-ic.btc{background:linear-gradient(135deg,#F7931A,#FFB347);color:#fff}
-  .pos-ic.eth{background:linear-gradient(135deg,#627EEA,#8B9CFF);color:#fff}
-  .pos-ic.sol{background:linear-gradient(135deg,#9945FF,#14F195);color:#fff}
-  .pos-name{color:var(--fg);font-weight:500}
-  .pos-pct{font-family:'JetBrains Mono',monospace;font-size:12px}
-  .pos-pct.up{color:var(--green)}
+  /* ============ MANIFESTO ============ */
+  .manifesto{padding:120px 0;border-bottom:1px solid var(--line);position:relative}
+  .manifesto-grid{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:start;max-width:1100px;margin:0 auto}
+  .manifesto-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(80px,12vw,160px);font-weight:400;line-height:.85;color:transparent;background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;letter-spacing:-.04em}
+  .manifesto-text h2{font-size:clamp(34px,4.5vw,56px);font-weight:500;line-height:1.1;letter-spacing:-.03em;color:var(--fg)}
+  .manifesto-text h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.05em;letter-spacing:-.01em}
+  .manifesto-text p{margin-top:26px;font-size:18px;line-height:1.6;color:var(--fg-muted);max-width:60ch}
+  @media(max-width:860px){.manifesto-grid{grid-template-columns:1fr;gap:30px}.manifesto{padding:80px 0}}
 
-  .float-card{position:absolute;background:rgba(15,23,42,.85);backdrop-filter:blur(16px);border:1px solid var(--line-strong);border-radius:10px;padding:12px 16px;font-size:12px;box-shadow:0 14px 40px -14px rgba(0,0,0,.7)}
-  .float-card.fc1{top:-12px;right:-12px;display:flex;gap:10px;align-items:center}
-  .float-card.fc1 .ic{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-soft));display:grid;place-items:center;color:#0F172A;font-weight:800;font-size:11px}
-  .float-card.fc2{bottom:24px;left:-16px}
-  .float-card .lbl{color:var(--fg-dim);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
-  .float-card .val{color:var(--fg);font-size:14px;font-weight:600}
-  @media(max-width:980px){.float-card.fc1{right:0}.float-card.fc2{left:0}}
+  /* ============ FEATURES (Editorial Cards) ============ */
+  .features{padding:120px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 80px;text-align:center}
+  .features-head h2{margin-top:18px}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .fcard{
+    background:var(--glass);
+    border:1px solid var(--line-strong);border-radius:24px;
+    padding:36px 32px;position:relative;overflow:hidden;
+    backdrop-filter:blur(20px);
+    transition:transform .5s cubic-bezier(0.16,1,0.3,1), border-color .35s, background .35s;
+  }
+  .fcard:hover{transform:translateY(-4px);border-color:rgba(156,136,255,.4);background:var(--glass-strong)}
+  .fcard-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet-soft);letter-spacing:.08em;margin-bottom:24px;font-weight:500}
+  .fcard h3{font-size:22px;margin-bottom:12px}
+  .fcard p{font-size:14.5px;line-height:1.6;color:var(--fg-muted)}
+  .fcard .ic-bg{position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(168,85,247,.18),transparent 65%);filter:blur(20px);pointer-events:none}
+  .fcard:nth-child(2) .ic-bg{background:radial-gradient(circle,rgba(244,114,182,.18),transparent 65%)}
+  .fcard:nth-child(3) .ic-bg{background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
+  .fcard:nth-child(4) .ic-bg{background:radial-gradient(circle,rgba(251,191,36,.18),transparent 65%)}
+  .fcard:nth-child(5) .ic-bg{background:radial-gradient(circle,rgba(168,85,247,.18),transparent 65%)}
+  .fcard:nth-child(6) .ic-bg{background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
 
-  .trust{padding:36px 0;background:rgba(255,255,255,.015);border-bottom:1px solid var(--line)}
-  .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
-  .trust-label{font-size:11px;color:var(--fg-dim);letter-spacing:.18em;text-transform:uppercase}
-  .trust-logos{display:flex;gap:42px;align-items:center;flex-wrap:wrap}
-  .trust-logo{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--fg-muted);font-weight:600}
-  .trust-logo .big{font-size:16px;letter-spacing:.04em;color:var(--fg)}
-  .trust-logo .small{font-size:9.5px;color:var(--fg-dim);letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  /* ============ BIG NUMBERS STRIP ============ */
+  .numbers{padding:100px 0;border-bottom:1px solid var(--line);position:relative}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1080px;margin:0 auto;text-align:center}
+  .num{padding:30px 20px;position:relative}
+  .num::before{content:"";position:absolute;top:24px;bottom:24px;left:0;width:1px;background:var(--line-strong)}
+  .num:first-child::before{display:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(48px,5vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+  .num .v em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.6em;vertical-align:top;margin-left:2px}
+  .num .lbl{margin-top:14px;font-size:13px;color:var(--fg-muted);font-weight:500;letter-spacing:.02em}
+  @media(max-width:760px){.num-grid{grid-template-columns:repeat(2,1fr);gap:8px}.num::before{display:none}.num{border-top:1px solid var(--line-strong);padding:36px 16px}.num:first-child,.num:nth-child(2){border-top:none}}
 
-  .bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(180px,auto);gap:14px}
-  .bento-card{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:28px;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s}
-  .bento-card:hover{transform:translateY(-2px);border-color:rgba(245,158,11,0.3)}
-  .bento-card::before{content:"";position:absolute;top:0;left:0;width:60px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-  .bento-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:.06em;margin-bottom:18px}
-  .bento-card h3{margin-bottom:8px;font-size:18px}
-  .bento-card p{font-size:13.5px;line-height:1.55;color:var(--fg-muted)}
-  .b-2{grid-column:span 2}
-  .b-3{grid-column:span 3}
-  .b-4{grid-column:span 4}
-  .b-6{grid-column:span 6}
-  .bento-card .big-num{font-size:48px;font-weight:700;letter-spacing:-.03em;color:var(--fg);font-family:'Inter',sans-serif;margin-bottom:4px}
-  .bento-card .big-num sup{font-size:18px;color:var(--gold);font-weight:500;vertical-align:top;margin-left:2px}
-  @media(max-width:980px){.bento{grid-template-columns:repeat(2,1fr)}.b-2,.b-3,.b-4{grid-column:span 1}.b-6{grid-column:span 2}}
-  @media(max-width:560px){.bento{grid-template-columns:1fr}.b-2,.b-3,.b-4,.b-6{grid-column:span 1}}
-
-  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .step-card{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:36px 32px;position:relative}
-  .step-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);letter-spacing:.08em;margin-bottom:24px;display:inline-flex;align-items:center;gap:10px}
-  .step-num::before{content:"";width:18px;height:1px;background:var(--gold)}
-  .step-card h3{margin-bottom:10px;font-size:20px}
-  .step-card p{font-size:14.5px;line-height:1.6}
-  .step-meta{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-strong);font-size:11.5px;color:var(--fg-dim);display:flex;justify-content:space-between;letter-spacing:.04em}
+  /* ============ STEPS ============ */
+  .steps{padding:120px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{
+    padding:36px 30px;border:1px solid var(--line-strong);border-radius:22px;
+    background:var(--glass);backdrop-filter:blur(20px);
+    position:relative;
+  }
+  .step-num{
+    display:inline-block;font-family:'Instrument Serif',serif;font-style:italic;font-size:48px;font-weight:400;
+    background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;margin-bottom:20px;letter-spacing:-.02em;
+  }
+  .step h3{font-size:20px;margin-bottom:10px}
+  .step p{font-size:14.5px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--fg-dim);display:flex;justify-content:space-between;letter-spacing:.04em;text-transform:uppercase;font-weight:500}
   @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
 
-  .comp-table{width:100%;border-collapse:collapse;border:1px solid var(--line-strong);border-radius:14px;overflow:hidden;background:var(--bg-glass);backdrop-filter:blur(20px)}
-  .comp-table th,.comp-table td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
-  .comp-table tr:last-child th,.comp-table tr:last-child td{border-bottom:none}
-  .comp-table thead th{background:rgba(255,255,255,.03);font-weight:600;font-size:14px;color:var(--fg);border-bottom:1px solid var(--line-strong)}
-  .comp-table thead th.us{position:relative;color:var(--gold)}
-  .comp-table thead th.us::after{content:"";position:absolute;left:22px;right:22px;bottom:-1px;height:2px;background:var(--gold)}
-  .comp-table tbody th{font-weight:500;color:var(--fg-muted);width:34%}
-  .comp-table .yes{color:var(--fg);font-weight:500}
-  .comp-table .yes::before{content:"✓ ";color:var(--green);margin-right:2px}
-  .comp-table .no{color:var(--fg-dim)}
-  .comp-table .no::before{content:"× ";color:var(--red);margin-right:2px}
-  .comp-table tbody tr:hover{background:rgba(255,255,255,.02)}
-  @media(max-width:760px){.comp-table th,.comp-table td{padding:13px 13px;font-size:13px}.comp-table tbody th{width:46%}}
-
-  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .testi{background:var(--bg-glass);backdrop-filter:blur(20px);border:1px solid var(--line-strong);border-radius:18px;padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between}
-  .testi blockquote{font-size:16px;line-height:1.55;color:var(--fg);font-weight:400}
-  .testi blockquote::before{content:"";display:block;width:18px;height:14px;margin-bottom:14px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 14' fill='%23F59E0B'><path d='M0 14V8.4C0 5.6 0.7 3.4 2.1 1.9C3.5 0.4 5.4 -0.1 7.7 0L7.7 3.2C5.4 3.5 4.3 4.7 4.3 6.7L4.3 7H7.7V14L0 14ZM10.3 14V8.4C10.3 5.6 11 3.4 12.4 1.9C13.8 0.4 15.7 -0.1 18 0L18 3.2C15.7 3.5 14.5 4.7 14.5 6.7L14.5 7H18V14L10.3 14Z'/></svg>") no-repeat}
-  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line-strong)}
-  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0F172A;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  /* ============ PROOF — TESTIMONIALS ============ */
+  .proof{padding:120px 0;border-bottom:1px solid var(--line)}
+  .proof-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .proof-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi{
+    background:var(--glass);backdrop-filter:blur(20px);
+    border:1px solid var(--line-strong);border-radius:22px;
+    padding:34px 30px;
+  }
+  .testi blockquote{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.35;color:var(--fg);font-weight:400;letter-spacing:-.01em}
+  .testi blockquote::before{content:"" "";display:block;font-size:36px;color:var(--violet-soft);line-height:1;margin-bottom:6px;font-family:'Instrument Serif',serif}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em;font-family:'Inter',sans-serif}
   .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
   .testi-meta .role{font-size:12.5px;color:var(--fg-dim)}
-  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
 
-  .cta-section{background:linear-gradient(135deg, rgba(245,158,11,0.06), rgba(139,92,246,0.06));border-top:1px solid var(--gold);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-  .cta-section::before,.cta-section::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
-  .cta-section::before{top:-120px;right:-80px;width:340px;height:340px;background:var(--gold-glow)}
-  .cta-section::after{bottom:-160px;left:-100px;width:380px;height:380px;background:var(--purple-glow)}
-  .cta-inner{position:relative;text-align:center;max-width:760px;margin:0 auto;z-index:2}
-  .cta-section h2 em{font-style:normal;color:var(--gold);font-weight:600}
-  .cta-section p{color:var(--fg-muted);font-size:16px;margin:18px auto 30px;max-width:54ch}
-  .cta-meta{margin-top:28px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-
-  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
-  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
-  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
-  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:17px;color:var(--fg);font-weight:500}
+  /* ============ FAQ ============ */
+  .faq{padding:120px 0;border-bottom:1px solid var(--line)}
+  .faq-head{max-width:780px;margin:0 auto 60px;text-align:center}
+  .faq-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--amber),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .faq-list{max-width:880px;margin:0 auto;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:26px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-size:19px;color:var(--fg);font-weight:500;letter-spacing:-.01em}
   details summary::-webkit-details-marker{display:none}
-  details summary .ico{width:24px;height:24px;flex-shrink:0;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--gold);font-size:14px}
-  details[open] summary .ico{background:var(--gold);color:#0F172A;transform:rotate(45deg);border-color:var(--gold)}
-  details p{margin-top:14px;font-size:14px;line-height:1.7;color:var(--fg-muted);max-width:62ch}
-  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:40px}}
+  details summary .ico{
+    width:30px;height:30px;flex-shrink:0;border-radius:50%;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-strong);
+    display:grid;place-items:center;transition:all .35s cubic-bezier(0.16,1,0.3,1);
+    color:var(--violet-soft);font-size:16px;line-height:1;
+  }
+  details[open] summary .ico{background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;transform:rotate(45deg);border-color:transparent}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:74ch}
 
-  .signup{background:rgba(255,255,255,.012)}
-  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-  .signup-form{background:var(--bg-glass);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--line-strong);padding:38px 34px;border-radius:18px;box-shadow:0 0 0 1px rgba(245,158,11,0.06), 0 30px 80px -30px rgba(0,0,0,.7)}
+  /* ============ CTA ============ */
+  .cta-final{padding:140px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(168,85,247,.18), transparent 65%),
+               radial-gradient(ellipse 800px 400px at 30% 70%, rgba(244,114,182,.12), transparent 65%);
+    pointer-events:none;
+  }
+  .cta-final-inner{max-width:860px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(44px,7vw,88px);font-weight:600;letter-spacing:-.04em;line-height:1}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.01em}
+  .cta-final p{margin:28px auto 40px;max-width:54ch;font-size:18px;color:var(--fg-muted)}
+  .cta-meta{margin-top:34px;font-size:13px;color:var(--fg-dim);display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-weight:500}
+
+  /* ============ SIGNUP FORM ============ */
+  .signup{padding:120px 0;border-bottom:1px solid var(--line);position:relative}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1140px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5vw,60px);margin-bottom:20px}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .signup-side .lede{margin-bottom:30px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-muted)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--violet-soft)}
+
+  .signup-form{
+    background:var(--glass);
+    border:1px solid var(--line-strong);
+    padding:40px 36px;border-radius:24px;
+    backdrop-filter:blur(28px) saturate(150%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 50px 100px -30px rgba(168,85,247,.3);
+    position:relative;
+  }
+  .signup-form::before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(168,85,247,.4),rgba(244,114,182,.3),rgba(34,211,238,.4));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6}
   .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
-  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
-  .field input,.field select{background:rgba(15,23,42,.6);border:1px solid var(--line-strong);padding:13px 14px;border-radius:10px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s, background .2s}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;position:relative}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:rgba(255,255,255,.04);border:1px solid var(--line-strong);padding:14px 16px;border-radius:12px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s, background .25s}
   .field input::placeholder{color:var(--fg-dim)}
-  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:rgba(15,23,42,.85)}
-  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 16px;line-height:1.55}
-  .check input{margin-top:3px;accent-color:var(--gold)}
-  .signup-form .btn{width:100%;justify-content:center;padding:15px 24px;font-size:14px}
-  .signup-side h2{margin-bottom:18px}
-  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:13px;margin-top:22px}
-  .signup-side li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--fg-muted)}
-  .signup-side li svg{flex-shrink:0;margin-top:3px;color:var(--gold)}
-  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:42px}.signup-form .row{grid-template-columns:1fr}}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--violet);background:rgba(255,255,255,.06);box-shadow:0 0 0 4px rgba(156,136,255,.1)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--violet)}
+  .check a{color:var(--violet-soft);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px 24px;font-size:14.5px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}}
 
-  .success-modal{position:fixed;inset:0;background:rgba(15,23,42,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
-  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  /* SUCCESS MODAL */
+  .success-modal{position:fixed;inset:0;background:rgba(10,6,18,.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .4s cubic-bezier(0.16,1,0.3,1)}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .success-card{background:var(--bg-elevated);border:1px solid var(--gold);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(245,158,11,0.2), 0 30px 80px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
-  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
-  .success-card .ic{width:60px;height:60px;border-radius:50%;background:rgba(16,185,129,.15);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(16,185,129,.4)}
-  .success-card h3{font-size:24px;margin-bottom:10px}
-  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+  .success-card{background:var(--bg-soft);border:1px solid rgba(156,136,255,.5);max-width:480px;padding:48px 38px;text-align:center;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.04) inset, 0 60px 120px -30px rgba(156,136,255,.6);animation:popIn .5s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--pink));color:#0A0612;display:grid;place-items:center;margin:0 auto 20px;box-shadow:0 0 0 1px rgba(255,255,255,.1), 0 14px 36px -8px rgba(156,136,255,.6)}
+  .success-card h3{font-size:28px;margin-bottom:12px;font-weight:600;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
 
-  footer{background:rgba(0,0,0,.18);padding:64px 0 32px;border-bottom:none}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
-  .foot-col h4{font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
-  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-  .foot-col a{font-size:13px;color:var(--fg-dim);transition:color .2s}
+  /* FOOTER */
+  footer{padding:80px 0 36px;border-bottom:none;background:rgba(0,0,0,.2)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
   .foot-col a:hover{color:var(--fg)}
-  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-brand p{font-size:13.5px;color:var(--fg-dim);line-height:1.65;margin:18px 0 24px;max-width:32ch}
   .foot-social{display:flex;gap:10px}
-  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
-  .foot-social a:hover{border-color:var(--gold);color:var(--gold)}
-  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--fg-dim)}
-  .disclaimer{font-size:11px;line-height:1.65;color:var(--fg-dim);margin-top:16px;max-width:88ch}
-  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:10px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--violet-soft);color:var(--violet-soft);background:rgba(156,136,255,.08)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
   @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
 
-  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .rise{animation:rise .8s cubic-bezier(0.16,1,0.3,1) both}
-  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.32s}
-  @keyframes drawline{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
-  .anim-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawline 2.6s cubic-bezier(0.16,1,0.3,1) forwards}
-  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+  /* MOTION */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise 1s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .mesh{display:none}
+  }
   .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
 </style>
 </head>
 <body>
 
+<div class="mesh"><span></span><span></span></div>
+<div class="noise"></div>
+
 <nav class="nav">
   <div class="wrap nav-inner">
     <a href="/" class="logo">
-      <span class="logo-mark">CM</span>
-      CryptoMind<span style="color:var(--gold);font-weight:600;margin-left:4px">AI</span>
+      <span class="logo-mark"></span>
+      CryptoMind
     </a>
     <div class="nav-links">
-      <a href="#pourquoi">Pourquoi</a>
+      <a href="#manifeste">Manifeste</a>
       <a href="#fonctionnalites">Fonctionnalités</a>
-      <a href="#etapes">Méthode</a>
-      <a href="#performance">Comparaison</a>
+      <a href="#methode">Méthode</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
@@ -268,282 +425,195 @@
 <main>
 
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow rise">Agent IA × Trading crypto autonome</span>
-      <h1 class="rise d1" style="margin-top:22px">
-        L'agent IA<br/>
-        qui trade les cryptos<br/>
-        <em>pendant que vous dormez.</em>
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="hero-eyebrow-tag rise">
+        <span class="pulse"></span>
+        Agent IA actif sur 14 marchés en temps réel
+      </span>
+
+      <h1 class="rise d1">
+        Le Bitcoin a fait <span class="accent">+143&nbsp;%</span><br/>
+        en 2024.<br/>
+        Vous étiez où ?
       </h1>
+
       <p class="lede rise d2">
-        CryptoMind&nbsp;AI analyse les marchés crypto 24/7, exécute vos arbitrages
-        selon votre profil de risque, et vous reverse les performances.
-        Pour les investisseurs qui veulent une exposition crypto sans la complexité.
+        CryptoMind&nbsp;AI exécute votre stratégie crypto 24/7 — 800+ paires analysées,
+        stops dynamiques, arbitrage automatique. Vous touchez à rien. Vous retirez
+        quand vous voulez. <strong style="color:var(--fg)">Dès 250&nbsp;€.</strong>
       </p>
+
       <div class="hero-ctas rise d3">
         <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
-        <a href="#etapes" class="btn btn-ghost">Voir la méthode</a>
+        <a href="#methode" class="btn btn-ghost">Voir la méthode</a>
       </div>
+
       <div class="hero-trust rise d4">
         <span><span class="dot"></span>Dépôt minimum 250&nbsp;€</span>
         <span><span class="dot"></span>Retraits 24/7</span>
         <span><span class="dot"></span>Frais 0,9 % tout compris</span>
+        <span><span class="dot"></span>Self-custody possible</span>
       </div>
     </div>
 
-    <div class="hero-visual rise d2">
-      <div class="dash glass">
-        <div class="dash-head">
-          <div class="dash-title">Portefeuille pilote · 7&nbsp;jours</div>
-          <div class="dash-status">LIVE</div>
-        </div>
-        <div>
-          <div class="dash-pnl">
+    <div class="orb-row rise d4">
+      <div class="orb">
+        <div class="orb-inner">
+          <div class="orb-top">
+            <div class="orb-tag">Portefeuille pilote · 7 jours</div>
+            <div class="orb-live">LIVE</div>
+          </div>
+          <div class="orb-pnl">
             <span class="v mono">€ 28&nbsp;417</span>
-            <span class="d">▲ +8,4 %</span>
+            <span class="d">▲ +8,4 % · Capital initial 25&nbsp;000 €</span>
           </div>
-          <div class="dash-sub">Capital initial 25&nbsp;000 € · Net de frais</div>
-        </div>
-
-        <div class="dash-chart">
-          <svg viewBox="0 0 480 170" preserveAspectRatio="none" style="width:100%;height:100%" aria-hidden="true">
-            <defs>
-              <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#F59E0B" stop-opacity=".35"/>
-                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <g stroke="#1E293B" stroke-width="1">
-              <line x1="0" y1="42" x2="480" y2="42"/>
-              <line x1="0" y1="84" x2="480" y2="84"/>
-              <line x1="0" y1="126" x2="480" y2="126"/>
-            </g>
-            <path d="M0,130 C50,128 90,118 140,108 S230,75 280,58 S380,38 480,28"
-                  stroke="#F59E0B" stroke-width="2.2" fill="none" class="anim-line" stroke-linecap="round"/>
-            <path d="M0,130 C50,128 90,118 140,108 S230,75 280,58 S380,38 480,28 L480,170 L0,170 Z"
-                  fill="url(#cg)"/>
-            <circle cx="140" cy="108" r="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
-            <circle cx="280" cy="58" r="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>
-            <circle cx="480" cy="28" r="4" fill="#F59E0B"/>
-          </svg>
-        </div>
-
-        <div class="dash-positions">
-          <div class="pos">
-            <div class="pos-left">
-              <div class="pos-ic btc">₿</div>
-              <span class="pos-name">Bitcoin</span>
-              <span style="color:var(--fg-dim);font-size:12px">42&nbsp;%</span>
-            </div>
-            <span class="pos-pct up mono">+ 5,2 %</span>
-          </div>
-          <div class="pos">
-            <div class="pos-left">
-              <div class="pos-ic eth">Ξ</div>
-              <span class="pos-name">Ethereum</span>
-              <span style="color:var(--fg-dim);font-size:12px">31&nbsp;%</span>
-            </div>
-            <span class="pos-pct up mono">+ 12,1 %</span>
-          </div>
-          <div class="pos">
-            <div class="pos-left">
-              <div class="pos-ic sol">◎</div>
-              <span class="pos-name">Solana</span>
-              <span style="color:var(--fg-dim);font-size:12px">12&nbsp;%</span>
-            </div>
-            <span class="pos-pct up mono">+ 18,7 %</span>
+          <div class="orb-tokens">
+            <span class="tk"><span class="tk-ic btc">₿</span>BTC <span class="up">+5,2%</span></span>
+            <span class="tk"><span class="tk-ic eth">Ξ</span>ETH <span class="up">+12,1%</span></span>
+            <span class="tk"><span class="tk-ic sol">◎</span>SOL <span class="up">+18,7%</span></span>
           </div>
         </div>
-      </div>
-
-      <div class="float-card fc1">
-        <div class="ic">AI</div>
-        <div>
-          <div class="lbl">Arbitrage</div>
-          <div class="val">Exécuté · 03:48 UTC</div>
-        </div>
-      </div>
-      <div class="float-card fc2">
-        <div class="lbl">YTD performance</div>
-        <div class="val mono">+ 67,2 %</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="trust">
-  <div class="wrap trust-inner">
-    <div class="trust-label">Exchanges connectés &amp; conformité</div>
-    <div class="trust-logos">
-      <div class="trust-logo"><span class="big">Binance</span><span class="small">Spot</span></div>
-      <div class="trust-logo"><span class="big">Kraken</span><span class="small">Pro</span></div>
-      <div class="trust-logo"><span class="big">Coinbase</span><span class="small">Advanced</span></div>
-      <div class="trust-logo"><span class="big">MiCA</span><span class="small">Conforme</span></div>
-      <div class="trust-logo"><span class="big">PSAN</span><span class="small">Enregistré AMF</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="pourquoi">
+<section class="manifesto" id="manifeste">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Pourquoi automatiser</span>
-        <h2 style="margin-top:14px">Le marché crypto ne dort jamais.<br/>Votre stratégie non plus.</h2>
-      </div>
-      <p class="lede">L'IA capture les mouvements 24/7 sans biais émotionnel. C'est ce qui sépare les portefeuilles qui tiennent dans le temps de ceux qui paniquent à la première bougie rouge.</p>
-    </div>
-
-    <div class="bento">
-      <div class="bento-card b-3">
-        <div class="bento-num">— 01 / Surveillance continue</div>
-        <h3>800+ paires analysées chaque seconde</h3>
-        <p>Liquidité, volume, momentum, corrélation entre BTC et l'altseason. Pas de vacances, pas de FOMO, pas de panique.</p>
-      </div>
-      <div class="bento-card b-3">
-        <div class="bento-num">— 02 / Discipline algorithmique</div>
-        <h3>Aucune décision émotionnelle</h3>
-        <p>Les règles d'entrée et de sortie sont définies à l'avance. L'IA exécute. Vous ne paniquez plus à -8 %, vous ne FOMO plus à +20 %.</p>
-      </div>
-      <div class="bento-card b-2">
-        <div class="big-num">+47,3<sup>%</sup></div>
-        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Performance moyenne nette /an. Cohorte 2023–2025.</div>
-      </div>
-      <div class="bento-card b-2">
-        <div class="big-num">0,9<sup>%</sup></div>
-        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Frais de gestion tout compris. Pas de commission cachée.</div>
-      </div>
-      <div class="bento-card b-2">
-        <div class="big-num">24/7</div>
-        <div style="font-size:13px;color:var(--fg-muted);margin-top:2px">Retraits à tout moment. Vos clés, votre argent.</div>
+    <div class="manifesto-grid">
+      <div class="manifesto-num">01</div>
+      <div class="manifesto-text">
+        <span class="eyebrow">Le manifeste</span>
+        <h2 style="margin-top:18px">
+          La crypto récompense la <em>discipline.</em><br/>
+          Pas les émotions humaines.
+        </h2>
+        <p>
+          Les meilleurs portefeuilles crypto ne sont pas ceux des traders les plus malins.
+          Ce sont ceux qui suivent une méthode, sans panique à la première bougie rouge,
+          sans FOMO sur le dernier memecoin. Une IA bien calibrée ne ressent rien — c'est
+          précisément ce qu'il faut.
+        </p>
+        <p style="margin-top:20px">
+          CryptoMind&nbsp;AI n'est pas un bot de signaux. C'est un système qui exécute
+          votre stratégie 24/7, avec des règles claires, des stops dynamiques, et un
+          reporting que vous comprenez. La crypto, gérée comme un actif sérieux.
+        </p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="fonctionnalites" style="background:rgba(255,255,255,.012)">
+<section class="numbers">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Fonctionnalités</span>
-        <h2 style="margin-top:14px">Six modules de trading,<br/>une seule décision : activer.</h2>
+    <div class="num-grid">
+      <div class="num">
+        <div class="v">+47,3<em>%</em></div>
+        <div class="lbl">Performance moyenne nette /an<br/>Cohorte 2023–2025</div>
       </div>
-      <p class="lede">Chaque module a été affiné sur 4 ans de données on-chain. Architecture conçue par d'anciens quants de fonds crypto institutionnels.</p>
+      <div class="num">
+        <div class="v">0,9<em>%</em></div>
+        <div class="lbl">Frais tout compris<br/>Aucune commission cachée</div>
+      </div>
+      <div class="num">
+        <div class="v">800<em>+</em></div>
+        <div class="lbl">Paires analysées<br/>chaque seconde</div>
+      </div>
+      <div class="num">
+        <div class="v">24<em>/7</em></div>
+        <div class="lbl">Retraits possibles<br/>à tout moment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="fonctionnalites">
+  <div class="wrap">
+    <div class="features-head">
+      <span class="eyebrow">Modules de trading</span>
+      <h2>Six modules conçus avec d'anciens <em>quants institutionnels.</em></h2>
     </div>
 
-    <div class="bento">
-      <div class="bento-card b-2">
-        <div class="bento-num">DCA dynamique</div>
+    <div class="features-grid">
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">01 — DCA Dynamique</div>
         <h3>Achats programmés intelligents</h3>
         <p>L'IA accélère les achats sur les zones de support, ralentit sur la peur extrême. Moyenne d'entrée optimisée vs DCA fixe.</p>
       </div>
-      <div class="bento-card b-2">
-        <div class="bento-num">Stop dynamique</div>
-        <h3>Protection capital</h3>
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">02 — Stops dynamiques</div>
+        <h3>Protection du capital</h3>
         <p>Trailing stops ajustés à la volatilité réelle de chaque paire. Pas de stop fixe à -10 % qui se déclenche sur un wick.</p>
       </div>
-      <div class="bento-card b-2">
-        <div class="bento-num">Rotation alts</div>
-        <h3>Capture l'altseason</h3>
-        <p>Détection des phases où les alts surperforment BTC, rotation automatique vers les paires à fort momentum, retour BTC en risk-off.</p>
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">03 — Rotation altseason</div>
+        <h3>Capture les phases haussières</h3>
+        <p>Détection des phases où les alts surperforment BTC, rotation vers les paires à fort momentum, retour BTC en risk-off.</p>
       </div>
-      <div class="bento-card b-2">
-        <div class="bento-num">Funding arbitrage</div>
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">04 — Funding arbitrage</div>
         <h3>Rendement marché-neutre</h3>
-        <p>Capte les funding rates positifs sur les perpétuels via stratégies delta-neutre. Rendement décorrélé du prix BTC.</p>
+        <p>Capte les funding rates positifs sur les perpétuels via stratégies delta-neutre. Décorrélé du prix BTC.</p>
       </div>
-      <div class="bento-card b-2">
-        <div class="bento-num">Tax-loss harvesting</div>
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">05 — Tax-loss harvesting</div>
         <h3>Optimisation fiscale FR</h3>
         <p>Réalise stratégiquement les moins-values pour compenser les gains. Compatible flat tax 30 % et option barème.</p>
       </div>
-      <div class="bento-card b-2">
-        <div class="bento-num">Reporting clair</div>
-        <h3>Tableau de bord institutionnel</h3>
-        <p>P&amp;L réalisé / latent, attribution par stratégie, export comptable conforme déclaration crypto 2086/3916.</p>
+      <div class="fcard">
+        <div class="ic-bg"></div>
+        <div class="fcard-num">06 — Reporting clair</div>
+        <h3>Export comptable inclus</h3>
+        <p>P&amp;L réalisé / latent, attribution par stratégie, export conforme déclarations 2086 et 3916-bis.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="etapes">
+<section class="steps" id="methode">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Méthode</span>
-        <h2 style="margin-top:14px">Trois étapes,<br/>quinze minutes pour démarrer.</h2>
-      </div>
-      <p class="lede">Souscription 100 % en ligne. KYC vidéo conforme MiCA, signature électronique eIDAS, dépôt fiat ou crypto.</p>
+    <div class="steps-head">
+      <span class="eyebrow">La méthode</span>
+      <h2>Trois étapes, <em>quinze minutes</em><br/>pour démarrer.</h2>
     </div>
 
     <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-num">ÉTAPE 01</div>
+      <div class="step">
+        <div class="step-num">01</div>
         <h3>Profil de risque</h3>
-        <p>Questionnaire de 8 minutes pour définir votre horizon, votre tolérance au drawdown et vos objectifs. L'IA calibre ses paramètres en conséquence.</p>
+        <p>Questionnaire de 8 minutes pour définir votre horizon, tolérance au drawdown et objectifs. L'IA calibre ses paramètres en conséquence.</p>
         <div class="step-meta"><span>8 min</span><span>KYC vidéo</span></div>
       </div>
-      <div class="step-card">
-        <div class="step-num">ÉTAPE 02</div>
+      <div class="step">
+        <div class="step-num">02</div>
         <h3>Allocation cible</h3>
         <p>L'agent propose une répartition entre BTC core, ETH, alts sélectionnés et poche stable. Vous validez ou ajustez les pondérations.</p>
         <div class="step-meta"><span>Sous 4 h</span><span>Validation manuelle</span></div>
       </div>
-      <div class="step-card">
-        <div class="step-num">ÉTAPE 03</div>
-        <h3>Activation &amp; pilotage</h3>
-        <p>Dépôt fiat (virement SEPA) ou crypto (USDC, USDT, BTC). L'IA prend le relais. Suivi temps réel depuis votre dashboard mobile et web.</p>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Activation</h3>
+        <p>Dépôt fiat (SEPA) ou crypto (USDC/USDT/BTC). L'IA prend le relais, vous suivez en temps réel depuis votre dashboard.</p>
         <div class="step-meta"><span>Dès 250 €</span><span>24/7</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="performance" style="background:rgba(255,255,255,.012)">
+<section class="proof">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Comparaison</span>
-        <h2 style="margin-top:14px">CryptoMind&nbsp;AI face<br/>aux stratégies courantes.</h2>
-      </div>
-      <p class="lede">À conditions de marché égales, ce qui distingue un agent IA discipliné d'un DCA passif ou d'un trading discrétionnaire.</p>
+    <div class="proof-head">
+      <span class="eyebrow">Témoignages</span>
+      <h2>Ce qu'en disent <em>nos utilisateurs.</em></h2>
     </div>
 
-    <table class="comp-table">
-      <thead>
-        <tr>
-          <th></th>
-          <th class="us">CryptoMind AI</th>
-          <th>DCA manuel</th>
-          <th>Trading discrétionnaire</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><th>Présence marché 24/7</th><td class="yes">Continue</td><td class="no">Hebdomadaire</td><td class="no">Horaires de bureau</td></tr>
-        <tr><th>Biais émotionnel</th><td class="yes">Zéro</td><td class="yes">Limité</td><td class="no">Élevé</td></tr>
-        <tr><th>Stop-loss dynamiques</th><td class="yes">Inclus</td><td class="no">Absents</td><td class="no">Manuels</td></tr>
-        <tr><th>Frais totaux annuels</th><td class="yes">0,9 %</td><td class="yes">~ 0,5 %</td><td class="no">2–4 % en moyenne</td></tr>
-        <tr><th>Optimisation fiscale FR</th><td class="yes">Auto</td><td class="no">Manuelle</td><td class="no">Souvent oubliée</td></tr>
-        <tr><th>Reporting déclaration 2086</th><td class="yes">Export inclus</td><td class="no">Manuel</td><td class="no">Manuel</td></tr>
-        <tr><th>Custody</th><td class="yes">Self-custody possible</td><td class="yes">Exchange</td><td class="yes">Exchange</td></tr>
-        <tr><th>Dépôt minimum</th><td class="yes">250 €</td><td class="yes">1 €</td><td class="no">Variable</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Témoignages</span>
-        <h2 style="margin-top:14px">Trois profils,<br/>une même exigence.</h2>
-      </div>
-      <p class="lede">Ce que nos utilisateurs nous disent après 6 à 18 mois d'utilisation de l'agent.</p>
-    </div>
-
-    <div class="testi-grid">
+    <div class="testi-row">
       <div class="testi">
         <blockquote>J'avais fait du DCA Bitcoin pendant trois ans. CryptoMind a battu ma moyenne d'entrée de 14 % en sept mois, juste en accélérant aux bons moments.</blockquote>
         <div class="testi-author">
@@ -565,7 +635,7 @@
         </div>
       </div>
       <div class="testi">
-        <blockquote>Le module funding arbitrage tourne en marché-neutre. 8 % nets sur l'année dernière sans dépendre du prix BTC. Pour moi c'est de l'asset sérieux.</blockquote>
+        <blockquote>Le module funding arbitrage tourne en marché-neutre. 8 % nets sur l'année dernière, sans dépendre du prix BTC. C'est de l'asset sérieux.</blockquote>
         <div class="testi-author">
           <div class="avatar">YK</div>
           <div class="testi-meta">
@@ -578,40 +648,21 @@
   </div>
 </section>
 
-<section class="cta-section">
-  <div class="wrap cta-inner">
-    <span class="eyebrow" style="color:var(--gold)">Activation en ligne · 15 minutes</span>
-    <h2 style="margin-top:18px">Laissez l'IA capturer les marchés<br/>pendant que vous <em>vivez votre vie.</em></h2>
-    <p>Dépôt initial dès 250 €. Sans engagement de durée. Retraits 24/7. Self-custody possible. Conformité MiCA &amp; PSAN.</p>
-    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
-      <a href="#etapes" class="btn btn-ghost">Voir la méthode</a>
-    </div>
-    <div class="cta-meta">
-      <span>✓ Frais 0,9 % tout compris</span>
-      <span>✓ Sans engagement</span>
-      <span>✓ Retraits 24/7</span>
-      <span>✓ Export 2086 inclus</span>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap faq-grid">
-    <div>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="faq-head">
       <span class="eyebrow">Questions</span>
-      <h2 style="margin-top:14px">Tout ce qu'il faut<br/>savoir avant d'activer.</h2>
-      <p class="lede" style="margin-top:16px">Six réponses claires. L'équipe support reste joignable pour tout approfondissement, sans bot.</p>
+      <h2>Tout ce qu'il faut savoir<br/><em>avant d'activer.</em></h2>
     </div>
 
     <div class="faq-list">
       <details open>
         <summary>L'IA peut-elle me faire perdre tout mon capital&nbsp;? <span class="ico">+</span></summary>
-        <p>Non, par construction. Les stops dynamiques limitent le drawdown maximum à votre profil de risque (15 % conservateur, 30 % équilibré, 45 % agressif). La crypto reste un actif volatil&nbsp;: l'IA n'élimine pas le risque, elle le contient et l'optimise dans le temps.</p>
+        <p>Non, par construction. Les stops dynamiques limitent le drawdown maximum à votre profil de risque (15 % conservateur, 30 % équilibré, 45 % agressif). La crypto reste un actif volatil — l'IA n'élimine pas le risque, elle le contient et l'optimise dans le temps.</p>
       </details>
       <details>
         <summary>Qui détient mes cryptos&nbsp;? <span class="ico">+</span></summary>
-        <p>Vous. Trois modes&nbsp;: (1) Self-custody via wallet hardware (Ledger), l'IA exécute via signature déléguée révocable. (2) Custody chez l'exchange (Binance/Kraken/Coinbase), nous n'avons jamais accès à vos clés privées. (3) Custody assurée chez un partenaire régulé (Hex Trust). Vous choisissez.</p>
+        <p>Vous. Trois modes : self-custody via hardware wallet (l'IA exécute via signature déléguée révocable), custody chez l'exchange (Binance/Kraken/Coinbase, vos clés restent vos clés), ou custody assurée chez un partenaire régulé (Hex Trust). Vous choisissez.</p>
       </details>
       <details>
         <summary>Quels sont les vrais frais&nbsp;? <span class="ico">+</span></summary>
@@ -619,68 +670,88 @@
       </details>
       <details>
         <summary>Fiscalement, comment ça se passe&nbsp;? <span class="ico">+</span></summary>
-        <p>En France, les plus-values crypto sont imposées au PFU 30 % (option barème possible). CryptoMind&nbsp;AI génère automatiquement les formulaires&nbsp;2086 (cessions) et&nbsp;3916-bis (déclaration de compte étranger). L'export est compatible avec les éditeurs (Waltio, Koinly) si vous préférez.</p>
+        <p>En France, les plus-values crypto sont imposées au PFU 30 % (option barème possible). CryptoMind&nbsp;AI génère automatiquement les formulaires 2086 (cessions) et 3916-bis (déclaration de compte étranger). Compatible Waltio et Koinly si vous préférez.</p>
       </details>
       <details>
         <summary>Êtes-vous régulés&nbsp;? <span class="ico">+</span></summary>
-        <p>CryptoMind&nbsp;SAS est enregistrée PSAN auprès de l'AMF (sous-catégorie&nbsp;1 et&nbsp;2&nbsp;: garde et achat-vente). Nous appliquons le règlement MiCA depuis 2024, KYC/AML conforme aux directives européennes. Capital social et bilans publics au registre.</p>
+        <p>CryptoMind&nbsp;SAS est enregistrée PSAN auprès de l'AMF (sous-catégories 1 et 2 : garde et achat-vente). Conforme MiCA depuis 2024, KYC/AML conforme aux directives européennes.</p>
       </details>
       <details>
         <summary>Puis-je retirer à tout moment&nbsp;? <span class="ico">+</span></summary>
-        <p>Oui, retraits 24/7 sans préavis ni pénalité. Crypto&nbsp;: instantané sur wallet de votre choix. Fiat&nbsp;: SEPA sous 1 jour ouvré (gratuit), SEPA instantané (1&nbsp;€). Aucun engagement de durée minimum.</p>
+        <p>Oui, retraits 24/7 sans préavis ni pénalité. Crypto : instantané sur wallet de votre choix. Fiat : SEPA sous 1 jour ouvré (gratuit), SEPA instantané (1&nbsp;€). Aucun engagement de durée minimum.</p>
       </details>
     </div>
   </div>
 </section>
 
-<section id="inscription" class="signup">
-  <div class="wrap signup-grid">
-    <div class="signup-side">
-      <span class="eyebrow">Activation de votre agent</span>
-      <h2 style="margin-top:16px">Démarrez en 15 minutes.</h2>
-      <p class="lede" style="margin-top:16px">Un de nos analystes vous rappelle sous 24 heures pour finaliser votre profil de risque et valider votre allocation cible.</p>
-      <ul>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-          Dépôt initial dès 250&nbsp;€, fiat (SEPA) ou crypto (USDC/USDT/BTC)
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-          KYC vidéo conforme MiCA, signature électronique eIDAS
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-          Self-custody ou exchange — vos clés restent vos clés
-        </li>
-        <li>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-          Retraits 24/7, sans engagement de durée
-        </li>
-      </ul>
+<section class="cta-final">
+  <div class="wrap cta-final-inner">
+    <span class="eyebrow" style="color:var(--violet-soft)">Activation en 15 minutes</span>
+    <h2 style="margin-top:24px">Laissez l'IA capturer<br/>les marchés <em>à votre place.</em></h2>
+    <p>Dépôt initial dès 250&nbsp;€. Sans engagement. Retraits 24/7. Self-custody possible. Conformité MiCA &amp; PSAN.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#methode" class="btn btn-ghost">Voir la méthode</a>
     </div>
+    <div class="cta-meta">
+      <span>✓ Frais 0,9 %</span>
+      <span>✓ Sans engagement</span>
+      <span>✓ Retraits 24/7</span>
+      <span>✓ Export 2086</span>
+    </div>
+  </div>
+</section>
 
-    <form class="signup-form" id="signupForm" novalidate>
-      <div class="row">
-        <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
-        <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
+<section id="inscription" class="signup">
+  <div class="wrap">
+    <div class="signup-grid">
+      <div class="signup-side">
+        <span class="eyebrow">Activation de votre agent</span>
+        <h2 style="margin-top:16px">Démarrez <em>maintenant.</em></h2>
+        <p class="lede">Un de nos analystes vous rappelle sous 24&nbsp;heures pour finaliser votre profil de risque et valider votre allocation cible.</p>
+        <ul>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            Dépôt initial dès 250&nbsp;€, fiat (SEPA) ou crypto (USDC/USDT/BTC)
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            KYC vidéo conforme MiCA, signature électronique eIDAS
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            Self-custody ou exchange — vos clés restent vos clés
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+            Retraits 24/7, sans engagement de durée
+          </li>
+        </ul>
       </div>
-      <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
-      <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
-      <div class="field"><label for="experience">Capital à investir</label>
-        <select id="experience" name="experience" required>
-          <option value="" disabled selected>Sélectionnez une fourchette</option>
-          <option value="250-2500">250 – 2 500 €</option>
-          <option value="2500-10000">2 500 – 10 000 €</option>
-          <option value="10000-50000">10 000 – 50 000 €</option>
-          <option value="50000+">Plus de 50 000 €</option>
-        </select>
-      </div>
-      <label class="check" for="terms">
-        <input type="checkbox" id="terms" name="terms" required/>
-        J'accepte que mes données soient traitées pour me recontacter, conformément à la <a href="privacy.html" target="_blank" style="color:var(--gold);text-decoration:underline">politique RGPD</a> de CryptoMind&nbsp;AI.
-      </label>
-      <button class="btn btn-primary" type="submit">Recevoir mon allocation cible <span class="arr">→</span></button>
-    </form>
+
+      <form class="signup-form" id="signupForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
+          <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
+        </div>
+        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
+        <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+        <div class="field"><label for="experience">Capital à investir</label>
+          <select id="experience" name="experience" required>
+            <option value="" disabled selected>Sélectionnez une fourchette</option>
+            <option value="250-2500">250 – 2 500 €</option>
+            <option value="2500-10000">2 500 – 10 000 €</option>
+            <option value="10000-50000">10 000 – 50 000 €</option>
+            <option value="50000+">Plus de 50 000 €</option>
+          </select>
+        </div>
+        <label class="check" for="terms">
+          <input type="checkbox" id="terms" name="terms" required/>
+          J'accepte que mes données soient traitées pour me recontacter, conformément à la <a href="privacy.html" target="_blank">politique RGPD</a> de CryptoMind&nbsp;AI.
+        </label>
+        <button class="btn btn-primary" type="submit">Recevoir mon allocation cible <span class="arr">→</span></button>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -689,7 +760,7 @@
 <div class="success-modal" id="successModal">
   <div class="success-card">
     <div class="ic">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
     </div>
     <h3>Demande reçue.</h3>
     <p>Merci pour votre confiance. Un analyste vous recontacte sous 24 heures pour finaliser votre allocation cible.</p>
@@ -702,22 +773,21 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <a href="/" class="logo">
-          <span class="logo-mark">CM</span>
-          CryptoMind<span style="color:var(--gold);font-weight:600;margin-left:4px">AI</span>
+          <span class="logo-mark"></span>
+          CryptoMind
         </a>
         <p>L'agent IA de trading crypto pour les investisseurs exigeants. Conçu en France, enregistré PSAN auprès de l'AMF.</p>
         <div class="foot-social">
-          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
-          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
         </div>
       </div>
 
       <div class="foot-col">
         <h4>Produit</h4>
         <ul>
-          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
-          <li><a href="#performance">Comparaison</a></li>
-          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#methode">Méthode</a></li>
           <li><a href="about.html">Sécurité</a></li>
         </ul>
       </div>
@@ -727,7 +797,6 @@
           <li><a href="about.html">À propos</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="blog/">Blog</a></li>
-          <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -735,8 +804,7 @@
         <ul>
           <li><a href="blog/">Recherche</a></li>
           <li><a href="#inscription">Simulateur</a></li>
-          <li><a href="blog/">Actualités</a></li>
-          <li><a href="#faq">Glossaire crypto</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
       <div class="foot-col">
@@ -744,35 +812,29 @@
         <ul>
           <li><a href="mentions.html">Mentions légales</a></li>
           <li><a href="terms.html">CGU</a></li>
-          <li><a href="privacy.html">Politique RGPD</a></li>
-          <li><a href="terms.html">Document MiCA</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
         </ul>
       </div>
     </div>
 
     <p class="disclaimer">
-      Avertissement&nbsp;: CryptoMind&nbsp;AI est une marque commerciale de CryptoMind&nbsp;SAS, prestataire de services sur actifs numériques (PSAN) enregistré auprès de l'AMF. Les investissements en crypto-actifs sont soumis à un risque de perte en capital significatif&nbsp;: leur valeur peut varier fortement à la hausse comme à la baisse. Les performances passées ne préjugent pas des performances futures. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales.
+      Avertissement&nbsp;: CryptoMind&nbsp;AI est une marque commerciale de CryptoMind&nbsp;SAS, prestataire de services sur actifs numériques (PSAN) enregistré auprès de l'AMF. Les investissements en crypto-actifs sont soumis à un risque de perte en capital significatif. Les performances passées ne préjugent pas des performances futures. La fiscalité applicable dépend de la situation personnelle du souscripteur.
     </p>
 
     <div class="foot-bottom">
-      <span>© 2026 CryptoMind AI · Tous droits réservés</span>
+      <span>© 2026 CryptoMind AI</span>
       <span>PSAN AMF · Conformité MiCA · Conçu en France</span>
     </div>
   </div>
 </footer>
 
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"L'IA peut-elle me faire perdre tout mon capital ?","acceptedAnswer":{"@type":"Answer","text":"Non par construction. Les stops dynamiques limitent le drawdown à votre profil de risque (15 % à 45 %). La crypto reste volatile : l'IA contient et optimise le risque, sans l'éliminer."}},
-    {"@type":"Question","name":"Qui détient mes cryptos ?","acceptedAnswer":{"@type":"Answer","text":"Vous. Trois modes : self-custody via hardware wallet, custody chez l'exchange, ou custody assurée chez un partenaire régulé. Nous n'avons jamais accès à vos clés privées."}},
-    {"@type":"Question","name":"Quels sont les vrais frais ?","acceptedAnswer":{"@type":"Answer","text":"0,9 %/an de frais de gestion, prélevés mensuellement. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance. Frais d'exchange (~0,1 %/trade) répercutés à l'identique sans markup."}},
-    {"@type":"Question","name":"Êtes-vous régulés ?","acceptedAnswer":{"@type":"Answer","text":"CryptoMind SAS est enregistrée PSAN auprès de l'AMF (catégories 1 et 2). Conforme MiCA depuis 2024, KYC/AML conforme aux directives européennes."}},
-    {"@type":"Question","name":"Puis-je retirer à tout moment ?","acceptedAnswer":{"@type":"Answer","text":"Oui, retraits 24/7 sans préavis ni pénalité. Crypto instantané, fiat SEPA sous 1 jour ouvré. Aucun engagement de durée."}}
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"L'IA peut-elle me faire perdre tout mon capital ?","acceptedAnswer":{"@type":"Answer","text":"Non par construction. Les stops dynamiques limitent le drawdown à votre profil de risque (15 % à 45 %). La crypto reste volatile : l'IA contient et optimise le risque, sans l'éliminer."}},
+  {"@type":"Question","name":"Qui détient mes cryptos ?","acceptedAnswer":{"@type":"Answer","text":"Vous. Trois modes : self-custody via hardware wallet, custody chez l'exchange, ou custody assurée chez un partenaire régulé."}},
+  {"@type":"Question","name":"Quels sont les vrais frais ?","acceptedAnswer":{"@type":"Answer","text":"0,9 %/an de frais de gestion, prélevés mensuellement. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance."}},
+  {"@type":"Question","name":"Êtes-vous régulés ?","acceptedAnswer":{"@type":"Answer","text":"CryptoMind SAS est enregistrée PSAN auprès de l'AMF. Conforme MiCA depuis 2024."}}
+]}
 </script>
 
 <script>
@@ -784,7 +846,7 @@
   const showError = (id, msg) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.style.borderColor = 'var(--red, #EF4444)';
+    el.style.borderColor = 'var(--red, #F87171)';
     el.scrollIntoView({behavior:'smooth',block:'center'});
     el.focus();
     const grp = el.closest('.field') || el.closest('.check') || el.parentElement;
@@ -812,14 +874,12 @@
       if (!document.getElementById('terms').checked) { console.log('[LEAD] rejected: terms'); showError('terms','Veuillez accepter les conditions'); restore(); return; }
 
       const lead = {
-        firstName: data.firstName || '',
-        lastName:  data.lastName  || '',
-        email:     data.email,
-        phone:     data.phone || '',
-        experience:data.experience || '',
-        date:      new Date().toLocaleString('fr-FR'),
-        source:    window.location.hostname,
-        userip:    window.__userIP || ''
+        firstName: data.firstName || '', lastName: data.lastName || '',
+        email: data.email, phone: data.phone || '',
+        experience: data.experience || '',
+        date: new Date().toLocaleString('fr-FR'),
+        source: window.location.hostname,
+        userip: window.__userIP || ''
       };
 
       const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
@@ -830,13 +890,13 @@
       try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
 
       if (modal) modal.classList.add('active');
-      else if (btn) { btn.innerHTML='✓ Merci ! Nous vous recontactons sous 24 h'; btn.style.background='var(--green)'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background=''; }, 5000); }
+      else if (btn) { btn.innerHTML='✓ Merci ! Nous vous recontactons sous 24 h'; setTimeout(()=>{ btn.innerHTML=orig; }, 5000); }
       form.reset();
       restore();
     } catch(err) {
       console.error('[LEAD] submit error:', err);
       restore();
-      if (btn) { btn.innerHTML='✗ Erreur — réessayez'; btn.style.background='var(--red)'; setTimeout(()=>{ btn.innerHTML=orig; btn.style.background=''; }, 4000); }
+      if (btn) { btn.innerHTML='✗ Erreur — réessayez'; setTimeout(()=>{ btn.innerHTML=orig; }, 4000); }
     }
   });
 
@@ -845,6 +905,19 @@
 })();
 </script>
 
+<script>
+  window.QUICK_LEAD_CONFIG = {
+    brand: 'CryptoMind AI',
+    accent: '#FAFAFA',
+    accentText: '#0A0612',
+    bg: '#120A1F',
+    fg: '#FAFAFA',
+    fgMuted: '#A8A4B8',
+    line: 'rgba(255,255,255,0.14)',
+    field: 'rgba(255,255,255,0.04)'
+  };
+</script>
+<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbbca4ff9d5b4ca59a9794a75836049f"}'></script><!-- End Cloudflare Web Analytics -->
