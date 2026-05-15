@@ -135,7 +135,7 @@
           <div class="ql-field"><label for="ql-email">E-mail</label><input type="email" id="ql-email" name="email" placeholder="thomas@exemple.fr" required/></div>
           <div class="ql-field"><label for="ql-phone">Téléphone</label><input type="tel" id="ql-phone" name="phone" placeholder="6 12 34 56 78" required/></div>
           <label class="ql-check"><input type="checkbox" id="ql-terms" required/>J'accepte d'être recontacté(e) par ${CFG.brand}, conformément à la politique RGPD.</label>
-          <button type="submit" class="ql-submit"><span data-btn-text>Être recontacté sous 24 h</span> <span class="arr">→</span></button>
+          <button type="submit" class="ql-submit"><span data-btn-text>Activer mon agent IA avec 250&nbsp;€</span> <span class="arr">→</span></button>
         </form>
       </div>
       <div class="ql-success" style="display:none">
@@ -158,17 +158,21 @@
   const sub = modal.querySelector('[data-sub]');
 
   function openModal(variant) {
-    if (sessionStorage.getItem('ql_shown')) return;
-    sessionStorage.setItem('ql_shown', '1');
+    // session-flag blocks only the AUTO exit-intent firings, NOT the manual CTA click
+    if (variant === 'exit' && sessionStorage.getItem('ql_shown')) return;
+    if (variant === 'exit') sessionStorage.setItem('ql_shown', '1');
     if (variant === 'exit') {
       eyebrow.textContent = 'Avant de partir';
       title.textContent = 'Un dernier point ?';
-      sub.textContent = 'Recevez gratuitement votre allocation cible personnalisée et un rappel sous 24 h. Sans engagement, sans carte bancaire.';
+      sub.textContent = 'Un conseiller va vous appeler sous 24 h pour finaliser votre inscription. Sans engagement, sans carte bancaire.';
     } else {
       eyebrow.textContent = 'Activation rapide';
-      title.textContent = `Démarrez avec ${CFG.brand}.`;
-      sub.textContent = 'Trois infos suffisent. Un conseiller vous rappelle sous 24 h pour finaliser votre allocation cible.';
+      title.textContent = `Activer mon agent IA`;
+      sub.textContent = 'Un conseiller va vous appeler sous 24 h pour finaliser votre inscription.';
     }
+    // Always reset to form view (in case user already submitted earlier and re-opens)
+    formWrap.style.display = '';
+    successWrap.style.display = 'none';
     modal.classList.add('active');
     modal.dataset.variant = variant;
     setTimeout(() => modal.querySelector('#ql-firstName')?.focus(), 100);

@@ -151,11 +151,9 @@
   @media(max-width:860px){.nav-links{display:none}}
 
   /* ============ HERO ============ */
-  .hero{padding:80px 0 100px;min-height:calc(100vh - 74px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
-  @media(max-width:860px){.hero{padding:60px 0 70px;min-height:auto}}
-  @media(max-width:560px){.hero{padding:40px 0 60px}.wrap{padding:0 20px}}
-  .hero-content{max-width:1080px;margin:0 auto;text-align:center;position:relative}
-  .hero h1{margin:32px 0 28px}
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero h1{margin:22px 0 22px;font-size:clamp(40px,6.4vw,82px);line-height:.98;letter-spacing:-.035em}
   .hero h1 .accent{
     background:linear-gradient(110deg,#A855F7 0%,#EC4899 30%,#F472B6 50%,#22D3EE 80%,#FBBF24 100%);
     background-size:200% auto;
@@ -164,11 +162,46 @@
     animation:gshimmer 8s ease-in-out infinite;
   }
   @keyframes gshimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .hero .lede{margin:0 auto;max-width:62ch}
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}
-  .hero-trust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:52px;font-size:13px;color:var(--fg-dim);font-weight:500}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-ctas{display:none}
+  .hero-trust{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--fg-dim);font-weight:500;margin-top:0}
   .hero-trust span{display:inline-flex;align-items:center;gap:8px}
   .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+
+  /* Hero form card — dark glass */
+  .hero-form-card{
+    background:rgba(15,6,30,.65);
+    backdrop-filter:blur(24px) saturate(150%);
+    -webkit-backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 50px 100px -30px rgba(168,85,247,.35), 0 0 0 1px rgba(255,255,255,.04) inset;
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--violet),var(--pink),var(--cyan),var(--amber));
+    border-radius:18px 18px 0 0;opacity:.85;
+  }
+  .hero-form-card h3{font-family:'Inter',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2;color:var(--fg);font-weight:600}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{
+    background:rgba(255,255,255,.03);border:1px solid var(--line-strong);
+    padding:12px 14px;border-radius:10px;font-family:inherit;font-size:14px;color:var(--fg);
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--violet);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(156,136,255,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--violet);flex-shrink:0}
+  .hero-form-card .check a{color:var(--violet-soft);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px)}.hero-trust{gap:14px;font-size:12.5px}.hero-form-card{padding:26px 22px}.hero-form-card .row{grid-template-columns:1fr}}
   .hero-eyebrow-tag{
     display:inline-flex;align-items:center;gap:10px;
     padding:8px 18px 8px 12px;border-radius:999px;
@@ -431,7 +464,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -450,6 +483,10 @@
 </div>
 
 <div class="article-body">
+
+
+
+
 
 
             <h2>Le plus grand cluster de calcul orbital est ouvert aux entreprises</h2><p>Le 13 avril 2026, TechCrunch a rapporté une nouvelle qui marque un tournant dans l'histoire de l'informatique et de l'exploration spatiale. <strong>Kepler Communications</strong>, entreprise canadienne basée a Toronto et spécialisée dans les communications par satellite, a officiellement annoncé que son <strong>cluster de 40 GPU en orbite terrestre basse</strong> est pleinement opérationnel et ouvert aux clients commerciaux. Il s'agit du plus grand ensemble de processeurs graphiques jamais deployé dans l'espace, et il est désormais accessible a quiconque souhaite exécuter des charges de travail d'intelligence artificielle directement en orbite.</p><p><strong>Sophia Space</strong>, startup franco-européenne spécialisée dans l'analyse avancée de données d'observation terrestre, est le tout premier client a exploiter cette infrastructure. Ce partenariat inaugural illustre parfaitement le type de cas d'usage qui rend le calcul orbital non seulement viable, mais potentiellement indispensable pour toute une génération d'applications spatiales.</p><p>Pour les acteurs de l'intelligence artificielle et du NewSpace, cette annonce n'est pas un simple fait divers technologique. C'est le signal que l'informatique spatiale entre dans une phase de <strong>commercialisation active</strong>, avec des implications profondes pour le traitement de données, la surveillance planétaire et l'autonomie des systèmes spatiaux.</p><h2>Kepler Communications : du réseau satellite au calcul orbital</h2><p>Fondée en 2015, Kepler Communications s'est d'abord fait connaître pour ses services de connectivité en orbite basse. L'entreprise opère une constellation de nanosatellites fournissant des liaisons de données a d'autres satellites, un service parfois décrit comme le <strong>Wi-Fi de l'espace</strong>. Avec plus de 200 millions de dollars levés auprès d'investisseurs incluant Costanoa Ventures et IA Capital Group, Kepler a progressivement élargi sa vision au-dela de la simple connectivité.</p><p>Le pivot vers le calcul orbital s'est concrétisé en 2024, quand l'entreprise a commencé a intégrer des modules de calcul GPU dans ses satellites de nouvelle génération. Le cluster annoncé aujourd'hui comprend <strong>40 GPU de classe data center</strong>, répartis sur plusieurs satellites en orbite basse (entre 500 et 600 km d'altitude). Chaque module embarque des processeurs spécifiquement adaptés a l'environnement spatial, couplés a une mémoire haute bande passante et a des systèmes de stockage SSD tolérants aux radiations.</p><p>La puissance de calcul combinée du cluster est estimée a environ <strong>2 pétaflops en précision mixte</strong>, suffisante pour exécuter des modèles d'inférence IA de taille moyenne, du traitement d'images par réseaux de neurones convolutifs et de la détection d'objets en temps réel. Il ne s'agit pas d'entraîner GPT-5 en orbite, mais plutôt de déployer des modèles déja entraînés la ou les données sont générées.</p><div class="cta-inline">
@@ -478,6 +515,10 @@
 <h2>Un marché en pleine explosion</h2><p>Le calcul orbital IA n'est pas un projet de laboratoire. C'est un marché émergent qui attire des investissements massifs et dont la trajectoire de croissance impressionne les analystes.</p><h3>Projections de marché</h3><p>Selon les estimations convergentes de Morgan Stanley, Northern Sky Research et Euroconsult, le marché du <strong>edge computing spatial</strong> devrait connaître une croissance exceptionnelle :</p><ul><li><strong>2 milliards de dollars</strong> d'ici 2028, porté par les premiers déploiements commerciaux comme celui de Kepler</li><li><strong>8 milliards de dollars</strong> d'ici 2032, a mesure que les constellations de calcul orbital se densifient</li><li>Un taux de croissance annuel composé (CAGR) supérieur a <strong>50%</strong>, ce qui en fait l'un des segments les plus dynamiques de l'économie spatiale</li></ul><p>Ces projections tiennent compte de la baisse continue des coûts de lancement, avec SpaceX qui a réduit le prix du kilogramme en orbite de plus de 90% en une décennie, et de la maturation des technologies de calcul spatial.</p><h3>Les concurrents et l'écosystème</h3><p>Kepler n'opère pas en vase clos. Plusieurs acteurs majeurs se positionnent sur ce marché, chacun avec une approche différente :</p><ul><li><strong>Microsoft Azure Orbital</strong> : le géant du cloud propose une plateforme intégrée connectant ses services Azure aux données satellite. Leur approche reste principalement terrestre, avec du calcul au sol, mais ils investissent dans des partenariats pour le traitement en orbite</li><li><strong>AWS Ground Station</strong> : Amazon offre une infrastructure de stations sol en tant que service, facilitant le téléchargement de données satellite vers le cloud AWS. Comme Microsoft, leur stratégie évolue vers le calcul plus proche de la source</li><li><strong>OrbitsEdge</strong> : cette startup américaine développe des micro data centers spatiaux (SatFrame) conçus pour être intégrés dans des satellites existants. Leur approche modulaire permet a n'importe quel opérateur satellite d'ajouter du calcul a ses missions</li><li><strong>Loft Orbital</strong> : basée a San Francisco et Toulouse, Loft propose un modèle de satellite-as-a-service ou plusieurs clients partagent un même véhicule spatial avec des capacités de calcul embarquées</li></ul><p>La compétition est saine et stimule l'innovation. Mais Kepler possède un <strong>avantage de premier entrant</strong> significatif avec le plus grand cluster opérationnel en orbite et un premier client commercial actif.</p><h2>Implications pour l'intelligence artificielle</h2><p>Le calcul orbital ne se limite pas au traitement d'images satellite. Il ouvre des perspectives fondamentalement nouvelles pour l'IA dans son ensemble.</p><h3>Vers des satellites pleinement autonomes</h3><p>Équipés de GPU et de modèles d'IA embarqués, les satellites de nouvelle génération peuvent prendre des <strong>décisions autonomes</strong> sans attendre d'instructions du sol. Un satellite d'observation pourrait détecter un événement imprévu, comme un début d'éruption volcanique ou un mouvement militaire inhabituel, décider de manière autonome de modifier son attitude pour capturer des images supplémentaires et alerter immédiatement les opérateurs au sol. Cette autonomie est rendue possible par l'IA embarquée et transforme fondamentalement le concept d'opérations satellite.</p><h3>Routage intelligent du trafic spatial</h3><p>Les méga-constellations comme Starlink, OneWeb ou Kuiper comptent des milliers de satellites qui doivent router le trafic internet de manière optimale. Des modèles d'IA embarqués pourraient <strong>optimiser le routage en temps réel</strong>, en tenant compte de la charge de chaque satellite, des conditions atmosphériques affectant les liaisons laser et de la demande géographique. Le résultat serait un internet spatial plus rapide et plus résilient.</p><h3>Préparation aux missions lointaines</h3><p>Pour les missions vers Mars, la communication avec la Terre prend entre 4 et 24 minutes selon les positions orbitales. Un rover ou une station martienne ne peut pas attendre une demi-heure pour chaque décision. L'IA embarquée avec une puissance de calcul suffisante est <strong>absolument indispensable</strong> pour la navigation autonome, l'analyse scientifique en temps réel et la gestion de situations d'urgence. Le cluster orbital de Kepler sert de banc d'essai pour ces technologies qui seront critiques dans l'exploration du système solaire.</p><h2>L'angle investissement : convergence NewSpace et IA</h2><p>Pour les investisseurs et les analystes, le calcul orbital IA représente une <strong>convergence rare</strong> entre deux des mégatendances les plus puissantes de la décennie : le NewSpace et l'intelligence artificielle. Cette intersection crée des opportunités d'investissement spécifiques.</p><h3>Les segments a surveiller</h3><ul><li><strong>Opérateurs de calcul orbital</strong> : Kepler Communications, OrbitsEdge, Loft Orbital et les futurs entrants représentent le coeur du marché. Les levées de fonds dans ce segment se multiplient</li><li><strong>Fabricants de puces radiation-hardened</strong> : des entreprises comme Microchip Technology, BAE Systems et plusieurs startups développent des processeurs spatiaux de nouvelle génération. Ce marché de niche connaît une croissance soutenue, tirée par la demande des constellations commerciales</li><li><strong>Éditeurs de logiciels IA spatial</strong> : les entreprises qui développent des modèles d'IA optimisés pour l'inférence embarquée dans des environnements contraints (faible puissance, haute fiabilité) sont stratégiquement positionnées</li><li><strong>Opérateurs de données satellite</strong> : les clients finaux du calcul orbital comme Sophia Space, Planet Labs, Maxar et Capella Space verront leur proposition de valeur démultipliée par le traitement en orbite</li></ul><h3>Le contexte macroéconomique favorable</h3><p>Le timing est remarquable. Les coûts de lancement continuent de baisser, la demande en données satellite explose dans tous les secteurs (agriculture, énergie, assurance, finance, défense) et les modèles d'IA deviennent suffisamment compacts pour fonctionner sur du matériel embarqué. Ces trois tendances convergent pour rendre le calcul orbital <strong>économiquement rationnel</strong> pour la première fois.</p><h2>La démocratisation du calcul spatial</h2><p>L'un des aspects les plus significatifs de l'annonce de Kepler est le modèle commercial adopté. Plutôt que de vendre des satellites dédiés, Kepler propose le calcul orbital <strong>en tant que service</strong> (Orbital Computing as a Service, ou OCaaS). N'importe quelle entreprise peut soumettre une charge de travail IA au cluster orbital de Kepler, sans avoir besoin de posséder ou d'opérer son propre satellite.</p><p>Ce modèle abaisse considérablement la barrière a l'entrée. Une startup de dix personnes peut désormais accéder a du calcul IA en orbite avec le même niveau de service qu'une agence spatiale nationale. C'est l'équivalent spatial de ce que le cloud computing a fait pour les data centers terrestres dans les années 2010 : <strong>transformer un investissement en capital massif en un service a la demande</strong>.</p><p>Kepler envisage d'étendre son cluster a <strong>200 GPU d'ici fin 2027</strong> et a plus de 1 000 GPU d'ici 2030, créant un véritable cloud distribué en orbite basse. L'entreprise développe également une API standardisée permettant aux développeurs de déployer leurs modèles IA sur l'infrastructure orbitale aussi simplement qu'ils le feraient sur AWS ou Google Cloud.</p><h2>Conclusion : une nouvelle frontière pour l'informatique</h2><p>L'annonce par Kepler Communications de l'ouverture commerciale de son cluster de 40 GPU en orbite terrestre est bien plus qu'une prouesse technique. C'est le <strong>point de bascule</strong> vers une nouvelle architecture informatique, ou le calcul ne sera plus exclusivement terrestre mais distribué entre la surface, l'orbite et, a terme, au-dela.</p><p>Le partenariat avec Sophia Space démontre que la demande est réelle et les cas d'usage concrets. L'agriculture, la surveillance maritime, le monitoring environnemental et la défense ne sont que les premiers bénéficiaires d'une infrastructure qui servira bientôt des dizaines de secteurs.</p><p>Les défis techniques restent considérables. La radiation cosmique, la gestion thermique et les contraintes énergétiques imposent des compromis que les ingénieurs de Kepler ont su naviguer avec ingéniosité. Mais ces défis ne sont pas des impasses : ils sont des problèmes d'ingénierie en cours de résolution, et chaque génération de matériel spatial sera plus performante que la précédente.</p><p>Pour l'industrie de l'intelligence artificielle, le calcul orbital ouvre une perspective vertigineuse. Les satellites ne seront plus de simples capteurs passifs transmettant des données brutes vers le sol. Ils deviendront des <strong>agents intelligents autonomes</strong>, capables d'observer, d'analyser, de décider et d'agir. Cette transformation est déja en cours, et l'initiative de Kepler en est la manifestation la plus tangible.</p><p>Le marché du edge computing spatial, estimé a 8 milliards de dollars d'ici 2032, n'en est qu'a ses balbutiements. Les investisseurs, les entrepreneurs et les ingénieurs qui saisissent cette opportunité maintenant se positionnent sur l'un des segments les plus prometteurs a l'intersection du spatial et de l'IA. Nous n'assistons pas simplement au lancement de quelques GPU dans l'espace. Nous assistons a la <strong>naissance d'une nouvelle couche de l'infrastructure informatique mondiale</strong>, une couche qui orbite a 500 kilomètres au-dessus de nos têtes et qui change fondamentalement la manière dont l'humanité observe, comprend et protège sa planète.</p>
         
 
+
+
+
+
 </div>
 
 <div class="article-tags">
@@ -494,8 +535,8 @@
 <h4>À lire aussi</h4>
 <div class="related-grid">
 <a href="zuckerberg-clone-ia-meta-2026">Zuckerberg crée un clone IA pour le remplacer en réunion chez Meta</a>
-<a href="coinbase-hyperliquid-usdc-defi-ia-trading-2026">Coinbase x Hyperliquid : L'IA au Cœur de la Révolution DeFi stablecoin</a>
-<a href="bitcoin-nakamoto-perte-nets-malgre-croissance-revenus-2026">Bitcoin : Nakamoto affiche une perte nette malgré une croissance des revenus</a>
+<a href="kraken-quitte-layerzero-pour-chainlink-ccip-2026">Kraken : Le géant des cryptos déserte LayerZero pour Chainlink CCIP</a>
+<a href="openai-nouvelle-levée-crypto-2026">OpenAI cherche plus de fonds : la course à la puissance de calcul</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -564,7 +605,7 @@
         <h4>Ressources</h4>
         <ul>
           <li><a href="blog/">Recherche</a></li>
-          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>

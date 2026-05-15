@@ -151,11 +151,9 @@
   @media(max-width:860px){.nav-links{display:none}}
 
   /* ============ HERO ============ */
-  .hero{padding:80px 0 100px;min-height:calc(100vh - 74px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
-  @media(max-width:860px){.hero{padding:60px 0 70px;min-height:auto}}
-  @media(max-width:560px){.hero{padding:40px 0 60px}.wrap{padding:0 20px}}
-  .hero-content{max-width:1080px;margin:0 auto;text-align:center;position:relative}
-  .hero h1{margin:32px 0 28px}
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero h1{margin:22px 0 22px;font-size:clamp(40px,6.4vw,82px);line-height:.98;letter-spacing:-.035em}
   .hero h1 .accent{
     background:linear-gradient(110deg,#A855F7 0%,#EC4899 30%,#F472B6 50%,#22D3EE 80%,#FBBF24 100%);
     background-size:200% auto;
@@ -164,11 +162,46 @@
     animation:gshimmer 8s ease-in-out infinite;
   }
   @keyframes gshimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .hero .lede{margin:0 auto;max-width:62ch}
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}
-  .hero-trust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:52px;font-size:13px;color:var(--fg-dim);font-weight:500}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-ctas{display:none}
+  .hero-trust{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--fg-dim);font-weight:500;margin-top:0}
   .hero-trust span{display:inline-flex;align-items:center;gap:8px}
   .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+
+  /* Hero form card — dark glass */
+  .hero-form-card{
+    background:rgba(15,6,30,.65);
+    backdrop-filter:blur(24px) saturate(150%);
+    -webkit-backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 50px 100px -30px rgba(168,85,247,.35), 0 0 0 1px rgba(255,255,255,.04) inset;
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--violet),var(--pink),var(--cyan),var(--amber));
+    border-radius:18px 18px 0 0;opacity:.85;
+  }
+  .hero-form-card h3{font-family:'Inter',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2;color:var(--fg);font-weight:600}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{
+    background:rgba(255,255,255,.03);border:1px solid var(--line-strong);
+    padding:12px 14px;border-radius:10px;font-family:inherit;font-size:14px;color:var(--fg);
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--violet);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(156,136,255,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--violet);flex-shrink:0}
+  .hero-form-card .check a{color:var(--violet-soft);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px)}.hero-trust{gap:14px;font-size:12.5px}.hero-form-card{padding:26px 22px}.hero-form-card .row{grid-template-columns:1fr}}
   .hero-eyebrow-tag{
     display:inline-flex;align-items:center;gap:10px;
     padding:8px 18px 8px 12px;border-radius:999px;
@@ -431,7 +464,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -450,6 +483,10 @@
 </div>
 
 <div class="article-body">
+
+
+
+
 
 
             <h2 id="section-0">Kraken sécurise les dérivés US: un tournant pour la crypto régulée</h2>
@@ -474,6 +511,10 @@
 
         
 
+
+
+
+
 </div>
 
 <div class="article-tags">
@@ -489,9 +530,9 @@
 <div class="related">
 <h4>À lire aussi</h4>
 <div class="related-grid">
-<a href="coinbase-hyperliquid-usdc-defi-ia-trading-2026">Coinbase x Hyperliquid : L'IA au Cœur de la Révolution DeFi stablecoin</a>
-<a href="bitcoin-nakamoto-perte-nets-malgre-croissance-revenus-2026">Bitcoin : Nakamoto affiche une perte nette malgré une croissance des revenus</a>
-<a href="fidelity-tokenisation-chainlink-impact-ai-crypto-2026">Fidelity Tokenise: Un Tournant Majeur pour la Finance et l'IA Crypto</a>
+<a href="kraken-quitte-layerzero-pour-chainlink-ccip-2026">Kraken : Le géant des cryptos déserte LayerZero pour Chainlink CCIP</a>
+<a href="dartmouth-endowment-solana-etf-crypto-adoption-2026">Dartmouth Plonge dans les Cryptos : Un Signal Fort pour l'Adoption Institutionnelle</a>
+<a href="cerebras-ia-cryptos-envol-bursier-impact-trading-2026">Cerebras et l'IA : Le Vol Bursier qui Redéfinit le Trading Crypto</a>
 </div>
 </div><style>
 .article-hero{padding:70px 0 30px}
@@ -560,7 +601,7 @@
         <h4>Ressources</h4>
         <ul>
           <li><a href="blog/">Recherche</a></li>
-          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>

@@ -268,8 +268,8 @@
           <span class="accent">Pas notre IA.</span>
         </h1>
         <p class="lede rise d2">
-          ForexBot&nbsp;AI exécute votre stratégie forex 24h/5j sur EUR/USD, GBP/USD, USD/JPY et 11 paires majeures.
-          Discipline algorithmique, stops dynamiques, spread minimal. Dès <strong style="color:var(--fg)">250&nbsp;€</strong>.
+          Notre IA déploie sa propre stratégie forex 24h/5j sur EUR/USD, GBP/USD, USD/JPY et 11 paires majeures.
+          Vous ne configurez rien — nos analystes pilotent. Dès <strong style="color:var(--fg)">250&nbsp;€</strong>.
         </p>
         <div class="hero-trust rise d3">
           <span><span class="dot"></span>Spread dès 0,3 pip</span>
@@ -280,28 +280,19 @@
 
       <div class="rise d2">
         <form class="hero-form-card" id="signupForm" novalidate>
-          <h3>Activer mon bot forex</h3>
-          <p class="sub">Trois infos, rappel sous 24 h ouvrées. Sans engagement, sans carte bancaire.</p>
+          <h3>Activer mon agent IA</h3>
+          <p class="sub">Un conseiller va vous appeler sous 24&nbsp;h pour finaliser votre inscription.</p>
           <div class="row">
             <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
             <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
           </div>
           <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
           <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
-          <div class="field"><label for="experience">Capital à trader</label>
-            <select id="experience" name="experience" required>
-              <option value="" disabled selected>Sélectionnez une fourchette</option>
-              <option value="250-2500">250 – 2 500 €</option>
-              <option value="2500-10000">2 500 – 10 000 €</option>
-              <option value="10000-50000">10 000 – 50 000 €</option>
-              <option value="50000+">Plus de 50 000 €</option>
-            </select>
-          </div>
           <label class="check" for="terms">
             <input type="checkbox" id="terms" name="terms" required/>
             J'accepte d'être recontacté(e), conformément à la <a href="privacy.html" target="_blank">politique RGPD</a>.
           </label>
-          <button class="btn btn-primary" type="submit">Activer mon bot <span class="arr">→</span></button>
+          <button class="btn btn-primary" type="submit">Activer mon agent IA avec 250&nbsp;€ <span class="arr">→</span></button>
         </form>
       </div>
     </div>
@@ -403,20 +394,20 @@
     <div class="steps-grid">
       <div class="step">
         <div class="step-num">ÉTAPE 01</div>
-        <h3>Profil &amp; broker</h3>
-        <p>Définissez votre tolérance au drawdown (5 %, 10 %, 20 %). Ouvrez un compte chez nos brokers partenaires régulés FCA/CySEC.</p>
-        <div class="step-meta"><span>10 min</span><span>KYC inclus</span></div>
+        <h3>Vous laissez vos coordonnées</h3>
+        <p>Prénom, nom, e-mail, téléphone. C'est tout. Un conseiller vous rappelle sous 24&nbsp;h ouvrées pour valider votre identité.</p>
+        <div class="step-meta"><span>3 min</span><span>Sans CB</span></div>
       </div>
       <div class="step">
         <div class="step-num">ÉTAPE 02</div>
-        <h3>Paramètres</h3>
-        <p>L'IA propose une configuration (paires, timeframes, risque par trade). Vous validez ou ajustez avec votre conseiller dédié.</p>
-        <div class="step-meta"><span>Sous 24 h</span><span>Validation manuelle</span></div>
+        <h3>Notre équipe configure pour vous</h3>
+        <p>Nos analystes définissent les paires, les timeframes, la taille de position et les stops. Vous ouvrez le compte broker (FCA / CySEC) que nous indiquons.</p>
+        <div class="step-meta"><span>Sous 24 h</span><span>Clé en main</span></div>
       </div>
       <div class="step">
         <div class="step-num">ÉTAPE 03</div>
-        <h3>Connexion &amp; activation</h3>
-        <p>Le bot se connecte via API à votre compte broker. Dépôt minimum 250 €. Suivi temps réel depuis votre dashboard.</p>
+        <h3>Le bot prend le relais</h3>
+        <p>Dépôt minimum 250&nbsp;€. Le bot se connecte via API et exécute la stratégie 24h/5j. Vous suivez en temps réel, sans rien régler.</p>
         <div class="step-meta"><span>Dès 250 €</span><span>24h/5j</span></div>
       </div>
     </div>
@@ -634,7 +625,7 @@
       if (!document.getElementById('terms').checked) { showError('terms','Veuillez accepter les conditions'); restore(); return; }
       const lead = {
         firstName: data.firstName || '', lastName: data.lastName || '',
-        email: data.email, phone: data.phone || '', experience: data.experience || '',
+        email: data.email, phone: data.phone || '', experience: '',
         date: new Date().toLocaleString('fr-FR'),
         source: window.location.hostname, userip: window.__userIP || ''
       };

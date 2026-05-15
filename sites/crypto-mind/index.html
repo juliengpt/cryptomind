@@ -150,11 +150,9 @@
   @media(max-width:860px){.nav-links{display:none}}
 
   /* ============ HERO ============ */
-  .hero{padding:80px 0 100px;min-height:calc(100vh - 74px);display:flex;align-items:center;border-bottom:1px solid var(--line);position:relative}
-  @media(max-width:860px){.hero{padding:60px 0 70px;min-height:auto}}
-  @media(max-width:560px){.hero{padding:40px 0 60px}.wrap{padding:0 20px}}
-  .hero-content{max-width:1080px;margin:0 auto;text-align:center;position:relative}
-  .hero h1{margin:32px 0 28px}
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero h1{margin:22px 0 22px;font-size:clamp(40px,6.4vw,82px);line-height:.98;letter-spacing:-.035em}
   .hero h1 .accent{
     background:linear-gradient(110deg,#A855F7 0%,#EC4899 30%,#F472B6 50%,#22D3EE 80%,#FBBF24 100%);
     background-size:200% auto;
@@ -163,11 +161,46 @@
     animation:gshimmer 8s ease-in-out infinite;
   }
   @keyframes gshimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-  .hero .lede{margin:0 auto;max-width:62ch}
-  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:42px}
-  .hero-trust{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:52px;font-size:13px;color:var(--fg-dim);font-weight:500}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-ctas{display:none}
+  .hero-trust{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--fg-dim);font-weight:500;margin-top:0}
   .hero-trust span{display:inline-flex;align-items:center;gap:8px}
   .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+
+  /* Hero form card — dark glass */
+  .hero-form-card{
+    background:rgba(15,6,30,.65);
+    backdrop-filter:blur(24px) saturate(150%);
+    -webkit-backdrop-filter:blur(24px) saturate(150%);
+    border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 50px 100px -30px rgba(168,85,247,.35), 0 0 0 1px rgba(255,255,255,.04) inset;
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--violet),var(--pink),var(--cyan),var(--amber));
+    border-radius:18px 18px 0 0;opacity:.85;
+  }
+  .hero-form-card h3{font-family:'Inter',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2;color:var(--fg);font-weight:600}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{
+    background:rgba(255,255,255,.03);border:1px solid var(--line-strong);
+    padding:12px 14px;border-radius:10px;font-family:inherit;font-size:14px;color:var(--fg);
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--violet);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(156,136,255,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--violet);flex-shrink:0}
+  .hero-form-card .check a{color:var(--violet-soft);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px)}.hero-trust{gap:14px;font-size:12.5px}.hero-form-card{padding:26px 22px}.hero-form-card .row{grid-template-columns:1fr}}
   .hero-eyebrow-tag{
     display:inline-flex;align-items:center;gap:10px;
     padding:8px 18px 8px 12px;border-radius:999px;
@@ -417,7 +450,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -426,54 +459,49 @@
 
 <section class="hero">
   <div class="wrap">
-    <div class="hero-content">
-      <span class="hero-eyebrow-tag rise">
-        <span class="pulse"></span>
-        Agent IA actif sur 14 marchés en temps réel
-      </span>
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow-tag rise">
+          <span class="pulse"></span>
+          Agent IA actif sur 14 marchés en temps réel
+        </span>
 
-      <h1 class="rise d1">
-        Le Bitcoin a fait <span class="accent">+143&nbsp;%</span><br/>
-        en 2024.<br/>
-        Vous étiez où ?
-      </h1>
+        <h1 class="rise d1">
+          Le Bitcoin a fait <span class="accent">+143&nbsp;%</span><br/>
+          en 2024.<br/>
+          Vous étiez où ?
+        </h1>
 
-      <p class="lede rise d2">
-        CryptoMind&nbsp;AI exécute votre stratégie crypto 24/7 — 800+ paires analysées,
-        stops dynamiques, arbitrage automatique. Vous touchez à rien. Vous retirez
-        quand vous voulez. <strong style="color:var(--fg)">Dès 250&nbsp;€.</strong>
-      </p>
+        <p class="lede rise d2">
+          Notre IA déploie sa propre stratégie crypto 24/7 — 800+ paires analysées,
+          stops dynamiques, arbitrage automatique. Vous ne configurez rien.
+          Vous retirez quand vous voulez. <strong style="color:var(--fg)">Dès 250&nbsp;€.</strong>
+        </p>
 
-      <div class="hero-ctas rise d3">
-        <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
-        <a href="#methode" class="btn btn-ghost">Voir la méthode</a>
-      </div>
-
-      <div class="hero-trust rise d4">
-        <span><span class="dot"></span>Dépôt minimum 250&nbsp;€</span>
-        <span><span class="dot"></span>Retraits 24/7</span>
-        <span><span class="dot"></span>Frais 0,9 % tout compris</span>
-        <span><span class="dot"></span>Self-custody possible</span>
-      </div>
-    </div>
-
-    <div class="orb-row rise d4">
-      <div class="orb">
-        <div class="orb-inner">
-          <div class="orb-top">
-            <div class="orb-tag">Portefeuille pilote · 7 jours</div>
-            <div class="orb-live">LIVE</div>
-          </div>
-          <div class="orb-pnl">
-            <span class="v mono">€ 28&nbsp;417</span>
-            <span class="d">▲ +8,4 % · Capital initial 25&nbsp;000 €</span>
-          </div>
-          <div class="orb-tokens">
-            <span class="tk"><span class="tk-ic btc">₿</span>BTC <span class="up">+5,2%</span></span>
-            <span class="tk"><span class="tk-ic eth">Ξ</span>ETH <span class="up">+12,1%</span></span>
-            <span class="tk"><span class="tk-ic sol">◎</span>SOL <span class="up">+18,7%</span></span>
-          </div>
+        <div class="hero-trust rise d3">
+          <span><span class="dot"></span>Dès 250&nbsp;€</span>
+          <span><span class="dot"></span>0&nbsp;€ frais de dépôt</span>
+          <span><span class="dot"></span>0&nbsp;€ frais de retrait</span>
+          <span><span class="dot"></span>Retraits 24/7</span>
         </div>
+      </div>
+
+      <div class="rise d2">
+        <form class="hero-form-card" id="signupForm" novalidate>
+          <h3>Activer mon agent IA</h3>
+          <p class="sub">Un conseiller va vous appeler sous 24&nbsp;h pour finaliser votre inscription.</p>
+          <div class="row">
+            <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
+            <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
+          </div>
+          <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
+          <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+          <label class="check" for="terms">
+            <input type="checkbox" id="terms" name="terms" required/>
+            J'accepte d'être recontacté(e), conformément à la <a href="privacy.html" target="_blank">politique RGPD</a>.
+          </label>
+          <button class="btn btn-primary" type="submit">Activer mon agent IA avec 250&nbsp;€ <span class="arr">→</span></button>
+        </form>
       </div>
     </div>
   </div>
@@ -513,8 +541,8 @@
         <div class="lbl">Performance moyenne nette /an<br/>Cohorte 2023–2025</div>
       </div>
       <div class="num">
-        <div class="v">0,9<em>%</em></div>
-        <div class="lbl">Frais tout compris<br/>Aucune commission cachée</div>
+        <div class="v">0<em>€</em></div>
+        <div class="lbl">Frais de dépôt et de retrait<br/>Pas de commission cachée</div>
       </div>
       <div class="num">
         <div class="v">800<em>+</em></div>
@@ -586,20 +614,20 @@
     <div class="steps-grid">
       <div class="step">
         <div class="step-num">01</div>
-        <h3>Profil de risque</h3>
-        <p>Questionnaire de 8 minutes pour définir votre horizon, tolérance au drawdown et objectifs. L'IA calibre ses paramètres en conséquence.</p>
-        <div class="step-meta"><span>8 min</span><span>KYC vidéo</span></div>
+        <h3>Vous laissez vos coordonnées</h3>
+        <p>Prénom, nom, e-mail, téléphone. C'est tout. Un de nos conseillers vous rappelle sous 24&nbsp;h pour valider votre identité.</p>
+        <div class="step-meta"><span>3 min</span><span>Sans CB</span></div>
       </div>
       <div class="step">
         <div class="step-num">02</div>
-        <h3>Allocation cible</h3>
-        <p>L'agent propose une répartition entre BTC core, ETH, alts sélectionnés et poche stable. Vous validez ou ajustez les pondérations.</p>
-        <div class="step-meta"><span>Sous 4 h</span><span>Validation manuelle</span></div>
+        <h3>Notre équipe configure pour vous</h3>
+        <p>Nos analystes définissent la stratégie, l'allocation BTC&nbsp;/&nbsp;ETH&nbsp;/&nbsp;alts, les stops et les seuils. Vous n'avez rien à régler.</p>
+        <div class="step-meta"><span>Sous 24 h</span><span>Clé en main</span></div>
       </div>
       <div class="step">
         <div class="step-num">03</div>
-        <h3>Activation</h3>
-        <p>Dépôt fiat (SEPA) ou crypto (USDC/USDT/BTC). L'IA prend le relais, vous suivez en temps réel depuis votre dashboard.</p>
+        <h3>L'IA prend le relais</h3>
+        <p>Vous déposez 250&nbsp;€ (SEPA ou crypto). L'agent IA exécute la stratégie 24/7. Vous suivez en temps réel, sans rien toucher.</p>
         <div class="step-meta"><span>Dès 250 €</span><span>24/7</span></div>
       </div>
     </div>
@@ -666,7 +694,7 @@
       </details>
       <details>
         <summary>Quels sont les vrais frais&nbsp;? <span class="ico">+</span></summary>
-        <p>0,9 %/an de frais de gestion, prélevés mensuellement sur la valeur du portefeuille. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance. Les frais d'exchange (~0,1 %/trade) sont répercutés à l'identique, sans markup.</p>
+        <p>0&nbsp;€ de frais de dépôt, 0&nbsp;€ de frais de retrait, aucune commission de performance, aucun frais d'entrée ou de sortie. Les frais d'exchange (~0,1 %/trade) sont répercutés à l'identique sans markup. Notre rémunération se fait uniquement sur le spread interne, transparent dans votre reporting mensuel.</p>
       </details>
       <details>
         <summary>Fiscalement, comment ça se passe&nbsp;? <span class="ico">+</span></summary>
@@ -690,70 +718,18 @@
     <h2 style="margin-top:24px">Laissez l'IA capturer<br/>les marchés <em>à votre place.</em></h2>
     <p>Dépôt initial dès 250&nbsp;€. Sans engagement. Retraits 24/7. Self-custody possible. Conformité MiCA &amp; PSAN.</p>
     <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <a href="#inscription" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
       <a href="#methode" class="btn btn-ghost">Voir la méthode</a>
     </div>
     <div class="cta-meta">
-      <span>✓ Frais 0,9 %</span>
+      <span>✓ 0 € frais de dépôt</span>
+      <span>✓ 0 € frais de retrait</span>
       <span>✓ Sans engagement</span>
       <span>✓ Retraits 24/7</span>
-      <span>✓ Export 2086</span>
     </div>
   </div>
 </section>
 
-<section id="inscription" class="signup">
-  <div class="wrap">
-    <div class="signup-grid">
-      <div class="signup-side">
-        <span class="eyebrow">Activation de votre agent</span>
-        <h2 style="margin-top:16px">Démarrez <em>maintenant.</em></h2>
-        <p class="lede">Un de nos analystes vous rappelle sous 24&nbsp;heures pour finaliser votre profil de risque et valider votre allocation cible.</p>
-        <ul>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-            Dépôt initial dès 250&nbsp;€, fiat (SEPA) ou crypto (USDC/USDT/BTC)
-          </li>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-            KYC vidéo conforme MiCA, signature électronique eIDAS
-          </li>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-            Self-custody ou exchange — vos clés restent vos clés
-          </li>
-          <li>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
-            Retraits 24/7, sans engagement de durée
-          </li>
-        </ul>
-      </div>
-
-      <form class="signup-form" id="signupForm" novalidate>
-        <div class="row">
-          <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Thomas" required/></div>
-          <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Marchand" required/></div>
-        </div>
-        <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="thomas@exemple.fr" required/></div>
-        <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
-        <div class="field"><label for="experience">Capital à investir</label>
-          <select id="experience" name="experience" required>
-            <option value="" disabled selected>Sélectionnez une fourchette</option>
-            <option value="250-2500">250 – 2 500 €</option>
-            <option value="2500-10000">2 500 – 10 000 €</option>
-            <option value="10000-50000">10 000 – 50 000 €</option>
-            <option value="50000+">Plus de 50 000 €</option>
-          </select>
-        </div>
-        <label class="check" for="terms">
-          <input type="checkbox" id="terms" name="terms" required/>
-          J'accepte que mes données soient traitées pour me recontacter, conformément à la <a href="privacy.html" target="_blank">politique RGPD</a> de CryptoMind&nbsp;AI.
-        </label>
-        <button class="btn btn-primary" type="submit">Recevoir mon allocation cible <span class="arr">→</span></button>
-      </form>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -803,7 +779,7 @@
         <h4>Ressources</h4>
         <ul>
           <li><a href="blog/">Recherche</a></li>
-          <li><a href="#inscription">Simulateur</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -832,7 +808,7 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
   {"@type":"Question","name":"L'IA peut-elle me faire perdre tout mon capital ?","acceptedAnswer":{"@type":"Answer","text":"Non par construction. Les stops dynamiques limitent le drawdown à votre profil de risque (15 % à 45 %). La crypto reste volatile : l'IA contient et optimise le risque, sans l'éliminer."}},
   {"@type":"Question","name":"Qui détient mes cryptos ?","acceptedAnswer":{"@type":"Answer","text":"Vous. Trois modes : self-custody via hardware wallet, custody chez l'exchange, ou custody assurée chez un partenaire régulé."}},
-  {"@type":"Question","name":"Quels sont les vrais frais ?","acceptedAnswer":{"@type":"Answer","text":"0,9 %/an de frais de gestion, prélevés mensuellement. Aucun frais d'entrée, aucun frais de sortie, aucune commission de performance."}},
+  {"@type":"Question","name":"Quels sont les vrais frais ?","acceptedAnswer":{"@type":"Answer","text":"0 € de frais de dépôt et de retrait, aucune commission de performance, aucun frais d'entrée ou de sortie. Frais d'exchange (~0,1 %/trade) répercutés à l'identique."}},
   {"@type":"Question","name":"Êtes-vous régulés ?","acceptedAnswer":{"@type":"Answer","text":"CryptoMind SAS est enregistrée PSAN auprès de l'AMF. Conforme MiCA depuis 2024."}}
 ]}
 </script>
@@ -876,7 +852,7 @@
       const lead = {
         firstName: data.firstName || '', lastName: data.lastName || '',
         email: data.email, phone: data.phone || '',
-        experience: data.experience || '',
+        experience: '',
         date: new Date().toLocaleString('fr-FR'),
         source: window.location.hostname,
         userip: window.__userIP || ''
