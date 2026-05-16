@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sommet Trump-Xi : Quand la Tech Redessine la Géopolitique et l'Or — GoldTrade AI</title>
+<meta name="description" content="Analyse du sommet Trump-Xi, de la course à l'IA et de l'impact sur les marchés de l'or et des métaux précieux. Géopolitique et trading IA." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://goldtradeia.com/sommet-trump-xi---quand-la-tech-redessine-la-geopolitique-et-l-or" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ---------- Design tokens ---------- */
+:root{
+  --cream: #FAF7F0;
+  --ivory: #FFFDF8;
+  --paper: #F3EDDE;
+  --gold: #C5A55A;
+  --gold-deep: #A8884A;
+  --gold-soft: #E6D4A1;
+  --gold-wash: #F6EFD9;
+  --forest: #1F3A2E;
+  --forest-soft: #2E5142;
+  --charcoal: #1A1614;
+  --ink: #2B2520;
+  --muted: #6B6358;
+  --line: #E4DCC8;
+  --line-soft: #EFE8D6;
+  --shadow-sm: 0 1px 2px rgba(26,22,20,.04), 0 2px 8px rgba(26,22,20,.03);
+  --shadow-md: 0 2px 6px rgba(26,22,20,.05), 0 12px 32px rgba(26,22,20,.06);
+  --shadow-lg: 0 4px 12px rgba(26,22,20,.06), 0 24px 60px rgba(26,22,20,.09);
+  --radius: 4px;
+  --radius-lg: 10px;
+  --container: 1200px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Source Sans 3', system-ui, -apple-system, Segoe UI, sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--cream);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+img{max-width:100%; display:block}
+a{color:inherit; text-decoration:none}
+button{font:inherit; cursor:pointer; border:0; background:none; color:inherit}
+
+h1,h2,h3,h4{
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-weight:500;
+  color:var(--charcoal);
+  margin:0 0 .4em;
+  letter-spacing:-0.01em;
+  line-height:1.1;
+}
+h1{ font-size: clamp(2.6rem, 5.2vw, 4.6rem); font-weight:500; letter-spacing:-0.02em }
+h2{ font-size: clamp(2rem, 3.6vw, 3.2rem); font-weight:500 }
+h3{ font-size: 1.5rem; font-weight:600 }
+h4{ font-size: 1.2rem; font-weight:600 }
+p{ margin:0 0 1em; color:var(--ink) }
+
+.container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 28px }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'Source Sans 3', sans-serif;
+  font-size:12px; font-weight:600;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--gold-deep);
+}
+.eyebrow::before{
+  content:""; width:28px; height:1px; background:var(--gold);
+}
+.lead{
+  font-family:'Source Sans 3', sans-serif;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  color:var(--muted);
+  line-height:1.6;
+  max-width:56ch;
+}
+.section{ padding: clamp(64px, 9vw, 120px) 0 }
+.section--tight{ padding: clamp(48px, 6vw, 72px) 0 }
+.divider{
+  display:block; width:60px; height:1px; background:var(--gold);
+  margin: 0 0 28px;
+}
+.muted{ color:var(--muted) }
+
+/* ---------- Progress bar ---------- */
+.read-progress{
+  position:fixed; top:0; left:0; height:2px; width:0;
+  background:linear-gradient(90deg, var(--gold), var(--gold-deep));
+  z-index: 200; transition: width .08s linear;
+}
+
+/* ---------- Navigation ---------- */
+.nav{
+  position:sticky; top:0; z-index:100;
+  background: rgba(250,247,240,.85);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom:1px solid transparent;
+  transition: border-color .3s ease, background .3s ease;
+}
+.nav.is-scrolled{ border-bottom-color: var(--line); background: rgba(250,247,240,.95) }
+.nav__inner{
+  display:flex; align-items:center; justify-content:space-between;
+  height:76px;
+}
+.brand{ display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size: 1.5rem; font-weight:600; color:var(--charcoal); letter-spacing:-0.01em }
+.brand__mark{ width:26px; height:26px; display:inline-block }
+.brand em{ font-style:normal; color:var(--gold-deep); font-weight:500 }
+.nav__links{ display:flex; gap:34px; align-items:center }
+.nav__links a{
+  font-size:15px; color:var(--ink); font-weight:500;
+  position:relative; padding:6px 0;
+}
+.nav__links a::after{
+  content:""; position:absolute; left:0; bottom:0;
+  width:0; height:1px; background:var(--gold);
+  transition: width .25s ease;
+}
+.nav__links a:hover{ color:var(--charcoal) }
+.nav__links a:hover::after{ width:100% }
+
+.nav__cta{ display:flex; gap:12px; align-items:center }
+.nav__login{ font-size:15px; font-weight:500; color:var(--ink) }
+.nav__toggle{ display:none; width:32px; height:32px; align-items:center; justify-content:center }
+.nav__toggle span{ display:block; width:22px; height:1px; background:var(--charcoal); position:relative }
+.nav__toggle span::before,.nav__toggle span::after{ content:""; position:absolute; left:0; width:22px; height:1px; background:var(--charcoal) }
+.nav__toggle span::before{ top:-7px } .nav__toggle span::after{ top:7px }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding: 14px 26px;
+  font-size:15px; font-weight:600; letter-spacing:0.01em;
+  border-radius: var(--radius);
+  transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease, border-color .2s ease;
+  white-space:nowrap;
+}
+.btn--primary{ background: var(--charcoal); color:var(--ivory); box-shadow: var(--shadow-sm) }
+.btn--primary:hover{ background: var(--forest); transform: translateY(-1px); box-shadow: var(--shadow-md) }
+.btn--gold{ background: var(--gold); color: var(--charcoal); box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 20px rgba(197,165,90,.25) }
+.btn--gold:hover{ background: var(--gold-deep); color:var(--ivory); transform: translateY(-1px); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 12px 28px rgba(168,136,74,.35) }
+.btn--ghost{ background: transparent; color:var(--charcoal); border:1px solid var(--line) }
+.btn--ghost:hover{ border-color: var(--charcoal); background: var(--ivory) }
+.btn--sm{ padding: 10px 18px; font-size:14px }
+.btn--lg{ padding: 16px 30px; font-size:16px }
+.btn__arrow{ display:inline-block; transition: transform .25s ease }
+.btn:hover .btn__arrow{ transform: translateX(4px) }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  padding: clamp(48px, 6vw, 80px) 0 clamp(64px, 8vw, 110px);
+  overflow:hidden;
+}
+.hero::before{
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgba(197,165,90,.14), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(31,58,46,.05), transparent 60%);
+  pointer-events:none;
+}
+.hero__grid{
+  position:relative;
+  display:grid; grid-template-columns: 1.05fr .95fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-items:center;
+}
+.hero__badge{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 14px; border-radius: 100px;
+  background: var(--ivory); border: 1px solid var(--line);
+  font-size:13px; color:var(--ink); font-weight:500;
+  margin-bottom:28px;
+  box-shadow: var(--shadow-sm);
+}
+.hero__badge .dot{ width:7px; height:7px; border-radius:50%; background:#2E9A6A; box-shadow: 0 0 0 3px rgba(46,154,106,.2) }
+.hero h1 em{ font-style:italic; font-family:'Cormorant Garamond', serif; color: var(--gold-deep); font-weight:500 }
+.hero__sub{ font-size: 1.2rem; color: var(--muted); margin: 22px 0 36px; max-width: 52ch; line-height:1.6 }
+.hero__cta{ display:flex; flex-wrap:wrap; gap: 14px; margin-bottom: 48px }
+.hero__stats{
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  border-top:1px solid var(--line);
+  padding-top: 32px;
+  max-width: 560px;
+}
+.stat__num{ font-family:'Cormorant Garamond', serif; font-size: 2.2rem; font-weight:600; color: var(--charcoal); line-height:1 }
+.stat__num sup{ font-size: 1rem; color:var(--gold-deep); font-weight:500; margin-left:2px }
+.stat__label{ font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing:0.02em }
+
+/* Hero visual: lingot composition (placeholder sophistiqué) */
+.hero__visual{
+  position:relative;
+  aspect-ratio: 4/5;
+  max-width: 520px;
+  justify-self: end;
+  width:100%;
+}
+.ingot-card{
+  position:absolute; inset:0;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,245,210,.55), transparent 55%),
+    linear-gradient(155deg, #F6EFD9 0%, #E6D4A1 45%, #C5A55A 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.6) inset,
+    0 -1px 0 rgba(0,0,0,.06) inset,
+    var(--shadow-lg);
+  overflow:hidden;
+}
+.ingot-card::before{
+  content:""; position:absolute; inset:20px;
+  border: 1px solid rgba(26,22,20,.14);
+  border-radius: 3px;
+  pointer-events:none;
+}
+.ingot-card__label{
+  position:absolute; top:38px; left:40px; right:40px;
+  display:flex; justify-content:space-between; align-items:baseline;
+  font-family:'Source Sans 3', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--charcoal); opacity:.7;
+}
+.ingot-card__weight{
+  position:absolute; top:50%; left:50%; transform: translate(-50%,-50%);
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight:500;
+  color: var(--charcoal); text-align:center; line-height:1;
+}
+.ingot-card__weight span{ display:block; font-size:.32em; letter-spacing:0.35em; margin-top:14px; color:var(--gold-deep); font-family:'Source Sans 3',sans-serif; font-weight:600 }
+.ingot-card__serial{
+  position:absolute; bottom:38px; left:40px; right:40px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 11px; color: var(--charcoal); opacity:.6;
+  letter-spacing:0.1em;
+}
+.ingot-card__shine{
+  position:absolute; top:-20%; left:-30%; width:60%; height:140%;
+  background: linear-gradient(100deg, transparent 40%, rgba(255,250,225,.5) 50%, transparent 60%);
+  transform: rotate(8deg); pointer-events:none;
+}
+
+.coin{
+  position:absolute;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 30% 30%, #F6E2A6 0%, #D7B268 35%, #A8884A 75%, #7A5E2F 100%);
+  box-shadow:
+    0 1px 1px rgba(255,245,210,.7) inset,
+    0 -2px 3px rgba(0,0,0,.15) inset,
+    0 10px 24px rgba(122,94,47,.25);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond', serif; color: rgba(26,22,20,.45);
+  font-size: 14px; letter-spacing: .25em;
+}
+.coin::before{ content:""; position:absolute; inset:6px; border-radius:50%; border:1px dashed rgba(26,22,20,.25) }
+.coin--1{ width: 28%; aspect-ratio:1; left:-6%; bottom:18% }
+.coin--2{ width: 22%; aspect-ratio:1; right:-4%; top:14% }
+.coin--3{ width: 18%; aspect-ratio:1; right:12%; bottom:-4% }
+.hero__placeholder-note{
+  position:absolute; bottom:-30px; left:0; right:0;
+  font: 11px/1 ui-monospace,Menlo,monospace;
+  color: var(--muted); text-align:center; opacity:.6;
+  letter-spacing:.1em; text-transform:uppercase;
+}
+
+/* Floating price chip */
+.price-chip{
+  position:absolute; top:8%; left:-8%;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-md);
+  font-size: 13px;
+  min-width: 200px;
+}
+.price-chip__row{ display:flex; justify-content:space-between; align-items:center; gap:14px }
+.price-chip__label{ color:var(--muted); font-size:11px; letter-spacing:0.15em; text-transform:uppercase }
+.price-chip__val{ font-family:'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--charcoal); font-weight:600; line-height:1 }
+.price-chip__delta{ color:#1E7E4F; font-weight:600; font-size:13px; margin-top:4px }
+.price-chip__spark{ margin-top:8px; height: 28px; display:block }
+
+/* ---------- Trust band ---------- */
+.trust{
+  background: var(--ivory);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding: 36px 0;
+}
+.trust__label{
+  text-align:center; font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+  color: var(--muted); margin-bottom:22px;
+}
+.trust__row{
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  gap: clamp(24px, 5vw, 64px);
+  opacity:.85;
+}
+.trust__item{
+  display:flex; align-items:center; gap:10px;
+  color: var(--charcoal); font-weight:600;
+  font-family:'Cormorant Garamond',serif; font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+.trust__item svg{ opacity:.6 }
+
+/* ---------- Section headers ---------- */
+.section__head{ max-width: 720px; margin-bottom: clamp(40px, 5vw, 64px) }
+.section__head.center{ margin-left:auto; margin-right:auto; text-align:center }
+.section__head.center .eyebrow{ justify-content:center }
+
+/* ---------- Why Gold ---------- */
+.why{ background: var(--ivory); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft) }
+.why__grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top:1px solid var(--line); border-left:1px solid var(--line) }
+.why__item{
+  padding: 36px 30px 40px;
+  border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  background: var(--ivory);
+  transition: background .25s ease;
+}
+.why__item:hover{ background: var(--gold-wash) }
+.why__icon{
+  width:40px; height:40px; display:flex; align-items:center; justify-content:center;
+  color: var(--gold-deep); margin-bottom: 20px;
+}
+.why__title{ font-family:'Cormorant Garamond',serif; font-size: 1.4rem; font-weight:600; color:var(--charcoal); margin-bottom:10px }
+.why__text{ color: var(--muted); font-size: 15px; line-height:1.6; margin:0 }
+
+/* ---------- Features ---------- */
+.features__grid{
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.feature{
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  position:relative;
+}
+.feature:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--gold-soft) }
+.feature__icon{
+  width:48px; height:48px; border-radius: 8px;
+  background: var(--gold-wash); color: var(--gold-deep);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom: 22px;
+}
+.feature h3{ font-size:1.35rem; margin-bottom: 10px }
+.feature p{ color: var(--muted); font-size:15px; margin:0 }
+
+/* ---------- How ---------- */
+.how{ background: var(--paper) }
+.how__steps{
+  display:grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position:relative;
+  margin-top: 32px;
+}
+.how__steps::before{
+  content:""; position:absolute; top: 44px; left: 12%; right:12%;
+  height: 1px; background: repeating-linear-gradient(to right, var(--gold) 0 6px, transparent 6px 12px);
+  z-index:0;
+}
+.step{ padding: 0 24px; position:relative; z-index:1 }
+.step__num{
+  width: 88px; height: 88px; border-radius: 50%;
+  background: var(--ivory); border:1px solid var(--gold-soft);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size: 2rem; color: var(--gold-deep); font-weight:600;
+  margin: 0 auto 24px;
+  box-shadow: var(--shadow-sm);
+}
+.step__title{ font-family:'Cormorant Garamond',serif; font-size: 1.5rem; color: var(--charcoal); margin-bottom:10px; text-align:center; font-weight:600 }
+.step__text{ text-align:center; color: var(--muted); font-size:15px; max-width: 32ch; margin: 0 auto }
+
+/* ---------- Performance ---------- */
+.perf__grid{
+  display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.perf-card{
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px 26px;
+  position:relative; overflow:hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.perf-card:hover{ transform: translateY(-3px); box-shadow: var(--shadow-md) }
+.perf-card::after{
+  content:""; position:absolute; top:0; left:0; right:0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+}
+.perf-card__label{
+  font-size:12px; letter-spacing:.15em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 12px;
+}
+.perf-card__val{
+  font-family:'Cormorant Garamond', serif; font-size: 2.8rem; font-weight:600;
+  color: var(--charcoal); line-height: 1;
+}
+.perf-card__val .unit{ font-size: 1.1rem; color: var(--gold-deep); font-family:'Source Sans 3',sans-serif; font-weight:600; margin-left:4px }
+.perf-card__sub{ margin-top: 10px; font-size: 13px; color: var(--forest-soft); font-weight:600 }
+.perf-card__sub.neutral{ color: var(--muted); font-weight:500 }
+.perf__note{
+  margin-top: 24px; font-size: 12px; color: var(--muted);
+  border-top:1px solid var(--line-soft); padding-top: 18px;
+  line-height:1.6;
+}
+
+/* ---------- Testimonials ---------- */
+.test{ background: var(--ivory); border-top:1px solid var(--line-soft); border-bottom:1px solid var(--line-soft) }
+.test__grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
+.test-card{
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 34px 30px;
+  display:flex; flex-direction:column;
+  position:relative;
+}
+.test-card::before{
+  content:"“"; position:absolute; top: 6px; right: 22px;
+  font-family:'Cormorant Garamond', serif; font-size: 6rem; line-height:1;
+  color: var(--gold-soft); font-weight:400;
+}
+.test-card__quote{
+  font-family:'Cormorant Garamond', serif; font-size: 1.3rem; font-weight:500;
+  color: var(--charcoal); line-height: 1.45;
+  margin-bottom: 28px; flex:1;
+}
+.test-card__who{ display:flex; align-items:center; gap: 14px; border-top: 1px solid var(--line); padding-top: 20px }
+.avatar{
+  width: 48px; height: 48px; border-radius:50%;
+  background: var(--gold-wash); color: var(--gold-deep);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond', serif; font-size: 1.2rem; font-weight:600;
+  border:1px solid var(--gold-soft);
+  flex-shrink:0;
+}
+.test-card__name{ font-weight:600; color: var(--charcoal); font-size:15px }
+.test-card__role{ color: var(--muted); font-size: 13px }
+
+/* ---------- Pricing ---------- */
+.pricing__grid{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  align-items: stretch;
+}
+.plan{
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 38px 32px;
+  display:flex; flex-direction:column;
+  position:relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.plan:hover{ transform: translateY(-4px); box-shadow: var(--shadow-md) }
+.plan--featured{
+  background: var(--charcoal);
+  color: var(--ivory);
+  border-color: var(--charcoal);
+  box-shadow: 0 20px 50px rgba(26,22,20,.25);
+}
+.plan--featured h3, .plan--featured .plan__price{ color: var(--ivory) }
+.plan--featured .plan__label{ color: var(--gold-soft) }
+.plan--featured .plan__features li{ color: rgba(255,253,248,.85) }
+.plan--featured .plan__features li::before{ color: var(--gold) }
+.plan__tag{
+  position:absolute; top: -12px; left: 32px;
+  background: var(--gold); color: var(--charcoal);
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 11px; font-weight:700; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.plan__label{
+  font-size: 12px; letter-spacing:.2em; text-transform:uppercase;
+  color: var(--gold-deep); font-weight:600; margin-bottom: 12px;
+}
+.plan h3{ font-size: 1.8rem; font-weight:600; margin-bottom: 8px }
+.plan__desc{ color: var(--muted); font-size: 14px; margin-bottom: 24px; min-height: 42px }
+.plan--featured .plan__desc{ color: rgba(255,253,248,.7) }
+.plan__price{
+  display:flex; align-items:baseline; gap:6px;
+  font-family:'Cormorant Garamond', serif; color: var(--charcoal);
+  font-size: 3rem; font-weight:600; line-height:1;
+  margin-bottom: 6px;
+}
+.plan__price .cur{ font-size: 1.4rem; color: var(--gold-deep); font-weight:500 }
+.plan__price .per{ font-size: .9rem; color: var(--muted); font-family:'Source Sans 3',sans-serif; font-weight:500; margin-left:6px }
+.plan--featured .plan__price .per{ color: rgba(255,253,248,.6) }
+.plan__min{ font-size: 13px; color: var(--muted); margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line) }
+.plan--featured .plan__min{ color: rgba(255,253,248,.65); border-color: rgba(255,253,248,.15) }
+.plan__features{ list-style:none; padding: 0; margin: 0 0 32px; display:flex; flex-direction:column; gap: 12px; flex:1 }
+.plan__features li{
+  font-size: 14px; color: var(--ink); position:relative; padding-left: 26px; line-height:1.5;
+}
+.plan__features li::before{
+  content:""; position:absolute; left: 0; top: 8px; width:12px; height:8px;
+  border-left: 1.5px solid var(--gold-deep); border-bottom: 1.5px solid var(--gold-deep);
+  transform: rotate(-45deg);
+}
+.plan .btn{ width:100% }
+.plan--featured .btn--ghost{ background: transparent; color: var(--ivory); border-color: rgba(255,253,248,.3) }
+.plan--featured .btn--ghost:hover{ background: var(--gold); color: var(--charcoal); border-color: var(--gold) }
+
+/* ---------- Mid CTA banner ---------- */
+.cta-banner{
+  background:
+    radial-gradient(ellipse 50% 80% at 20% 20%, rgba(197,165,90,.18), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 80%, rgba(31,58,46,.25), transparent 60%),
+    var(--forest);
+  color: var(--ivory);
+  padding: clamp(60px, 8vw, 96px) 0;
+  position:relative; overflow:hidden;
+}
+.cta-banner h2{ color: var(--ivory); max-width: 18ch }
+.cta-banner h2 em{ font-style:italic; color: var(--gold-soft); font-weight:500 }
+.cta-banner__inner{ display:grid; grid-template-columns: 1.4fr 1fr; gap: 60px; align-items:center }
+.cta-banner__lead{ color: rgba(255,253,248,.8); font-size: 1.1rem; max-width: 48ch; margin: 18px 0 0 }
+.cta-banner__actions{ display:flex; flex-direction:column; gap: 14px; align-items:flex-start }
+.cta-banner__actions .btn--gold{ padding: 18px 32px; font-size: 16px }
+.cta-banner__fine{ font-size: 13px; color: rgba(255,253,248,.6); margin:0 }
+
+/* ---------- FAQ ---------- */
+.faq__grid{ max-width: 820px; margin: 0 auto }
+.faq-item{
+  border-top: 1px solid var(--line);
+  padding: 0;
+}
+.faq-item:last-child{ border-bottom: 1px solid var(--line) }
+.faq-item summary{
+  list-style:none;
+  cursor:pointer;
+  padding: 24px 48px 24px 4px;
+  position:relative;
+  display:flex; align-items:center;
+  font-family:'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight:600; color: var(--charcoal);
+  transition: color .2s ease;
+}
+.faq-item summary::-webkit-details-marker{ display:none }
+.faq-item summary:hover{ color: var(--gold-deep) }
+.faq-item summary::after{
+  content:""; position:absolute; right: 8px; top:50%;
+  width: 14px; height: 14px;
+  border-right: 1.5px solid var(--charcoal);
+  border-bottom: 1.5px solid var(--charcoal);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform .3s ease;
+}
+.faq-item[open] summary::after{ transform: translateY(-30%) rotate(-135deg) }
+.faq-item__body{
+  padding: 0 4px 28px;
+  color: var(--muted); font-size: 16px; line-height: 1.65;
+  max-width: 65ch;
+}
+
+/* ---------- Signup ---------- */
+.signup{ background: var(--ivory); border-top:1px solid var(--line-soft) }
+.signup__grid{
+  display:grid; grid-template-columns: 1fr 1.2fr; gap: 60px;
+  align-items:start;
+}
+.signup__info h2{ margin-bottom: 20px }
+.signup__checks{ list-style:none; padding:0; margin: 28px 0 0; display:flex; flex-direction:column; gap: 14px }
+.signup__checks li{
+  position:relative; padding-left: 30px;
+  color: var(--ink); font-size: 15px;
+}
+.signup__checks li::before{
+  content:""; position:absolute; left:0; top:8px;
+  width: 14px; height: 8px;
+  border-left: 1.5px solid var(--gold-deep); border-bottom: 1.5px solid var(--gold-deep);
+  transform: rotate(-45deg);
+}
+.signup__contact{
+  margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line);
+  display:flex; gap: 30px; flex-wrap:wrap;
+  font-size: 14px;
+}
+.signup__contact span{ display:block; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px }
+.signup__contact strong{ font-weight:600; color: var(--charcoal); font-size: 15px }
+
+.form{
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+}
+.form__row{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px }
+.field{ display:flex; flex-direction:column; margin-bottom: 18px }
+.field label{ font-size: 13px; font-weight:600; color: var(--charcoal); margin-bottom: 8px; letter-spacing: .02em }
+.field label .req{ color: var(--gold-deep); margin-left: 2px }
+.field input, .field select, .field textarea{
+  font: inherit; font-size: 15px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ivory); color: var(--charcoal);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  outline:none; border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(197,165,90,.15);
+}
+.field.invalid input, .field.invalid select{ border-color:#B0463E; box-shadow: 0 0 0 3px rgba(176,70,62,.1) }
+.field__error{ font-size: 12px; color:#B0463E; margin-top: 6px; display:none }
+.field.invalid .field__error{ display:block }
+
+.checkbox{
+  display:flex; align-items:flex-start; gap: 12px;
+  cursor:pointer;
+  font-size: 14px; color: var(--muted); line-height:1.5;
+  margin: 8px 0 24px;
+}
+.checkbox input{ appearance:none; width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 3px; background: var(--ivory); cursor:pointer; flex-shrink:0; margin-top: 2px; position:relative; transition: background .2s, border-color .2s }
+.checkbox input:checked{ background: var(--charcoal); border-color: var(--charcoal) }
+.checkbox input:checked::after{ content:""; position:absolute; left: 5px; top: 1px; width: 5px; height: 10px; border-right: 1.5px solid var(--ivory); border-bottom: 1.5px solid var(--ivory); transform: rotate(45deg) }
+.checkbox a{ color: var(--gold-deep); text-decoration: underline; text-underline-offset: 2px }
+
+.form__submit{ width:100%; padding: 16px; font-size: 16px }
+.form__meta{ font-size: 12px; color: var(--muted); margin-top: 16px; text-align:center }
+.form__success{
+  display:none; padding: 16px;
+  background: rgba(46,154,106,.1); border: 1px solid rgba(46,154,106,.3);
+  color: #1E7E4F; border-radius: var(--radius);
+  font-size: 14px; margin-bottom: 18px;
+}
+.form__success.is-visible{ display:block }
+
+/* ---------- Footer ---------- */
+.footer{
+  background: var(--charcoal); color: rgba(255,253,248,.75);
+  padding: 72px 0 32px;
+  font-size: 14px;
+}
+.footer__grid{
+  display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(255,253,248,.1);
+}
+.footer__brand{ display:flex; align-items:center; gap: 10px; margin-bottom: 18px; color: var(--ivory); font-family:'Cormorant Garamond', serif; font-size: 1.6rem; font-weight:600 }
+.footer__brand em{ font-style:normal; color: var(--gold); font-weight:500 }
+.footer__about{ color: rgba(255,253,248,.65); max-width: 34ch; font-size:14px; line-height:1.6 }
+.footer h4{ color: var(--ivory); font-family:'Source Sans 3',sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing:.2em; font-weight:600; margin-bottom: 18px }
+.footer ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 10px }
+.footer a{ color: rgba(255,253,248,.7); transition: color .2s ease }
+.footer a:hover{ color: var(--gold) }
+
+.disclaimer{
+  padding: 28px 0 12px;
+  font-size: 12px; color: rgba(255,253,248,.55);
+  line-height: 1.7;
+  border-bottom: 1px solid rgba(255,253,248,.1);
+  margin-bottom: 24px;
+}
+.disclaimer strong{ color: var(--gold-soft); font-weight:600 }
+
+.footer__base{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap: 16px;
+  font-size: 12px; color: rgba(255,253,248,.5);
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal{ opacity:0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1) }
+.reveal.is-in{ opacity:1; transform: none }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none }
+  html{ scroll-behavior:auto }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+  .nav__links{ display:none }
+  .nav__toggle{ display:flex }
+  .hero__grid{ grid-template-columns: 1fr; gap: 48px }
+  .hero__visual{ justify-self: center; max-width: 420px }
+  .why__grid{ grid-template-columns: repeat(2, 1fr) }
+  .features__grid{ grid-template-columns: repeat(2, 1fr) }
+  .how__steps{ grid-template-columns: 1fr; gap: 40px }
+  .how__steps::before{ display:none }
+  .perf__grid{ grid-template-columns: repeat(2, 1fr) }
+  .test__grid{ grid-template-columns: 1fr; max-width: 560px; margin: 0 auto }
+  .pricing__grid{ grid-template-columns: 1fr; max-width: 480px; margin: 0 auto }
+  .cta-banner__inner{ grid-template-columns: 1fr; gap: 32px }
+  .signup__grid{ grid-template-columns: 1fr; gap: 40px }
+  .footer__grid{ grid-template-columns: 1fr 1fr; gap: 32px }
+}
+@media (max-width: 560px){
+  .container{ padding: 0 20px }
+  .form{ padding: 26px 22px }
+  .form__row{ grid-template-columns: 1fr }
+  .hero__stats{ grid-template-columns: 1fr; gap: 20px }
+  .hero__stats > div{ display:flex; align-items:baseline; gap: 16px }
+  .stat__label{ margin-top: 0 }
+  .why__grid{ grid-template-columns: 1fr }
+  .features__grid{ grid-template-columns: 1fr }
+  .perf__grid{ grid-template-columns: 1fr 1fr }
+  .footer__grid{ grid-template-columns: 1fr; gap: 28px }
+  .faq-item summary{ font-size: 1.2rem }
+  .price-chip{ display:none }
+  .trust__row{ gap: 20px }
+}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav__links" aria-label="Navigation principale">
+      <a href="#pourquoi">Pourquoi l'or</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#performance">Performance</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>16 mai 2026</time>
+  <span>17 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Sommet Trump-Xi : Quand la Tech Redessine la Géopolitique et l'Or</h1>
+<p class="lede" style="margin-top:24px">Analyse du sommet Trump-Xi, de la course à l'IA et de l'impact sur les marchés de l'or et des métaux précieux. Géopolitique et trading IA.</p>
+<img class="article-hero-img" src="../images/sommet-trump-chine-ia-or-metaux-precieux-2026.png" alt="Donald Trump et Xi Jinping se serrant la main, entourés de drapeaux américains et chinois, avec des puces électroniques en surimpression" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Le Sommet de Pékin : Quand la Tech Rencontre la Géopolitique Mondiale</h2>
+<p>L'arrivée du Président Trump à Pékin pour un sommet de haute volée avec Xi Jinping n'était pas un événement diplomatique ordinaire. Au-delà des enjeux commerciaux traditionnels et des discussions sur la vente d'armes à Taïwan ou le rôle de Pékin au Moyen-Orient, cette rencontre était imprégnée d'une nouvelle dimension : <em>la course effrénée à la suprématie en intelligence artificielle</em>. La présence remarquée de figures emblématiques de la tech américaine, telles que Jensen Huang de Nvidia et Elon Musk de Tesla, n'a fait que souligner cette réalité. Leur participation à ce voyage officiel a d'ailleurs immédiatement propulsé à la hausse les actions de leurs entreprises, ainsi que celles des sociétés chinoises liées à l'IA, signalant l'attention particulière des marchés pour ce mariage inédit entre innovation technologique et stratégie d'État.</p><p>Ce sommet se déroulait dans un contexte international particulièrement tendu, marqué par la guerre en Iran et des incertitudes économiques persistantes. La stabilité des relations sino-américaines est devenue un pilier essentiel de l'équilibre mondial, et toute fluctuation dans cette dynamique a des répercussions directes et profondes sur les marchés financiers. La question n'est plus seulement de savoir qui vend quoi à qui, mais qui contrôlera les technologies de demain, et comment cette domination redéfinira l'ordre géopolitique et économique. <strong>Pour les investisseurs, cette complexité croissante génère une volatilité sans précédent, où les actifs traditionnellement considérés comme des refuges, tels que l'or et les métaux précieux, retrouvent une pertinence accrue.</strong></p><p>L'enjeu de l'IA dépasse largement le cadre économique pour s'inscrire dans une compétition stratégique globale. Chaque avancée technologique, chaque alliance ou chaque restriction commerciale dans ce domaine peut modifier l'équilibre des forces et influencer la confiance des investisseurs. C'est une danse délicate entre opportunités de croissance fulgurante et risques de déstabilisation majeure. Dans ce paysage en mutation rapide, la capacité à analyser et à anticiper les mouvements est devenue primordiale. L'intégration des leaders technologiques dans ces discussions de haut niveau confirme que l'IA n'est plus une simple innovation, mais un véritable levier de pouvoir, capable de redéfinir les frontières de l'influence mondiale et, par extension, les dynamiques des marchés financiers.</p><p>Alors que les chefs d'État tentent de stabiliser des liens diplomatiques fragiles, les marchés, eux, réagissent aux moindres signaux, cherchant des indices sur l'orientation future de cette rivalité. La question centrale pour les investisseurs est de savoir comment protéger et faire fructifier leur capital dans un monde où l'incertitude est la seule constante. La présence de ces titans de la tech aux côtés du président américain n'est pas anodine ; elle symbolise la fusion des intérêts économiques, technologiques et géopolitiques, un cocktail puissant qui exige des stratégies d'investissement d'une sophistication inégalée.</p>
+
+<figure><img src="../images/sommet-trump-chine-ia-or-metaux-precieux-2026-1.png" alt="L'IA au Cœur de la Rivalité Sino-Américaine : Une Course aux Armements Technologiques" loading="lazy"><figcaption>L'IA au Cœur de la Rivalité Sino-Américaine : Une Course aux Armements Technologiques</figcaption></figure>
+<h2>L'IA au Cœur de la Rivalité Sino-Américaine : Une Course aux Armements Technologiques</h2>
+<p>La présence de Jensen Huang, PDG de Nvidia, et d'Elon Musk, figure de proue de Tesla et d'autres entreprises pionnières dans l'IA, aux côtés du président Trump à Pékin, n'était pas qu'une simple coïncidence. Elle témoignait de la centralité de l'intelligence artificielle dans la rivalité stratégique qui oppose les États-Unis et la Chine. Cette course à l'IA n'est pas uniquement une compétition pour l'innovation technologique ; c'est une véritable course aux armements, où la maîtrise des algorithmes, des données et des puces représente la clé de la puissance économique et militaire de demain. <em>« Celui qui contrôlera l'IA contrôlera le monde, »</em> aurait pu déclarer un expert en géostratégie fictif, soulignant l'enjeu existentiel de cette confrontation.</p><p>La Chine, avec ses ambitions affichées de devenir le leader mondial de l'IA d'ici 2030, a massivement investi dans la recherche et le développement, la formation de talents et l'intégration de l'IA dans tous les secteurs de son économie, des villes intelligentes à la défense nationale. Les États-Unis, de leur côté, s'efforcent de maintenir leur avance technologique et de contenir l'influence chinoise, notamment par des restrictions sur l'exportation de technologies clés, comme les semi-conducteurs avancés. Cette dynamique crée une pression considérable sur les entreprises technologiques, qui se retrouvent prises entre deux feux, devant naviguer dans un environnement réglementaire complexe et des attentes politiques divergentes.</p><p>L'implication de géants comme Nvidia, dont les processeurs sont essentiels au développement de l'IA, et Tesla, qui utilise l'IA pour ses véhicules autonomes et ses projets robotiques, est donc cruciale. Leurs actions et leurs stratégies de déploiement en Chine ont un impact direct sur la capacité de Pékin à atteindre ses objectifs. Inversement, les décisions politiques chinoises peuvent affecter l'accès de ces entreprises à un marché colossal et à des chaînes d'approvisionnement vitales. Cette interdépendance, tout en étant source d'opportunités économiques, introduit également des risques systémiques significatifs pour les investisseurs. <strong>La volatilité des actions de ces entreprises, sujettes aux annonces politiques et aux tensions commerciales, rend la gestion de portefeuille particulièrement délicate.</strong></p><p>Dans ce contexte, l'IA n'est plus seulement un moteur de croissance, mais aussi un vecteur d'incertitude. Les investisseurs qui parient sur le secteur doivent être conscients que leurs fortunes sont étroitement liées aux fluctuations de cette compétition géopolitique. Les hausses spectaculaires des actions d'entreprises liées à l'IA après de telles visites diplomatiques sont des illustrations parfaites de cette corrélation. Elles rappellent que l'innovation technologique, loin d'être un domaine purement technique, est désormais un champ de bataille où se dessinent les contours du pouvoir mondial, influençant de manière irréversible la valeur des actifs et la confiance des marchés.</p>
+
+<h2>Les Géants de la Tech en Mission Diplomatique : Influence et Intérêts Croisés</h2>
+<p>La présence de PDG de la tech de renom à un sommet d'État n'est plus une anomalie, mais une nouvelle norme. Jensen Huang et Elon Musk ne sont pas de simples hommes d'affaires ; ils sont devenus des acteurs influents sur la scène diplomatique, leurs entreprises étant des vecteurs de puissance économique et technologique. Leur participation au voyage de Trump en Chine illustre parfaitement comment les intérêts des entreprises multinationales sont désormais inextricablement liés aux objectifs stratégiques des nations. Nvidia, avec sa position dominante dans les puces d'IA, et Tesla, pionnier des véhicules électriques et de l'autonomie, représentent des secteurs cruciaux pour l'avenir de toute économie moderne.</p><p>Pour les États-Unis, la présence de ces leaders servait à la fois à montrer la force de l'innovation américaine et à engager directement la Chine sur des questions de propriété intellectuelle et d'accès au marché. Pour la Chine, c'était l'occasion de rassurer les investisseurs étrangers sur son ouverture et son attractivité, tout en cherchant à obtenir des garanties sur l'accès aux technologies américaines essentielles. <em>« Les frontières entre le capitalisme d'État et le capitalisme de marché s'estompent à mesure que les gouvernements s'immiscent de plus en plus dans les stratégies des entreprises technologiques, »</em> a souligné un analyste financier, mettant en lumière cette complexité.</p><p>Le rôle de ces PDG dépasse la simple représentation commerciale. Leurs décisions d'investissement, de production et de R&D ont des implications macroéconomiques et géopolitiques majeures. Par exemple, la construction d'une nouvelle usine de semi-conducteurs en Chine par une entreprise américaine ou l'expansion de la production de véhicules électriques par Tesla dans le pays peut avoir des effets considérables sur les chaînes d'approvisionnement mondiales, l'emploi et la balance commerciale. Ces entreprises sont devenues des leviers de négociation, capables d'influencer les politiques commerciales et les relations bilatérales.</p><p>Cette fusion des intérêts entre la tech et l'État crée un environnement d'investissement unique. Les entreprises qui réussissent à naviguer dans ces eaux complexes peuvent prospérer, tandis que celles qui échouent peuvent être confrontées à des obstacles réglementaires ou à des réactions politiques. Les investisseurs doivent donc non seulement évaluer les fondamentaux d'une entreprise, mais aussi sa capacité à gérer les risques géopolitiques. <strong>La volatilité des marchés, amplifiée par ces dynamiques, renforce l'attrait pour des actifs moins corrélés aux performances boursières traditionnelles, comme les métaux précieux.</strong> C'est une ère où la compréhension des alliances géopolitiques est aussi cruciale que l'analyse des bilans financiers.</p>
+
+<figure><img src="../images/sommet-trump-chine-ia-or-metaux-precieux-2026-2.png" alt="L'Équilibre des Forces : Xi Jinping, Trump et la Nouvelle Donne Mondiale" loading="lazy"><figcaption>L'Équilibre des Forces : Xi Jinping, Trump et la Nouvelle Donne Mondiale</figcaption></figure>
+<h2>L'Équilibre des Forces : Xi Jinping, Trump et la Nouvelle Donne Mondiale</h2>
+<p>Le sommet de Pékin a clairement mis en lumière un changement dans l'équilibre des forces entre les deux superpuissances. Comme l'a noté un co-animateur de Bloomberg Markets, Xi Jinping disposait d'une main plus forte que lors de leur première rencontre. Cette évolution est le fruit de plusieurs facteurs : la croissance économique continue de la Chine, son influence grandissante sur la scène internationale, et sa détermination à affirmer sa souveraineté sur des questions clés comme Taïwan et son rôle au Moyen-Orient, notamment dans le contexte de la guerre en Iran. La Chine n'est plus seulement l'atelier du monde, mais un acteur stratégique incontournable, capable de dicter ses propres termes.</p><p>La guerre en Iran, en particulier, a mis en évidence la capacité de la Chine à naviguer dans des eaux diplomatiques complexes, cherchant à protéger ses intérêts énergétiques tout en évitant une escalade régionale. Cette posture confère à Pékin un levier supplémentaire dans ses négociations avec Washington. De même, les ventes d'armes à Taïwan, bien que source de tension, sont perçues par Pékin comme une ingérence dans ses affaires intérieures, mais aussi comme une opportunité de réaffirmer sa position ferme. <em>« La Chine a appris à transformer les défis en opportunités stratégiques, »</em> a commenté un observateur de la politique asiatique, décryptant la subtilité de la diplomatie chinoise.</p><p>Pour les marchés financiers, cette nouvelle donne signifie une ère de plus grande incertitude. Un Xi Jinping plus confiant et une Chine plus assertive peuvent entraîner des décisions qui ne seront pas toujours alignées avec les attentes occidentales, notamment en matière de commerce et de technologie. Les investisseurs doivent s'attendre à des politiques plus audacieuses de la part de Pékin, ce qui pourrait se traduire par des fluctuations accrues sur les marchés mondiaux. La capacité des entreprises étrangères à opérer en Chine sera de plus en plus conditionnée par leur alignement avec les objectifs stratégiques chinois.</p><p>Cette réalité géopolitique, où les cartes sont redistribuées, a un impact direct sur la perception du risque et, par conséquent, sur les stratégies d'investissement. L'idée que les marchés sont uniquement régis par des fondamentaux économiques est dépassée ; les dynamiques de pouvoir entre nations jouent un rôle prépondérant. <strong>Dans ce climat d'incertitude accrue, l'attrait pour les valeurs refuges, et plus particulièrement pour l'or et les métaux précieux, devient une évidence pour de nombreux investisseurs cherchant à se prémunir contre les chocs géopolitiques et la dévaluation monétaire potentielle.</strong> La stabilité est devenue une denrée rare, et les actifs tangibles en sont les gardiens.</p>
+
+<h2>Volatilité des Marchés et Réaction des Actifs Stratégiques : Le Baromètre Sino-Américain</h2>
+<p>L'annonce de la présence de figures de la tech comme Jensen Huang et Elon Musk aux côtés de Donald Trump à Pékin a eu un effet quasi immédiat sur les marchés. Les actions de Nvidia et Tesla ont bondi, tout comme celles de plusieurs entreprises chinoises spécialisées dans l'intelligence artificielle. Cette réaction positive témoigne de l'espoir des investisseurs de voir des accords commerciaux et des collaborations technologiques fructueuses émerger de ce sommet, potentiellement ouvrant de nouvelles portes pour ces géants dans le vaste marché chinois. Cependant, cette hausse, bien que significative, s'inscrit dans un contexte de volatilité sous-jacente qui caractérise de plus en plus les marchés mondiaux.</p><p>Pourquoi une telle réaction ? Les marchés sont avides de certitude, et la présence de ces PDG de haut vol était perçue comme un signe d'engagement constructif entre les deux puissances. Un accord, même partiel, sur des questions technologiques ou commerciales, peut débloquer des milliards de dollars en investissements et en revenus potentiels. Mais cette euphorie est souvent de courte durée, car les tensions géopolitiques fondamentales, comme la course à l'IA ou les désaccords sur Taïwan et le Moyen-Orient, persistent en arrière-plan. <em>« Les marchés boursiers sont comme un sismographe ; ils enregistrent les secousses, mais ne prédisent pas les tremblements de terre, »</em> a pertinemment formulé un analyste de Wall Street.</p><p>Alors que certains secteurs connaissent des hausses fulgurantes, d'autres restent sous pression, reflétant la nervosité générale. L'argent, par exemple, a également montré des signes de résilience, profitant de son double statut de métal industriel et de valeur refuge. Le contraste est frappant entre la performance de ces actions technologiques, qui incarnent la croissance et l'innovation, et la performance des actifs refuges, qui symbolisent la prudence et la protection. Cette dichotomie souligne la complexité des décisions d'investissement dans l'environnement actuel.</p><p>Dans ce climat d'incertitude, les investisseurs avisés se tournent vers des stratégies de diversification. Ils comprennent que la dépendance excessive à l'égard de secteurs uniques, même prometteurs, peut être risquée. Les événements géopolitiques, même ceux qui semblent lointains, peuvent avoir des répercussions inattendues sur les portefeuilles. <strong>C'est pourquoi l'intégration d'actifs comme l'or et les métaux précieux, dont la valeur tend à être inversement corrélée aux performances des marchés boursiers en période de crise, devient une composante essentielle d'une stratégie d'investissement résiliente.</strong> Ces actifs offrent une ancre de stabilité lorsque les tempêtes géopolitiques menacent les horizons financiers.</p>
+
+<figure><img src="../images/sommet-trump-chine-ia-or-metaux-precieux-2026-3.png" alt="L'Or et les Métaux Précieux Face aux Tornades Géopolitiques : Un Refuge Séculaire" loading="lazy"><figcaption>L'Or et les Métaux Précieux Face aux Tornades Géopolitiques : Un Refuge Séculaire</figcaption></figure>
+<h2>L'Or et les Métaux Précieux Face aux Tornades Géopolitiques : Un Refuge Séculaire</h2>
+<p>Dans le tumulte des relations sino-américaines, de la course à l'IA et des conflits régionaux comme la guerre en Iran, l'or et les métaux précieux confirment leur rôle historique de valeurs refuges par excellence. Depuis des millénaires, l'or a été perçu comme une monnaie universelle, un rempart contre l'inflation, la dévaluation des devises et l'instabilité politique. Aujourd'hui, cette perception est plus pertinente que jamais. Lorsque les marchés boursiers sont secoués par les incertitudes géopolitiques, les investisseurs se tournent naturellement vers l'or, le considérant comme un actif tangible, dont la valeur ne dépend pas directement des performances économiques d'un pays ou de la santé d'une entreprise.</p><p>Les tensions entre les États-Unis et la Chine, deux des plus grandes économies mondiales, créent un climat d'incertitude qui favorise l'attrait pour l'or. Un bras de fer commercial, des sanctions technologiques ou des désaccords sur des zones d'influence peuvent déclencher des mouvements de capitaux massifs. Dans ce scénario, l'or agit comme un bouclier, protégeant le pouvoir d'achat des investisseurs. <em>« L'or n'est pas seulement un métal ; c'est une police d'assurance contre le chaos économique et politique, »</em> a déclaré un économiste spécialisé dans les matières premières, soulignant sa fonction protectrice.</p><p>Outre l'or, d'autres métaux précieux comme l'argent, le platine et le palladium jouent également un rôle crucial. L'argent, avec son double statut de métal industriel et de valeur refuge, est souvent considéré comme l'« or du pauvre », offrant une accessibilité plus grande tout en partageant de nombreuses propriétés de l'or en période de crise. Le platine et le palladium, bien que plus liés aux secteurs industriels (automobile, joaillerie), peuvent également voir leur valeur augmenter en période d'incertitude, notamment en raison de leur rareté et de la demande croissante dans les technologies vertes.</p><p>La volatilité des marchés, exacerbée par l'interconnexion des économies mondiales et la rapidité de la diffusion de l'information, rend la gestion de portefeuille plus complexe. Les outils traditionnels d'analyse peuvent ne pas suffire à anticiper les chocs liés à des événements géopolitiques imprévus. <strong>C'est précisément dans ce contexte que l'intérêt pour les métaux précieux, qui ont prouvé leur résilience à travers l'histoire, est ravivé. Ils offrent une diversification essentielle et une protection contre les risques systémiques, permettant aux investisseurs de naviguer plus sereinement dans les eaux agitées de la finance mondiale.</strong> L'or n'est pas un simple investissement, c'est une stratégie de survie dans un monde imprévisible.</p>
+
+<h2>L'Ère de l'IA pour le Trading de Métaux Précieux : Anticiper l'Imprévisible</h2>
+<p>La complexité croissante des marchés financiers, alimentée par des facteurs géopolitiques, technologiques et économiques entrelacés, pose un défi sans précédent aux investisseurs. Comment anticiper l'impact d'un sommet entre deux superpuissances, de la course à l'IA ou d'un conflit lointain sur la valeur de l'or ou de l'argent ? La réponse réside de plus en plus dans l'intelligence artificielle. Les capacités de l'IA à traiter et analyser des volumes massifs de données en temps réel dépassent de loin celles de l'analyse humaine, offrant une nouvelle dimension à la prise de décision en matière de trading de métaux précieux.</p><p>Un agent IA peut, par exemple, surveiller simultanément des milliers de sources d'information : dépêches d'agences de presse, discours de dirigeants politiques, rapports économiques, données de marché, et même le sentiment général des médias sociaux. En identifiant des corrélations et des modèles que l'œil humain ne verrait pas, l'IA peut détecter des signaux faibles annonciateurs de mouvements de marché. <em>« L'IA ne dort jamais ; elle analyse, apprend et réagit 24h/24, 7j/7, là où les humains sont limités par la fatigue et les biais émotionnels, »</em> a souligné un expert en trading algorithmique, illustrant la supériorité opérationnelle des systèmes intelligents.</p><p>Dans le contexte des métaux précieux, qui réagissent fortement aux incertitudes, l'IA devient un atout inestimable. Elle peut évaluer l'impact potentiel d'une escalade de tensions au Moyen-Orient sur le prix du pétrole, puis en déduire la réaction probable de l'or en tant que valeur refuge. De même, elle peut analyser les déclarations concernant les restrictions sur l'exportation de puces d'IA et anticiper les implications pour la demande de platine ou de palladium dans les industries technologiques. <strong>Cette capacité à intégrer des données macroéconomiques et géopolitiques complexes en temps réel permet à l'IA d'optimiser les stratégies de trading, en identifiant les points d'entrée et de sortie optimaux pour les métaux précieux.</strong></p><p>L'IA ne se contente pas de prédire ; elle peut aussi exécuter des transactions à des vitesses que l'humain ne peut égaler, capitalisant sur des micro-mouvements de marché. Pour les investisseurs cherchant à protéger et à faire croître leur capital dans un environnement aussi volatil que celui d'aujourd'hui, l'intégration de l'IA dans leur stratégie de trading de métaux précieux n'est plus un luxe, mais une nécessité. Elle offre une résilience et une agilité indispensables pour naviguer les nouvelles frontières de l'investissement, transformant l'imprévisible en opportunité calculée.</p>
+
+<h2>Conclusion : Naviguer les Nouvelles Frontières de l'Investissement avec l'IA</h2>
+<p>Le sommet de Pékin, avec ses chefs de la tech et ses enjeux géopolitiques majeurs, n'était qu'un aperçu des défis et opportunités qui définissent l'ère actuelle de l'investissement. La fusion de la technologie, de la politique et de l'économie mondiale crée un paysage d'une complexité sans précédent, où les règles du jeu sont constamment redéfinies. La course à l'intelligence artificielle entre les superpuissances n'est pas seulement une question de suprématie technologique ; elle est au cœur de la stabilité économique et de la sécurité mondiale, influençant directement la volatilité des marchés et le comportement des investisseurs.</p><p>Dans ce contexte, la pertinence de l'or et des métaux précieux en tant que refuges s'est considérablement accrue. Leur capacité historique à conserver leur valeur face aux chocs géopolitiques et économiques en fait des piliers essentiels de toute stratégie d'investissement diversifiée. Cependant, la simple possession de ces actifs ne suffit plus. La rapidité des changements et l'interconnexion des marchés exigent une approche plus sophistiquée et réactive.</p><p>C'est là que l'intelligence artificielle entre en scène, non pas comme un gadget, mais comme un outil indispensable. En traitant et en analysant des volumes de données que nul humain ne pourrait gérer, l'IA offre une capacité unique à anticiper les mouvements de marché, à identifier les opportunités et à exécuter des stratégies de trading avec une précision et une rapidité inégalées. Elle permet aux investisseurs de transcender les limites de l'émotion et de l'analyse traditionnelle, pour prendre des décisions éclairées et opportunes, même dans les environnements les plus incertains.</p><p>En somme, l'avenir de l'investissement, en particulier dans les actifs stratégiques comme l'or et les métaux précieux, est intrinsèquement lié à l'adoption de l'IA. Elle ne remplace pas l'investisseur, mais elle augmente ses capacités, lui offrant la vision et les outils nécessaires pour naviguer avec succès dans les nouvelles frontières du trading mondial. Dans un monde où l'imprévisible devient la norme, l'IA est le compas qui guide vers la prospérité et la sécurité financière.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#géopolitique</span> <span class="tag">#IA</span> <span class="tag">#or</span> <span class="tag">#métaux précieux</span> <span class="tag">#marchés financiers</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir GoldTrade AI <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="l-ere-du-commerce-agentique-et-l-ia-financiere-2026">L'Ère des Agents IA : Comment le Commerce Agentique Redéfinit l'Investissement</a>
+<a href="nextera-dominion-fusion-demande-energie-ia-2026">Fusion NextEra-Dominion : L'IA au cœur de la soif énergétique</a>
+<a href="strategie-equine-lecons-pour-lor-et-lia-2026">Cherie DeVaux : Stratégie Équine, Leçons Pour l'Or et l'IA</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M5 10 L27 10 L23 23 L9 23 Z" fill="#C5A55A" stroke="#805F2A" stroke-width="1" stroke-linejoin="round"/>
+            <path d="M8 14 L24 14" stroke="#FBEEC6" stroke-width="1" opacity="0.7"/>
+          </svg>
+          GoldTrade <em>AI</em>
+        </div>
+        <p class="footer__about">Agent d'intelligence artificielle autonome pour l'investissement dans l'or et les métaux précieux. Opéré par GoldTrade AI SAS, Paris.</p>
+      </div>
+      <div>
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#performance">Performance</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Entreprise</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="#press">Presse</a></li>
+          <li><a href="#careers">Carrières</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Confidentialité</a></li>
+          <li><a href="#risques">Avertissement sur les risques</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Avertissement sur les risques.</strong> L'investissement dans les métaux précieux et le trading algorithmique comportent un risque de perte en capital pouvant aller jusqu'à la totalité du montant investi. Les performances passées ne préjugent pas des performances futures. Les produits présentés ne conviennent pas à tous les investisseurs ; vous devez vous assurer qu'ils sont adaptés à votre situation financière, vos objectifs et votre horizon de placement. GoldTrade AI SAS est un agent d'exécution mandaté ; les fonds sont conservés par des brokers partenaires régulés dans des comptes ségrégués au nom du client. Avant de souscrire, consultez l'intégralité de la documentation produit et, le cas échéant, un conseiller en investissement indépendant.
+    </p>
+
+    <div class="footer__base">
+      <span>© 2026 GoldTrade AI SAS — RCS Paris 921 448 307 — Tous droits réservés</span>
+      <span>Fait à Paris, avec rigueur.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
