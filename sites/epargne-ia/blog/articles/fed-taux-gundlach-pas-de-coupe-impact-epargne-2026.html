@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Fed : Gundlach Doute des Baisses de Taux – Quel Impact pour Votre Épargne ? — Epargne IA</title>
+<meta name="description" content="Jeffrey Gundlach affirme que la Fed ne baissera pas ses taux. Analysez les implications pour vos investissements et découvrez comment l'IA s'adapte." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epargneia.com/fed---gundlach-doute-des-baisses-de-taux---quel-impact-pour-votre-epargne-" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --bg-alt:#F4F2EC;
+    --fg:#0A0A0A;
+    --fg-soft:#262626;
+    --fg-muted:#525252;
+    --fg-dim:#A3A3A3;
+    --emerald:#10B981;
+    --emerald-dark:#059669;
+    --emerald-soft:#D1FAE5;
+    --coral:#FB923C;
+    --red:#EF4444;
+    --line:#E5E5E0;
+    --line-strong:#D4D4D0;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+
+  /* TYPOGRAPHY — Space Grotesk for display, Inter for body, Instrument Serif italic for accents */
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.03em;line-height:1}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(40px,6.5vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.98}
+  h3{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald-dark);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--emerald)}
+  .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--fg-muted);max-width:58ch}
+  a{color:inherit;text-decoration:none}
+  .mono{font-variant-numeric:tabular-nums}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:var(--fg);color:var(--bg)}
+  .btn-primary:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--card);border-color:var(--fg)}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-emerald:hover{background:var(--emerald-dark);transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:700;letter-spacing:-.03em}
+  .logo-mark{width:28px;height:28px;border-radius:6px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 2px var(--bg)}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--emerald-dark)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* ===== HERO ===== */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;
+    background:radial-gradient(ellipse, var(--emerald-soft) 0%, transparent 65%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);
+    font-size:13px;color:var(--fg-soft);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .strike{position:relative;color:var(--fg-dim);font-weight:600}
+  .hero h1 .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:6px;
+    background:var(--red);transform:rotate(-2deg);border-radius:2px;
+  }
+  .hero h1 .accent{color:var(--emerald-dark);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;margin-top:0;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--emerald);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+
+  /* Hero side stat (below grid) */
+  .hero-stat{
+    margin-top:64px;padding:34px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.08);
+  }
+  .hs-block{padding:0 28px;position:relative}
+  .hs-block + .hs-block{border-left:1px solid var(--line-strong)}
+  .hs-label{font-size:12px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .hs-value{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,52px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  .hs-value.negative{color:var(--red)}
+  .hs-value.positive{color:var(--emerald-dark)}
+  .hs-sub{margin-top:8px;font-size:13px;color:var(--fg-muted);line-height:1.5}
+
+  /* Hero form (right column) */
+  .hero-form-card{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .hero-form-card h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:var(--bg);border:1px solid var(--line-strong);padding:12px 14px;border-radius:9px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--emerald-dark);flex-shrink:0}
+  .hero-form-card .check a{color:var(--emerald-dark);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+  @media(max-width:560px){.hero-form-card .row{grid-template-columns:1fr}}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;align-items:stretch}
+    .hero{padding:40px 0 60px}
+    .hero h1{margin:18px 0 18px}
+    .hero .lede{margin-bottom:24px}
+  }
+  @media(max-width:760px){
+    .hero-stat{grid-template-columns:1fr;gap:22px;padding:24px;margin-top:48px}
+    .hs-block + .hs-block{border-left:none;border-top:1px solid var(--line-strong);padding-top:22px}
+    .hs-block{padding:0}
+    .hero-form-card{padding:26px 22px}
+  }
+  @media(max-width:560px){
+    .hero{padding:32px 0 50px}
+    .hero h1{margin:16px 0 14px;font-size:clamp(34px,9vw,52px)}
+    .hero-trust{gap:14px;font-size:12.5px}
+  }
+
+  /* ===== BIG MANIFESTO STAT ===== */
+  .manifesto-stat{padding:140px 0;border-bottom:1px solid var(--line);text-align:center;background:var(--fg);color:var(--bg);position:relative;overflow:hidden}
+  .manifesto-stat::before{
+    content:"";position:absolute;top:-50%;left:-20%;width:140%;height:200%;
+    background:radial-gradient(ellipse, rgba(16,185,129,.15) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .manifesto-stat .num{
+    position:relative;font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(120px,22vw,320px);font-weight:700;
+    letter-spacing:-.06em;line-height:.85;
+    color:var(--emerald);
+    text-shadow:0 0 80px rgba(16,185,129,.3);
+  }
+  .manifesto-stat .num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:.5em;color:var(--emerald-soft);vertical-align:top;margin-left:6px;letter-spacing:-.02em}
+  .manifesto-stat h2{position:relative;color:var(--bg);max-width:880px;margin:36px auto 0}
+  .manifesto-stat h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald)}
+  .manifesto-stat p{position:relative;color:rgba(250,250,247,.6);font-size:18px;margin:24px auto 0;max-width:60ch}
+
+  /* ===== FEATURES — MASSIVE EDITORIAL ===== */
+  .features{padding:140px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:1080px;margin:0 auto 80px}
+  .features-head h2{margin-top:16px;max-width:18ch}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+
+  .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .fcard{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
+    padding:42px 38px;position:relative;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s, box-shadow .35s;
+  }
+  .fcard:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 24px 60px -24px rgba(16,185,129,.25)}
+  .fcard-num{font-family:'Space Grotesk',sans-serif;font-size:60px;font-weight:700;color:var(--emerald);line-height:1;letter-spacing:-.04em;margin-bottom:24px}
+  .fcard-num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--fg-dim)}
+  .fcard h3{margin-bottom:12px;font-size:24px}
+  .fcard p{font-size:15px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:860px){.features-grid{grid-template-columns:1fr}.fcard{padding:32px 28px}.fcard-num{font-size:48px;margin-bottom:18px}}
+
+  /* ===== STEPS ===== */
+  .steps{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .steps-head{max-width:1080px;margin:0 auto 80px}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .step{position:relative;padding-top:24px}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--fg)}
+  .step-num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg-muted);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .step h3{margin-bottom:12px}
+  .step p{font-size:15px;line-height:1.6}
+  .step-meta{margin-top:24px;display:flex;gap:18px;font-size:12px;color:var(--fg-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ===== BIG QUOTE ===== */
+  .quote-section{padding:140px 0;border-bottom:1px solid var(--line)}
+  .quote-inner{max-width:1100px;margin:0 auto}
+  .quote-inner blockquote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(28px,4vw,56px);font-weight:500;line-height:1.15;letter-spacing:-.025em;color:var(--fg);
+  }
+  .quote-inner blockquote::before{content:"\201C";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-right:8px;vertical-align:-.3em}
+  .quote-inner blockquote::after{content:"\201D";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-left:6px;vertical-align:-.5em}
+  .quote-author{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong);max-width:600px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:#fff;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .quote-author .nm{font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--fg);font-weight:600}
+  .quote-author .role{font-size:14px;color:var(--fg-muted);margin-top:2px}
+
+  /* ===== TESTIMONIALS SECONDARY ===== */
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+  .testi-card{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi-card blockquote{font-size:16px;line-height:1.5;color:var(--fg-soft);font-weight:500}
+  .testi-card .testi-author{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+  .testi-card .avatar{width:38px;height:38px;font-size:13px}
+  .testi-card .nm{font-size:14px}
+  .testi-card .role{font-size:12.5px}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
+
+  /* ===== FAQ ===== */
+  .faq{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2{font-size:clamp(36px,4.5vw,60px)}
+  .faq-grid h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .faq-list{border-top:1px solid var(--fg)}
+  details{border-bottom:1px solid var(--line-strong);padding:24px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:600;letter-spacing:-.015em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--card);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--fg);font-size:18px;line-height:1}
+  details[open] summary .ico{background:var(--emerald);color:#fff;transform:rotate(45deg);border-color:var(--emerald)}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{padding:160px 0;background:var(--fg);color:var(--bg);text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:-50%;
+    background:radial-gradient(circle at 50% 30%, rgba(16,185,129,.3) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .cta-final h2{font-size:clamp(48px,8vw,128px);color:var(--bg);font-weight:700;letter-spacing:-.045em;line-height:.95;position:relative}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald);letter-spacing:-.01em}
+  .cta-final p{position:relative;max-width:50ch;margin:32px auto 40px;color:rgba(250,250,247,.6);font-size:18px}
+  .cta-final .btn-primary{background:var(--emerald);color:#fff;padding:18px 32px;font-size:16px}
+  .cta-final .btn-primary:hover{background:var(--emerald-dark);box-shadow:0 20px 50px -10px rgba(16,185,129,.6)}
+  .cta-final .btn-ghost{color:var(--bg);border-color:rgba(250,250,247,.2)}
+  .cta-final .btn-ghost:hover{background:rgba(250,250,247,.05);border-color:var(--bg)}
+  .cta-meta{position:relative;margin-top:36px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:13px;color:rgba(250,250,247,.55);font-weight:500}
+
+  /* ===== SIGNUP FORM ===== */
+  .signup{padding:140px 0;border-bottom:1px solid var(--line)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1180px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5.5vw,72px);margin-bottom:20px;line-height:.98}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .signup-side .lede{margin-bottom:32px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line-strong);padding-top:32px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-soft)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--emerald-dark)}
+
+  .signup-form{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:44px 40px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .signup-form::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .signup-form h3{font-size:24px;margin-bottom:8px;letter-spacing:-.025em}
+  .signup-form .sub{font-size:14px;color:var(--fg-muted);margin-bottom:26px}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg);border:1px solid var(--line-strong);padding:13px 15px;border-radius:9px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s,background .25s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--emerald-dark)}
+  .check a{color:var(--emerald-dark);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px;font-size:15px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}.signup-form{padding:36px 28px}}
+
+  /* ===== SUCCESS MODAL ===== */
+  .success-modal{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--card);border:1px solid var(--line-strong);max-width:460px;padding:46px 40px;text-align:center;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.3);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:64px;height:64px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-dark);display:grid;place-items:center;margin:0 auto 22px}
+  .success-card h3{font-size:26px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
+
+  /* ===== FOOTER ===== */
+  footer{padding:80px 0 36px;background:var(--bg-alt);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg);letter-spacing:-.01em;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-muted);transition:color .2s}
+  .foot-col a:hover{color:var(--emerald-dark)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-muted);line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--emerald);color:var(--emerald-dark);background:var(--card)}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .disclaimer{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin-top:18px;max-width:88ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* ===== MOTION ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
+  /* ===== GLOBAL RESPONSIVE PASS ===== */
+  @media(max-width:980px){
+    .manifesto-stat{padding:90px 0}
+    .manifesto-stat .num{font-size:clamp(96px,18vw,180px)}
+    .features,.steps,.quote-section,.faq,.signup{padding:90px 0}
+    .cta-final{padding:110px 0}
+    h2{font-size:clamp(32px,5.5vw,56px)}
+    .quote-inner blockquote{font-size:clamp(22px,3.4vw,40px)}
+    .testi-row{margin-top:60px}
+  }
+  @media(max-width:560px){
+    .manifesto-stat{padding:70px 0}
+    .manifesto-stat .num{font-size:clamp(80px,22vw,140px)}
+    .manifesto-stat h2{margin-top:24px;max-width:none;padding:0 8px;font-size:clamp(26px,7vw,40px)}
+    .manifesto-stat p{font-size:15px;margin-top:18px;padding:0 8px}
+    .features,.steps,.quote-section,.faq{padding:64px 0}
+    .features-head,.steps-head,.faq-head{margin-bottom:46px}
+    .fcard{padding:28px 24px}
+    .fcard-num{font-size:42px;margin-bottom:14px}
+    .fcard h3{font-size:21px}
+    .quote-section{padding:64px 0}
+    .quote-inner blockquote{font-size:clamp(22px,6vw,32px);line-height:1.2}
+    .quote-author{margin-top:32px;padding-top:22px}
+    .testi-row{margin-top:48px;gap:14px}
+    .testi-card{padding:24px 22px}
+    .cta-final{padding:80px 0}
+    .cta-final h2{font-size:clamp(36px,10vw,60px)}
+    .cta-final p{font-size:15.5px;margin:22px auto 28px}
+    .cta-meta{font-size:12px;gap:14px;margin-top:24px}
+    details summary{font-size:17px;gap:14px}
+    .signup-side h2,.faq-grid h2{font-size:clamp(32px,8vw,50px)}
+    footer{padding:56px 0 28px}
+    .foot-grid{gap:28px;margin-bottom:36px}
+  }
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">EI</span>
+      Epargne IA
+    </a>
+    <div class="nav-links">
+      <a href="#manifeste">Pourquoi</a>
+      <a href="#fonctionnalites">Méthode</a>
+      <a href="#etapes">Comment</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>17 mai 2026</time>
+  <span>10 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Fed : Gundlach Doute des Baisses de Taux – Quel Impact pour Votre Épargne ?</h1>
+<p class="lede" style="margin-top:24px">Jeffrey Gundlach affirme que la Fed ne baissera pas ses taux. Analysez les implications pour vos investissements et découvrez comment l'IA s'adapte.</p>
+<img class="article-hero-img" src="../images/fed-taux-gundlach-pas-de-coupe-impact-epargne-2026.png" alt="Graphique boursier avec flèche indiquant stabilité des taux d'intérêt, symbolisant l'analyse de Gundlach." loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>L'Avertissement de Gundlach : La Fed ne Coupera Pas ses Taux</h2>
+<p>Dans le monde volatil de la finance, peu de voix résonnent avec autant d'autorité que celle de Jeffrey Gundlach. Surnommé le « Roi des obligations », le PDG de DoubleLine Capital LP est reconnu pour sa perspicacité à anticiper les mouvements des marchés obligataires et, par extension, les orientations monétaires. Récemment, son pronostic a jeté un pavé dans la mare des attentes des investisseurs : selon lui, <em>il est « tout simplement impossible » que la Réserve fédérale (Fed) procède à une baisse de ses taux directeurs</em> lors de la prochaine réunion de politique monétaire.</p><p>Cette déclaration percutante contraste fortement avec le consensus de marché qui, pendant des mois, a nourri l'espoir de coupes rapides et multiples. Les investisseurs, habitués à l'idée d'une normalisation monétaire après une période de resserrement agressif, se trouvent face à une perspective de <strong>stabilité prolongée des taux à des niveaux élevés</strong>. Mais pourquoi un expert de cette envergure défie-t-il à ce point les anticipations générales ? Quels sont les facteurs économiques sous-jacents qui pourraient justifier une telle position et, plus important encore, quelles en sont les répercussions concrètes pour votre épargne et vos placements ?</p><p>Dans un environnement où l'incertitude règne, l'analyse de Gundlach nous invite à reconsidérer nos stratégies d'investissement. L'ère des décisions simplistes est révolue ; la complexité actuelle exige une adaptabilité sans faille et une capacité à digérer des volumes massifs d'informations pour anticiper les tendances. C'est précisément dans ce contexte que les outils d'investissement intelligents, capables d'optimiser les portefeuilles en temps réel, deviennent non seulement pertinents, mais essentiels pour quiconque souhaite protéger et faire fructifier son capital.</p>
+
+<figure><img src="../images/fed-taux-gundlach-pas-de-coupe-impact-epargne-2026-1.png" alt="Les Fondements d'une Stabilité Inattendue : Pourquoi Pas de Baisse ?" loading="lazy"><figcaption>Les Fondements d'une Stabilité Inattendue : Pourquoi Pas de Baisse ?</figcaption></figure>
+<h2>Les Fondements d'une Stabilité Inattendue : Pourquoi Pas de Baisse ?</h2>
+<p>Pour comprendre la position de Jeffrey Gundlach, il est impératif de se pencher sur les données macroéconomiques qui guident les décisions de la Réserve fédérale. La Fed a un double mandat : maintenir le plein emploi et assurer la stabilité des prix. Et c'est précisément sur ces deux fronts que l'économie américaine montre une résilience surprenante, rendant toute baisse de taux prématurée aux yeux de nombreux observateurs, dont Gundlach.</p><p>Premièrement, l'<strong>inflation, bien que ralentie, reste tenace</strong>. Malgré les efforts de la Fed, l'indice des prix à la consommation (IPC) et l'indice des dépenses de consommation personnelle (PCE), la mesure préférée de la Fed, ne sont pas revenus de manière durable à l'objectif de 2%. Des pressions inflationnistes, notamment dans le secteur des services et du logement, persistent. Comme le souligne un économiste, <blockquote>« La Fed ne peut pas se permettre de relâcher la pression tant que le spectre d'une résurgence inflationniste plane. Une baisse de taux dans ce contexte serait perçue comme un aveu de défaite face à l'inflation. »</blockquote></p><p>Deuxièmement, le <em>marché du travail américain continue de défier les prévisions de ralentissement</em>. Les chiffres du chômage restent historiquement bas et la croissance des salaires, bien que modérée, témoigne d'une demande de main-d'œuvre robuste. Cette vigueur économique réduit la nécessité pour la Fed d'intervenir pour soutenir l'emploi. Enfin, la croissance du PIB a montré une vigueur inattendue, éloignant le spectre d'une récession imminente. Face à ces indicateurs, abaisser les taux maintenant pourrait être interprété comme un signal que la Fed est prête à tolérer une inflation plus élevée, ce qui irait à l'encontre de sa crédibilité. La complexité de ces interdépendances souligne la valeur d'outils capables d'analyser ces signaux faibles et d'anticiper les réactions des décideurs, à l'image des systèmes d'IA qui scrutent des milliers de données économiques en temps réel.</p>
+
+<h2>Les Répercussions d'un Plateau de Taux Élevés sur Votre Patrimoine</h2>
+<p>Si la Fed maintient ses taux directeurs à des niveaux élevés plus longtemps que prévu, les conséquences pour les différentes classes d'actifs et, par extension, pour votre patrimoine, seront significatives. Comprendre ces dynamiques est essentiel pour adapter votre stratégie d'investissement.</p><ul><li><strong>Obligations :</strong> Les rendements obligataires resteront attrayants, offrant potentiellement des revenus stables. Cependant, le risque de perte en capital demeure si les taux devaient encore grimper, affectant la valeur des obligations existantes. Une gestion active et une diversification judicieuse sont plus que jamais nécessaires.</li><li><strong>Actions :</strong> Les entreprises, en particulier celles fortement endettées ou à forte croissance qui dépendent du financement externe, pourraient voir leurs coûts d'emprunt augmenter, grevant leurs bénéfices. Les secteurs défensifs ou à forte génération de flux de trésorerie pourraient mieux résister. La sélection rigoureuse des titres devient primordiale.</li><li><strong>Immobilier :</strong> Les taux hypothécaires élevés continueront de peser sur l'accessibilité à la propriété et sur le marché de l'immobilier commercial. Les investisseurs devront être plus sélectifs et attentifs aux fondamentaux locaux.</li><li><strong>Épargne liquide :</strong> Les comptes d'épargne et les placements à court terme continueront d'offrir des rendements intéressants, mais il est crucial de ne pas laisser l'inflation éroder le pouvoir d'achat de ces liquidités.</li></ul><p>Dans ce tableau complexe, l'optimisation de portefeuille n'est plus une option, mais une nécessité. Les décisions d'investissement prises dans un environnement de taux stables mais élevés requièrent une analyse fine et une capacité de réaction rapide. Les outils d'investissement traditionnels peuvent se révéler insuffisants pour naviguer ces eaux. L'intégration de l'intelligence artificielle permet d'identifier des opportunités et de minimiser les risques dans un écosystème financier en constante mutation, en ajustant les allocations d'actifs de manière proactive.</p>
+
+<figure><img src="../images/fed-taux-gundlach-pas-de-coupe-impact-epargne-2026-2.png" alt="Naviguer les Marchés : Stratégies Traditionnelles à l'Épreuve" loading="lazy"><figcaption>Naviguer les Marchés : Stratégies Traditionnelles à l'Épreuve</figcaption></figure>
+<h2>Naviguer les Marchés : Stratégies Traditionnelles à l'Épreuve</h2>
+<p>Face à l'incertitude persistante concernant les taux de la Fed, beaucoup d'investisseurs se tournent vers des stratégies éprouvées, telles que la diversification ou la réallocation périodique. Cependant, dans un marché où les signaux sont contradictoires et où l'information évolue à une vitesse fulgurante, ces approches traditionnelles montrent leurs limites. La diversification, si elle reste un pilier de la gestion de risque, peut ne pas suffire si toutes les classes d'actifs sont affectées par un même facteur macroéconomique, comme des taux d'intérêt élevés sur une longue période.</p><p>Les stratégies passives de type « acheter et conserver » (buy and hold), souvent privilégiées pour leur simplicité et leurs coûts réduits, peuvent s'avérer moins performantes dans un environnement où la croissance des marchés n'est pas garantie et où la volatilité peut entraîner des corrections significatives. <em>« Attendre que la tempête passe peut être une stratégie, mais cela signifie aussi manquer des opportunités et potentiellement subir des pertes prolongées »</em>, observe un analyste financier. La tentation de succomber à la panique ou à l'euphorie, des biais cognitifs inhérents à l'être humain, peut également mener à des décisions sous-optimales, notamment en période de forte incertitude.</p><p>La question se pose alors : comment un épargnant peut-il s'adapter efficacement lorsque même les experts peinent à s'accorder sur la direction future des marchés ? La réponse réside dans la capacité à s'affranchir des limitations humaines en matière de vitesse d'analyse et d'objectivité. Les outils traditionnels de conseil financier, bien que précieux, ne peuvent rivaliser avec la puissance de calcul et la réactivité des systèmes modernes. Cette situation complexe met en lumière la nécessité d'une approche plus dynamique et personnalisée, capable de s'ajuster en temps réel aux nouvelles données économiques et aux déclarations des banques centrales.</p>
+
+<h2>L'Agent IA : Votre Allié Face à l'Imprévu des Taux</h2>
+<p>Dans ce paysage financier de plus en plus complexe, où les prévisions des experts divergent et où les stratégies traditionnelles atteignent leurs limites, l'intelligence artificielle émerge comme une solution transformatrice pour l'épargnant averti. Imaginez un conseiller capable de surveiller les marchés 24 heures sur 24, 7 jours sur 7, d'analyser des milliards de points de données économiques, des déclarations de la Fed aux rapports d'inflation, et de réagir instantanément aux moindres fluctuations. C'est précisément la promesse d'un Agent IA dédié à l'optimisation de votre épargne et de vos placements.</p><p>Un tel système ne se contente pas de suivre les tendances ; il les anticipe. Grâce à des algorithmes avancés et à l'apprentissage automatique, l'Agent IA peut identifier des corrélations subtiles que l'œil humain ou les modèles traditionnels manqueraient. Face à une déclaration comme celle de Jeffrey Gundlach, l'IA ne se contente pas d'enregistrer l'information ; elle l'intègre immédiatement dans ses modèles prédictifs pour <em>réévaluer les risques et les opportunités de votre portefeuille</em>. Elle peut, par exemple, ajuster l'exposition à certaines classes d'actifs, renforcer les positions dans des secteurs résilients ou diversifier vers des marchés moins sensibles aux taux, le tout de manière personnalisée et en accord avec votre profil de risque.</p><p>La force de l'Agent IA réside dans sa capacité à éliminer les biais émotionnels qui peuvent nuire aux décisions d'investissement. Fini la panique face à une chute inattendue ou l'euphorie excessive après un gain rapide. L'IA opère avec une logique froide et une objectivité inébranlable, garantissant que chaque ajustement est basé sur une analyse de données rigoureuse. C'est un partenaire infatigable qui travaille à maximiser vos retours et à sécuriser votre avenir financier, même lorsque le chemin des taux d'intérêt est des plus incertains. En somme, l'Agent IA n'est pas juste un outil, c'est une <strong>stratégie d'investissement intelligente et dynamique</strong> pour les défis économiques d'aujourd'hui et de demain.</p>
+
+<figure><img src="../images/fed-taux-gundlach-pas-de-coupe-impact-epargne-2026-3.png" alt="Conclusion : L'Avenir de l'Épargne à l'Ère de l'Intelligence Artificielle" loading="lazy"><figcaption>Conclusion : L'Avenir de l'Épargne à l'Ère de l'Intelligence Artificielle</figcaption></figure>
+<h2>Conclusion : L'Avenir de l'Épargne à l'Ère de l'Intelligence Artificielle</h2>
+<p>L'avertissement de Jeffrey Gundlach sur l'improbabilité d'une baisse rapide des taux de la Fed est un rappel puissant de la complexité et de l'imprévisibilité des marchés financiers. Dans un monde où les certitudes sont rares et où les enjeux pour votre épargne sont considérables, la vigilance et l'adaptabilité ne sont plus de simples vertus, mais des nécessités absolues. Les stratégies d'investissement traditionnelles, bien que fondamentales, peuvent se révéler insuffisantes pour naviguer les courants économiques actuels, exigeant une approche plus sophistiquée et réactive.</p><p>C'est précisément là que l'innovation technologique, incarnée par l'intelligence artificielle, prend tout son sens. La capacité d'un Agent IA à analyser des données en temps réel, à anticiper les mouvements du marché et à ajuster votre portefeuille de manière proactive et sans émotion, représente un avantage stratégique indéniable. Il offre aux épargnants une nouvelle voie vers l'optimisation de leurs placements, en leur permettant de tirer parti des opportunités tout en gérant les risques, même dans un environnement de taux d'intérêt élevé et stable.</p><p>En fin de compte, l'avenir de l'épargne intelligente réside dans la synergie entre la compréhension humaine des grands enjeux macroéconomiques et la puissance analytique inégalée de l'IA. En adoptant des outils comme un Agent IA qui optimise votre épargne et vos placements 24h/24, vous ne vous contentez pas de réagir aux marchés ; vous vous positionnez pour les devancer, assurant ainsi une croissance robuste et une protection solide de votre patrimoine face à toutes les éventualités. L'ère de l'investissement automatisé et intelligent est là, prête à transformer votre approche de l'épargne.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#investissement</span> <span class="tag">#Fed</span> <span class="tag">#taux interet</span> <span class="tag">#epargne IA</span> <span class="tag">#marches financiers</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir Epargne IA <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="ebola-urgence-globale-impact-investissement-2026">Ebola: L'urgence sanitaire mondiale et ses ondes sur vos placements</a>
+<a href="course-aux-stocks-mondiale-guerre-moyen-orient-ia-2026">Course aux Stocks Mondiale: L'IA, Votre Bouclier Face aux Turbulences</a>
+<a href="dalio-chine-trump-tilson-feud-marches-2026">Dalio, Trump, et les Titans de la Finance : L'IA Face aux Turbulences</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">EI</span>
+          Epargne IA
+        </a>
+        <p>L'agent IA d'épargne pour les profils exigeants. Conçu en France, supervisé par l'ACPR.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Méthode</a></li>
+          <li><a href="#etapes">Comment ça marche</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Guide épargne</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Epargne&nbsp;IA est une marque commerciale d'Epargnia&nbsp;SAS, courtier en assurance enregistré à l'ORIAS, supervisé par l'ACPR. La performance cible affichée (jusqu'à +18,9 %/an) correspond aux résultats observés du profil dynamique sur la cohorte 2024–2025 et n'est ni garantie ni indicative des performances futures. Les performances passées ne préjugent pas des performances futures. Les unités de compte présentent un risque de perte en capital&nbsp;: leur valeur peut varier à la hausse comme à la baisse. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales du contrat.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Epargne IA · Tous droits réservés</span>
+      <span>ORIAS · ACPR · Hébergement RGPD</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
