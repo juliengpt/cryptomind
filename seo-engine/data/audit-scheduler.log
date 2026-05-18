@@ -31,3 +31,36 @@ assurviea.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-05-14T07:02:03.621Z] ===== SEO Audit done =====
 [Thu 05/14/2026  9:02:03.72] === SEO audit done ===
+[Mon 05/18/2026  9:00:00.34] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+[2026-05-18T07:00:05.308Z] ===== SEO Audit start =====
+[2026-05-18T07:00:05.324Z] Auditing crypto-mind...
+  [GSC] Sitemap refreshed: crypto-mind.net
+[2026-05-18T07:00:10.006Z] Auditing forex-bot...
+  [GSC] Sitemap refreshed: forexbotia.com
+[2026-05-18T07:00:18.182Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-05-18T07:01:20.632Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-05-18T07:01:34.746Z] Auditing trade-pilot...
+[2026-05-18T07:01:43.903Z] Auditing assurvie...
+[2026-05-18T07:01:45.288Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-05-18T07:01:45.289Z] Re-deploying 6 sites after 10 fixes...
+[2026-05-18T07:03:51.335Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 2 clicks, 34 impr, 1 issues, 2 auto-fixed
+forexbotia.com: 2 clicks, 56 impr, 1 issues, 2 auto-fixed
+epargneia.com: 14 clicks, 552 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 2 clicks, 110 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 1 clicks, 133 impr, 0 issues, 1 auto-fixed
+assurviea.com: 0 clicks, 8 impr, 0 issues, 1 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-05-18T07:03:51.374Z] ===== SEO Audit done =====
+[Mon 05/18/2026  9:03:51.44] === SEO audit done ===
