@@ -36,8 +36,12 @@ function extractParts(html) {
   return { fontLinks, preconnects, styles, nav, footer };
 }
 
-function pageTemplate({ siteName, domain, lang, parts, title, description, bodyHtml, isLegal = false }) {
+function pageTemplate({ siteName, domain, lang, parts, title, description, bodyHtml, isLegal = false, canonicalPath = '' }) {
   const robots = isLegal ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">';
+  // canonicalPath MUST be supplied by the caller and reflect the actual served URL.
+  // Examples: '' (home), 'blog/', 'blog/articles/<slug>', 'mentions', 'terms'.
+  const cleanPath = String(canonicalPath || '').replace(/^\/+/, '').replace(/\.html$/, '');
+  const canonicalUrl = `https://${domain}/${cleanPath}`;
   return `<!doctype html>
 <html lang="${lang || 'fr'}">
 <head>
@@ -46,7 +50,7 @@ function pageTemplate({ siteName, domain, lang, parts, title, description, bodyH
 <title>${title} — ${siteName}</title>
 <meta name="description" content="${description}" />
 ${robots}
-<link rel="canonical" href="https://${domain}/${title.toLowerCase().replace(/[éè]/g,'e').replace(/[^a-z0-9]/g,'-').replace(/^-|-$/g,'')}" />
+<link rel="canonical" href="${canonicalUrl}" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 ${parts.preconnects}
 ${parts.fontLinks}
@@ -368,6 +372,8 @@ function buildBlogIndexPage({ siteName, domain, lang, parts, articles }) {
     siteName, domain, lang, parts,
     title: 'Blog', description: `Le blog patrimoine de ${siteName} : analyses, tendances, décryptages.`,
     bodyHtml: bodyHtml + `<style>${blogStyles}</style>`,
+    canonicalPath: 'blog/',
+    isLegal: false,
   });
 }
 
@@ -441,6 +447,8 @@ ${article._related.map(r => `<a href="${r.slug}">${r.title}</a>`).join('\n')}
     title: article.title || 'Article',
     description: article.metaDescription || article.excerpt || '',
     bodyHtml: bodyHtml + `<style>${articleStyles}</style>`,
+    canonicalPath: `blog/articles/${article.slug}`,
+    isLegal: false,
   });
 }
 
@@ -477,6 +485,7 @@ function main() {
       description: def.description,
       bodyHtml: def.body,
       isLegal: def.isLegal !== false,
+      canonicalPath: filename + '.html',
     });
     fs.writeFileSync(path.join(siteDir, filename + '.html'), html, 'utf-8');
     console.log('  wrote ' + filename + '.html');
