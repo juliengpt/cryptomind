@@ -303,11 +303,52 @@
       "investissement"
     ],
     "rssFeeds": [
-      { "url": "https://www.investing.com/rss/news_1.rss", "category": "investissement", "lang": "en" },
-      { "url": "https://feeds.bloomberg.com/markets/news.rss", "category": "investissement", "lang": "en" },
-      { "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/", "category": "investissement", "lang": "en" },
-      { "url": "https://feeds.bloomberg.com/wealth/news.rss", "category": "patrimoine", "lang": "en" }
+      {
+        "url": "https://www.investing.com/rss/news_1.rss",
+        "category": "investissement",
+        "lang": "en"
+      },
+      {
+        "url": "https://feeds.bloomberg.com/markets/news.rss",
+        "category": "investissement",
+        "lang": "en"
+      },
+      {
+        "url": "https://feeds.marketwatch.com/marketwatch/marketpulse/",
+        "category": "investissement",
+        "lang": "en"
+      },
+      {
+        "url": "https://feeds.bloomberg.com/wealth/news.rss",
+        "category": "patrimoine",
+        "lang": "en"
+      }
     ],
+    "active": true
+  },
+  {
+    "slug": "boutique-ia",
+    "domain": "boutiqueia.com",
+    "siteName": "Boutique IA",
+    "niche": "shopify ecommerce dropshipping clé en main",
+    "lang": "fr",
+    "articlesPerDay": 1,
+    "productPitch": "Service clé en main pour lancer votre boutique Shopify et gagner 2000€/mois",
+    "minInvest": 0,
+    "currency": "€",
+    "ctaPrimary": "Évaluer mon profil",
+    "rssFeeds": [
+      "https://www.shopify.com/blog.atom",
+      "https://ecommerce-platforms.com/feed"
+    ],
+    "themes": [
+      "shopify",
+      "ecommerce",
+      "entrepreneuriat",
+      "dropshipping"
+    ],
+    "leadWebhook": "https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec",
+    "telegramChatId": "",
     "active": true
   }
 ]

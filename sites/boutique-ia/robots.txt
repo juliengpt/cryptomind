@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://boutiqueia.com/sitemap.xml

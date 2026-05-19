@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Politique de confidentialité — Boutique IA</title>
+<meta name="description" content="Politique de protection des données personnelles de Boutique IA. Conforme RGPD." />
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://boutiqueia.com/privacy" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F5F1E8;
+    --bg-alt:#EDE6D5;
+    --card:#FFFFFF;
+    --ink:#0B1A2C;
+    --fg:#1A2940;
+    --fg-soft:#3A4B62;
+    --fg-muted:#5C6B82;
+    --fg-dim:#9AA3B2;
+    --gold:#9B7A4E;
+    --gold-soft:#D4B888;
+    --gold-bg:#F1E8D3;
+    --line:#DCD3BD;
+    --line-strong:#C9BEA4;
+    --red:#9C2E22;
+    --green:#3E6A50;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{font-family:'Source Serif 4',Georgia,serif;color:var(--ink);font-weight:400;letter-spacing:-.01em;line-height:1.08}
+  h1{font-size:clamp(38px,5vw,68px);font-weight:300;letter-spacing:-.02em;line-height:1.05}
+  h1 em{font-style:italic;font-weight:300;color:var(--fg-soft)}
+  h2{font-size:clamp(28px,3.4vw,46px);font-weight:400;letter-spacing:-.015em;line-height:1.1}
+  h2 em{font-style:italic;font-weight:300;color:var(--fg-soft)}
+  h3{font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-.005em;line-height:1.3}
+
+  p{color:var(--fg-soft);font-size:16px;line-height:1.65}
+  .lede{font-family:'Source Serif 4',serif;font-weight:400;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--fg-soft);max-width:60ch;letter-spacing:-.005em}
+  .eyebrow{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;display:inline-flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:32px;height:1px;background:var(--gold)}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  @media(max-width:560px){.wrap{padding:0 22px}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 26px;border-radius:2px;
+    font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;letter-spacing:.04em;
+    border:1px solid transparent;cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--bg)}
+  .btn-primary:hover{background:#000;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--ink);background:var(--card)}
+  .btn-gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .btn-gold:hover{background:#7A6038;border-color:#7A6038}
+  .btn .arr{transition:transform .25s ease;font-size:16px}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(245,241,232,.88);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:inline-flex;align-items:center;gap:14px;font-family:'Source Serif 4',serif;font-size:19px;color:var(--ink);font-weight:400;letter-spacing:.01em}
+  .logo-mark{width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;position:relative;flex-shrink:0}
+  .logo-mark::before{content:"";position:absolute;inset:4px;border:.5px solid var(--gold);border-radius:50%}
+  .logo-mark span{font-family:'Source Serif 4',serif;font-style:italic;font-size:15px;color:var(--ink);font-weight:400;letter-spacing:-.04em;line-height:1;position:relative}
+  .logo-text{display:inline-flex;align-items:baseline;gap:6px}
+  .logo-text .sep{width:1px;height:14px;background:var(--line-strong);align-self:center}
+  .logo-text .sub{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);font-weight:500}
+  .nav-links{display:flex;gap:34px;font-size:13.5px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--ink)}
+  .nav-cta .btn{padding:10px 18px;font-size:12.5px}
+  @media(max-width:860px){.nav-links{display:none}.logo-text .sep,.logo-text .sub{display:none}}
+
+  /* HERO */
+  .hero{padding:80px 0 100px;border-bottom:1px solid var(--line);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:start}
+  .hero h1{margin:24px 0 24px;max-width:14ch}
+  .hero .lede{margin:0 0 32px;max-width:48ch}
+  .hero-meta{font-size:12.5px;color:var(--fg-muted);letter-spacing:.04em;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:480px}
+  .hero-meta dt{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+  .hero-meta dd{font-family:'Source Serif 4',serif;font-size:17px;color:var(--ink);font-weight:400;line-height:1.3}
+
+  /* Hero form */
+  .hero-form-card{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:36px 32px;
+    box-shadow:0 1px 0 var(--line), 0 24px 60px -30px rgba(11,26,44,.18);
+    position:relative;
+  }
+  .hero-form-card::before{content:"";position:absolute;top:-1px;left:-1px;width:80px;height:1px;background:var(--gold)}
+  .hero-form-card .form-eyebrow{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+  .hero-form-card h3{font-family:'Source Serif 4',serif;font-size:24px;font-weight:400;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.55}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .field label{font-family:'Inter',sans-serif;font-size:11px;color:var(--fg-muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg);border:1px solid var(--line-strong);padding:11px 14px;border-radius:2px;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);transition:border-color .2s,background .2s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);background:var(--card);box-shadow:0 0 0 3px var(--gold-bg)}
+
+  .q-group{margin-bottom:10px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);transition:border-color .2s}
+  .q-group legend{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--ink);font-weight:600;letter-spacing:.01em;display:block;margin-bottom:8px;padding:0}
+  .q-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .q-options label{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:12.5px;color:var(--fg-soft);font-weight:500;transition:border-color .2s,background .2s}
+  .q-options label:hover{border-color:var(--gold);background:var(--gold-bg)}
+  .q-options input[type=radio]{accent-color:var(--gold);flex-shrink:0;width:13px;height:13px}
+  .q-options input[type=radio]:checked + span{color:var(--ink);font-weight:600}
+
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--gold);flex-shrink:0}
+  .check a{color:var(--gold);text-decoration:underline}
+  .field-error{color:var(--red);font-size:12px;margin-top:4px}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:13px;letter-spacing:.06em}
+  .progress-bar{height:2px;background:var(--line);overflow:hidden;margin-bottom:18px}
+  .progress-bar-fill{height:100%;background:var(--gold);transition:width .35s cubic-bezier(0.16,1,0.3,1);width:0}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{padding:48px 0 70px}}
+  @media(max-width:560px){.hero{padding:36px 0 56px}.hero h1{font-size:clamp(32px,8vw,46px)}.hero-form-card{padding:28px 22px}.hero-form-card .row{grid-template-columns:1fr}.q-options{grid-template-columns:1fr}}
+
+  /* Trust band */
+  .trust{padding:42px 0;background:var(--card);border-bottom:1px solid var(--line)}
+  .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .trust-label{font-size:10.5px;color:var(--fg-muted);letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+  .trust-logos{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+  .trust-logo{font-family:'Source Serif 4',serif;font-size:15px;color:var(--fg);letter-spacing:.02em;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+  .trust-logo .sub{font-family:'Inter',sans-serif;font-size:9.5px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+
+  /* PROMISE EDITORIAL — the 2000€ number */
+  .promise{padding:120px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .promise-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;max-width:1080px;margin:0 auto}
+  .promise-num{font-family:'Source Serif 4',serif;font-style:italic;font-size:clamp(120px,16vw,200px);font-weight:300;line-height:.9;color:var(--ink);letter-spacing:-.04em}
+  .promise-num small{font-size:.3em;font-style:normal;font-weight:400;color:var(--fg-muted);letter-spacing:.04em;font-family:'Inter',sans-serif;display:block;margin-top:8px;text-transform:uppercase}
+  .promise-text h2{margin-bottom:24px}
+  .promise-text p{font-family:'Source Serif 4',serif;font-size:17px;line-height:1.65;color:var(--fg-soft);margin-bottom:18px;max-width:62ch}
+  .promise-text .footnote{font-family:'Inter',sans-serif;font-size:12px;color:var(--fg-muted);line-height:1.6;font-style:normal;border-top:1px solid var(--line-strong);padding-top:16px;margin-top:24px;max-width:62ch}
+  @media(max-width:860px){.promise-grid{grid-template-columns:1fr;gap:40px}.promise-num{font-size:clamp(96px,22vw,140px)}}
+
+  /* SERVICES — editorial list, not cards */
+  .services{padding:120px 0;border-bottom:1px solid var(--line)}
+  .services-head{max-width:760px;margin:0 auto 70px}
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line)}
+  .scard{padding:42px 38px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);transition:background .25s}
+  .scard:hover{background:var(--gold-bg)}
+  .scard:nth-child(2n){border-right:none}
+  .scard:nth-last-child(-n+2){border-bottom:none}
+  .scard-num{font-family:'Source Serif 4',serif;font-style:italic;font-size:14px;color:var(--gold);letter-spacing:.04em;margin-bottom:16px}
+  .scard h3{margin-bottom:10px;font-size:21px}
+  .scard p{font-size:14.5px;line-height:1.65;color:var(--fg-soft)}
+  @media(max-width:860px){.services-grid{grid-template-columns:1fr}.scard{border-right:none}.scard:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.scard:last-child{border-bottom:none}.scard{padding:32px 28px}}
+
+  /* STEPS */
+  .steps{padding:120px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .steps-head{max-width:760px;margin:0 auto 70px}
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;position:relative}
+  .step{padding-top:28px;position:relative;border-top:1px solid var(--ink)}
+  .step-num{font-family:'Source Serif 4',serif;font-style:italic;font-size:13px;color:var(--gold);letter-spacing:.04em;margin-bottom:12px;font-weight:500}
+  .step h3{margin-bottom:10px;font-size:19px}
+  .step p{font-size:14px;line-height:1.6;color:var(--fg-soft)}
+  .step-meta{margin-top:18px;font-family:'Inter',sans-serif;font-size:11px;color:var(--fg-muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  @media(max-width:980px){.steps-grid{grid-template-columns:repeat(2,1fr);gap:36px 30px}}
+  @media(max-width:560px){.steps-grid{grid-template-columns:1fr}}
+
+  /* TESTIMONIALS */
+  .testi-section{padding:120px 0;border-bottom:1px solid var(--line)}
+  .testi-head{max-width:760px;margin:0 auto 70px}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+  .testi{padding:36px 32px;border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;justify-content:space-between}
+  .testi:last-child{border-right:none}
+  .testi blockquote{font-family:'Source Serif 4',serif;font-size:17px;line-height:1.55;color:var(--ink);font-weight:400;letter-spacing:-.005em}
+  .testi blockquote::before{content:"« ";color:var(--gold);font-style:italic;font-size:1.2em}
+  .testi blockquote::after{content:" »";color:var(--gold);font-style:italic;font-size:1.2em}
+  .testi-meta-row{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+  .testi-author{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .testi-author .nm{font-family:'Source Serif 4',serif;font-size:15px;color:var(--ink);font-weight:400;letter-spacing:-.005em}
+  .testi-author .role{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--fg-muted);letter-spacing:.04em;text-align:right}
+  .testi-result{margin-top:10px;font-family:'Inter',sans-serif;font-size:11px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}.testi{border-right:none;border-bottom:1px solid var(--line)}.testi:last-child{border-bottom:none}}
+
+  /* FAQ */
+  .faq{padding:120px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:80px;align-items:start;max-width:1180px;margin:0 auto}
+  .faq-list{border-top:1px solid var(--ink)}
+  details{border-bottom:1px solid var(--line-strong);padding:24px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-family:'Source Serif 4',serif;font-size:19px;color:var(--ink);font-weight:400;letter-spacing:-.005em;line-height:1.35}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:24px;height:24px;flex-shrink:0;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;transition:all .3s;color:var(--ink);font-size:14px;line-height:1}
+  details[open] summary .ico{background:var(--ink);color:var(--bg);transform:rotate(45deg);border-color:var(--ink)}
+  details p{margin-top:14px;font-family:'Source Serif 4',serif;font-size:15.5px;line-height:1.7;color:var(--fg-soft);max-width:64ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* CTA */
+  .cta-final{padding:140px 0;text-align:center;border-bottom:1px solid var(--line);background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(ellipse,rgba(155,122,78,.18),transparent 60%);pointer-events:none}
+  .cta-final-inner{max-width:760px;margin:0 auto;position:relative}
+  .cta-final h2{font-family:'Source Serif 4',serif;font-size:clamp(36px,5vw,60px);color:var(--bg);font-weight:300;letter-spacing:-.02em;line-height:1.1}
+  .cta-final h2 em{font-style:italic;color:var(--gold-soft);font-weight:300}
+  .cta-final p{font-family:'Source Serif 4',serif;max-width:54ch;margin:24px auto 36px;color:rgba(245,241,232,.7);font-size:18px;line-height:1.55}
+  .cta-final .btn-gold{padding:16px 32px;font-size:13px}
+  .cta-final .btn-ghost{color:var(--bg);border-color:rgba(245,241,232,.25)}
+  .cta-final .btn-ghost:hover{background:rgba(245,241,232,.06);border-color:var(--bg)}
+  .cta-meta{margin-top:36px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:11.5px;color:rgba(245,241,232,.55);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+
+  /* SUCCESS MODAL */
+  .success-modal{position:fixed;inset:0;background:rgba(11,26,44,.6);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--card);border:1px solid var(--gold);max-width:480px;padding:48px 40px;text-align:center;animation:popIn .45s cubic-bezier(0.16,1,0.3,1);position:relative}
+  .success-card::before{content:"";position:absolute;top:-1px;left:-1px;width:80px;height:1px;background:var(--gold)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:var(--gold-bg);color:var(--gold);display:grid;place-items:center;margin:0 auto 22px;border:1px solid var(--gold)}
+  .success-card h3{font-family:'Source Serif 4',serif;font-size:24px;margin-bottom:10px;font-weight:400;color:var(--ink)}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-soft);margin-bottom:22px}
+
+  /* FOOTER */
+  footer{padding:72px 0 36px;background:var(--bg-alt);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:56px}
+  .foot-col h4{font-family:'Inter',sans-serif;font-size:11px;color:var(--ink);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13px;color:var(--fg-soft);transition:color .2s}
+  .foot-col a:hover{color:var(--gold)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-soft);line-height:1.65;margin:16px 0 22px;max-width:34ch}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:11.5px;color:var(--fg-muted);letter-spacing:.04em}
+  .disclaimer{font-family:'Inter',sans-serif;font-size:11px;line-height:1.65;color:var(--fg-muted);margin-top:24px;max-width:90ch}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;gap:34px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark"><span>B</span></span>
+      <span class="logo-text">
+        Boutique IA
+        <span class="sep"></span>
+        <span class="sub">Structuration d'activité</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#temoignages">Témoignages</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Évaluer mon profil <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<nav class="breadcrumb"><a href="/">Accueil</a> · Confidentialité</nav>
+<span class="eyebrow">RGPD</span>
+<h1 style="font-size:clamp(36px,4vw,52px);margin-top:18px">Politique de <em style="font-style:italic;color:var(--navy-soft,#2E5A8C)">confidentialité</em></h1>
+<p class="updated">En vigueur depuis — 2026</p>
+
+<h2>1. Responsable du traitement</h2>
+<p>Le responsable du traitement de vos données personnelles est :</p>
+<ul>
+  <li><strong>Boutique IA SAS</strong></li>
+  <li>4 Place de Budapest, 75009 Paris</li>
+  <li>Email du DPO : <a href="mailto:dpo@boutiqueia.com">dpo@boutiqueia.com</a></li>
+</ul>
+
+<h2>2. Données collectées</h2>
+<p>Nous collectons les catégories de données suivantes :</p>
+<ul>
+  <li><strong>Identification</strong> : nom, prénom, date de naissance, copie de pièce d'identité (KYC).</li>
+  <li><strong>Contact</strong> : email, téléphone, adresse postale.</li>
+  <li><strong>Patrimoine</strong> : informations sur votre situation financière, objectifs d'épargne, horizon de placement.</li>
+  <li><strong>Technique</strong> : adresse IP, navigateur, pages consultées (à des fins analytiques anonymisées).</li>
+</ul>
+
+<h2>3. Finalités du traitement</h2>
+<p>Vos données sont traitées pour :</p>
+<ul>
+  <li>Exécuter le contrat de prestation (conseil patrimonial, arbitrages, suivi).</li>
+  <li>Respecter nos obligations légales (lutte anti-blanchiment, déclarations fiscales).</li>
+  <li>Améliorer nos services (analyses anonymisées, statistiques agrégées).</li>
+  <li>Communiquer avec vous (newsletter, notifications, support — uniquement avec votre consentement).</li>
+</ul>
+
+<h2>4. Bases légales</h2>
+<p>Le traitement repose sur : l'<strong>exécution du contrat</strong>, le respect d'<strong>obligations légales</strong>, notre <strong>intérêt légitime</strong> à améliorer nos services et, lorsque requis, votre <strong>consentement</strong> explicite.</p>
+
+<h2>5. Durée de conservation</h2>
+<p>Vos données sont conservées :</p>
+<ul>
+  <li>Pendant toute la durée de la relation contractuelle.</li>
+  <li>Puis archivées <strong>5 ans</strong> à compter de la fin de la relation (article L561-12 du Code monétaire et financier).</li>
+  <li>Les données KYC sont conservées <strong>5 ans</strong> conformément à la réglementation anti-blanchiment.</li>
+</ul>
+
+<h2>6. Destinataires</h2>
+<p>Vos données peuvent être transmises à :</p>
+<ul>
+  <li>Nos partenaires assureurs (uniquement les données nécessaires à la souscription).</li>
+  <li>Les autorités compétentes (ACPR, AMF, TRACFIN) sur demande légitime.</li>
+  <li>Nos sous-traitants techniques (hébergement Cloudflare, emailing) sous contrat de confidentialité stricte et conformément au RGPD.</li>
+</ul>
+<p>Vos données ne sont <strong>jamais vendues</strong> à des tiers à des fins commerciales.</p>
+
+<h2>7. Vos droits</h2>
+<p>Conformément au RGPD, vous disposez :</p>
+<ul>
+  <li>D'un droit d'<strong>accès</strong> à vos données.</li>
+  <li>D'un droit de <strong>rectification</strong>.</li>
+  <li>D'un droit à l'<strong>effacement</strong> (sauf obligations légales de conservation).</li>
+  <li>D'un droit à la <strong>portabilité</strong>.</li>
+  <li>D'un droit d'<strong>opposition</strong> au traitement.</li>
+  <li>D'un droit de <strong>limitation</strong>.</li>
+  <li>Du droit de définir des <strong>directives post-mortem</strong> relatives au sort de vos données.</li>
+</ul>
+<p>Pour exercer ces droits : <a href="mailto:dpo@boutiqueia.com">dpo@boutiqueia.com</a></p>
+
+<h2>8. Cookies</h2>
+<p>Notre site utilise des cookies techniques (session, sécurité) sans recueil de consentement, et des cookies analytiques anonymisés uniquement avec votre consentement explicite, conformément aux recommandations de la CNIL.</p>
+
+<h2>9. Sécurité</h2>
+<p>Vos données sont protégées par : chiffrement AES-256 au repos, TLS 1.3 en transit, authentification multi-facteurs pour nos collaborateurs, audits de sécurité réguliers et certification ISO 27001.</p>
+
+<h2>10. Réclamation</h2>
+<p>Vous pouvez déposer une réclamation auprès de la <strong>CNIL</strong> : 3 Place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 — <a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark"><span>B</span></span>
+          <span class="logo-text">Boutique IA</span>
+        </a>
+        <p>Mandataire opérationnel agréé pour la structuration d'activités e-commerce. Comptabilité tenue par expert-comptable inscrit à l'Ordre.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#services">Périmètre</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#temoignages">Témoignages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Boutique&nbsp;IA est une marque commerciale opérée par une SAS française, intervenant en qualité de mandataire opérationnel pour le compte de l'entreprise immatriculée au nom du gérant. Le gérant reste juridiquement et fiscalement seul responsable de son entreprise. La performance moyenne affichée (2&nbsp;000&nbsp;€&nbsp;/&nbsp;mois) correspond aux résultats observés sur 287&nbsp;dossiers actifs ayant respecté les conditions d'engagement contractuelles. Aucun rendement n'est garanti. Le commerce électronique comporte un risque de perte en capital initial. Avant adhésion, prenez connaissance des conditions générales du mandat de gestion et, si nécessaire, sollicitez un conseil juridique indépendant.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Boutique IA</span>
+      <span>Mandataire opérationnel · OEC · RGPD</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
