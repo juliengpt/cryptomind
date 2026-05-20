@@ -306,7 +306,7 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-cta">
-      <a href="#signupForm" class="btn btn-primary">Lancer ma boutique <span class="arr">→</span></a>
+      <a href="candidature/" class="btn btn-primary">Lancer ma boutique <span class="arr">→</span></a>
     </div>
   </div>
 </nav>
@@ -326,7 +326,7 @@
           et on les paie. Vous touchez les ventes.
         </p>
         <div class="hero-actions rise d3">
-          <a href="#signupForm" class="btn btn-primary">Lancer ma boutique <span class="arr">→</span></a>
+          <a href="candidature/" class="btn btn-primary">Lancer ma boutique <span class="arr">→</span></a>
           <a href="#methode" class="btn btn-ghost">Voir comment ça marche</a>
         </div>
         <div class="hero-trust-list rise d3">
@@ -704,97 +704,18 @@
   </div>
 </section>
 
-<section class="signup" id="signupForm-wrap">
-  <div class="wrap signup-grid">
-    <div class="signup-info">
-      <span class="eyebrow" style="color:#7ED48A">Évaluation gratuite</span>
-      <h2>Êtes-vous fait <em>pour ça ?</em></h2>
-      <p>On reçoit beaucoup de candidatures. On en sélectionne celles qui ont le profil pour réussir. Le questionnaire prend 5 minutes — coordonnées + 6 questions de qualification.</p>
-      <p>Si votre profil est compatible, un conseiller vous appelle sous 24 heures ouvrées pour planifier l'appel de lancement.</p>
-      <div class="qualif">
-        <strong>Ce qu'on évalue :</strong> votre objectif financier, le temps que vous pouvez consacrer, votre budget initial, votre engagement, votre expérience entrepreneuriale, votre horizon de lancement.
-      </div>
+<section style="padding:130px 0;text-align:center;background:#0E0E10;color:#fff;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%, rgba(26,137,23,.25), transparent 60%);pointer-events:none"></div>
+  <div class="wrap" style="position:relative;max-width:760px">
+    <span class="eyebrow" style="color:#7ED48A">Candidature gratuite · 5 minutes</span>
+    <h2 style="color:#fff;margin-top:18px;font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-.03em">Prêt à lancer <em style="color:#7ED48A;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">votre boutique ?</em></h2>
+    <p style="max-width:54ch;margin:24px auto 36px;color:rgba(255,255,255,.7);font-size:17px;line-height:1.55">Remplissez le questionnaire en 5 minutes. Si votre profil est compatible, on vous appelle sous 24&nbsp;h pour planifier le lancement.</p>
+    <a href="candidature/" class="btn btn-primary" style="padding:18px 32px;font-size:15px">Démarrer ma candidature <span class="arr">→</span></a>
+    <div style="margin-top:32px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.5);font-weight:500;letter-spacing:.04em">
+      <span>✓ 0 € frais de création</span>
+      <span>✓ Boutique sous 21 jours</span>
+      <span>✓ Mandat révocable</span>
     </div>
-
-    <form class="form-card" id="signupForm" novalidate>
-      <div class="form-card-eyebrow">⚡ Questionnaire · 2 min</div>
-      <h3>Votre profil</h3>
-      <p class="sub">Un conseiller va vous appeler sous 24 h pour finaliser votre inscription.</p>
-      <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
-
-      <div class="row">
-        <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" name="firstName" placeholder="Camille" required/></div>
-        <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" name="lastName" placeholder="Martin" required/></div>
-      </div>
-      <div class="field"><label for="email">E-mail</label><input type="email" id="email" name="email" placeholder="camille@exemple.fr" required/></div>
-      <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" name="phone" placeholder="6 12 34 56 78" required/></div>
-
-      <fieldset class="q-group">
-        <legend>Objectif de revenu mensuel ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_objectif" value="1000" required/><span>1 000 €</span></label>
-          <label><input type="radio" name="q_objectif" value="2000"/><span>2 000 €</span></label>
-          <label><input type="radio" name="q_objectif" value="5000"/><span>5 000 €</span></label>
-          <label><input type="radio" name="q_objectif" value="10000+"/><span>10 000 €+</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q-group">
-        <legend>Temps disponible par semaine ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_temps" value="<5h" required/><span>Moins de 5 h</span></label>
-          <label><input type="radio" name="q_temps" value="5-10h"/><span>5 à 10 h</span></label>
-          <label><input type="radio" name="q_temps" value="10-20h"/><span>10 à 20 h</span></label>
-          <label><input type="radio" name="q_temps" value="20h+"/><span>20 h ou +</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q-group">
-        <legend>Avez-vous déjà créé une entreprise ou un site e-commerce ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_xp" value="aucune" required/><span>Aucune expérience</span></label>
-          <label><input type="radio" name="q_xp" value="entreprise"/><span>Entreprise oui</span></label>
-          <label><input type="radio" name="q_xp" value="ecom"/><span>E-commerce oui</span></label>
-          <label><input type="radio" name="q_xp" value="les-deux"/><span>Les deux</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q-group">
-        <legend>Budget pour démarrer ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_budget" value="500-1500" required/><span>500 – 1 500 €</span></label>
-          <label><input type="radio" name="q_budget" value="1500-3000"/><span>1 500 – 3 000 €</span></label>
-          <label><input type="radio" name="q_budget" value="3000-7000"/><span>3 000 – 7 000 €</span></label>
-          <label><input type="radio" name="q_budget" value="7000+"/><span>Plus de 7 000 €</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q-group">
-        <legend>Quand souhaitez-vous lancer ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_delai" value="immediat" required/><span>Tout de suite</span></label>
-          <label><input type="radio" name="q_delai" value="1mois"/><span>Sous 1 mois</span></label>
-          <label><input type="radio" name="q_delai" value="3mois"/><span>Sous 3 mois</span></label>
-          <label><input type="radio" name="q_delai" value="plustard"/><span>Je me renseigne</span></label>
-        </div>
-      </fieldset>
-
-      <fieldset class="q-group">
-        <legend>Engagement minimum 6 mois ?</legend>
-        <div class="q-options">
-          <label><input type="radio" name="q_engagement" value="oui" required/><span>Oui</span></label>
-          <label><input type="radio" name="q_engagement" value="plutot-oui"/><span>Plutôt oui</span></label>
-          <label><input type="radio" name="q_engagement" value="depend"/><span>Selon ROI</span></label>
-          <label><input type="radio" name="q_engagement" value="non"/><span>Pas sûr</span></label>
-        </div>
-      </fieldset>
-
-      <label class="check" for="terms">
-        <input type="checkbox" id="terms" name="terms" required/>
-        J'accepte d'être recontacté(e), conformément à la <a href="privacy.html" target="_blank">politique RGPD</a>.
-      </label>
-      <button class="btn btn-primary" type="submit">Lancer ma boutique <span class="arr">→</span></button>
-    </form>
   </div>
 </section>
 
@@ -867,120 +788,6 @@
 ]}
 </script>
 
-<script>
-(function(){
-  const form = document.getElementById('signupForm');
-  const modal = document.getElementById('successModal');
-  const progressFill = document.getElementById('progressFill');
-  if (!form) return;
-
-  function updateProgress(){
-    const all = Array.from(form.querySelectorAll('[required]'));
-    const radioGroups = new Set();
-    all.forEach(f => { if (f.type === 'radio') radioGroups.add(f.name); });
-    const textFields = all.filter(f => f.type !== 'radio' && f.type !== 'checkbox');
-    const total = textFields.length + radioGroups.size + 1;
-    let done = 0;
-    textFields.forEach(f => { if (f.value && f.value.trim()) done++; });
-    radioGroups.forEach(name => { if (form.querySelector(`input[name="${name}"]:checked`)) done++; });
-    if (form.querySelector('#terms')?.checked) done++;
-    progressFill.style.width = Math.round((done / total) * 100) + '%';
-  }
-  form.addEventListener('input', updateProgress);
-  form.addEventListener('change', updateProgress);
-
-  const showError = (id, msg) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.style.borderColor = 'var(--red, #D33A1E)';
-    el.scrollIntoView({behavior:'smooth',block:'center'});
-    el.focus();
-    const grp = el.closest('.field') || el.closest('.check') || el.parentElement;
-    let err = grp.querySelector('.field-error');
-    if (!err) { err = document.createElement('div'); err.className='field-error'; grp.appendChild(err); }
-    err.textContent = msg;
-    setTimeout(() => { el.style.borderColor=''; if (err) err.remove(); }, 5000);
-  };
-
-  window.__userIP = '';
-  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{ window.__userIP = d.ip||''; }).catch(()=>{});
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('button[type="submit"]');
-    const orig = btn ? btn.innerHTML : '';
-    if (btn) { btn.disabled = true; btn.innerHTML = 'Envoi…'; }
-    const restore = () => { if (btn) { btn.disabled=false; btn.innerHTML=orig; } };
-
-    try {
-      const data = Object.fromEntries(new FormData(form));
-      console.log('[LEAD] boutique-ia submit', data);
-
-      if (!data.email) { showError('email','E-mail requis'); restore(); return; }
-      if (!document.getElementById('terms').checked) { showError('terms','Acceptation RGPD requise'); restore(); return; }
-
-      const qFields = ['q_objectif','q_temps','q_xp','q_budget','q_delai','q_engagement'];
-      const missing = qFields.find(k => !data[k]);
-      if (missing) {
-        const el = form.querySelector(`input[name="${missing}"]`);
-        if (el) {
-          el.closest('.q-group').style.borderColor = 'var(--red, #D33A1E)';
-          el.scrollIntoView({behavior:'smooth',block:'center'});
-          setTimeout(()=>{ el.closest('.q-group').style.borderColor=''; }, 4000);
-        }
-        restore();
-        return;
-      }
-
-      const experienceSummary =
-        `Objectif: ${data.q_objectif} €/mois | ` +
-        `Temps: ${data.q_temps} | ` +
-        `Expérience: ${data.q_xp} | ` +
-        `Budget: ${data.q_budget} | ` +
-        `Délai: ${data.q_delai} | ` +
-        `Engagement 6m: ${data.q_engagement}`;
-
-      const lead = {
-        firstName: data.firstName || '',
-        lastName: data.lastName || '',
-        email: data.email,
-        phone: data.phone || '',
-        experience: experienceSummary,
-        date: new Date().toLocaleString('fr-FR'),
-        source: window.location.hostname,
-        userip: window.__userIP || ''
-      };
-
-      const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
-      const img = new Image();
-      img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
-
-      try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
-
-      if (modal) modal.classList.add('active');
-      form.reset();
-      progressFill.style.width = '0%';
-      restore();
-    } catch(err) {
-      console.error('[LEAD] submit error:', err);
-      restore();
-      if (btn) { btn.innerHTML='✗ Erreur — réessayez'; setTimeout(()=>{ btn.innerHTML=orig; }, 4000); }
-    }
-  });
-
-  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal) modal.classList.remove('active'); });
-})();
-</script>
-
-<script>
-  window.QUICK_LEAD_CONFIG = {
-    brand: 'Boutique IA', accent: '#1A8917', accentText: '#FFFFFF',
-    bg: '#FFFFFF', fg: '#0E0E10', fgMuted: '#5F6770',
-    line: '#D2D2CC', field: '#F7F5F0'
-  };
-</script>
-<script src="quick-lead.js"></script>
 <script src="phone-country.js"></script>
 </body>
 </html>

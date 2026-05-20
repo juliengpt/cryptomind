@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Candidature — Boutique IA</title>
+<meta name="description" content="Évaluation de votre profil entrepreneurial pour le lancement de votre boutique Shopify clé en main." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://boutiqueia.com/candidature" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;--bg-alt:#F7F5F0;--card:#FFFFFF;
+    --fg:#0E0E10;--fg-soft:#2C2C30;--fg-muted:#5F6770;--fg-dim:#9AA0A8;
+    --shopify:#1A8917;--shopify-dark:#0F6A0E;--shopify-soft:#E3F4DA;
+    --accent:#FF7755;--line:#E6E6E1;--line-strong:#D2D2CC;--red:#D33A1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  a{color:inherit;text-decoration:none}
+
+  /* HEADER */
+  .wz-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .wz-header-inner{max-width:1000px;margin:0 auto;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:var(--fg);letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;border-radius:7px;background:var(--shopify);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+  .wz-close{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--fg-muted);font-weight:500;padding:8px 12px;border-radius:8px;transition:background .2s,color .2s}
+  .wz-close:hover{background:var(--bg-alt);color:var(--fg)}
+
+  .wz-progress{padding:14px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:67px;z-index:49}
+  .wz-progress-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:16px}
+  .wz-bar{flex:1;height:4px;background:var(--line);border-radius:999px;overflow:hidden}
+  .wz-bar-fill{height:100%;background:var(--shopify);transition:width .45s cubic-bezier(0.16,1,0.3,1);width:0;border-radius:999px}
+  .wz-step-count{font-size:12.5px;color:var(--fg-muted);font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .wz-step-count strong{color:var(--shopify-dark);font-weight:700}
+
+  /* MAIN WIZARD AREA */
+  main.wz{flex:1;display:flex;align-items:center;justify-content:center;padding:48px 28px}
+  .wz-inner{width:100%;max-width:620px}
+
+  .wz-step{display:none;animation:slideIn .45s cubic-bezier(0.16,1,0.3,1) both}
+  .wz-step.active{display:block}
+  @keyframes slideIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.wz-step{animation:none}}
+
+  .step-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;background:var(--shopify-soft);color:var(--shopify-dark);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+  .step-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--shopify);box-shadow:0 0 0 2px var(--shopify-soft)}
+
+  .wz-step h2{font-size:clamp(26px,3.6vw,40px);font-weight:700;color:var(--fg);letter-spacing:-.025em;line-height:1.15;margin-bottom:10px}
+  .wz-step h2 em{font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--shopify)}
+  .wz-step .desc{font-size:15.5px;color:var(--fg-muted);line-height:1.55;margin-bottom:32px;max-width:48ch}
+
+  /* Input fields */
+  .field{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .field label{font-size:12px;color:var(--fg-soft);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .field input{
+    background:var(--bg);border:2px solid var(--line-strong);
+    padding:18px 20px;border-radius:12px;
+    font-family:'Inter',sans-serif;font-size:18px;color:var(--fg);font-weight:500;
+    transition:border-color .2s,background .2s,box-shadow .2s;
+    width:100%;
+  }
+  .field input::placeholder{color:var(--fg-dim);font-weight:400}
+  .field input:focus{outline:none;border-color:var(--shopify);background:#fff;box-shadow:0 0 0 4px rgba(26,137,23,.12)}
+  .field input.invalid{border-color:var(--red);box-shadow:0 0 0 4px rgba(211,58,30,.12)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+
+  /* Radio card list */
+  .radio-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+  .radio-card{
+    display:flex;align-items:center;gap:14px;
+    padding:18px 20px;background:var(--bg);
+    border:2px solid var(--line-strong);border-radius:12px;
+    cursor:pointer;
+    font-size:16px;color:var(--fg);font-weight:500;
+    transition:border-color .2s,background .2s,transform .15s;
+  }
+  .radio-card:hover{border-color:var(--shopify);background:var(--shopify-soft)}
+  .radio-card input[type=radio]{
+    width:22px;height:22px;flex-shrink:0;accent-color:var(--shopify);
+    cursor:pointer;margin:0;
+  }
+  .radio-card:has(input:checked){border-color:var(--shopify);background:var(--shopify-soft);font-weight:600}
+  .radio-card-letter{
+    width:30px;height:30px;border-radius:8px;background:var(--bg-alt);
+    color:var(--fg-muted);display:grid;place-items:center;
+    font-size:13px;font-weight:700;letter-spacing:-.02em;flex-shrink:0;
+    transition:background .2s,color .2s;
+  }
+  .radio-card:has(input:checked) .radio-card-letter{background:var(--shopify);color:#fff}
+
+  /* Checkbox at last step */
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--fg-muted);margin:14px 0 22px;line-height:1.55;padding:14px 16px;background:var(--bg-alt);border-radius:10px}
+  .check input{margin-top:3px;accent-color:var(--shopify);width:18px;height:18px;flex-shrink:0;cursor:pointer}
+  .check a{color:var(--shopify-dark);text-decoration:underline}
+
+  /* Actions row */
+  .wz-actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:12px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s}
+  .btn-primary{background:var(--shopify);color:#fff;box-shadow:0 4px 14px -2px rgba(26,137,23,.4)}
+  .btn-primary:hover{background:var(--shopify-dark);transform:translateY(-1px);box-shadow:0 10px 24px -4px rgba(26,137,23,.5)}
+  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+  .btn-ghost{background:transparent;color:var(--fg-muted);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--bg-alt);color:var(--fg)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
+  .wz-back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--fg-muted);font-weight:500;background:none;border:none;cursor:pointer;padding:8px 0;margin-bottom:18px;transition:color .2s}
+  .wz-back:hover{color:var(--fg)}
+
+  .kb-hint{font-size:12.5px;color:var(--fg-dim);font-weight:500}
+  .kb-hint kbd{font-family:'Inter',sans-serif;font-size:11px;background:var(--bg-alt);border:1px solid var(--line);border-radius:4px;padding:2px 6px;margin:0 2px;font-weight:600}
+
+  /* Success step */
+  .wz-success{text-align:center;padding:32px 0}
+  .wz-success .ic{width:84px;height:84px;border-radius:50%;background:var(--shopify-soft);color:var(--shopify-dark);display:grid;place-items:center;margin:0 auto 28px;border:2px solid var(--shopify)}
+  .wz-success h2{margin-bottom:18px}
+  .wz-success p{font-size:17px;color:var(--fg-muted);line-height:1.6;max-width:48ch;margin:0 auto 32px}
+  .wz-success .next{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:24px}
+  .wz-success-meta{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-soft);background:var(--bg-alt);padding:10px 16px;border-radius:8px;margin-top:20px}
+
+  /* FOOTER */
+  .wz-footer{padding:24px 28px;border-top:1px solid var(--line);background:var(--bg-alt)}
+  .wz-footer-inner{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .wz-footer a{color:var(--fg-muted)}
+  .wz-footer a:hover{color:var(--shopify-dark)}
+
+  @media(max-width:560px){
+    .wz-header-inner{padding:14px 20px}
+    .wz-progress{padding:12px 20px;top:60px}
+    main.wz{padding:32px 20px}
+    .wz-step h2{font-size:24px}
+    .radio-card{padding:16px 18px;font-size:15px}
+    .field input{padding:16px 18px;font-size:16px}
+    .btn{padding:14px 22px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header class="wz-header">
+  <div class="wz-header-inner">
+    <a href="../" class="logo">
+      <span class="logo-mark">B</span>
+      <span>Boutique IA</span>
+    </a>
+    <a href="../" class="wz-close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Quitter
+    </a>
+  </div>
+</header>
+
+<div class="wz-progress">
+  <div class="wz-progress-inner">
+    <div class="wz-bar"><div class="wz-bar-fill" id="progressFill"></div></div>
+    <div class="wz-step-count"><strong id="stepNum">1</strong> / 9</div>
+  </div>
+</div>
+
+<main class="wz">
+  <div class="wz-inner">
+    <form id="wizardForm" novalidate>
+
+      <section class="wz-step active" data-step="1">
+        <span class="step-tag">Vos coordonnées</span>
+        <h2>Comment vous appelez-vous&nbsp;?</h2>
+        <p class="desc">Ces informations restent confidentielles et ne servent qu'à votre conseiller dédié.</p>
+        <div class="row2">
+          <div class="field"><label>Prénom</label><input type="text" name="firstName" placeholder="Camille" autocomplete="given-name" required/></div>
+          <div class="field"><label>Nom</label><input type="text" name="lastName" placeholder="Martin" autocomplete="family-name" required/></div>
+        </div>
+        <div class="wz-actions">
+          <button type="button" class="btn btn-primary" data-next>Suivant <span class="arr">→</span></button>
+          <span class="kb-hint">Appuyez sur <kbd>Entrée</kbd> pour valider</span>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="2">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">2 / 9</span>
+        <h2>Sur quelle adresse <em>vous écrire&nbsp;?</em></h2>
+        <p class="desc">Nous vous enverrons les premiers documents et le lien de l'entretien à cette adresse.</p>
+        <div class="field"><label>E-mail</label><input type="email" name="email" placeholder="camille@exemple.fr" autocomplete="email" required/></div>
+        <div class="wz-actions">
+          <button type="button" class="btn btn-primary" data-next>Suivant <span class="arr">→</span></button>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="3">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">3 / 9</span>
+        <h2>Sur quel numéro <em>vous joindre&nbsp;?</em></h2>
+        <p class="desc">Un conseiller vous appellera sous 24 heures ouvrées si votre profil est compatible.</p>
+        <div class="field"><label>Téléphone</label><input type="tel" name="phone" placeholder="06 12 34 56 78" autocomplete="tel" required/></div>
+        <div class="wz-actions">
+          <button type="button" class="btn btn-primary" data-next>Suivant <span class="arr">→</span></button>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="4">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">4 / 9 · Objectif</span>
+        <h2>Quel revenu mensuel <em>visez-vous&nbsp;?</em></h2>
+        <p class="desc">Cela nous aide à dimensionner correctement votre boutique et votre budget pub.</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_objectif" value="1000" required hidden/>1 000 €/mois — un complément</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_objectif" value="2000" hidden/>2 000 €/mois — l'équivalent d'un salaire</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_objectif" value="5000" hidden/>5 000 €/mois — vivre confortablement</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_objectif" value="10000+" hidden/>10 000 €+/mois — bâtir un vrai business</label>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="5">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">5 / 9 · Temps</span>
+        <h2>Combien d'heures par semaine pouvez-vous <em>y consacrer&nbsp;?</em></h2>
+        <p class="desc">Au lancement, plus de temps = boutique qui décolle plus vite. Après, 1-2h par semaine suffisent.</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_temps" value="<5h" required hidden/>Moins de 5 heures par semaine</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_temps" value="5-10h" hidden/>Entre 5 et 10 heures</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_temps" value="10-20h" hidden/>Entre 10 et 20 heures</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_temps" value="20h+" hidden/>20 heures ou plus</label>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="6">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">6 / 9 · Expérience</span>
+        <h2>Avez-vous déjà <em>créé une entreprise</em> ou géré un site e-commerce&nbsp;?</h2>
+        <p class="desc">Soyez honnête — débuter sans expérience n'est pas un problème, on est là pour ça.</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_xp" value="aucune" required hidden/>Aucune expérience, je découvre</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_xp" value="entreprise" hidden/>Oui, j'ai déjà créé une entreprise</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_xp" value="ecom" hidden/>Oui, j'ai déjà vendu en ligne</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_xp" value="les-deux" hidden/>Les deux</label>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="7">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">7 / 9 · Budget</span>
+        <h2>Combien pouvez-vous <em>investir au lancement&nbsp;?</em></h2>
+        <p class="desc">Ce montant finance le stock initial, la pub des 30 premiers jours et l'abonnement Shopify (29 €/mois).</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_budget" value="500-1500" required hidden/>500 – 1 500 €</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_budget" value="1500-3000" hidden/>1 500 – 3 000 €</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_budget" value="3000-7000" hidden/>3 000 – 7 000 €</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_budget" value="7000+" hidden/>Plus de 7 000 €</label>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="8">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">8 / 9 · Délai</span>
+        <h2>Quand souhaitez-vous <em>lancer votre boutique&nbsp;?</em></h2>
+        <p class="desc">Plus vous démarrez tôt, plus vite vous touchez vos premières ventes.</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_delai" value="immediat" required hidden/>Immédiatement, je suis prêt(e)</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_delai" value="1mois" hidden/>Sous 1 mois</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_delai" value="3mois" hidden/>Sous 3 mois</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_delai" value="plustard" hidden/>Je me renseigne pour plus tard</label>
+        </div>
+      </section>
+
+      <section class="wz-step" data-step="9">
+        <button type="button" class="wz-back" data-back>← Retour</button>
+        <span class="step-tag">Dernière question</span>
+        <h2>Êtes-vous prêt(e) à vous engager <em>6 mois minimum&nbsp;?</em></h2>
+        <p class="desc">Une boutique met 4 à 6 mois pour atteindre sa vitesse de croisière. C'est pourquoi nous demandons cet engagement minimum.</p>
+        <div class="radio-list">
+          <label class="radio-card"><span class="radio-card-letter">A</span><input type="radio" name="q_engagement" value="oui" required hidden/>Oui, totalement</label>
+          <label class="radio-card"><span class="radio-card-letter">B</span><input type="radio" name="q_engagement" value="plutot-oui" hidden/>Plutôt oui</label>
+          <label class="radio-card"><span class="radio-card-letter">C</span><input type="radio" name="q_engagement" value="depend" hidden/>Ça dépendra du retour sur investissement</label>
+          <label class="radio-card"><span class="radio-card-letter">D</span><input type="radio" name="q_engagement" value="non" hidden/>Je préfère un délai plus court</label>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="terms" required/>
+          <span>J'accepte d'être recontacté(e) par Boutique IA et la <a href="../privacy.html" target="_blank">politique RGPD</a>. Mes données ne seront transmises à aucun tiers.</span>
+        </label>
+        <div class="wz-actions">
+          <button type="submit" class="btn btn-primary">Envoyer ma candidature <span class="arr">→</span></button>
+        </div>
+      </section>
+
+      <section class="wz-step wz-success" data-step="10">
+        <div class="ic">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2>Candidature reçue&nbsp;!</h2>
+        <p>Notre équipe étudie votre questionnaire. Si votre profil correspond à nos critères, un conseiller vous appellera sous <strong style="color:var(--fg)">24 heures ouvrées</strong> pour planifier le premier entretien.</p>
+        <div class="wz-success-meta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Vous recevrez aussi une confirmation par e-mail dans quelques minutes
+        </div>
+        <div class="next">
+          <a href="../" class="btn btn-ghost">← Retour à l'accueil</a>
+        </div>
+      </section>
+
+    </form>
+  </div>
+</main>
+
+<footer class="wz-footer">
+  <div class="wz-footer-inner">
+    <span>© 2026 Boutique IA</span>
+    <span><a href="../privacy.html">RGPD</a> · <a href="../mentions.html">Mentions légales</a> · <a href="../terms.html">CGU</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('wizardForm');
+  const steps = Array.from(form.querySelectorAll('.wz-step'));
+  const progressFill = document.getElementById('progressFill');
+  const stepNumEl = document.getElementById('stepNum');
+  let current = 0;
+  const TOTAL_QUESTIONS = 9; // step 10 is success, not counted
+
+  function go(newIdx) {
+    if (newIdx < 0 || newIdx >= steps.length) return;
+    steps[current].classList.remove('active');
+    current = newIdx;
+    steps[current].classList.add('active');
+    updateProgress();
+    // Focus first input
+    setTimeout(() => {
+      const inp = steps[current].querySelector('input:not([type=radio]):not([type=checkbox]):not([type=hidden])');
+      if (inp) inp.focus();
+    }, 250);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function updateProgress() {
+    const stepNum = Math.min(current + 1, TOTAL_QUESTIONS);
+    const pct = (stepNum / TOTAL_QUESTIONS) * 100;
+    progressFill.style.width = pct + '%';
+    stepNumEl.textContent = stepNum;
+    // Hide progress bar on success step
+    document.querySelector('.wz-progress').style.display = (current === steps.length - 1) ? 'none' : 'block';
+  }
+
+  function validateCurrent() {
+    const step = steps[current];
+    const required = step.querySelectorAll('[required]');
+    let ok = true;
+    required.forEach(f => {
+      let valid = true;
+      if (f.type === 'radio') {
+        valid = !!step.querySelector(`input[name="${f.name}"]:checked`);
+      } else if (f.type === 'checkbox') {
+        valid = f.checked;
+      } else if (f.type === 'email') {
+        valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim());
+      } else {
+        valid = f.value.trim().length > 0;
+      }
+      if (!valid) {
+        ok = false;
+        if (f.type !== 'radio' && f.type !== 'checkbox') {
+          f.classList.add('invalid');
+          setTimeout(()=>f.classList.remove('invalid'), 3000);
+        }
+      }
+    });
+    return ok;
+  }
+
+  // Next buttons
+  form.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (validateCurrent()) go(current + 1);
+    });
+  });
+  // Back buttons
+  form.querySelectorAll('[data-back]').forEach(btn => {
+    btn.addEventListener('click', () => go(current - 1));
+  });
+
+  // Enter key on text fields → next
+  form.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+    e.preventDefault();
+    const stepEl = steps[current];
+    const nextBtn = stepEl.querySelector('[data-next]');
+    const submitBtn = stepEl.querySelector('button[type=submit]');
+    if (nextBtn) nextBtn.click();
+    else if (submitBtn) submitBtn.click();
+  });
+
+  // Auto-advance on radio click (except step 9 which has the CGU + submit)
+  form.querySelectorAll('input[type=radio]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const stepEl = radio.closest('.wz-step');
+      const stepNum = parseInt(stepEl.dataset.step);
+      if (stepNum === 9) return; // last question, user must check CGU and click submit
+      setTimeout(() => {
+        if (validateCurrent()) go(current + 1);
+      }, 380);
+    });
+  });
+
+  // Capture user IP
+  window.__userIP = '';
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.__userIP=d.ip||'';}).catch(()=>{});
+
+  // Submit
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validateCurrent()) return;
+    const submitBtn = form.querySelector('button[type=submit]');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Envoi…'; }
+
+    const data = Object.fromEntries(new FormData(form));
+    console.log('[LEAD] boutique-ia candidature submit', data);
+
+    const experienceSummary =
+      `Objectif: ${data.q_objectif} €/mois | ` +
+      `Temps: ${data.q_temps} | ` +
+      `Expérience: ${data.q_xp} | ` +
+      `Budget: ${data.q_budget} | ` +
+      `Délai: ${data.q_delai} | ` +
+      `Engagement 6m: ${data.q_engagement}`;
+
+    const lead = {
+      firstName: data.firstName || '',
+      lastName: data.lastName || '',
+      email: data.email,
+      phone: data.phone || '',
+      experience: experienceSummary,
+      date: new Date().toLocaleString('fr-FR'),
+      source: window.location.hostname + '_candidature',
+      userip: window.__userIP || ''
+    };
+
+    const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+    const img = new Image();
+    img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+
+    try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
+
+    setTimeout(() => go(steps.length - 1), 400);
+  });
+
+  // Init
+  updateProgress();
+})();
+</script>
+
+</body>
+</html>
