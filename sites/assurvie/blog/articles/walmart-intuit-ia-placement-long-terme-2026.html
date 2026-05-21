@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Walmart s'envole, Intuit chute : l'IA décrypte les marchés — Assurvie AI</title>
+<meta name="description" content="Analyse des résultats de Walmart et Intuit. Comment l'IA optimise vos placements long terme et votre assurance-vie face aux fluctuations boursières." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://assurviea.com/blog/articles/walmart-intuit-ia-placement-long-terme-2026" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#FBFAF7;
+    --white:#FFFFFF;
+    --navy:#1B3A5C;
+    --navy-soft:#2E5A8C;
+    --green:#2D6E4E;
+    --gold:#C8A560;
+    --gold-soft:#E6D4AC;
+    --line:#E6E1D6;
+    --line-strong:#D4CDBD;
+    --muted:#6B7A8C;
+    --ink:#0F2238;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'DM Sans',system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+  h1{font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.025em;font-weight:300}
+  h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.02em;font-weight:400}
+  h3{font-size:22px;line-height:1.25;font-weight:500}
+  p{color:#3B4A60}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  .eyebrow{
+    font-family:'DM Sans',sans-serif;
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--navy-soft);font-weight:500;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+  .lede{font-size:18px;line-height:1.6;color:#46556C;max-width:62ch}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border-radius:2px;
+    font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;
+    letter-spacing:.02em;
+    border:1px solid transparent;cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-primary{background:var(--navy);color:var(--cream)}
+  .btn-primary:hover{background:var(--ink);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:var(--navy);background:var(--white)}
+  .btn .arr{transition:transform .25s ease}
+  .btn:hover .arr{transform:translateX(3px)}
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:64px}
+  .section-head .lede{margin-top:18px}
+  @media(max-width:860px){
+    .section-head{flex-direction:column;align-items:flex-start;gap:20px;margin-bottom:48px}
+    section{padding:80px 0}
+    .wrap{padding:0 22px}
+  }
+
+  /* ============ NAV ============ */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,247,.86);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-size:21px;color:var(--ink);font-weight:500;letter-spacing:-.01em}
+  .logo-mark{width:30px;height:30px;border:1px solid var(--navy);border-radius:50%;display:grid;place-items:center;position:relative}
+  .logo-mark::before{content:"";position:absolute;inset:5px;border:1px solid var(--gold);border-radius:50%}
+  .logo-mark::after{content:"";width:5px;height:5px;background:var(--navy);border-radius:50%}
+  .nav-links{display:flex;gap:36px;font-size:14px;color:var(--navy)}
+  .nav-links a{position:relative;padding:6px 0;color:#3B4A60;transition:color .2s}
+  .nav-links a:hover{color:var(--navy)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .nav-cta .login{font-size:14px;color:var(--navy)}
+  @media(max-width:860px){.nav-links{display:none}.nav-cta .login{display:none}}
+
+  /* ============ HERO ============ */
+  .hero{padding:90px 0 120px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .hero h1 em{font-style:italic;font-weight:300;color:var(--navy-soft)}
+  .hero .lede{margin:28px 0 36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .hero-trust{display:flex;gap:24px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block}
+  .hero-visual{position:relative;aspect-ratio:1/1.05}
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{padding:60px 0 80px}}
+
+  /* Growth chart */
+  .chart-card{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:36px 32px 28px;
+    height:100%;
+    box-shadow:0 1px 0 rgba(27,58,92,.02), 0 24px 60px -30px rgba(27,58,92,.12);
+  }
+  .chart-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;width:48px;height:1px;background:var(--gold);
+  }
+  .chart-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+  .chart-title{font-family:'Fraunces',serif;font-size:18px;color:var(--ink);font-weight:500}
+  .chart-sub{font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .chart-value{font-family:'Fraunces',serif;font-size:34px;color:var(--ink);font-weight:400;margin-top:6px;letter-spacing:-.02em}
+  .chart-delta{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);background:#EAF3EE;padding:3px 9px;border-radius:2px;margin-left:10px;letter-spacing:.02em}
+  .chart-svg{width:100%;height:240px;margin-top:18px}
+  .chart-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.06em}
+  .chart-legend{display:flex;gap:22px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:#46556C}
+  .leg{display:inline-flex;align-items:center;gap:8px}
+  .leg::before{content:"";width:14px;height:2px;background:currentColor;display:inline-block}
+  .leg.assur{color:var(--navy)}
+  .leg.benchmark{color:var(--gold)}
+  .leg.benchmark::before{background:var(--gold);height:0;border-top:1px dashed var(--gold)}
+
+  .float-card{
+    position:absolute;
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:14px 18px;
+    font-size:12px;
+    box-shadow:0 14px 30px -14px rgba(27,58,92,.18);
+  }
+  .float-card.fc1{top:-18px;right:-18px;display:flex;gap:12px;align-items:center}
+  .float-card.fc1 .ic{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:'Fraunces',serif;font-size:14px}
+  .float-card.fc2{bottom:30px;left:-18px}
+  .float-card .lbl{color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .float-card .val{font-family:'Fraunces',serif;color:var(--ink);font-size:16px}
+  @media(max-width:980px){.float-card.fc1{right:0}.float-card.fc2{left:0}}
+
+  /* ============ TRUST ============ */
+  .trust{padding:42px 0;border-bottom:1px solid var(--line);background:var(--white)}
+  .trust-inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .trust-label{font-size:12px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+  .trust-logos{display:flex;gap:54px;align-items:center;flex-wrap:wrap}
+  .trust-logo{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--navy);font-family:'Fraunces',serif;letter-spacing:.04em}
+  .trust-logo .big{font-size:20px;font-weight:500}
+  .trust-logo .small{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-family:'DM Sans',sans-serif}
+
+  /* ============ PILLARS ============ */
+  .pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .pillar{background:var(--white);padding:38px 30px 36px;position:relative;transition:background .25s}
+  .pillar:hover{background:#FCFAF4}
+  .pillar-num{font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--gold);letter-spacing:.08em}
+  .pillar h3{margin:24px 0 12px;font-size:20px}
+  .pillar p{font-size:14px;line-height:1.6}
+  .pillar-ic{width:48px;height:48px;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;margin-bottom:22px}
+  @media(max-width:980px){.pillars-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.pillars-grid{grid-template-columns:1fr}}
+
+  /* ============ FEATURES ============ */
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .feature{
+    border:1px solid var(--line);
+    background:var(--white);
+    padding:32px 28px;
+    border-radius:3px;
+    position:relative;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .feature:hover{transform:translateY(-3px);border-color:var(--gold-soft)}
+  .feature-ic{width:42px;height:42px;border:1px solid var(--navy);color:var(--navy);border-radius:50%;display:grid;place-items:center;margin-bottom:20px}
+  .feature h3{font-size:19px;margin-bottom:10px}
+  .feature p{font-size:14px;line-height:1.6}
+  .feature .tag{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  @media(max-width:860px){.features-grid{grid-template-columns:1fr}}
+
+  /* ============ STEPS ============ */
+  .steps{background:var(--white)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .step{padding:48px 40px;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:none}
+  .step-num{font-family:'Fraunces',serif;font-size:64px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:24px;letter-spacing:-.04em}
+  .step-num sup{font-size:18px;color:var(--muted);vertical-align:top;margin-left:2px;font-family:'DM Sans',sans-serif;letter-spacing:.04em}
+  .step h3{font-size:22px;margin-bottom:10px}
+  .step p{font-size:14.5px;line-height:1.65}
+  .step-meta{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}.step{border-right:none;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:none}}
+
+  /* ============ PERFORMANCE ============ */
+  .perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .metric{border-top:1px solid var(--navy);padding-top:24px}
+  .metric .val{font-family:'Fraunces',serif;font-size:54px;font-weight:300;color:var(--ink);line-height:1;letter-spacing:-.03em}
+  .metric .val sup{font-size:22px;color:var(--gold);font-weight:400}
+  .metric .lbl{margin-top:10px;font-size:14px;color:var(--navy);font-weight:500}
+  .metric .sub{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  @media(max-width:860px){.perf-grid{grid-template-columns:repeat(2,1fr);gap:36px 24px}}
+
+  /* ============ COMPARISON ============ */
+  .comp{background:var(--white)}
+  .comp-table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--white)}
+  .comp-table th,.comp-table td{padding:20px 24px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:middle}
+  .comp-table tr:last-child th,.comp-table tr:last-child td{border-bottom:none}
+  .comp-table thead th{background:var(--cream);font-family:'Fraunces',serif;font-weight:500;font-size:16px;color:var(--ink);border-bottom:1px solid var(--line-strong)}
+  .comp-table thead th.us{position:relative;color:var(--navy)}
+  .comp-table thead th.us::after{content:"";position:absolute;left:24px;right:24px;bottom:-1px;height:2px;background:var(--gold)}
+  .comp-table tbody th{font-weight:500;color:var(--ink);width:38%}
+  .comp-table .yes{color:var(--green);font-weight:500}
+  .comp-table .no{color:var(--muted)}
+  .comp-table tbody tr:hover{background:#FCFAF4}
+  .comp-cell-ic{display:inline-flex;align-items:center;gap:8px}
+  @media(max-width:760px){.comp-table th,.comp-table td{padding:14px 14px;font-size:13.5px}.comp-table tbody th{width:46%}}
+
+  /* ============ TESTIMONIALS ============ */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi{
+    background:var(--white);border:1px solid var(--line);
+    padding:36px 30px;border-radius:3px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .testi blockquote{
+    font-family:'Fraunces',serif;font-weight:400;font-size:20px;line-height:1.45;
+    color:var(--ink);letter-spacing:-.01em;
+    text-wrap:pretty;
+  }
+  .testi blockquote::before{content:"« ";color:var(--gold);font-size:24px}
+  .testi blockquote::after{content:" »";color:var(--gold);font-size:24px}
+  .testi-author{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--gold-soft);color:var(--navy);display:grid;place-items:center;font-family:'Fraunces',serif;font-size:15px;font-weight:500;border:1px solid var(--gold)}
+  .testi-meta .nm{font-size:14px;color:var(--ink);font-weight:500}
+  .testi-meta .role{font-size:12.5px;color:var(--muted)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* ============ PRICING ============ */
+  .pricing{background:var(--white)}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .price{background:var(--white);padding:42px 36px 40px;display:flex;flex-direction:column;position:relative}
+  .price.featured{background:var(--cream);box-shadow:inset 0 0 0 1px var(--gold)}
+  .price-tag{position:absolute;top:0;right:24px;background:var(--gold);color:var(--ink);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;font-weight:500}
+  .price-name{font-family:'Fraunces',serif;font-size:22px;color:var(--ink);margin-bottom:6px}
+  .price-tagline{font-size:13px;color:var(--muted);margin-bottom:24px}
+  .price-amount{font-family:'Fraunces',serif;font-size:46px;font-weight:300;color:var(--ink);line-height:1;letter-spacing:-.02em}
+  .price-amount .from{font-size:13px;color:var(--muted);font-family:'DM Sans',sans-serif;letter-spacing:.04em;display:block;margin-bottom:6px}
+  .price-amount .cur{font-size:30px;color:var(--gold)}
+  .price-fee{font-size:13px;color:var(--navy);margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between}
+  .price-fee strong{color:var(--ink);font-weight:500}
+  .price-list{list-style:none;margin:26px 0 32px;display:flex;flex-direction:column;gap:13px}
+  .price-list li{font-size:13.5px;color:#3B4A60;display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+  .price-list svg{flex-shrink:0;margin-top:3px;color:var(--green)}
+  .price .btn{justify-content:center;width:100%;margin-top:auto}
+  @media(max-width:980px){.pricing-grid{grid-template-columns:1fr}}
+
+  /* ============ CTA ============ */
+  .cta{
+    background:var(--navy);color:var(--cream);
+    border-bottom:none;
+    position:relative;overflow:hidden;
+  }
+  .cta::before{
+    content:"";position:absolute;
+    top:-200px;right:-200px;width:600px;height:600px;
+    border:1px solid rgba(200,165,96,.18);border-radius:50%;
+  }
+  .cta::after{
+    content:"";position:absolute;
+    bottom:-300px;left:-150px;width:500px;height:500px;
+    border:1px solid rgba(255,255,255,.06);border-radius:50%;
+  }
+  .cta-inner{position:relative;text-align:center;max-width:780px;margin:0 auto}
+  .cta h2{color:var(--cream);font-weight:300}
+  .cta h2 em{font-style:italic;color:var(--gold-soft);font-weight:300}
+  .cta p{color:rgba(251,250,247,.7);font-size:17px;margin:22px auto 36px;max-width:54ch}
+  .cta .btn-primary{background:var(--gold);color:var(--ink)}
+  .cta .btn-primary:hover{background:#D6B575}
+  .cta .btn-ghost{color:var(--cream);border-color:rgba(251,250,247,.2)}
+  .cta .btn-ghost:hover{background:rgba(251,250,247,.05);border-color:var(--cream)}
+  .cta-meta{margin-top:32px;font-size:12.5px;color:rgba(251,250,247,.5);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+  /* ============ FAQ ============ */
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line);padding:24px 0}
+  details summary{
+    list-style:none;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:flex-start;gap:24px;
+    font-family:'Fraunces',serif;font-size:19px;color:var(--ink);font-weight:500;
+    letter-spacing:-.01em;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{
+    width:24px;height:24px;flex-shrink:0;
+    border:1px solid var(--line-strong);border-radius:50%;
+    display:grid;place-items:center;
+    transition:all .3s;color:var(--navy);
+  }
+  details[open] summary .ico{background:var(--navy);color:var(--cream);transform:rotate(45deg)}
+  details p{margin-top:16px;font-size:14.5px;line-height:1.7;color:#46556C;max-width:62ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ============ SIGNUP ============ */
+  .signup{background:var(--white)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .signup-form{
+    background:var(--cream);
+    border:1px solid var(--line);
+    padding:40px 36px;
+    border-radius:3px;
+  }
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font-size:12px;color:var(--navy);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  .field input,.field select{
+    background:var(--white);border:1px solid var(--line-strong);
+    padding:12px 14px;border-radius:2px;font-family:inherit;font-size:14px;color:var(--ink);
+    transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--navy)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#46556C;margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--navy)}
+  .signup-form .btn{width:100%;justify-content:center}
+  .signup-side h2{margin-bottom:22px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:24px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:#3B4A60}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--gold)}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:48px}.signup-form .row{grid-template-columns:1fr}}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--cream);padding:80px 0 36px;border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+  .foot-col h4{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--navy);letter-spacing:.12em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:#46556C;transition:color .2s}
+  .foot-col a:hover{color:var(--navy)}
+  .foot-brand p{font-size:13.5px;color:#46556C;line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;color:var(--navy);transition:all .2s}
+  .foot-social a:hover{border-color:var(--navy);background:var(--white)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--muted);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* path animation */
+  @keyframes drawline{from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+  .anim-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:drawline 2.6s ease-out forwards}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .8s ease-out both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}.rise.d4{animation-delay:.32s}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark"></span>
+      Assurvie<span style="color:var(--gold);margin-left:2px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#pourquoi">Pourquoi</a>
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#etapes">Comment ça marche</a>
+      <a href="#performance">Performance</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Ouvrir un contrat <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>21 mai 2026</time>
+  <span>13 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Walmart s'envole, Intuit chute : l'IA décrypte les marchés</h1>
+<p class="lede" style="margin-top:24px">Analyse des résultats de Walmart et Intuit. Comment l'IA optimise vos placements long terme et votre assurance-vie face aux fluctuations boursières.</p>
+<img class="article-hero-img" src="../images/walmart-intuit-ia-placement-long-terme-2026.png" alt="Graphique boursier montant et descendant avec une icône d'IA intégrée" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Walmart : La Résilience d'un Géant face à l'Incertitude Économique</h2>
+<p>Dans un paysage économique mondial marqué par l'inflation et les incertitudes, le géant de la distribution Walmart démontre une résilience remarquable. Ses récentes publications financières révèlent une croissance solide des ventes, particulièrement sur le marché américain, où les ventes comparables, hors carburant, ont connu une hausse significative. Cette performance n'est pas le fruit du hasard, mais le résultat d'une stratégie affûtée axée sur trois piliers fondamentaux : des prix bas imbattables, une rapidité de livraison qui redéfinit les standards du e-commerce, et un assortiment de produits si vaste qu'il répond aux besoins de tous les consommateurs, quels que soient leur niveau de revenu. Cette approche holistique permet à Walmart de gagner des parts de marché, y compris auprès des ménages les plus aisés, autrefois moins sensibles aux sirènes du discounter. L'enseigne a su transformer ses défis en opportunités, en investissant massivement dans sa chaîne d'approvisionnement et sa plateforme digitale. L'intégration de technologies, bien que souvent discrète pour le consommateur final, optimise la gestion des stocks, la logistique et l'expérience client. Pour l'investisseur avisé, ces chiffres confirment la capacité de Walmart à naviguer dans des eaux économiques complexes, offrant une base solide pour une stratégie d'investissement au long terme. La question n'est plus de savoir si Walmart peut performer, mais comment cette performance s'inscrit dans une diversification plus large du portefeuille, où la stabilité d'un tel acteur peut servir de contrepoids aux actifs plus volatils. La capacité de Walmart à capter la demande à tous les niveaux de revenus est un signal fort pour ceux qui cherchent à construire un patrimoine durable, une démarche que nos outils d'optimisation par IA peuvent accompagner avec une précision accrue.</p>
+
+<figure><img src="../images/walmart-intuit-ia-placement-long-terme-2026-1.png" alt="L'IA : Un Levier Stratégique pour Capturer la Croissance" loading="lazy"><figcaption>L'IA : Un Levier Stratégique pour Capturer la Croissance</figcaption></figure>
+<h2>L'IA : Un Levier Stratégique pour Capturer la Croissance</h2>
+<p>Dans le contexte actuel, où les données affluent et les marchés évoluent à une vitesse fulgurante, la prise de décision éclairée est plus cruciale que jamais. Les performances de Walmart illustrent parfaitement comment une stratégie bien exécutée, soutenue par une compréhension fine des besoins clients et une efficacité opérationnelle, peut générer des résultats tangibles. Mais comment identifier ces opportunités à l'avance et comment les intégrer dans une stratégie d'investissement pérenne ? C'est là qu'intervient l'intelligence artificielle. Nos solutions d'optimisation pour l'assurance-vie et les placements long terme utilisent des algorithmes avancés pour analyser des volumes massifs de données, bien au-delà des capacités humaines. Elles scrutent les rapports financiers, les tendances macroéconomiques, les signaux sectoriels et même le sentiment du marché pour identifier des entreprises comme Walmart, dont les fondamentaux solides et la stratégie adaptative promettent une croissance durable. Plutôt que de réagir aux nouvelles, l'IA permet d'anticiper. Elle peut évaluer le potentiel de résilience d'un secteur, la pertinence d'un modèle économique face aux mutations technologiques, ou encore la capacité d'une entreprise à innover. Pour un investisseur particulier, cela se traduit par une gestion plus proactive et moins émotionnelle de son épargne. L'objectif n'est pas de prédire l'avenir avec certitude, mais de construire un portefeuille robuste, diversifié et positionné pour capitaliser sur les tendances porteuses, tout en minimisant les risques liés aux fluctuations imprévues. L'IA devient ainsi un partenaire indispensable pour ceux qui visent l'excellence dans la gestion de leur patrimoine à long terme, transformant la complexité des marchés financiers en opportunités concrètes pour l'épargnant.</p>
+
+<h2>Intuit : Les Défis d'une Transition Technologique et Réglementaire</h2>
+<p>À l'opposé du spectre, le titre d'Intuit, acteur majeur dans le domaine des logiciels de préparation fiscale, a connu une réaction négative marquée suite à la publication de ses résultats du troisième trimestre et de ses perspectives. Si Intuit bénéficie indéniablement de la complexité croissante du paysage fiscal et de la digitalisation des processus, l'entreprise semble faire face à des vents contraires. Les raisons de cette baisse sont multiples et méritent une analyse approfondie. D'une part, les attentes du marché étaient peut-être particulièrement élevées, plaçant la barre très haut pour l'entreprise. D'autre part, des facteurs tels que l'évolution des réglementations fiscales, la concurrence accrue dans le secteur des logiciels financiers, et potentiellement des investissements lourds dans l'innovation qui pèsent sur la rentabilité à court terme, peuvent expliquer ces difficultés. L'entreprise, connue pour ses produits phares comme TurboTax et QuickBooks, est en pleine mutation, cherchant à intégrer l'intelligence artificielle pour offrir des services plus personnalisés et efficaces à ses clients, particuliers comme professionnels. Cependant, cette transition, bien que stratégiquement nécessaire, peut engendrer des coûts importants et des périodes d'ajustement. Pour les investisseurs, la situation d'Intuit soulève des questions importantes sur la capacité d'une entreprise technologique établie à maintenir sa croissance dans un environnement en rapide évolution. Il est essentiel de distinguer la performance actuelle des perspectives à long terme. L'IA, par exemple, pourrait à terme devenir un moteur de croissance majeur pour Intuit, mais son intégration et son adoption par le marché demandent du temps et des investissements conséquents. Cela rappelle l'importance pour tout investisseur de ne pas se focaliser uniquement sur les chiffres trimestriels, mais d'évaluer la vision stratégique et la capacité d'adaptation d'une entreprise face aux défis technologiques et réglementaires.</p>
+
+<figure><img src="../images/walmart-intuit-ia-placement-long-terme-2026-2.png" alt="L'IA et la Gestion des Risques dans les Placements Long Terme" loading="lazy"><figcaption>L'IA et la Gestion des Risques dans les Placements Long Terme</figcaption></figure>
+<h2>L'IA et la Gestion des Risques dans les Placements Long Terme</h2>
+<p>La divergence entre la performance de Walmart et la réaction face aux résultats d'Intuit met en lumière un principe fondamental de l'investissement : la diversification et la gestion des risques. Dans le cadre d'une stratégie d'assurance-vie ou de placement long terme, il est impératif de ne pas mettre tous ses œufs dans le même panier. Les fluctuations boursières, qu'elles soient liées à des performances d'entreprise spécifiques, à des changements sectoriels ou à des facteurs macroéconomiques, sont inhérentes aux marchés financiers. L'intelligence artificielle offre des outils sans précédent pour appréhender et gérer ces risques. Nos systèmes analysent en continu la corrélation entre différents actifs, l'exposition aux différents facteurs de risque (taux d'intérêt, devises, secteurs industriels, etc.) et la volatilité potentielle du portefeuille. Ils peuvent identifier des actifs qui, comme Walmart dans son secteur, montrent une résilience face aux chocs économiques, ou, à l'inverse, des entreprises technologiques comme Intuit qui, malgré des défis actuels, possèdent un potentiel de rebond significatif grâce à leur capacité d'innovation. L'objectif est de construire un portefeuille qui non seulement vise la performance, mais qui est également capable de résister aux périodes de turbulence. Cela passe par une allocation d'actifs dynamique, ajustée en temps réel en fonction des signaux du marché et des analyses prédictives de l'IA. Pour l'épargnant, cela signifie une tranquillité d'esprit accrue, sachant que son capital est géré par une approche sophistiquée, conçue pour naviguer les complexités du marché et optimiser les rendements sur la durée, tout en protégeant le capital contre les aléas les plus sévères. La technologie IA n'est plus une option, mais une nécessité pour une gestion patrimoniale performante et sécurisée.</p>
+
+<h2>L'Assurance-Vie : Un Véhicule d'Investissement Adapté aux Stratégies Long Terme</h2>
+<p>Dans la quête d'optimisation de ses placements à long terme, le contrat d'assurance-vie demeure un outil incontournable dans le paysage financier français. Sa flexibilité et ses avantages fiscaux en font un véhicule privilégié pour la constitution et la transmission d'un patrimoine. Les événements récents, tels que les variations observées chez Walmart ou Intuit, rappellent l'importance d'une stratégie d'investissement réfléchie et diversifiée au sein de ce cadre. L'intégration de l'intelligence artificielle dans la gestion de l'assurance-vie permet de pousser cette optimisation à un niveau supérieur. Imaginez un outil capable d'analyser en permanence l'univers des fonds disponibles dans votre contrat, de comparer leur performance ajustée au risque, de détecter les opportunités émergentes et d'identifier les placements les plus pertinents en fonction de vos objectifs personnels et de votre horizon de placement. C'est précisément ce que propose notre agent IA. Il ne s'agit pas de remplacer le conseil humain, mais de l'augmenter considérablement grâce à une puissance de calcul et d'analyse inégalée. Pour un investisseur souhaitant bénéficier de la résilience de valeurs comme Walmart, ou parier sur le potentiel de rebond d'acteurs technologiques comme Intuit, l'IA peut aider à sélectionner les supports d'investissement les plus adaptés, qu'il s'agisse de fonds actions, d'obligations, ou d'unités de compte plus diversifiées. L'objectif est de maximiser le potentiel de croissance de votre assurance-vie tout en maîtrisant les risques, assurant ainsi une progression sereine vers vos objectifs financiers à long terme, qu'il s'agisse de la préparation de la retraite, de l'achat immobilier ou de la transmission à vos proches.</p>
+
+<figure><img src="../images/walmart-intuit-ia-placement-long-terme-2026-3.png" alt="Décryptage des Indicateurs Clés pour un Investissement Structuré" loading="lazy"><figcaption>Décryptage des Indicateurs Clés pour un Investissement Structuré</figcaption></figure>
+<h2>Décryptage des Indicateurs Clés pour un Investissement Structuré</h2>
+<p>Les résultats de Walmart, avec une croissance des ventes comparables solide, et les difficultés d'Intuit, malgré son statut d'acteur technologique majeur, nous invitent à une réflexion plus profonde sur les indicateurs qui doivent guider nos décisions d'investissement. Au-delà du simple chiffre d'affaires, il est crucial d'examiner la rentabilité opérationnelle, la génération de trésorerie, le niveau d'endettement et la capacité d'innovation. Pour Walmart, la mention de sa stratégie axée sur les prix bas, la livraison rapide et l'assortiment large est une clé. Ces éléments se traduisent par des métriques précises : une augmentation de la part de marché, une amélioration des marges brutes malgré la pression sur les prix, et une forte rotation des stocks. La capacité à attirer et fidéliser une clientèle diversifiée est un signe de solidité structurelle. À l'inverse, pour Intuit, la baisse du cours de l'action suggère que les indicateurs de croissance future, ou la perception de celle-ci par le marché, ont été revus à la baisse. Cela peut concerner les prévisions de revenus, la marge opérationnelle attendue, ou encore le coût d'acquisition de nouveaux clients dans un environnement concurrentiel. L'intelligence artificielle excelle dans l'analyse de ces indicateurs complexes et interconnectés. Elle ne se contente pas de lire les rapports, mais elle les interprète à la lumière des tendances sectorielles, des cycles économiques et des données alternatives (comme le trafic sur les sites web, les mentions sur les réseaux sociaux, etc.). En intégrant ces différentes sources, l'IA peut identifier des signaux faibles, des divergences entre la perception du marché et la réalité économique, et ainsi affiner la sélection des actifs les plus prometteurs pour un portefeuille d'assurance-vie ou de placement long terme. C'est une approche qui va au-delà de l'analyse financière traditionnelle, pour une vision plus holistique et prédictive.</p>
+
+<h2>L'Impact de l'IA sur la Sélection des Actifs : Au-delà des Médianes</h2>
+<p>La performance contrastée de Walmart et Intuit met en exergue la nécessité d'une analyse fine des actifs, dépassant les simples moyennes sectorielles ou les indices généraux. L'intelligence artificielle, grâce à sa capacité de traitement de données massives, permet d'aller bien au-delà. Pour un investissement en assurance-vie ou en capitalisation long terme, l'enjeu est de sélectionner les pépites, les entreprises capables de générer de la surperformance durable. L'IA peut identifier les entreprises qui, comme Walmart, excellent dans l'exécution de leur stratégie commerciale et logistique, se traduisant par une croissance constante de leur part de marché et une fidélisation client accrue, même dans des contextes économiques difficiles. Elle peut également détecter le potentiel caché d'entreprises comme Intuit, dont les difficultés actuelles pourraient masquer une capacité d'innovation profonde, notamment dans l'intégration de l'IA à ses propres services. Notre agent IA analyse des milliers de points de données : tendances de consommation, évolution des technologies, positionnement concurrentiel, santé financière, et même indicateurs ESG (Environnementaux, Sociaux et de Gouvernance). Cette analyse multidimensionnelle permet de construire des portefeuilles diversifiés, mais surtout optimisés. Par exemple, en analysant les flux de trésorerie disponibles et la politique de redistribution aux actionnaires, l'IA peut privilégier des entreprises générant un revenu régulier et récurrent, particulièrement pertinent pour les stratégies visant à générer des revenus complémentaires à long terme. Inversement, pour les profils plus dynamiques, elle peut identifier les entreprises à fort potentiel de croissance, capables de générer des plus-values significatives. Cette approche personnalisée, basée sur des données objectives et une analyse prédictive, est la clé pour maximiser les rendements de vos placements long terme et de votre assurance-vie.</p>
+
+<h2>Perspectives Futures : L'IA, Compagnon Indispensable de l'Investisseur Long Terme</h2>
+<p>Alors que nous naviguons dans un environnement économique de plus en plus complexe et volatil, la capacité à anticiper et à s'adapter devient primordiale. Les exemples de Walmart et d'Intuit ne sont que des instantanés d'un marché en perpétuelle mutation. La véritable valeur réside dans la construction d'une stratégie d'investissement résiliente et performante sur le long terme. C'est là que l'intelligence artificielle, telle que mise en œuvre par notre agent IA pour l'assurance-vie et les placements long terme, prend tout son sens. Elle offre une vision prospective, basée sur l'analyse de données massives et l'identification de tendances profondes. Plutôt que de se fier uniquement à l'intuition ou aux analyses traditionnelles, l'investisseur moderne peut s'appuyer sur des outils capables de détecter des signaux faibles, d'évaluer des risques complexes et d'identifier des opportunités souvent invisibles à l'œil nu. L'optimisation de votre assurance-vie, par exemple, peut passer par une sélection plus fine des supports, une allocation d'actifs dynamique et une réactivité accrue face aux évolutions du marché. L'objectif est de transformer votre épargne en un moteur de croissance durable, capable de faire face aux aléas économiques tout en capitalisant sur les tendances porteuses. L'IA n'est pas une baguette magique, mais un puissant levier d'aide à la décision, permettant de prendre des décisions plus rationnelles, plus informées et, in fine, plus rentables. Elle démocratise l'accès à une gestion financière sophistiquée, auparavant réservée aux professionnels, rendant l'optimisation de vos placements long terme plus accessible et plus efficace que jamais. L'avenir de l'investissement intelligent est déjà là.</p>
+
+<h2>Conclusion</h2>
+<p>Les performances divergentes de géants comme Walmart et Intuit soulignent la complexité et le dynamisme des marchés financiers actuels. Si Walmart prouve la force d'une stratégie axée sur les fondamentaux solides et l'adaptation client, Intuit rappelle les défis inhérents aux transitions technologiques et aux attentes du marché. Pour l'investisseur avisé, particulièrement dans le cadre d'une stratégie d'assurance-vie ou de placement long terme, ces fluctuations ne sont pas une source d'inquiétude, mais une opportunité de réaffirmer l'importance d'une approche structurée et optimisée. L'intelligence artificielle, via notre agent IA dédié, se positionne comme le partenaire idéal pour naviguer ces eaux. En analysant en profondeur les données, en anticipant les tendances et en gérant les risques de manière proactive, elle permet de construire et d'ajuster des portefeuilles performants et résilients. L'objectif est clair : maximiser le potentiel de croissance de votre épargne sur le long terme, tout en sécurisant votre capital. L'IA transforme la manière dont nous abordons l'investissement, en offrant des outils d'aide à la décision d'une puissance inégalée, rendant la gestion de patrimoine plus accessible, plus intelligente et plus efficace. C'est une invitation à repenser votre stratégie pour construire un avenir financier solide et serein.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#bourse</span> <span class="tag">#IA</span> <span class="tag">#assurance-vie</span> <span class="tag">#placement long terme</span> <span class="tag">#Walmart</span> <span class="tag">#Intuit</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir Assurvie AI <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="spacex-ipo-paris-sur-ia-mars-musk-placements-2026">SpaceX : Un Pari Pharaonique sur l'IA, Mars et la Vision de Musk pour nos Placements</a>
+<a href="marches-africains-et-moyens-orientaux-opportunites-2026">Investir au Moyen-Orient et en Afrique en 2026</a>
+<a href="sogo-hong-kong-refinancement-crise-immo-asie-2026">Sogo Hong Kong: Le Refinancement Révèle les Fissures du Marché Immobilier Asiatique</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark"></span>
+          Assurvie<span style="color:var(--gold);margin-left:2px">AI</span>
+        </a>
+        <p>L'agent IA d'assurance-vie pour les épargnants exigeants. Conçu en France, supervisé par l'ACPR.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+          <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5s-.2-1.6-.9-2.3c-.8-.9-1.7-.9-2.1-1C17 4 12 4 12 4s-5 0-8 .2c-.4.1-1.3.1-2.1 1C1.2 5.9 1 7.5 1 7.5S.8 9.4.8 11.3v1.4c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.8.9 1.9.9 2.4 1 1.7.2 7.7.2 7.7.2s5 0 8-.2c.4-.1 1.3-.1 2.1-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.4c0-1.9-.2-3.8-.2-3.8M10 15V8l6 3.5-6 3.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#performance">Performance</a></li>
+          <li><a href="about.html#securite">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="about.html">Équipe</a></li>
+          <li><a href="contact.html">Presse</a></li>
+          <li><a href="contact.html">Recrutement</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Guide assurance-vie</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
+          <li><a href="blog/">Blog patrimoine</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU &amp; CGV</a></li>
+          <li><a href="privacy.html">Politique RGPD</a></li>
+          <li><a href="terms.html">Document d.informations clés</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Assurvie&nbsp;AI est une marque commerciale de Assurviea&nbsp;SAS, courtier en assurance enregistré à l'ORIAS sous le n°&nbsp;18&nbsp;524&nbsp;367, supervisé par l'ACPR (4&nbsp;Place de Budapest, 75009 Paris). Les contrats d'assurance-vie sont assurés par nos partenaires assureurs. Les unités de compte présentent un risque de perte en capital&nbsp;: leur valeur peut varier à la hausse comme à la baisse en fonction des marchés financiers. Les performances passées ne préjugent pas des performances futures. La fiscalité applicable peut évoluer&nbsp;; elle dépend de la situation personnelle du souscripteur. Avant toute souscription, il vous appartient de prendre connaissance des Documents d'Informations Clés (DIC) et des conditions générales du contrat.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Assurvie AI · Tous droits réservés</span>
+      <span>ORIAS n° 18 524 367 · RCS Paris 982 451 286</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
