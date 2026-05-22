@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IA : Meta et Broadcom investissent 125M$ à UCLA — TradePilot AI</title>
+<meta name="description" content="Meta et Broadcom unissent leurs forces pour un centre de recherche IA à UCLA. Quel impact pour le trading et les marchés ? Analyse." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://trade-pilot-ai.com/blog/articles/meta-broadcom-ucla-ia-2026" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F8F9FC;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --slate:#64748B;
+  --slate-2:#94A3B8;
+  --line:#E2E8F0;
+  --line-2:#EEF2F7;
+  --blue:#2563EB;
+  --blue-600:#1D4ED8;
+  --blue-50:#EFF4FF;
+  --green:#10B981;
+  --green-50:#ECFDF5;
+  --red:#EF4444;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.04);
+  --shadow-md: 0 4px 16px -4px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --shadow-lg: 0 24px 48px -16px rgba(15,23,42,.12), 0 8px 16px -8px rgba(15,23,42,.06);
+  --radius:14px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);letter-spacing:-0.02em;margin:0;line-height:1.1}
+p{margin:0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Reading progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100;transition:width .08s linear}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;border-bottom:1px solid transparent}
+.nav::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 1px 0 rgba(15,23,42,.04), 0 6px 24px -12px rgba(15,23,42,.10);border-color:var(--line-2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;letter-spacing:-0.02em;color:var(--ink)}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.logo-mark svg{width:20px;height:20px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:var(--slate);font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;font-family:'Inter';transition:all .15s ease;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 4px 12px -2px rgba(37,99,235,.35)}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 8px 20px -4px rgba(37,99,235,.45)}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--ink);background:#fff}
+.btn-ghost{color:var(--ink);font-weight:500;padding:10px 14px}
+.btn-ghost:hover{color:var(--blue)}
+.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
+
+/* Hero */
+.hero{padding:140px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 20%, rgba(37,99,235,.06), transparent 60%),
+  radial-gradient(600px 400px at 10% 60%, rgba(16,185,129,.04), transparent 60%);
+  pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--slate);font-weight:500;box-shadow:var(--shadow-sm)}
+.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero h1{font-size:64px;font-weight:800;line-height:1.04;margin:20px 0 22px}
+.hero h1 .accent{color:var(--blue);display:block}
+.hero .lead{font-size:19px;color:var(--slate);max-width:540px;line-height:1.55}
+.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-trust{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--slate);font-size:14px}
+.avatars{display:flex}
+.avatars .av{width:30px;height:30px;border-radius:999px;border:2px solid #fff;background:#dbeafe;margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--blue-600);font-family:'Plus Jakarta Sans'}
+.avatars .av:first-child{margin-left:0}
+.avatars .av:nth-child(2){background:#fef3c7;color:#b45309}
+.avatars .av:nth-child(3){background:#dcfce7;color:#047857}
+.avatars .av:nth-child(4){background:#fce7f3;color:#be185d}
+
+/* Stats strip */
+.stats-strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .v{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.stat .v.green{color:var(--green)}
+.stat .l{font-size:13px;color:var(--slate);margin-top:4px}
+
+/* Trading dashboard mock */
+.dash{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:18px;font-family:'Inter';position:relative}
+.dash::after{content:"";position:absolute;inset:auto -40px -40px auto;width:200px;height:200px;background:radial-gradient(closest-side, rgba(37,99,235,.10), transparent);z-index:-1}
+.dash-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.dash-title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green);font-size:12px;font-weight:600}
+.ai-badge .pulse{width:6px;height:6px;border-radius:999px;background:var(--green);position:relative}
+.ai-badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:999px;background:var(--green);opacity:.4;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+.dash-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:14px}
+.dash-row .meta{display:flex;align-items:center;gap:12px}
+.dash-portfolio{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;color:var(--ink);letter-spacing:-0.02em;margin-top:2px}
+.dash-portfolio small{font-family:'Inter';font-weight:500;font-size:13px;color:var(--green);margin-left:8px}
+.dash-chart{height:120px;margin-top:6px;position:relative}
+.dash-chart svg{width:100%;height:100%;overflow:visible}
+.dash-positions{margin-top:14px;border-top:1px solid var(--line-2);padding-top:14px}
+.dash-positions h4{font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.pos{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.pos:last-child{border-bottom:none}
+.pos .tk{width:34px;height:34px;border-radius:8px;background:var(--bg-soft);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:11px;letter-spacing:.02em;color:var(--ink)}
+.pos .nm{font-weight:600;color:var(--ink);font-size:13px}
+.pos .nm small{display:block;font-weight:400;font-size:11px;color:var(--slate);margin-top:1px}
+.pos .px{font-family:'JetBrains Mono';font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pos .ch{font-family:'JetBrains Mono';font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pos .ch.up{color:var(--green);background:var(--green-50)}
+.pos .ch.dn{color:var(--red);background:#FEF2F2}
+.dash-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg-soft);border-radius:10px;font-size:12px;color:var(--slate)}
+.dash-foot strong{color:var(--ink);font-weight:600}
+
+/* Trust logos */
+.trust{padding:48px 0;border-bottom:1px solid var(--line-2)}
+.trust-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-2);margin-bottom:24px;font-weight:500}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:64px;opacity:.4;flex-wrap:wrap}
+.trust-row .item{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.trust-row svg{width:22px;height:22px}
+
+/* Section */
+section{padding:96px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.section-head .kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.section-head h2{font-size:42px;font-weight:800;letter-spacing:-0.025em}
+.section-head p{margin-top:14px;font-size:17px;color:var(--slate)}
+
+/* Why cards */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow-sm)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#D6DEEA}
+.icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+.icon-wrap svg{width:22px;height:22px}
+.why-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feat .icon-wrap{background:#fff;border:1px solid var(--line)}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* How */
+.how{position:relative}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.how-line{position:absolute;top:42px;left:14%;right:14%;height:2px;background-image:linear-gradient(to right, var(--blue) 50%, transparent 50%);background-size:14px 2px;background-repeat:repeat-x;z-index:0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;text-align:center;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
+.step-num{width:48px;height:48px;border-radius:999px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;display:grid;place-items:center;margin:0 auto 20px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.step p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* Performance */
+.perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.perf-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease}
+.perf-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.perf-card .lab{font-size:13px;color:var(--slate);font-weight:500}
+.perf-card .num{font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;color:var(--ink)}
+.perf-card .num.green{color:var(--green)}
+.perf-card .delta{font-size:13px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
+.perf-card .delta svg{width:14px;height:14px}
+.spark{margin-top:14px;height:44px}
+.spark svg{width:100%;height:100%;overflow:visible}
+
+/* Compare table */
+.compare{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.compare-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--bg-soft);padding:18px 24px;font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.compare-head .col-ai{color:var(--blue);font-weight:700}
+.compare-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--line-2);font-size:15px;align-items:center}
+.compare-row:last-child{border-bottom:none}
+.compare-row .label{font-weight:500;color:var(--ink)}
+.compare-row .ai,.compare-row .manual{display:flex;align-items:center;gap:10px;color:var(--slate)}
+.check,.cross{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex-shrink:0}
+.check{background:var(--green-50);color:var(--green)}
+.cross{background:#FEF2F2;color:var(--red)}
+.check svg,.cross svg{width:13px;height:13px}
+
+/* Testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.test{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;display:flex;flex-direction:column}
+.test:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{display:flex;gap:2px;color:#F59E0B;margin-bottom:16px}
+.stars svg{width:16px;height:16px}
+.test blockquote{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin:0 0 22px;flex:1}
+.test blockquote::before{content:"« ";color:var(--blue);font-weight:700}
+.test blockquote::after{content:" »";color:var(--blue);font-weight:700}
+.test-foot{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-2)}
+.av-lg{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:#fff;background:var(--ink)}
+.test-foot .nm{font-weight:600;font-size:14px}
+.test-foot .ro{font-size:12.5px;color:var(--slate);margin-top:1px}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.plan.recommended{border:2px solid var(--blue);box-shadow:0 24px 48px -16px rgba(37,99,235,.18)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:16px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.plan .price{font-family:'Plus Jakarta Sans';font-size:42px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
+.plan .price small{font-family:'Inter';font-size:14px;color:var(--slate);font-weight:500;margin-left:4px}
+.plan .desc{color:var(--slate);font-size:14px;margin:8px 0 22px;min-height:42px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;flex:1;display:flex;flex-direction:column;gap:12px}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
+.plan li .check{margin-top:1px}
+.plan .btn{width:100%}
+.plan.recommended .btn-outline{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan.recommended .btn-outline:hover{background:var(--blue-600);border-color:var(--blue-600)}
+
+/* CTA banner */
+.cta-banner{background:var(--ink);color:#fff;padding:64px 0;border-radius:0;position:relative;overflow:hidden}
+.cta-banner::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 360px at 90% 20%, rgba(37,99,235,.4), transparent 65%),
+  radial-gradient(500px 300px at 10% 80%, rgba(37,99,235,.18), transparent 65%);
+  pointer-events:none}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;flex-wrap:wrap}
+.cta-inner h2{color:#fff;font-size:34px;line-height:1.15;max-width:620px}
+.cta-inner h2 span{color:#7DA8FF}
+.cta-inner p{color:#CBD5E1;font-size:15px;margin-top:8px;max-width:560px}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cta-banner .btn-outline{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.cta-banner .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* FAQ */
+.faq-wrap{max-width:840px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s, box-shadow .2s}
+.faq-item.open{border-color:#C7D5F0;box-shadow:var(--shadow-md)}
+.faq-q{width:100%;text-align:left;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:16px;color:var(--ink)}
+.faq-q .chev{width:32px;height:32px;border-radius:999px;background:var(--bg-soft);display:grid;place-items:center;color:var(--blue);transition:transform .25s ease, background .2s}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);background:var(--blue-50)}
+.faq-q .chev svg{width:14px;height:14px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:15px;line-height:1.6}
+.faq-a-inner{padding:0 24px 22px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.form-grid h2{font-size:36px;font-weight:800;letter-spacing:-0.025em;margin-bottom:18px}
+.form-grid h2 .accent{color:var(--blue)}
+.form-grid > .copy > p{color:var(--slate);font-size:16px;margin-bottom:24px;max-width:480px}
+.benefits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.benefits li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--ink-2)}
+.benefits li .check{flex-shrink:0;margin-top:1px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--shadow-md)}
+.form-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.form-card .sub{font-size:14px;color:var(--slate);margin-bottom:22px}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:'Inter';font-size:14.5px;color:var(--ink);background:#fff;transition:border-color .15s, box-shadow .15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.field input.invalid,.field select.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.10)}
+.cgu{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--slate);margin:14px 0 18px;line-height:1.5}
+.cgu input{margin-top:2px;accent-color:var(--blue)}
+.cgu a{color:var(--blue);text-decoration:underline}
+.form-card .btn{width:100%}
+.form-msg{font-size:13px;margin-top:12px;padding:10px 12px;border-radius:8px;display:none}
+.form-msg.ok{display:block;background:var(--green-50);color:var(--green)}
+.form-msg.err{display:block;background:#FEF2F2;color:var(--red)}
+
+/* Footer */
+footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.foot-grid h4{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.foot-grid a{color:var(--slate);font-size:14px;transition:color .15s}
+.foot-grid a:hover{color:var(--blue)}
+.foot-brand p{font-size:14px;color:var(--slate);max-width:340px;margin-top:14px;line-height:1.6}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:12.5px;color:var(--slate-2);flex-wrap:wrap}
+.disclaimer{font-size:12px;color:var(--slate-2);max-width:1100px;margin:0 auto 24px;line-height:1.55;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.disclaimer strong{color:var(--ink-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Mobile */
+@media (max-width: 1024px){
+  .hero{padding:120px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero h1{font-size:48px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .perf-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .form-grid{grid-template-columns:1fr;gap:40px}
+  .how-grid{grid-template-columns:1fr;gap:18px}
+  .how-line{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .nav-links{display:none}
+  .section-head h2{font-size:34px}
+  section{padding:72px 0}
+}
+@media (max-width: 640px){
+  .hero{padding:108px 0 40px}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:16px}
+  .stats-strip{grid-template-columns:1fr;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .why-grid,.feat-grid,.perf-grid{grid-template-columns:1fr}
+  .compare-head,.compare-row{grid-template-columns:1fr 1fr 1fr;font-size:13px;padding:14px}
+  .cta-inner h2{font-size:26px}
+  .form-card{padding:24px}
+  .row2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .trust-row{gap:32px}
+  .section-head h2{font-size:28px}
+  .section-head p{font-size:15px}
+  .nav-cta .btn-ghost{display:none}
+  .container{padding:0 18px}
+}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav-links">
+      <a href="#why">Pourquoi</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>22 mai 2026</time>
+  <span>12 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">IA : Meta et Broadcom investissent 125M$ à UCLA</h1>
+<p class="lede" style="margin-top:24px">Meta et Broadcom unissent leurs forces pour un centre de recherche IA à UCLA. Quel impact pour le trading et les marchés ? Analyse.</p>
+<img class="article-hero-img" src="../images/meta-broadcom-ucla-ia-2026.png" alt="Logo Meta, Broadcom et UCLA reunis pour un centre de recherche IA" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Un Partenariat Stratégique pour l'IA de Demain</h2>
+<p>Dans un mouvement qui redéfinit les contours de la recherche en intelligence artificielle, Meta (anciennement Facebook) et Broadcom, deux géants technologiques aux portefeuilles bien garnis, annoncent un investissement conjoint de <strong>125 millions de dollars</strong> pour la création d'un centre de recherche dédié aux puces IA au sein de l'Université de Californie à Los Angeles (UCLA). Cette initiative ambitieuse, dont les détails commencent à peine à filtrer, promet de catalyser l'innovation dans un domaine devenu absolument crucial pour l'économie mondiale. L'objectif ? Développer la prochaine génération de matériel informatique indispensable au fonctionnement des systèmes d'IA les plus avancés. <em>Pourquoi cet effort conjoint ?</em> Meta, acteur majeur dans le développement de modèles d'IA générative et de technologies immersives (métavers), a des besoins criants en puissance de calcul. Broadcom, quant à lui, est un fournisseur de premier plan de semi-conducteurs et de solutions d'infrastructure réseau. Leur alliance suggère une volonté de maîtriser l'ensemble de la chaîne de valeur, de la conception matérielle à l'application logicielle, afin de repousser les limites actuelles. Ce hub de recherche ne sera pas qu'un simple laboratoire ; il s'agit d'une véritable <strong>plateforme d'innovation</strong> où universitaires et ingénieurs d'entreprise collaboreront étroitement. Les retombées potentielles pour le secteur du trading, que ce soit via des actions individuelles, des ETF thématiques ou des indices boursiers, sont immenses. Une IA plus performante signifie des analyses de marché plus fines, des stratégies de trading automatisées plus réactives et, potentiellement, de nouvelles opportunités d'investissement dans les entreprises qui maîtrisent cette technologie de pointe. La question n'est plus de savoir si l'IA va transformer la finance, mais quand et comment les investisseurs pourront en tirer le meilleur parti.</p>
+
+<figure><img src="../images/meta-broadcom-ucla-ia-2026-1.png" alt="Au Cœur de la Course aux Semi-conducteurs IA" loading="lazy"><figcaption>Au Cœur de la Course aux Semi-conducteurs IA</figcaption></figure>
+<h2>Au Cœur de la Course aux Semi-conducteurs IA</h2>
+<p>La bataille pour la suprématie en matière de puces IA fait rage. Des acteurs comme NVIDIA dominent actuellement le marché, mais la demande exponentielle et les coûts associés poussent les grandes entreprises à chercher des alternatives ou à développer leurs propres solutions. L'investissement de Meta et Broadcom à l'UCLA s'inscrit parfaitement dans cette logique. En s'associant à une institution académique de renom, ils bénéficient non seulement d'un vivier de talents exceptionnels, mais aussi d'un environnement propice à la recherche fondamentale et appliquée. Le choix de l'UCLA n'est pas anodin ; l'université possède déjà une expertise reconnue dans les domaines des semi-conducteurs, de l'intelligence artificielle et de l'ingénierie informatique. Ce centre de recherche se concentrera probablement sur plusieurs axes clés :</p><ul><li><strong>L'optimisation des architectures de puces :</strong> Concevoir des processeurs plus efficaces énergétiquement et plus rapides pour les tâches d'IA.</li><li><strong>Les nouveaux matériaux :</strong> Explorer des alternatives au silicium pour améliorer les performances.</li><li><strong>L'intégration matérielle et logicielle :</strong> Assurer une synergie parfaite entre les puces et les algorithmes d'IA.</li><li><strong>La fabrication à grande échelle :</strong> Travailler sur des procédés de production plus rentables et plus rapides.</li></ul><p>Pour les investisseurs, comprendre cette dynamique est essentiel. Les entreprises qui parviendront à produire des puces IA plus performantes et moins coûteuses auront un avantage concurrentiel majeur. Cela pourrait se traduire par des opportunités d'investissement intéressantes dans les sociétés de semi-conducteurs, les équipementiers, mais aussi dans les entreprises technologiques qui dépendent de ces composants pour développer leurs propres innovations. L'évolution des marchés des <strong>actions et des ETF</strong> liés à la technologie est directement influencée par ces avancées matérielles. Un investissement dans un ETF axé sur les semi-conducteurs ou l'IA pourrait donc indirectement bénéficier de ces développements.</p>
+
+<h2>L'Impact sur les Stratégies de Trading par IA</h2>
+<p>L'intelligence artificielle n'est plus une simple curiosité technologique ; elle est devenue un outil indispensable dans le monde du trading. Des algorithmes sophistiqués analysent d'énormes volumes de données en temps réel, identifient des tendances, prédisent les mouvements du marché et exécutent des transactions avec une rapidité que le cerveau humain ne peut égaler. L'annonce de ce nouveau centre de recherche IA à l'UCLA a donc une résonance particulière pour les plateformes de trading basées sur l'IA, comme celle promue par TradePilot AI. <em>Comment ?</em> L'amélioration des puces IA signifie directement une <strong>augmentation de la puissance de calcul</strong> disponible. Pour un copilote IA de trading, cela se traduit par plusieurs avantages concrets :</p><ul><li><strong>Analyse de données plus approfondie :</strong> Traiter davantage de sources de données (actualités, réseaux sociaux, données financières historiques, indicateurs macroéconomiques) et en extraire des signaux plus pertinents.</li><li><strong>Modèles prédictifs plus précis :</strong> Entraîner des modèles d'apprentissage automatique plus complexes et plus performants, capables de mieux anticiper les fluctuations du marché.</li><li><strong>Exécution des ordres plus rapide :</strong> Réduire la latence entre la détection d'une opportunité et sa concrétisation, un facteur critique dans le trading haute fréquence.</li><li><strong>Gestion des risques améliorée :</strong> Développer des stratégies de gestion de portefeuille plus robustes et plus adaptées aux conditions changeantes du marché.</li></ul><p>Imaginez un copilote IA capable de traiter en quelques millisecondes des milliers d'articles d'actualité, d'analyser le sentiment du marché sur les réseaux sociaux et de croiser ces informations avec des données de marché en temps réel. C'est précisément ce que promettent les avancées en matière de puces IA. Pour les traders qui utilisent ou envisagent d'utiliser des outils comme TradePilot AI, cela signifie un potentiel de performance accru et une gestion plus sereine de leurs investissements. L'IA devient ainsi un véritable partenaire, un copilote qui prend les décisions les plus rationnelles, 24h/24, libérant l'investisseur des contraintes émotionnelles et temporelles.</p>
+
+<figure><img src="../images/meta-broadcom-ucla-ia-2026-2.png" alt="Meta et Broadcom : Des Ambitions Claires" loading="lazy"><figcaption>Meta et Broadcom : Des Ambitions Claires</figcaption></figure>
+<h2>Meta et Broadcom : Des Ambitions Claires</h2>
+<p>L'implication de Meta et Broadcom dans ce projet n'est pas le fruit du hasard. Ces deux entreprises ont des stratégies à long terme où l'IA joue un rôle central. Pour <strong>Meta</strong>, l'IA est le moteur de ses ambitions futures, qu'il s'agisse d'améliorer ses plateformes sociales existantes, de développer des expériences immersives dans le métavers, ou de faire progresser la recherche fondamentale en intelligence artificielle. L'accès à du matériel de pointe est donc une nécessité absolue. Le développement de leurs propres puces ou la collaboration pour en créer de nouvelles leur permet de ne pas dépendre uniquement des fournisseurs actuels et de personnaliser le matériel aux besoins spécifiques de leurs algorithmes. <em>« Nous sommes à l'aube d'une nouvelle ère pour l'IA, et le matériel est la clé pour débloquer son plein potentiel »,</em> pourrait déclarer un porte-parole fictif de Meta. Du côté de <strong>Broadcom</strong>, l'IA représente une opportunité de croissance massive. En tant que fournisseur de semi-conducteurs, l'entreprise est déjà bien positionnée pour équiper les data centers et les infrastructures réseau qui soutiennent l'IA. En participant activement à la recherche et au développement de puces IA, Broadcom renforce sa position sur ce marché en pleine expansion et s'assure de rester à la pointe de l'innovation technologique. Ce partenariat avec Meta et l'UCLA est une démonstration de leur engagement à long terme. Ils ne se contentent pas de vendre des composants ; ils contribuent activement à façonner l'avenir de l'IA. Cette approche intégrée, de la recherche fondamentale à la production de matériel, est une stratégie gagnante qui pourrait avoir des répercussions significatives sur les marchés financiers, influençant la valorisation des entreprises du secteur technologique et des semi-conducteurs.</p>
+
+<h2>L'UCLA : Un Pôle d'Excellence au Service de l'Innovation</h2>
+<p>L'Université de Californie à Los Angeles (UCLA) n'est pas choisie au hasard pour accueillir ce centre de recherche d'envergure. Réputée mondialement pour l'excellence de ses programmes en ingénierie, en informatique et en sciences des matériaux, l'UCLA dispose déjà d'une infrastructure de recherche de pointe et d'une communauté académique dynamique. Des professeurs reconnus dans le domaine de l'IA et des semi-conducteurs y mènent des recherches de pointe, attirant les meilleurs étudiants et chercheurs du monde entier. Le partenariat avec Meta et Broadcom représente une opportunité extraordinaire pour l'UCLA de renforcer sa position de leader dans la recherche sur l'IA et de contribuer directement au développement de technologies qui façonneront notre avenir. Ce financement de <strong>125 millions de dollars</strong> permettra de :</p><ul><li>Acquérir de nouveaux équipements de recherche de dernière génération.</li><li>Soutenir des projets de recherche ambitieux et multidisciplinaires.</li><li>Financer des bourses et des programmes de formation pour attirer et retenir les meilleurs talents.</li><li>Faciliter la collaboration entre les chercheurs de l'UCLA et les ingénieurs de Meta et Broadcom.</li></ul><p>Cette synergie entre le monde académique et l'industrie est souvent le terreau fertile des innovations les plus disruptives. Les entreprises bénéficient des avancées de la recherche fondamentale, tandis que les universités profitent de financements importants et d'un accès à des problématiques industrielles concrètes. Pour les étudiants de l'UCLA, c'est une chance unique de travailler sur des projets de haute technologie aux côtés de leaders de l'industrie, acquérant ainsi une expérience précieuse qui les préparera aux défis du marché du travail. L'impact de ce centre de recherche pourrait bien se faire sentir bien au-delà des laboratoires, influençant le développement de nouvelles applications IA dans tous les secteurs, y compris celui de la finance et du trading.</p>
+
+<figure><img src="../images/meta-broadcom-ucla-ia-2026-3.png" alt="Perspectives pour les Marchés et les Investisseurs" loading="lazy"><figcaption>Perspectives pour les Marchés et les Investisseurs</figcaption></figure>
+<h2>Perspectives pour les Marchés et les Investisseurs</h2>
+<p>L'annonce de ce centre de recherche IA soulève plusieurs questions cruciales pour les investisseurs actifs sur les marchés financiers. Premièrement, quelle sera la <strong>vitesse d'innovation</strong> générée par ce partenariat ? Si les avancées se matérialisent rapidement, cela pourrait accélérer la course technologique et créer de nouvelles opportunités, mais aussi accroître la volatilité pour les entreprises qui peinent à suivre. Deuxièmement, comment cet investissement affectera-t-il la <strong>concurrence</strong> sur le marché des puces IA ? Bien que Meta et Broadcom collaborent ici, ils restent des acteurs indépendants sur d'autres fronts. L'émergence de puces potentiellement plus performantes pourrait bousculer l'ordre établi et impacter la valorisation d'entreprises comme NVIDIA ou AMD. Troisièmement, quel sera l'impact sur les <strong>ETF thématiques</strong> ? Les fonds investissant dans les semi-conducteurs, l'IA ou la technologie en général verront leur composition et leur performance potentiellement affectées par les succès ou les échecs de ces nouvelles technologies. Les investisseurs devront surveiller de près les annonces de Meta et Broadcom, ainsi que les publications de l'UCLA. Les entreprises qui réussiront à intégrer ces nouvelles puces dans leurs produits ou services, ou celles qui développeront des algorithmes capables d'exploiter pleinement leur potentiel, seront les gagnantes. Pour les adeptes du trading par IA, comme ceux qui utilisent un copilote IA pour naviguer sur les marchés, il est essentiel de rester informé de ces avancées. Une IA de trading plus performante, alimentée par un matériel plus puissant, pourrait offrir des avantages significatifs en termes de rentabilité et de gestion des risques. L'investissement dans la recherche fondamentale est souvent un indicateur avancé de la performance future des entreprises et des marchés.</p>
+
+<h2>Vers une IA de Trading Toujours Plus Intelligente</h2>
+<p>Le développement continu des puces IA, soutenu par des initiatives comme celle de Meta et Broadcom à l'UCLA, a des implications directes et profondes pour l'avenir du trading, en particulier pour ceux qui privilégient les approches automatisées et basées sur l'intelligence artificielle. Imaginez un <strong>copilote IA</strong>, tel que celui proposé par TradePilot AI, capable de traiter des quantités astronomiques de données avec une rapidité et une précision inégalées. Les améliorations matérielles se traduisent directement par une capacité accrue à :</p><ul><li><strong>Analyser des flux de données complexes en temps réel :</strong> Intégrer et comprendre des signaux provenant de sources multiples et variées, allant des indicateurs techniques aux actualités mondiales en passant par les sentiment des réseaux sociaux.</li><li><strong>Développer des modèles prédictifs plus sophistiqués :</strong> Utiliser des algorithmes d'apprentissage profond capables de détecter des patterns subtils et des corrélations cachées sur les marchés financiers.</li><li><strong>Optimiser l'exécution des transactions :</strong> Réduire drastiquement la latence, permettant de saisir des opportunités fugaces et d'améliorer l'efficacité des stratégies de trading haute fréquence.</li><li><strong>Gérer les risques de manière dynamique :</strong> Adapter en temps réel les stratégies d'investissement et les allocations de portefeuille en fonction des conditions de marché changeantes et des prévisions de l'IA.</li></ul><p>Ce centre de recherche n'est donc pas seulement une avancée pour le monde des semi-conducteurs ; c'est une promesse d'amélioration continue pour les outils de trading intelligents. Pour l'investisseur moderne, cela signifie la possibilité de s'appuyer sur une <strong>technologie de plus en plus performante</strong> pour naviguer sur des marchés de plus en plus complexes. Un copilote IA qui trade pour vous 24h/24, armé de la puissance de calcul issue de ces recherches, devient un atout inestimable. Il permet de conjuguer l'efficacité de l'automatisation avec la puissance d'analyse de l'IA, tout en libérant l'investisseur des contraintes émotionnelles et temporelles. L'objectif est clair : offrir une solution de trading plus intelligente, plus réactive et potentiellement plus rentable, adaptée aux exigences du marché actuel et futur.</p>
+
+<h2>Conclusion : Un Avenir Façonné par l'IA et les Semi-conducteurs</h2>
+<p>L'annonce de l'investissement conjoint de Meta et Broadcom dans un centre de recherche IA à l'UCLA marque une étape significative dans la course à l'innovation technologique. Cet effort collaboratif souligne l'importance stratégique des semi-conducteurs dans le développement de l'intelligence artificielle et son impact croissant sur tous les secteurs de l'économie, y compris la finance. Pour les investisseurs, cela ouvre la voie à de nouvelles opportunités, mais exige également une vigilance accrue face à l'évolution rapide du paysage technologique. La synergie entre les géants de la tech et les institutions académiques de premier plan comme l'UCLA est un moteur puissant pour le progrès. Les avancées futures dans la conception et la fabrication de puces IA ne feront qu'améliorer les capacités des outils de trading automatisés. Des plateformes comme <strong>TradePilot AI</strong>, qui proposent un copilote IA pour trader actions, ETF et indices 24h/24, sont particulièrement bien placées pour bénéficier de ces développements. En intégrant les dernières innovations matérielles, ces outils peuvent offrir une analyse plus fine, une exécution plus rapide et une gestion des risques plus sophistiquée. L'avenir du trading sera sans aucun doute façonné par l'intelligence artificielle, et les investisseurs avisés sauront tirer parti des avancées technologiques pour optimiser leurs stratégies et naviguer avec succès dans les marchés de demain.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#IA</span> <span class="tag">#Meta</span> <span class="tag">#Broadcom</span> <span class="tag">#UCLA</span> <span class="tag">#semi-conducteurs</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir TradePilot AI <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="matador-ressources-elargit-bassin-delaware-2026">Matador Resources : 1.1 Milliards pour le Bassin du Delaware</a>
+<a href="oura-ring-ipo-bourse-ia-2026">Ōura prépare son entrée en bourse : opportunité pour les investisseurs IA ?</a>
+<a href="crise-immobiliere-taux-obligataires-guerre-impact-2026">La Guerre, les Obligations et le Rêve Immobilier Brisé des Ménages</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Avertissement risque.</strong> Le trading d'actions, ETF et indices comporte un risque de perte en capital pouvant aller jusqu'au montant investi. Les performances passées ne préjugent pas des performances futures. Avant de commencer, assurez-vous de comprendre les risques et investissez uniquement les sommes que vous pouvez vous permettre de perdre. TradePilot AI n'est pas un conseiller en investissement et ne fournit pas de conseil personnalisé.
+    </div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="5" r="1.8" fill="#10B981"/></svg>
+          </span>
+          TradePilot<span style="color:var(--blue)">.AI</span>
+        </a>
+        <p>Le copilote IA qui trade les actions, ETF et indices boursiers à votre place. Discipline algorithmique, transparence totale.</p>
+      </div>
+      <div>
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#why">Pourquoi TradePilot</a></li>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#how">Fonctionnement</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Centre d'aide</a></li>
+          <li><a href="#">Sécurité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique de confidentialité</a></li>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 TradePilot AI · trade-pilot-ai.com — Tous droits réservés.</div>
+      <div>Fait avec rigueur à Paris &amp; Genève.</div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
