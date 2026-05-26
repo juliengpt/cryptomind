@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
   <rect width="32" height="32" rx="7" fill="#1A8917"/>
-  <text x="16" y="22" font-family="-apple-system,Inter,sans-serif" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="-1.5">B</text>
+  <text x="16" y="22" font-family="-apple-system,Inter,sans-serif" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="800" letter-spacing="-1.5">O</text>
   <circle cx="26" cy="6" r="4" fill="#FF7755"/>
 </svg>

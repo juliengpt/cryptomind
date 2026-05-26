@@ -213,4 +213,129 @@ async function generateArticle(siteConfig, newsItem) {
   throw new Error(`All LLM providers failed:\n${errors.join('\n')}`);
 }
 
-module.exports = { generateArticle, callGemini, callMistral, callGroq };
+// === CORNERSTONE ARTICLES (high-value, intent-driven, 3000-4000 words) ===
+function buildCornerstonePrompt(siteConfig, topic) {
+  const secondary = (topic.secondaryKeywords || []).join(', ');
+  return `Tu es un consultant senior et journaliste SEO pour le blog français de "${siteConfig.siteName}" (${siteConfig.domain}).
+Le produit promu sur ce site est : ${siteConfig.productPitch}.
+
+Tu vas écrire un article CORNERSTONE SEO de 3000-4000 mots en français, qualité magazine business (style Les Echos, Maddyness, Le Figaro Économie). Pas un article de news, mais un GUIDE de référence qui doit rester pertinent 12 mois.
+
+=== SUJET ===
+Titre : ${topic.title}
+Mot-clé principal cible : "${topic.primaryKeyword}"
+Mots-clés secondaires (à intégrer naturellement) : ${secondary}
+Angle de l'article : ${topic.angle}
+Intention de recherche : ${topic.userIntent}
+Catégorie : ${topic.category}
+
+=== STRUCTURE OBLIGATOIRE ===
+
+1. Introduction (200-250 mots) : pose le problème concret, donne un chiffre choc ou une statistique réelle, promet la valeur de l'article. Pas de "Dans cet article nous allons voir..."
+
+2. 7 à 9 sections H2 thématiques (350-450 mots chacune). Chaque section :
+   - Titre H2 clair contenant un mot-clé naturellement
+   - 2-3 sous-sections H3 quand pertinent (utilise <h3>)
+   - Contenu dense : exemples chiffrés concrets, cas réels, citations d'experts fictives mais crédibles (avec nom + fonction)
+   - Au moins UNE liste à puces <ul><li> ou liste numérotée <ol><li> par section
+   - Au moins UN <blockquote> ou un encadré utile dans tout l'article
+   - Si la section s'y prête : tableau HTML <table><thead><tr><th>...</th></tr></thead><tbody>... pour comparaisons/chiffres
+
+3. Section FAQ (8 questions H3) — questions réelles que les lecteurs se posent (utiles pour Google Featured Snippets)
+
+4. Conclusion (200-300 mots) : récapitule, ouvre sur l'action, mentionne ${siteConfig.siteName} et lie naturellement vers /candidature/ avec ancre <a href="/candidature/">
+
+=== EXIGENCES SEO & E-E-A-T ===
+
+- Densité du mot-clé principal : naturellement présent dans le H1, dans 3-4 H2, dans l'intro et la conclusion, et 5-8 fois dans le corps (densité 1-2%). Sans bourrer.
+- Mots-clés secondaires : chacun apparaît 2-3 fois dans l'article, dans des contextes différents
+- Voix active majoritaire, phrases variées (8 à 25 mots), ton expert mais accessible
+- Cite des données chiffrées plausibles (taux, montants, pourcentages, années) — invente si nécessaire mais reste réaliste
+- Mentionne au moins 3 outils, marques ou références concrètes (Stripe, Wise, Companies House, HMRC, Meta Ads Library, AliExpress, etc.)
+- Author tone : journaliste qui maîtrise le sujet, pas un robot enthousiaste. Évite : "découvrez", "incroyable", "fou", "magnifique", "il suffit de"
+- Ajoute au moins 2 liens internes contextuels vers d'autres pages : /candidature/, / (homepage avec ancre #services, #methode, #faq)
+- Termine chaque article par une CTA-section : <p style="..."> ou <div class="cornerstone-cta"> avec un appel à action vers /candidature/
+
+=== FORMAT DE SORTIE STRICT ===
+
+Réponds UNIQUEMENT avec ce JSON valide (aucun texte avant/après, pas de markdown fences) :
+
+{
+  "slug": "${topic.slug}",
+  "title": "${topic.title}",
+  "metaDescription": "Meta description SEO 150-155 caractères, contient le mot-clé principal, donne envie de cliquer",
+  "category": "${topic.category}",
+  "tags": ["${topic.primaryKeyword}", "tag2", "tag3", "tag4", "tag5", "tag6"],
+  "heroAlt": "Description alt text de l'image hero (en français)",
+  "imageQueries": {
+    "hero": "english pexels search query 4-6 words specific to topic",
+    "inline1": "english pexels query 3-5 words",
+    "inline2": "english pexels query 3-5 words",
+    "inline3": "english pexels query 3-5 words"
+  },
+  "sections": [
+    {"title": "Intro (H2 du sujet)", "content": "<p>Introduction 200-250 mots...</p>"},
+    {"title": "Titre H2 section 2", "content": "<p>...</p><h3>Sous-titre</h3><p>...</p><ul><li>...</li></ul>"},
+    {"title": "Titre H2 section 3", "content": "<p>...</p><table>...</table>"},
+    {"title": "Titre H2 section 4", "content": "<p>...</p><blockquote>Citation experte</blockquote><p>...</p>"},
+    {"title": "Titre H2 section 5", "content": "<p>...</p>"},
+    {"title": "Titre H2 section 6", "content": "<p>...</p>"},
+    {"title": "Titre H2 section 7", "content": "<p>...</p>"},
+    {"title": "Questions fréquentes", "content": "<h3>Question 1 ?</h3><p>Réponse 80-120 mots...</p><h3>Question 2 ?</h3><p>...</p><h3>Question 3 ?</h3><p>...</p><h3>Question 4 ?</h3><p>...</p><h3>Question 5 ?</h3><p>...</p><h3>Question 6 ?</h3><p>...</p><h3>Question 7 ?</h3><p>...</p><h3>Question 8 ?</h3><p>...</p>"},
+    {"title": "Conclusion", "content": "<p>Récap + ouverture vers <a href=\"/candidature/\">${siteConfig.siteName}</a>...</p><div class=\"cornerstone-cta\" style=\"margin-top:32px;padding:24px;background:var(--bg-alt,#F7F5F0);border-radius:12px;text-align:center\"><p style=\"margin:0 0 16px;font-size:17px;color:var(--fg,#0E0E10)\">Prêt à <strong>ouvrir votre boutique</strong> ?</p><a href=\"/candidature/\" style=\"display:inline-block;background:var(--shopify,#1A8917);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none\">Évaluer mon profil →</a></div>"}
+  ],
+  "faqJsonLd": [
+    {"q": "Question 1 ?", "a": "Réponse courte 50-80 mots"},
+    {"q": "Question 2 ?", "a": "Réponse courte"},
+    {"q": "Question 3 ?", "a": "Réponse courte"},
+    {"q": "Question 4 ?", "a": "Réponse courte"}
+  ]
+}
+
+VALIDATION FINALE — vérifie avant de répondre :
+- Total mots toutes sections ≥ 3000 (vise 3500)
+- ${topic.primaryKeyword} apparaît dans le H1 (title), au moins 2 H2, intro, conclusion
+- 7+ sections + section FAQ + conclusion CTA = 9+ items dans "sections"
+- AUCUN markdown, AUCUN texte hors JSON, JSON parsable strictement`;
+}
+
+async function callGeminiCornerstone(siteConfig, topic) {
+  if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing');
+  const body = JSON.stringify({
+    contents: [{ parts: [{ text: buildCornerstonePrompt(siteConfig, topic) }] }],
+    generationConfig: { temperature: 0.65, maxOutputTokens: 16384, topP: 0.95 },
+  });
+
+  for (const model of GEMINI_MODELS) {
+    try {
+      const res = await postJson({
+        hostname: 'generativelanguage.googleapis.com',
+        path: `/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      if (res.status !== 200) {
+        console.log(`  [LLM] ${model} status ${res.status}, trying next…`);
+        continue;
+      }
+      const data = JSON.parse(res.text);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) { console.log(`  [LLM] ${model} returned empty, trying next…`); continue; }
+      return { ...extractJson(text), _model: model };
+    } catch (err) {
+      console.log(`  [LLM] ${model} error: ${err.message.slice(0, 100)}, trying next…`);
+    }
+  }
+  throw new Error('All Gemini models failed on cornerstone');
+}
+
+async function generateCornerstone(siteConfig, topic) {
+  console.log(`  [Cornerstone] "${topic.title}" (${topic.primaryKeyword})`);
+  const article = await callGeminiCornerstone(siteConfig, topic);
+  if (!article.slug || !article.title || !article.sections || article.sections.length < 7) {
+    throw new Error(`Invalid cornerstone structure: slug=${!!article.slug}, sections=${article.sections?.length}`);
+  }
+  return { ...article, _generatedBy: 'Gemini-Cornerstone', _isCornerstone: true };
+}
+
+module.exports = { generateArticle, generateCornerstone, callGemini, callMistral, callGroq };

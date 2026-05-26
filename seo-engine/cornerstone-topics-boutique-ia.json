@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "societe-uk-limited-resident-francais-guide-2026",
+    "title": "Société UK Limited pour résident français : guide complet 2026",
+    "primaryKeyword": "société UK Ltd français",
+    "secondaryKeywords": ["UK Limited résident fiscal France", "ouvrir Ltd à distance", "convention fiscale France-UK"],
+    "angle": "guide-pratique",
+    "intent": "informational",
+    "userIntent": "Comprendre comment un résident français peut légalement créer et opérer une UK Limited Company en 2026 (procédure, fiscalité, banques, déclarations)",
+    "category": "creation-entreprise"
+  },
+  {
+    "slug": "fiscalite-uk-ltd-vs-sas-comparatif-honnete",
+    "title": "Fiscalité UK Ltd vs SAS française : comparatif honnête (2026)",
+    "primaryKeyword": "fiscalité UK Ltd vs SAS",
+    "secondaryKeywords": ["UK Ltd impôt", "SAS Corporation Tax", "charges sociales SAS vs Ltd"],
+    "angle": "comparatif",
+    "intent": "commercial-investigation",
+    "userIntent": "Comparer chiffré entre UK Ltd et SAS française : taux d'imposition, charges, dividendes, flat tax, exemples concrets",
+    "category": "fiscalite"
+  },
+  {
+    "slug": "convention-fiscale-france-uk-residents-2026",
+    "title": "Convention fiscale France-UK : ce que ça change pour votre Ltd en 2026",
+    "primaryKeyword": "convention fiscale France-UK",
+    "secondaryKeywords": ["double imposition France-UK", "déclaration dividendes UK France", "formulaire 2047 Ltd"],
+    "angle": "guide-fiscal",
+    "intent": "informational",
+    "userIntent": "Comprendre comment éviter la double imposition entre France et UK quand on est résident français avec une Ltd",
+    "category": "fiscalite"
+  },
+  {
+    "slug": "ouvrir-uk-limited-distance-procedure-2026",
+    "title": "Ouvrir une UK Limited à distance depuis la France : la procédure complète",
+    "primaryKeyword": "ouvrir UK Ltd à distance France",
+    "secondaryKeywords": ["Companies House inscription", "Ltd sans résidence UK", "UK Limited registration"],
+    "angle": "tutoriel",
+    "intent": "transactional",
+    "userIntent": "Suivre étape par étape la création d'une UK Ltd depuis la France (Companies House, documents, délais, coûts)",
+    "category": "creation-entreprise"
+  },
+  {
+    "slug": "combien-gagne-dropshipper-france-2026",
+    "title": "Combien gagne vraiment un dropshipper en France en 2026 ? (chiffres réels)",
+    "primaryKeyword": "combien gagne un dropshipper",
+    "secondaryKeywords": ["revenu dropshipping France", "salaire e-commerçant débutant", "rentabilité boutique Shopify"],
+    "angle": "data-driven",
+    "intent": "informational",
+    "userIntent": "Avoir des chiffres réalistes et non-bullshit sur ce qu'on peut gagner en dropshipping en France",
+    "category": "rentabilite"
+  },
+  {
+    "slug": "10-niches-shopify-rentables-2026",
+    "title": "10 niches Shopify rentables en 2026 (et 5 à éviter absolument)",
+    "primaryKeyword": "niches Shopify rentables 2026",
+    "secondaryKeywords": ["meilleurs produits dropshipping", "niches e-commerce gagnantes", "produits qui marchent Shopify"],
+    "angle": "listicle-experte",
+    "intent": "commercial-investigation",
+    "userIntent": "Identifier des niches porteuses pour lancer une boutique Shopify en 2026 sans tomber sur des marchés saturés",
+    "category": "strategie"
+  },
+  {
+    "slug": "lancer-campagne-meta-ads-shopify-guide",
+    "title": "Lancer sa première campagne Meta Ads pour Shopify : guide complet 2026",
+    "primaryKeyword": "Meta Ads Shopify",
+    "secondaryKeywords": ["Facebook Ads e-commerce", "budget pub Shopify", "pixel Meta installation"],
+    "angle": "tutoriel-avance",
+    "intent": "transactional",
+    "userIntent": "Apprendre à monter une campagne Meta Ads qui convertit pour une boutique Shopify débutante",
+    "category": "marketing"
+  },
+  {
+    "slug": "compte-pro-multi-devises-uk-ltd-banques-2026",
+    "title": "Compte pro multi-devises pour UK Ltd : Wise, Revolut, Tide… le comparatif 2026",
+    "primaryKeyword": "compte pro UK Ltd",
+    "secondaryKeywords": ["banque UK Limited", "Wise Business Ltd", "Revolut Business Ltd"],
+    "angle": "comparatif-banques",
+    "intent": "commercial-investigation",
+    "userIntent": "Choisir la meilleure banque pro pour sa UK Ltd quand on est non-résident UK",
+    "category": "banque"
+  },
+  {
+    "slug": "service-shopify-cle-en-main-7-criteres",
+    "title": "Service Shopify clé en main : 7 critères pour bien choisir (et éviter les arnaques)",
+    "primaryKeyword": "service Shopify clé en main",
+    "secondaryKeywords": ["agence Shopify dropshipping", "boutique e-commerce clé en main", "service ouverture boutique en ligne"],
+    "angle": "guide-achat",
+    "intent": "commercial-investigation",
+    "userIntent": "Comparer les services qui montent une boutique Shopify pour vous (et repérer les arnaques)",
+    "category": "comparatif"
+  },
+  {
+    "slug": "cout-reel-lancer-boutique-ecommerce-2026",
+    "title": "Combien coûte vraiment de lancer une boutique e-commerce en 2026 ? (budget honnête)",
+    "primaryKeyword": "coût lancement boutique e-commerce",
+    "secondaryKeywords": ["budget Shopify débutant", "investissement initial dropshipping", "combien investir e-commerce"],
+    "angle": "data-budget",
+    "intent": "informational",
+    "userIntent": "Connaître le vrai budget total pour lancer une boutique en ligne en France en 2026",
+    "category": "rentabilite"
+  },
+  {
+    "slug": "dropshipping-vs-print-on-demand-2026",
+    "title": "Dropshipping vs Print-on-demand : quel modèle choisir en 2026 ?",
+    "primaryKeyword": "dropshipping vs print on demand",
+    "secondaryKeywords": ["POD vs dropshipping", "Printful Shopify", "modèle e-commerce sans stock"],
+    "angle": "comparatif-business-models",
+    "intent": "commercial-investigation",
+    "userIntent": "Choisir entre dropshipping classique et print-on-demand pour lancer son e-commerce",
+    "category": "strategie"
+  },
+  {
+    "slug": "tva-uk-ltd-making-tax-digital-2026",
+    "title": "TVA UK pour société Ltd : Making Tax Digital, seuils, déclarations (guide 2026)",
+    "primaryKeyword": "TVA UK Ltd",
+    "secondaryKeywords": ["VAT UK Limited", "Making Tax Digital MTD", "seuil TVA UK 90000"],
+    "angle": "guide-fiscal",
+    "intent": "informational",
+    "userIntent": "Comprendre les obligations TVA pour une UK Ltd : quand s'inscrire, quels seuils, comment déclarer",
+    "category": "fiscalite"
+  },
+  {
+    "slug": "mandat-gestion-ecommerce-debutants-guide",
+    "title": "Mandat de gestion e-commerce : ce que c'est, comment ça marche, ce qu'il faut vérifier",
+    "primaryKeyword": "mandat gestion e-commerce",
+    "secondaryKeywords": ["gestion boutique en ligne déléguée", "mandataire opérationnel Shopify", "service de gestion boutique"],
+    "angle": "guide-juridique",
+    "intent": "commercial-investigation",
+    "userIntent": "Comprendre le concept de mandat de gestion pour un e-commerce et ce qu'il faut négocier dans le contrat",
+    "category": "juridique"
+  },
+  {
+    "slug": "trouver-fournisseurs-fiables-shopify-2026",
+    "title": "Comment trouver des fournisseurs fiables pour votre boutique Shopify (méthode 2026)",
+    "primaryKeyword": "fournisseurs Shopify fiables",
+    "secondaryKeywords": ["AliExpress vs CJ Dropshipping", "fournisseurs européens dropshipping", "Spocket alternatives"],
+    "angle": "tutoriel",
+    "intent": "transactional",
+    "userIntent": "Identifier les bons fournisseurs pour son e-commerce (qualité, délais, fiabilité, alternatives à AliExpress)",
+    "category": "fournisseurs"
+  },
+  {
+    "slug": "lancer-boutique-shopify-sans-expertise-2026",
+    "title": "Lancer une boutique Shopify sans expertise technique : 5 méthodes (du DIY au clé en main)",
+    "primaryKeyword": "lancer boutique Shopify sans expertise",
+    "secondaryKeywords": ["ouvrir boutique en ligne facilement", "Shopify débutant complet", "e-commerce sans compétences"],
+    "angle": "guide-options",
+    "intent": "commercial-investigation",
+    "userIntent": "Comparer les différentes options pour démarrer une boutique Shopify quand on n'y connaît rien techniquement",
+    "category": "demarrage"
+  }
+]
