@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://boutiqueia.com/sitemap.xml
+Sitemap: https://ouvrebox.com/sitemap.xml
