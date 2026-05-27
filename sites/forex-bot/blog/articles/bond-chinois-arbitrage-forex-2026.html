@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chine : le rallye obligataire s'essouffle, l'arbitrage prend le relais — ForexBot AI</title>
+<meta name="description" content="Les investisseurs chinois parient contre le rallye des obligations à deux ans. Analyse des stratégies d'arbitrage et de leurs implications pour les marchés financiers mondiaux." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forexbotia.com/blog/articles/bond-chinois-arbitrage-forex-2026" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#020617;--bg-soft:#0B1220;--bg-card:#0F172A;
+    --fg:#F8FAFC;--fg-soft:#CBD5E1;--fg-muted:#94A3B8;--fg-dim:#64748B;
+    --green:#22C55E;--green-dark:#16A34A;--green-soft:rgba(34,197,94,.15);
+    --cyan:#06B6D4;--cyan-soft:rgba(6,182,212,.15);
+    --red:#EF4444;--red-soft:rgba(239,68,68,.15);
+    --line:rgba(255,255,255,.08);--line-strong:rgba(255,255,255,.14);
+    --grid:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(34,197,94,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,197,94,.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at 50% 0%,black 30%,transparent 70%);
+  }
+  main, nav, footer{position:relative;z-index:1}
+
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(34px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.02}
+  h3{font-size:clamp(19px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  p{color:var(--fg-muted)}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:500;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:20px;height:1px;background:var(--green)}
+  .lede{font-size:clamp(16px,1.4vw,18px);line-height:1.55;color:var(--fg-muted);max-width:58ch}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+  .btn-primary{background:var(--green);color:#0B1220;box-shadow:0 0 0 1px rgba(34,197,94,.3), 0 10px 30px -8px rgba(34,197,94,.4)}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 0 0 1px rgba(34,197,94,.5), 0 18px 50px -10px rgba(34,197,94,.5)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:var(--fg);border-color:var(--line-strong);backdrop-filter:blur(10px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--fg-muted)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(2,6,23,.7);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:18px;color:var(--fg);font-weight:700;letter-spacing:-.02em}
+  .logo-mark{width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,var(--green),var(--green-dark));display:grid;place-items:center;color:#0B1220;font-weight:800;font-size:12px;letter-spacing:-.04em;position:relative}
+  .logo-mark::before{content:"";position:absolute;inset:-1px;border-radius:7px;border:1px solid rgba(34,197,94,.4);pointer-events:none}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--fg)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-10%;right:-15%;width:60%;height:140%;
+    background:radial-gradient(ellipse, rgba(34,197,94,.12) 0%, transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(34,197,94,.06);border:1px solid var(--line-strong);font-size:13px;color:var(--fg-soft);font-weight:500}
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:-.02em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(34,197,94,.15)}
+
+  /* Hero form */
+  .hero-form-card{background:var(--bg-card);border:1px solid var(--line-strong);padding:32px 28px;border-radius:14px;box-shadow:0 24px 60px -28px rgba(0,0,0,.7), 0 0 0 1px rgba(34,197,94,.04) inset;position:relative}
+  .hero-form-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:2px;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:14px 14px 0 0}
+  .hero-form-card h3{font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:rgba(255,255,255,.03);border:1px solid var(--line-strong);padding:12px 14px;border-radius:8px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--green);background:rgba(255,255,255,.05);box-shadow:0 0 0 4px rgba(34,197,94,.1)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--green);flex-shrink:0}
+  .hero-form-card .check a{color:var(--green);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14px}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:40px 0 60px}}
+  @media(max-width:560px){.hero{padding:32px 0 50px}.hero h1{font-size:clamp(34px,9vw,52px);margin:14px 0 14px}.hero-trust{gap:14px;font-size:12px}.hero-form-card{padding:24px 20px}.hero-form-card .row{grid-template-columns:1fr}}
+
+  /* Live ticker strip */
+  .ticker{padding:20px 0;border-bottom:1px solid var(--line);background:var(--bg-soft);overflow:hidden}
+  .ticker-row{display:flex;gap:48px;align-items:center;animation:tickScroll 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:13px;white-space:nowrap}
+  .ticker-row .pair{display:inline-flex;align-items:center;gap:10px;color:var(--fg-soft)}
+  .ticker-row .pair .sym{color:var(--fg);font-weight:600}
+  .ticker-row .pair .price{color:var(--fg)}
+  .ticker-row .pair .delta.up{color:var(--green)}
+  .ticker-row .pair .delta.down{color:var(--red)}
+  @keyframes tickScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-row{animation:none}}
+
+  /* Numbers strip */
+  .numbers{padding:90px 0;border-bottom:1px solid var(--line)}
+  .num-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;max-width:1100px;margin:0 auto}
+  .num{padding:0 16px;border-left:1px solid var(--line-strong)}
+  .num:first-child{border-left:none}
+  .num .v{font-family:'Inter',sans-serif;font-size:clamp(40px,4.5vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1;color:var(--fg)}
+  .num .v sup{font-size:.4em;color:var(--green);font-weight:500;margin-left:2px;vertical-align:top}
+  .num .v sub{font-size:.35em;color:var(--fg-dim);font-weight:500;vertical-align:baseline;margin-left:4px;font-family:'JetBrains Mono',monospace}
+  .num .lbl{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+  @media(max-width:860px){.num-grid{grid-template-columns:repeat(2,1fr);gap:30px}.num{border-left:none;border-top:1px solid var(--line-strong);padding:24px 8px}.num:first-child,.num:nth-child(2){border-top:none;padding-top:0}}
+
+  /* Features grid */
+  .features{padding:110px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .features-head h2{margin-top:14px}
+  .features-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fcard{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative;transition:transform .35s cubic-bezier(0.16,1,0.3,1),border-color .35s}
+  .fcard:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.3)}
+  .fcard::before{content:"";position:absolute;top:0;left:0;width:48px;height:1px;background:linear-gradient(90deg,var(--green),transparent)}
+  .fcard-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);letter-spacing:.06em;margin-bottom:18px;font-weight:500}
+  .fcard h3{margin-bottom:10px;font-size:19px}
+  .fcard p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:980px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.features-grid{grid-template-columns:1fr}}
+
+  /* Steps */
+  .steps{padding:110px 0;border-bottom:1px solid var(--line)}
+  .steps-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .steps-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:32px 28px;position:relative}
+  .step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);letter-spacing:.08em;margin-bottom:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+  .step-num::before{content:"";width:14px;height:1px;background:var(--green)}
+  .step h3{font-size:19px;margin-bottom:10px}
+  .step p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  .step-meta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim);letter-spacing:.04em;display:flex;justify-content:space-between;text-transform:uppercase}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
+
+  /* Testimonials */
+  .testi-section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .testi-head{max-width:780px;margin:0 auto 70px;text-align:center}
+  .testi-head h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .testi{background:var(--bg-card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi blockquote{font-size:15.5px;line-height:1.5;color:var(--fg);font-weight:400}
+  .testi blockquote::before{content:"";display:block;width:24px;height:2px;background:var(--green);margin-bottom:14px}
+  .testi-author{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green-dark));color:#0B1220;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.02em}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600}
+  .testi-meta .role{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--fg-dim)}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{padding:110px 0;border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line-strong)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:18px;color:var(--fg);font-weight:600;letter-spacing:-.01em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:rgba(34,197,94,.08);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s;color:var(--green);font-size:14px}
+  details[open] summary .ico{background:var(--green);color:#0B1220;transform:rotate(45deg);border-color:var(--green)}
+  details p{margin-top:14px;font-size:14.5px;line-height:1.65;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* CTA final */
+  .cta-final{padding:130px 0;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 900px 500px at 50% 50%, rgba(34,197,94,.12), transparent 60%);pointer-events:none}
+  .cta-final-inner{max-width:760px;margin:0 auto;position:relative;z-index:2}
+  .cta-final h2{font-size:clamp(40px,7vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1}
+  .cta-final h2 .accent{color:var(--green);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .cta-final p{margin:24px auto 36px;max-width:54ch;font-size:17px;color:var(--fg-muted)}
+  .cta-meta{margin-top:30px;font-size:12.5px;color:var(--fg-dim);display:flex;gap:20px;justify-content:center;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.02em}
+
+  /* Success modal */
+  .success-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--bg-card);border:1px solid var(--green);max-width:460px;padding:44px 36px;text-align:center;border-radius:16px;box-shadow:0 0 0 1px rgba(34,197,94,.2), 0 50px 100px -20px rgba(0,0,0,.8);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:60px;height:60px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;margin:0 auto 20px;border:1px solid rgba(34,197,94,.4)}
+  .success-card h3{font-size:24px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  /* Footer */
+  footer{padding:64px 0 28px;background:rgba(0,0,0,.2);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:42px;margin-bottom:48px}
+  .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:var(--fg-dim);transition:color .2s}
+  .foot-col a:hover{color:var(--green)}
+  .foot-brand p{font-size:13px;color:var(--fg-dim);line-height:1.65;margin:16px 0 22px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .2s}
+  .foot-social a:hover{border-color:var(--green);color:var(--green);background:rgba(34,197,94,.05)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--fg-dim)}
+  .disclaimer{font-size:11.5px;line-height:1.65;color:var(--fg-dim);margin-top:18px;max-width:90ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}.numbers,.features,.steps,.testi-section,.faq{padding:64px 0}.cta-final{padding:80px 0}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">FB</span>
+      ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#fonctionnalites">Modules</a>
+      <a href="#etapes">Méthode</a>
+      <a href="#performance">Performance</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon bot <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>27 mai 2026</time>
+  <span>14 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Chine : le rallye obligataire s'essouffle, l'arbitrage prend le relais</h1>
+<p class="lede" style="margin-top:24px">Les investisseurs chinois parient contre le rallye des obligations à deux ans. Analyse des stratégies d'arbitrage et de leurs implications pour les marchés financiers mondiaux.</p>
+<img class="article-hero-img" src="../images/bond-chinois-arbitrage-forex-2026.png" alt="Graphique de marché boursier avec des bougies japonaises et des flèches indiquant la tendance" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Le Rallye Obligataire Chinois Sous Pression : Premiers Signes d'Essoufflement</h2>
+<p>Après des mois d'une performance impressionnante, le marché obligataire chinois, en particulier les bons du Trésor à deux ans, semble atteindre ses limites. Les investisseurs, autrefois prompts à parier sur la poursuite de la hausse des prix (et donc la baisse des rendements), commencent à douter de la durabilité de ce rallye. Cette hésitation se traduit par une recherche de nouvelles stratégies pour capitaliser sur cette potentielle inversion de tendance. Les bons du Trésor à deux ans, considérés comme des actifs relativement sûrs, avaient attiré une forte demande, poussant leurs rendements à des niveaux historiquement bas. Cette dynamique s'explique par plusieurs facteurs, notamment une politique monétaire accommodante de la Banque Populaire de Chine (BPC) et une recherche de refuges face à l'incertitude économique mondiale. Cependant, comme le souligne un analyste financier basé à Shanghai : "Le marché a peut-être anticipé trop rapidement une détente monétaire plus agressive. Les signaux économiques récents suggèrent une approche plus prudente de la part des autorités, ce qui pourrait freiner l'enthousiasme des 'bond bulls'." Cette défiance croissante ouvre la porte à des stratégies d'investissement plus sophistiquées, où les investisseurs cherchent à exploiter les écarts de prix et les inefficiences relatives entre différents instruments financiers. L'attention se tourne ainsi vers des techniques d'arbitrage, traditionnellement plus courantes sur les marchés occidentaux, mais qui gagnent en popularité en Chine. Ces mouvements signalent une maturité accrue des investisseurs chinois et une volonté d'adopter des approches plus complexes pour naviguer dans un environnement de marché en mutation rapide. La question n'est plus de savoir si le rallye va continuer, mais plutôt comment tirer parti de son éventuel ralentissement ou de sa correction. L'émergence de ces stratégies d'arbitrage témoigne d'une adaptation aux dynamiques globales et d'une recherche constante de rendements optimisés, même dans des marchés perçus comme moins volatils.</p>
+
+<figure><img src="../images/bond-chinois-arbitrage-forex-2026-1.png" alt="L'Arbitrage : Une Stratégie Sophistiquée S'Invite en Chine" loading="lazy"><figcaption>L'Arbitrage : Une Stratégie Sophistiquée S'Invite en Chine</figcaption></figure>
+<h2>L'Arbitrage : Une Stratégie Sophistiquée S'Invite en Chine</h2>
+<p>Face aux doutes sur la poursuite du rallye obligataire, les investisseurs chinois se tournent vers l'arbitrage, une technique qui consiste à exploiter de très faibles différences de prix entre des instruments financiers liés. Traditionnellement plus prisée aux États-Unis et en Europe, cette approche gagne du terrain sur les marchés asiatiques. L'arbitrage vise à générer un profit quasi sans risque en achetant un actif sur un marché où il est sous-évalué et en le vendant simultanément sur un autre marché où il est surévalué, ou en exploitant des divergences entre des instruments dérivés et leurs sous-jacents. Dans le contexte actuel des bons du Trésor chinois à deux ans, les stratégies d'arbitrage pourraient impliquer, par exemple, des transactions sur le marché au comptant combinées à des opérations sur les contrats à terme (futures) ou les swaps de taux d'intérêt. L'objectif est de profiter de désalignements temporaires entre le prix spot de l'obligation et son prix attendu dans le futur, ou entre des obligations similaires avec des maturités légèrement différentes. "C'est une évolution naturelle pour un marché qui atteint une certaine profondeur", explique un gestionnaire de fonds basé à Hong Kong. "Les stratégies simples deviennent moins rentables lorsque tout le monde les adopte. L'arbitrage permet de trouver des niches de profit plus discrètes, mais potentiellement stables." Cette montée en puissance de l'arbitrage souligne plusieurs tendances clés : une sophistication croissante des acteurs du marché chinois, une intégration plus poussée avec les marchés financiers mondiaux, et une recherche de rendements absolus plutôt que relatifs. Cela demande une infrastructure technologique robuste, des capacités d'analyse de données pointues et une exécution rapide pour saisir les opportunités avant qu'elles ne disparaissent. Les acteurs capables de maîtriser ces techniques d'arbitrage pourraient bien se distinguer dans les mois à venir, alors que la volatilité pourrait augmenter sur certains segments du marché obligataire.</p>
+
+<h2>Analyse des Mécanismes d'Arbitrage sur les Bons du Trésor Chinois</h2>
+<p>L'application des stratégies d'arbitrage aux bons du Trésor chinois à deux ans nécessite une compréhension fine des différents instruments et de leurs corrélations. Les investisseurs peuvent par exemple cibler les écarts entre le rendement du bon à deux ans négocié sur le marché au comptant et le rendement implicite dans les contrats à terme sur obligations d'État chinoises. Si le marché à terme anticipe une baisse des taux plus prononcée que ce que le marché spot ne reflète, un arbitragiste pourrait vendre le contrat à terme et acheter l'obligation physique pour encaisser la différence, une fois les positions dénouées. Une autre approche consiste à exploiter les différences de rendement entre des obligations d'État chinoises de maturités adjacentes, par exemple entre le bon à deux ans et celui à cinq ans, si la courbe des taux présente des anomalies temporaires. Les swaps de taux d'intérêt (IRS) peuvent également jouer un rôle crucial. Un investisseur pourrait échanger un taux fixe contre un taux variable basé sur la performance des bons du Trésor, s'attendant à ce que le taux variable (lié aux rendements obligataires) baisse plus rapidement que prévu. "Ces opérations nécessitent une gestion active des risques et une compréhension des facteurs qui influencent la courbe des taux, comme les anticipations d'inflation, la politique de la banque centrale et les flux de capitaux étrangers", commente un expert en dérivés. L'utilisation d'algorithmes de trading sophistiqués est souvent indispensable pour identifier ces opportunités fugaces et exécuter les transactions à haute fréquence. La liquidité de ces marchés est un facteur déterminant ; les stratégies d'arbitrage sont plus efficaces lorsque les volumes de transactions sont suffisants pour permettre une entrée et une sortie rapides sans impacter significativement les prix. La complexité de ces opérations souligne l'évolution du paysage financier chinois, qui se rapproche des standards internationaux en matière d'instruments et de pratiques de trading.</p>
+
+<figure><img src="../images/bond-chinois-arbitrage-forex-2026-2.png" alt="L'IA et le Trading Automatisé : Une Réponse aux Nouvelles Stratégies d'Investissement" loading="lazy"><figcaption>L'IA et le Trading Automatisé : Une Réponse aux Nouvelles Stratégies d'Investissement</figcaption></figure>
+<h2>L'IA et le Trading Automatisé : Une Réponse aux Nouvelles Stratégies d'Investissement</h2>
+<p>L'essor des stratégies d'arbitrage et la recherche de profits dans des marchés de plus en plus complexes trouvent un écho naturel dans le domaine du trading automatisé par intelligence artificielle. Alors que les investisseurs traditionnels délaissent les approches simplistes pour adopter des techniques sophistiquées, les systèmes basés sur l'IA se révèlent particulièrement adaptés. Ces technologies peuvent analyser d'énormes volumes de données financières en temps réel, identifier des corrélations subtiles entre différents actifs et marchés, et exécuter des transactions avec une rapidité et une précision inatteignables pour un opérateur humain. Dans le contexte des bons du Trésor chinois et des stratégies d'arbitrage, un agent IA pourrait surveiller en permanence les prix sur le marché au comptant, les contrats à terme, les swaps, ainsi que les indicateurs macroéconomiques clés et les annonces de la BPC. Il pourrait ainsi détecter des divergences de prix infimes et déclencher des ordres d'achat et de vente simultanés pour capturer les profits d'arbitrage avant même qu'ils ne soient évidents pour les analystes humains. "L'IA ne se contente pas de suivre des règles prédéfinies ; elle apprend et s'adapte en continu", explique un chercheur en finance computationnelle. "Elle peut identifier des schémas de trading uniques et exploiter des inefficiences de marché que nous n'aurions peut-être jamais soupçonnées." Cette capacité d'apprentissage continu est cruciale, car les conditions de marché et les opportunités d'arbitrage évoluent constamment. Pour les investisseurs cherchant à naviguer dans la complexité croissante des marchés obligataires, notamment en Chine, l'adoption d'outils de trading automatisés alimentés par l'IA pourrait représenter un avantage concurrentiel décisif. Cela permet non seulement d'optimiser la recherche de rendements, mais aussi de gérer plus efficacement les risques associés à des stratégies plus élaborées.</p>
+
+<h2>Impact sur le Marché du Forex : Quand les Flux Obligataires Influencent les Devises</h2>
+<p>Les mouvements sur le marché obligataire chinois, même s'ils concernent des instruments locaux, ne sont pas sans répercussions sur le marché des changes (Forex). Les stratégies d'arbitrage et les doutes sur le rallye des bons du Trésor peuvent influencer les flux de capitaux internationaux et, par conséquent, la valeur du Yuan chinois (CNY) face aux autres devises majeures. Par exemple, si les investisseurs étrangers retirent leurs fonds des obligations chinoises en raison de rendements moins attractifs ou d'une perception de risque accrue, cela peut entraîner une pression à la vente sur le Yuan. Inversement, si les stratégies d'arbitrage attirent de nouveaux capitaux, cela pourrait soutenir la devise. Les fluctuations des rendements obligataires ont un impact direct sur les différentiels de taux d'intérêt entre la Chine et les autres grandes économies. Ces différentiels sont un moteur majeur des mouvements de devises sur le Forex. Si les rendements chinois baissent significativement par rapport à ceux des États-Unis ou de l'Europe, cela peut rendre le Yuan moins attrayant pour les carry trades (stratégies consistant à emprunter dans une devise à faible taux pour investir dans une devise à taux élevé). "Le marché du Forex est incroyablement sensible aux flux de capitaux et aux anticipations de politique monétaire", souligne un trader forex expérimenté. "Même des changements subtils dans la perception du risque obligataire chinois peuvent se traduire par des mouvements notables sur EUR/CNY ou USD/CNY." De plus, la confiance générale des investisseurs dans l'économie chinoise, souvent reflétée par la performance de ses marchés obligataires, influence directement la perception du risque global. Une instabilité perçue sur le marché obligataire pourrait accroître l'aversion au risque mondiale, affectant potentiellement d'autres paires de devises majeures comme EUR/USD ou USD/JPY. Ainsi, comprendre les dynamiques internes du marché obligataire chinois est essentiel pour anticiper les mouvements sur le Forex.</p>
+
+<figure><img src="../images/bond-chinois-arbitrage-forex-2026-3.png" alt="Le Rôle Crucial de l'IA dans la Navigation sur le Forex" loading="lazy"><figcaption>Le Rôle Crucial de l'IA dans la Navigation sur le Forex</figcaption></figure>
+<h2>Le Rôle Crucial de l'IA dans la Navigation sur le Forex</h2>
+<p>Dans ce contexte de flux de capitaux fluctuants et d'interconnexion croissante entre les marchés obligataires et le Forex, l'intelligence artificielle offre des outils puissants pour naviguer avec succès. Les agents IA spécialisés dans le trading de devises peuvent analyser en temps réel une multitude de facteurs : les données macroéconomiques chinoises (PIB, inflation, décisions de la BPC), les différentiels de taux d'intérêt, les indices de sentiment des investisseurs, les flux de capitaux, mais aussi les mouvements sur les marchés obligataires mondiaux et les prix des matières premières. En traitant cette avalanche d'informations, l'IA peut identifier des opportunités de trading sur le Forex bien avant les analystes humains. Par exemple, un système d'IA pourrait détecter une corrélation historique entre une baisse des rendements des bons du Trésor chinois à deux ans et une appréciation du Dollar US face au Yuan, et placer automatiquement des ordres de vente sur la paire USD/CNY. "La vitesse d'exécution est primordiale sur le Forex", rappelle un ancien trader de banque d'investissement. "Les opportunités peuvent se présenter et disparaître en quelques secondes. L'IA est le seul moyen de ne pas les manquer." De plus, les algorithmes d'IA peuvent gérer le risque de manière dynamique, en ajustant la taille des positions, en plaçant des stop-loss et des take-profit optimaux en fonction de la volatilité du marché et des scénarios prévus. Ils peuvent également identifier et exploiter des inefficiences temporaires sur certaines paires de devises, similaires aux stratégies d'arbitrage sur les obligations, mais appliquées aux marchés des changes. L'adoption de ces technologies permet aux traders de passer d'une approche réactive à une approche proactive, anticipant les mouvements plutôt que de simplement réagir aux nouvelles.</p>
+
+<h2>Perspectives Futures : Vers une Intégration Accrue des Marchés ?</h2>
+<p>L'évolution observée sur le marché obligataire chinois, avec l'adoption de stratégies d'arbitrage plus complexes, et son impact potentiel sur le marché des changes, soulignent une tendance de fond : l'intégration et la sophistication croissantes des marchés financiers mondiaux. Les barrières géographiques et sectorielles s'estompent, rendant les marchés plus interconnectés que jamais. Les décisions politiques prises à Pékin peuvent avoir des répercussions immédiates sur les places financières de New York ou de Londres, et vice-versa. Dans ce contexte, la capacité à analyser et à réagir rapidement à ces interconnexions devient un avantage compétitif majeur. Les investisseurs qui parviennent à comprendre les dynamiques sous-jacentes, qu'il s'agisse de l'arbitrage sur les obligations chinoises ou des mouvements de devises qui en découlent, seront les mieux placés pour prospérer. L'avenir des marchés financiers semble disegné par la capacité à intégrer des analyses multi-marchés et à utiliser des outils technologiques avancés. Les plateformes de trading qui combinent l'analyse fondamentale, l'analyse technique et les capacités prédictives de l'IA seront probablement au premier plan. La Chine, en tant que deuxième économie mondiale, joue un rôle de plus en plus central dans ces dynamiques. L'évolution de ses marchés financiers, y compris l'adoption de nouvelles stratégies comme l'arbitrage, est un baromètre important de la santé économique globale et des tendances d'investissement futures. Il est probable que nous assistions à une adoption encore plus large de stratégies sophistiquées, nécessitant une expertise pointue et des outils technologiques de pointe.</p>
+
+<h2>Le Trading Automatisé par IA : Un Allié Incontournable pour Demain</h2>
+<p>Face à cette complexité croissante et à cette interconnexion des marchés, la question n'est plus de savoir si le trading automatisé par IA est une option, mais plutôt comment l'intégrer efficacement dans une stratégie d'investissement globale. Les agents IA, capables de trader le Forex 24h/24, 7j/7, offrent une solution puissante pour exploiter les opportunités qui émergent à toute heure, y compris celles liées aux développements sur les marchés obligataires chinois ou à leurs répercussions sur les devises. Ces systèmes peuvent exécuter des stratégies complexes, basées sur des analyses de données massives et des algorithmes d'apprentissage profond, permettant de capturer des profits dans des conditions de marché volatiles ou en évolution rapide. Contrairement aux traders humains, l'IA n'est pas sujette à la fatigue, aux émotions ou aux biais cognitifs, ce qui garantit une exécution cohérente des stratégies définies. Elle peut surveiller simultanément des dizaines de paires de devises, analyser les flux d'ordres, les indicateurs techniques et fondamentaux, et même anticiper les réactions du marché aux annonces économiques ou aux événements géopolitiques. Pour les investisseurs qui cherchent à diversifier leurs stratégies et à optimiser leurs rendements, notamment en tenant compte des mouvements sur les marchés obligataires mondiaux, l'IA représente une avancée technologique majeure. Elle permet de passer à l'échelle, d'automatiser des processus complexes et de rester compétitif dans un environnement financier en perpétuelle mutation. L'agent IA devient ainsi un partenaire essentiel pour quiconque souhaite naviguer avec succès sur les marchés financiers du futur, en exploitant les opportunités là où elles se trouvent, quand elles se trouvent.</p>
+
+<h2>Conclusion : Anticiper les Changements et Saisir les Opportunités</h2>
+<p>Le ralentissement du rallye des bons du Trésor chinois à deux ans et l'émergence de stratégies d'arbitrage sophistiquées ne sont que les derniers exemples de la dynamique constante des marchés financiers mondiaux. Ces développements, bien que spécifiques à un marché, ont des implications qui dépassent largement les frontières de la Chine, influençant notamment les flux de capitaux et la volatilité sur le marché du Forex. Dans ce paysage en évolution rapide, où la complexité et l'interconnexion ne cessent de croître, les investisseurs doivent s'adapter. L'adoption de nouvelles techniques, comme l'arbitrage, témoigne de cette adaptation. Cependant, la mise en œuvre efficace de ces stratégies requiert des outils et des capacités qui dépassent souvent les capacités humaines traditionnelles. C'est ici que l'intelligence artificielle et le trading automatisé entrent en jeu. En offrant la capacité d'analyser des données massives en temps réel, d'identifier des schémas complexes et d'exécuter des transactions avec une précision et une rapidité inégalées, l'IA devient un atout indispensable. Un agent IA qui trade le Forex 24h/24 peut non seulement suivre les opportunités générées par des événements comme ceux observés sur le marché obligataire chinois, mais aussi anticiper les tendances futures, en s'adaptant continuellement aux nouvelles conditions de marché. Pour les investisseurs désireux de sécuriser et d'optimiser leurs rendements dans un environnement financier de plus en plus exigeant, l'intégration de solutions de trading IA n'est plus une option, mais une nécessité stratégique.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#Chine</span> <span class="tag">#obligations</span> <span class="tag">#arbitrage</span> <span class="tag">#forex</span> <span class="tag">#IA</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir ForexBot AI <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="acier-us-guerre-inflation-forex-2026">Guerre, Inflation et l'Acier : L'Impact sur vos Investissements</a>
+<a href="taux-rendement-bons-tresor-americains-2026">Bons du Trésor US: Le rendement des 2 ans stable</a>
+<a href="hongrie-taux-interet-statu-quo-forexbot-2026">Hongrie : Statu Quo sur les Taux, Que Signifie l'Attente pour le Forex ?</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">FB</span>
+          ForexBot<span style="color:var(--green);font-weight:700;margin-left:4px">AI</span>
+        </a>
+        <p>L'agent IA de trading forex. Discipline algorithmique sur 14 paires majeures. Conçu en France.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Modules</a></li>
+          <li><a href="#etapes">Méthode</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Recherche</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#faq">Glossaire</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: ForexBot&nbsp;AI est une marque commerciale de ForexBot&nbsp;SAS. Le trading sur le marché des changes (forex) présente un niveau de risque élevé qui peut ne pas convenir à tous les investisseurs. Vous pouvez perdre la totalité ou plus de votre capital initial. Les performances passées ne préjugent pas des performances futures. Avant de trader, prenez connaissance des risques et assurez-vous de comprendre pleinement les risques encourus.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 ForexBot AI</span>
+      <span>Conçu en France · Brokers régulés FCA/CySEC/ASIC</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
