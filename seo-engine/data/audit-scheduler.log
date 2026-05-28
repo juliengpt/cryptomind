@@ -134,3 +134,38 @@ boutiqueia.com: 0 clicks, 0 impr, 1 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-05-25T07:56:20.556Z] ===== SEO Audit done =====
 [Mon 05/25/2026  9:56:20.76] === SEO audit done ===
+[Thu 05/28/2026  9:00:00.25] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[2026-05-28T07:00:01.625Z] ===== SEO Audit start =====
+[2026-05-28T07:00:01.629Z] Auditing crypto-mind...
+[2026-05-28T07:00:02.669Z] Auditing forex-bot...
+  [GSC] Sitemap refreshed: forexbotia.com
+[2026-05-28T07:00:16.544Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-05-28T07:00:27.547Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-05-28T07:00:35.156Z] Auditing trade-pilot...
+[2026-05-28T07:00:38.229Z] Auditing assurvie...
+  [GSC] Sitemap refreshed: assurviea.com
+[2026-05-28T07:00:40.965Z] Auditing boutique-ia...
+[2026-05-28T07:00:41.619Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-05-28T07:00:41.620Z] Re-deploying 7 sites after 9 fixes...
+[2026-05-28T07:02:03.031Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 7 impr, 0 issues, 0 auto-fixed
+forexbotia.com: 3 clicks, 142 impr, 1 issues, 2 auto-fixed
+epargneia.com: 15 clicks, 648 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 4 clicks, 190 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 11 clicks, 320 impr, 0 issues, 1 auto-fixed
+assurviea.com: 2 clicks, 67 impr, 1 issues, 2 auto-fixed
+ouvrebox.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-05-28T07:02:03.032Z] ===== SEO Audit done =====
+[Thu 05/28/2026  9:02:03.08] === SEO audit done ===
