@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Chine : L'IA entre croissance et régulation, quel impact sur votre épargne ? — Epargne IA</title>
+<meta name="description" content="La Chine module sa politique IA pour équilibrer innovation et contrôle. Découvrez comment ces évolutions impactent l'investissement automatisé et l'épargne intelligente." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://epargneia.com/blog/articles/chine-ia-regulations-croissance-equilibre-2026" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --bg-alt:#F4F2EC;
+    --fg:#0A0A0A;
+    --fg-soft:#262626;
+    --fg-muted:#525252;
+    --fg-dim:#A3A3A3;
+    --emerald:#10B981;
+    --emerald-dark:#059669;
+    --emerald-soft:#D1FAE5;
+    --coral:#FB923C;
+    --red:#EF4444;
+    --line:#E5E5E0;
+    --line-strong:#D4D4D0;
+    --card:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+
+  /* TYPOGRAPHY — Space Grotesk for display, Inter for body, Instrument Serif italic for accents */
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.03em;line-height:1}
+  h1{font-size:clamp(40px,6.4vw,86px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  h2{font-size:clamp(40px,6.5vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.98}
+  h3{font-size:clamp(20px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+  .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+  p{color:var(--fg-muted);font-size:17px;line-height:1.55}
+  .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--emerald-dark);font-weight:600;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:24px;height:1px;background:var(--emerald)}
+  .lede{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--fg-muted);max-width:58ch}
+  a{color:inherit;text-decoration:none}
+  .mono{font-variant-numeric:tabular-nums}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:8px;
+    font-family:'Inter',sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s cubic-bezier(0.16,1,0.3,1), background .25s, box-shadow .25s, border-color .25s, color .25s;
+  }
+  .btn-primary{background:var(--fg);color:var(--bg)}
+  .btn-primary:hover{background:var(--emerald-dark);color:#fff;transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn-primary:active{transform:scale(.97)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--card);border-color:var(--fg)}
+  .btn-emerald{background:var(--emerald);color:#fff}
+  .btn-emerald:hover{background:var(--emerald-dark);transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(16,185,129,.45)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* ===== NAV ===== */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(250,250,247,.86);backdrop-filter:saturate(140%) blur(14px);-webkit-backdrop-filter:saturate(140%) blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:700;letter-spacing:-.03em}
+  .logo-mark{width:28px;height:28px;border-radius:6px;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 2px var(--bg)}
+  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--fg-soft);font-weight:500}
+  .nav-links a{transition:color .2s}
+  .nav-links a:hover{color:var(--emerald-dark)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* ===== HERO ===== */
+  .hero{padding:60px 0 80px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;top:-20%;right:-10%;width:60%;height:140%;
+    background:radial-gradient(ellipse, var(--emerald-soft) 0%, transparent 65%);
+    opacity:.5;pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative;z-index:2}
+  .hero-eyebrow-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:8px 16px 8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line-strong);
+    font-size:13px;color:var(--fg-soft);font-weight:500;
+  }
+  .hero-eyebrow-tag .pulse{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulseRing 2s infinite}
+  @keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 10px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+  .hero h1{margin:22px 0 22px}
+  .hero h1 .strike{position:relative;color:var(--fg-dim);font-weight:600}
+  .hero h1 .strike::after{
+    content:"";position:absolute;left:-2%;right:-2%;top:52%;height:6px;
+    background:var(--red);transform:rotate(-2deg);border-radius:2px;
+  }
+  .hero h1 .accent{color:var(--emerald-dark);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .hero .lede{margin:0 0 28px;max-width:54ch;font-size:clamp(16px,1.5vw,19px)}
+
+  .hero-trust{display:flex;gap:20px;font-size:13px;color:var(--fg-muted);flex-wrap:wrap;margin-top:0;font-weight:500}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;background:var(--emerald);border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(16,185,129,.15)}
+
+  /* Hero side stat (below grid) */
+  .hero-stat{
+    margin-top:64px;padding:34px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.08);
+  }
+  .hs-block{padding:0 28px;position:relative}
+  .hs-block + .hs-block{border-left:1px solid var(--line-strong)}
+  .hs-label{font-size:12px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+  .hs-value{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.5vw,52px);font-weight:700;line-height:1;letter-spacing:-.035em}
+  .hs-value.negative{color:var(--red)}
+  .hs-value.positive{color:var(--emerald-dark)}
+  .hs-sub{margin-top:8px;font-size:13px;color:var(--fg-muted);line-height:1.5}
+
+  /* Hero form (right column) */
+  .hero-form-card{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:32px 28px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .hero-form-card::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .hero-form-card h3{font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:6px;letter-spacing:-.025em;line-height:1.2}
+  .hero-form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:22px;line-height:1.5}
+  .hero-form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .hero-form-card .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .hero-form-card .field label{font-size:11px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .hero-form-card .field input,.hero-form-card .field select{background:var(--bg);border:1px solid var(--line-strong);padding:12px 14px;border-radius:9px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .hero-form-card .field input::placeholder{color:var(--fg-dim)}
+  .hero-form-card .field input:focus,.hero-form-card .field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .hero-form-card .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .hero-form-card .check input{margin-top:3px;accent-color:var(--emerald-dark);flex-shrink:0}
+  .hero-form-card .check a{color:var(--emerald-dark);text-decoration:underline}
+  .hero-form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+  @media(max-width:560px){.hero-form-card .row{grid-template-columns:1fr}}
+
+  @media(max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;align-items:stretch}
+    .hero{padding:40px 0 60px}
+    .hero h1{margin:18px 0 18px}
+    .hero .lede{margin-bottom:24px}
+  }
+  @media(max-width:760px){
+    .hero-stat{grid-template-columns:1fr;gap:22px;padding:24px;margin-top:48px}
+    .hs-block + .hs-block{border-left:none;border-top:1px solid var(--line-strong);padding-top:22px}
+    .hs-block{padding:0}
+    .hero-form-card{padding:26px 22px}
+  }
+  @media(max-width:560px){
+    .hero{padding:32px 0 50px}
+    .hero h1{margin:16px 0 14px;font-size:clamp(34px,9vw,52px)}
+    .hero-trust{gap:14px;font-size:12.5px}
+  }
+
+  /* ===== BIG MANIFESTO STAT ===== */
+  .manifesto-stat{padding:140px 0;border-bottom:1px solid var(--line);text-align:center;background:var(--fg);color:var(--bg);position:relative;overflow:hidden}
+  .manifesto-stat::before{
+    content:"";position:absolute;top:-50%;left:-20%;width:140%;height:200%;
+    background:radial-gradient(ellipse, rgba(16,185,129,.15) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .manifesto-stat .num{
+    position:relative;font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(120px,22vw,320px);font-weight:700;
+    letter-spacing:-.06em;line-height:.85;
+    color:var(--emerald);
+    text-shadow:0 0 80px rgba(16,185,129,.3);
+  }
+  .manifesto-stat .num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:.5em;color:var(--emerald-soft);vertical-align:top;margin-left:6px;letter-spacing:-.02em}
+  .manifesto-stat h2{position:relative;color:var(--bg);max-width:880px;margin:36px auto 0}
+  .manifesto-stat h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald)}
+  .manifesto-stat p{position:relative;color:rgba(250,250,247,.6);font-size:18px;margin:24px auto 0;max-width:60ch}
+
+  /* ===== FEATURES — MASSIVE EDITORIAL ===== */
+  .features{padding:140px 0;border-bottom:1px solid var(--line)}
+  .features-head{max-width:1080px;margin:0 auto 80px}
+  .features-head h2{margin-top:16px;max-width:18ch}
+  .features-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+
+  .features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .fcard{
+    background:var(--card);border:1px solid var(--line-strong);border-radius:18px;
+    padding:42px 38px;position:relative;
+    transition:transform .35s cubic-bezier(0.16,1,0.3,1), border-color .35s, box-shadow .35s;
+  }
+  .fcard:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 24px 60px -24px rgba(16,185,129,.25)}
+  .fcard-num{font-family:'Space Grotesk',sans-serif;font-size:60px;font-weight:700;color:var(--emerald);line-height:1;letter-spacing:-.04em;margin-bottom:24px}
+  .fcard-num em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--fg-dim)}
+  .fcard h3{margin-bottom:12px;font-size:24px}
+  .fcard p{font-size:15px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:860px){.features-grid{grid-template-columns:1fr}.fcard{padding:32px 28px}.fcard-num{font-size:48px;margin-bottom:18px}}
+
+  /* ===== STEPS ===== */
+  .steps{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .steps-head{max-width:1080px;margin:0 auto 80px}
+  .steps-head h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .step{position:relative;padding-top:24px}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--fg)}
+  .step-num{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg-muted);letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  .step h3{margin-bottom:12px}
+  .step p{font-size:15px;line-height:1.6}
+  .step-meta{margin-top:24px;display:flex;gap:18px;font-size:12px;color:var(--fg-muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  @media(max-width:860px){.steps-grid{grid-template-columns:1fr;gap:36px}}
+
+  /* ===== BIG QUOTE ===== */
+  .quote-section{padding:140px 0;border-bottom:1px solid var(--line)}
+  .quote-inner{max-width:1100px;margin:0 auto}
+  .quote-inner blockquote{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(28px,4vw,56px);font-weight:500;line-height:1.15;letter-spacing:-.025em;color:var(--fg);
+  }
+  .quote-inner blockquote::before{content:"\201C";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-right:8px;vertical-align:-.3em}
+  .quote-inner blockquote::after{content:"\201D";color:var(--emerald);font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.5em;line-height:0;display:inline-block;margin-left:6px;vertical-align:-.5em}
+  .quote-author{display:flex;align-items:center;gap:16px;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-strong);max-width:600px}
+  .avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--emerald-dark));color:#fff;display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;letter-spacing:-.02em}
+  .quote-author .nm{font-family:'Space Grotesk',sans-serif;font-size:17px;color:var(--fg);font-weight:600}
+  .quote-author .role{font-size:14px;color:var(--fg-muted);margin-top:2px}
+
+  /* ===== TESTIMONIALS SECONDARY ===== */
+  .testi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+  .testi-card{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:30px 28px}
+  .testi-card blockquote{font-size:16px;line-height:1.5;color:var(--fg-soft);font-weight:500}
+  .testi-card .testi-author{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);max-width:none}
+  .testi-card .avatar{width:38px;height:38px;font-size:13px}
+  .testi-card .nm{font-size:14px}
+  .testi-card .role{font-size:12.5px}
+  @media(max-width:860px){.testi-row{grid-template-columns:1fr}}
+
+  /* ===== FAQ ===== */
+  .faq{padding:140px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;max-width:1240px;margin:0 auto}
+  .faq-grid h2{font-size:clamp(36px,4.5vw,60px)}
+  .faq-grid h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .faq-list{border-top:1px solid var(--fg)}
+  details{border-bottom:1px solid var(--line-strong);padding:24px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;font-family:'Space Grotesk',sans-serif;font-size:20px;color:var(--fg);font-weight:600;letter-spacing:-.015em}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--card);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s cubic-bezier(0.16,1,0.3,1);color:var(--fg);font-size:18px;line-height:1}
+  details[open] summary .ico{background:var(--emerald);color:#fff;transform:rotate(45deg);border-color:var(--emerald)}
+  details p{margin-top:16px;font-size:15.5px;line-height:1.7;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final{padding:160px 0;background:var(--fg);color:var(--bg);text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .cta-final::before{
+    content:"";position:absolute;inset:-50%;
+    background:radial-gradient(circle at 50% 30%, rgba(16,185,129,.3) 0%, transparent 50%);
+    pointer-events:none;
+  }
+  .cta-final h2{font-size:clamp(48px,8vw,128px);color:var(--bg);font-weight:700;letter-spacing:-.045em;line-height:.95;position:relative}
+  .cta-final h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald);letter-spacing:-.01em}
+  .cta-final p{position:relative;max-width:50ch;margin:32px auto 40px;color:rgba(250,250,247,.6);font-size:18px}
+  .cta-final .btn-primary{background:var(--emerald);color:#fff;padding:18px 32px;font-size:16px}
+  .cta-final .btn-primary:hover{background:var(--emerald-dark);box-shadow:0 20px 50px -10px rgba(16,185,129,.6)}
+  .cta-final .btn-ghost{color:var(--bg);border-color:rgba(250,250,247,.2)}
+  .cta-final .btn-ghost:hover{background:rgba(250,250,247,.05);border-color:var(--bg)}
+  .cta-meta{position:relative;margin-top:36px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap;font-size:13px;color:rgba(250,250,247,.55);font-weight:500}
+
+  /* ===== SIGNUP FORM ===== */
+  .signup{padding:140px 0;border-bottom:1px solid var(--line)}
+  .signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1180px;margin:0 auto}
+  .signup-side h2{font-size:clamp(40px,5.5vw,72px);margin-bottom:20px;line-height:.98}
+  .signup-side h2 em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--emerald-dark)}
+  .signup-side .lede{margin-bottom:32px}
+  .signup-side ul{list-style:none;display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line-strong);padding-top:32px}
+  .signup-side li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--fg-soft)}
+  .signup-side li svg{flex-shrink:0;margin-top:2px;color:var(--emerald-dark)}
+
+  .signup-form{
+    background:var(--card);border:1px solid var(--line-strong);
+    padding:44px 40px;border-radius:18px;
+    box-shadow:0 24px 60px -28px rgba(0,0,0,.12);
+    position:relative;
+  }
+  .signup-form::before{
+    content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:3px;
+    background:linear-gradient(90deg,var(--emerald),var(--emerald-dark));
+    border-radius:18px 18px 0 0;
+  }
+  .signup-form h3{font-size:24px;margin-bottom:8px;letter-spacing:-.025em}
+  .signup-form .sub{font-size:14px;color:var(--fg-muted);margin-bottom:26px}
+  .signup-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg);border:1px solid var(--line-strong);padding:13px 15px;border-radius:9px;font-family:inherit;font-size:14.5px;color:var(--fg);transition:border-color .25s,background .25s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--emerald);background:#fff;box-shadow:0 0 0 4px var(--emerald-soft)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--fg-muted);margin:8px 0 18px;line-height:1.55}
+  .check input{margin-top:3px;accent-color:var(--emerald-dark)}
+  .check a{color:var(--emerald-dark);text-decoration:underline}
+  .signup-form .btn{width:100%;justify-content:center;padding:16px;font-size:15px}
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:50px}.signup-form .row{grid-template-columns:1fr}.signup-form{padding:36px 28px}}
+
+  /* ===== SUCCESS MODAL ===== */
+  .success-modal{position:fixed;inset:0;background:rgba(10,10,10,.5);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:var(--card);border:1px solid var(--line-strong);max-width:460px;padding:46px 40px;text-align:center;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.3);animation:popIn .45s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:64px;height:64px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald-dark);display:grid;place-items:center;margin:0 auto 22px}
+  .success-card h3{font-size:26px;margin-bottom:10px;letter-spacing:-.02em}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:24px}
+
+  /* ===== FOOTER ===== */
+  footer{padding:80px 0 36px;background:var(--bg-alt);border-bottom:none}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:48px;margin-bottom:60px}
+  .foot-col h4{font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--fg);letter-spacing:-.01em;font-weight:600;margin-bottom:18px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{font-size:13.5px;color:var(--fg-muted);transition:color .2s}
+  .foot-col a:hover{color:var(--emerald-dark)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-muted);line-height:1.65;margin:18px 0 24px;max-width:32ch}
+  .foot-social{display:flex;gap:10px}
+  .foot-social a{width:34px;height:34px;border:1px solid var(--line-strong);border-radius:8px;display:grid;place-items:center;color:var(--fg-muted);transition:all .25s}
+  .foot-social a:hover{border-color:var(--emerald);color:var(--emerald-dark);background:var(--card)}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .disclaimer{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin-top:18px;max-width:88ch}
+  @media(max-width:980px){.foot-grid{grid-template-columns:1fr 1fr;gap:36px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  /* ===== MOTION ===== */
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}.rise.d4{animation-delay:.38s}
+  @media(prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  }
+  .field-error{color:var(--red);font-size:12.5px;margin-top:4px}
+
+  /* ===== GLOBAL RESPONSIVE PASS ===== */
+  @media(max-width:980px){
+    .manifesto-stat{padding:90px 0}
+    .manifesto-stat .num{font-size:clamp(96px,18vw,180px)}
+    .features,.steps,.quote-section,.faq,.signup{padding:90px 0}
+    .cta-final{padding:110px 0}
+    h2{font-size:clamp(32px,5.5vw,56px)}
+    .quote-inner blockquote{font-size:clamp(22px,3.4vw,40px)}
+    .testi-row{margin-top:60px}
+  }
+  @media(max-width:560px){
+    .manifesto-stat{padding:70px 0}
+    .manifesto-stat .num{font-size:clamp(80px,22vw,140px)}
+    .manifesto-stat h2{margin-top:24px;max-width:none;padding:0 8px;font-size:clamp(26px,7vw,40px)}
+    .manifesto-stat p{font-size:15px;margin-top:18px;padding:0 8px}
+    .features,.steps,.quote-section,.faq{padding:64px 0}
+    .features-head,.steps-head,.faq-head{margin-bottom:46px}
+    .fcard{padding:28px 24px}
+    .fcard-num{font-size:42px;margin-bottom:14px}
+    .fcard h3{font-size:21px}
+    .quote-section{padding:64px 0}
+    .quote-inner blockquote{font-size:clamp(22px,6vw,32px);line-height:1.2}
+    .quote-author{margin-top:32px;padding-top:22px}
+    .testi-row{margin-top:48px;gap:14px}
+    .testi-card{padding:24px 22px}
+    .cta-final{padding:80px 0}
+    .cta-final h2{font-size:clamp(36px,10vw,60px)}
+    .cta-final p{font-size:15.5px;margin:22px auto 28px}
+    .cta-meta{font-size:12px;gap:14px;margin-top:24px}
+    details summary{font-size:17px;gap:14px}
+    .signup-side h2,.faq-grid h2{font-size:clamp(32px,8vw,50px)}
+    footer{padding:56px 0 28px}
+    .foot-grid{gap:28px;margin-bottom:36px}
+  }
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">EI</span>
+      Epargne IA
+    </a>
+    <div class="nav-links">
+      <a href="#manifeste">Pourquoi</a>
+      <a href="#fonctionnalites">Méthode</a>
+      <a href="#etapes">Comment</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#signupForm" class="btn btn-primary">Activer mon agent <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · intelligence artificielle</nav>
+<div class="article-meta">
+  <span class="cat">intelligence artificielle</span>
+  <time>31 mai 2026</time>
+  <span>11 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Chine : L'IA entre croissance et régulation, quel impact sur votre épargne ?</h1>
+<p class="lede" style="margin-top:24px">La Chine module sa politique IA pour équilibrer innovation et contrôle. Découvrez comment ces évolutions impactent l'investissement automatisé et l'épargne intelligente.</p>
+<img class="article-hero-img" src="../images/chine-ia-regulations-croissance-equilibre-2026.png" alt="Dragon chinois numérique stylisé au-dessus d'un réseau de données financières mondiales" loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>Le Grand Équilibre Chinois entre Innovation et Contrôle Numérique</h2>
+<p>L'actualité économique et technologique est souvent rythmée par les décisions de la Chine, un acteur incontournable dont les orientations stratégiques résonnent bien au-delà de ses frontières. Récemment, un signal fort émanant d'une publication de haut niveau du Parti Communiste Chinois a capté l'attention des analystes mondiaux : la Chine entend désormais équilibrer son soutien à la croissance des plateformes en ligne avec une supervision réglementaire renforcée. Cette annonce marque un tournant significatif, suggérant une maturation de l'approche de Pékin face à son écosystème numérique en pleine effervescence, en particulier dans le domaine de l'intelligence artificielle.</p><p>Pourquoi cette réorientation est-elle si cruciale ? Parce qu'elle indique une volonté de passer d'une phase de régulation parfois perçue comme punitive à une stratégie plus nuancée, cherchant à <em>habiliter l'innovation</em> tout en <em>maîtrisant les risques systémiques</em>. C'est un défi de taille pour toute puissance économique, mais particulièrement pour la Chine, dont le modèle de développement s'appuie fortement sur l'intégration rapide des nouvelles technologies. Pour les investisseurs et les épargnants, cette évolution n'est pas anodine. Elle redéfinit le cadre dans lequel opèrent les géants technologiques chinois et, par extension, influence la dynamique des marchés mondiaux, y compris ceux où nos agents IA opèrent pour optimiser vos placements.</p><p>Le commentaire officiel met en lumière une reconnaissance implicite des retombées économiques et sociales des plateformes numériques, tout en réaffirmant la nécessité d'une gouvernance robuste. Il s'agit de trouver un juste milieu entre le dynamisme entrepreneurial et la stabilité sociale, entre la course à l'innovation et la protection des consommateurs et des données. Une tâche herculéenne, mais dont la réussite pourrait bien dessiner les contours de la future économie numérique mondiale. Pour les solutions d'épargne intelligente, comprendre ces subtilités réglementaires est essentiel pour anticiper les mouvements de marché et ajuster les stratégies d'investissement automatisées.</p>
+
+<figure><img src="../images/chine-ia-regulations-croissance-equilibre-2026-1.png" alt="L'Ère des Plateformes : Un Passé Récent de Répressions et Leçons Apprises" loading="lazy"><figcaption>L'Ère des Plateformes : Un Passé Récent de Répressions et Leçons Apprises</figcaption></figure>
+<h2>L'Ère des Plateformes : Un Passé Récent de Répressions et Leçons Apprises</h2>
+<p>Pour bien saisir la portée de cette nouvelle orientation, il est impératif de se remémorer le contexte des dernières années. La Chine a connu une période intense de régulation, souvent qualifiée de 'répression', qui a ciblé certains de ses fleurons technologiques. Des entreprises comme Alibaba, Tencent, Didi ou Ant Group ont été soumises à des amendes colossales, des restructurations forcées et des restrictions d'activités, provoquant des secousses majeures sur les marchés boursiers. L'objectif déclaré était de freiner les monopoles, de protéger la vie privée des utilisateurs, de lutter contre les pratiques anticoncurrentielles et de s'assurer que le capital ne 'circule pas de manière désordonnée'.</p><p>Ces actions, bien que brutales pour certains, ont été perçues par le gouvernement comme nécessaires pour corriger les excès d'une croissance trop rapide et parfois incontrôlée. « <em>La Chine a dû apprendre à réguler à la vitesse de l'innovation, une tâche que peu de pays ont maîtrisée sans heurts</em> », observe le Dr. Li Wei, analyste des marchés asiatiques. Les motivations étaient multiples : sécurité des données, stabilité financière, et même des préoccupations idéologiques concernant l'influence des plateformes privées. Les géants du numérique avaient accumulé un pouvoir économique et social tel qu'il commençait à défier l'autorité centrale, un scénario inacceptable pour le régime.</p><p>Les leçons tirées de cette période sont profondes. D'une part, les entreprises ont compris que la croissance débridée devait s'accompagner d'une conformité rigoureuse et d'une prise en compte des objectifs politiques nationaux. D'autre part, le gouvernement a sans doute réalisé que des régulations trop sévères pouvaient étouffer l'innovation et nuire à la compétitivité internationale de ses champions technologiques, notamment dans des domaines stratégiques comme l'intelligence artificielle. Cette expérience a posé les bases d'une approche plus équilibrée, où la régulation ne serait plus un frein, mais un cadre permettant une croissance plus saine et durable. Pour l'investissement automatisé, la volatilité passée des marchés chinois a souligné l'importance de modèles d'IA capables d'intégrer rapidement les changements réglementaires et de réagir avec agilité.</p>
+
+<h2>L'IA au Cœur de la Stratégie Économique Chinoise : Un Double Tranchant</h2>
+<p>L'intelligence artificielle n'est pas qu'une technologie parmi d'autres pour la Chine ; elle est la pierre angulaire de sa stratégie de développement économique et de sa vision d'une 'société intelligente'. Pékin a clairement affiché son ambition de devenir le leader mondial de l'IA d'ici 2030, investissant massivement dans la recherche, le développement et l'application de cette technologie dans tous les secteurs, de la manufacture à la finance en passant par la santé. L'IA est perçue comme le moteur d'une productivité accrue, d'une meilleure gouvernance et d'une puissance géopolitique renforcée.</p><p>Cependant, cette ambition est un double tranchant. Si l'IA offre des opportunités de croissance exponentielle, elle présente également des risques considérables. Dans le secteur financier, par exemple, l'utilisation d'algorithmes sophistiqués pour l'octroi de crédits, la gestion de portefeuille ou l'analyse prédictive peut générer une efficience sans précédent. Mais elle peut aussi, en l'absence de régulation adéquate, créer de nouvelles formes de discrimination, d'instabilité financière ou de concentration de pouvoir. « <em>L'IA est un outil puissant, capable de construire comme de détruire. La question n'est pas de l'arrêter, mais de la guider</em> », affirme le Professeur Dubois, spécialiste en régulation numérique.</p><p>Le gouvernement chinois semble l'avoir compris. Le récent signal d'équilibre vise précisément à exploiter le potentiel de l'IA tout en contrôlant ses dérives. Cela signifie encourager les investissements dans l'IA, soutenir les entreprises innovantes, mais aussi mettre en place des garde-fous pour les algorithmes, la gestion des données et les applications qui touchent à la vie des citoyens et à la stabilité économique. Pour les plateformes d'investissement automatisé comme les nôtres, c'est un signal crucial. Il suggère que l'innovation basée sur l'IA sera valorisée, mais uniquement si elle s'inscrit dans un cadre de responsabilité et de transparence, éléments que nos agents IA intègrent nativement pour une épargne intelligente et sécurisée.</p>
+
+<figure><img src="../images/chine-ia-regulations-croissance-equilibre-2026-2.png" alt="Impact sur les Marchés Financiers et l'Investissement Automatisé" loading="lazy"><figcaption>Impact sur les Marchés Financiers et l'Investissement Automatisé</figcaption></figure>
+<h2>Impact sur les Marchés Financiers et l'Investissement Automatisé</h2>
+<p>Les déclarations de Pékin ne sont jamais de simples mots ; elles se traduisent souvent par des mouvements significatifs sur les marchés. L'annonce d'une politique plus équilibrée pour les plateformes en ligne est susceptible d'apaiser les craintes des investisseurs qui avaient été échaudés par les précédentes vagues de régulation. Un cadre réglementaire plus prévisible et moins punitif pourrait restaurer la confiance, inciter de nouveaux capitaux à affluer vers les entreprises technologiques chinoises et, par conséquent, stimuler la croissance boursière.</p><p>Historiquement, l'incertitude réglementaire a été un facteur majeur de volatilité pour les actions chinoises, en particulier celles des géants de la technologie. Une clarification de la politique gouvernementale pourrait donc réduire cette prime de risque. Cela est particulièrement pertinent pour les investisseurs qui utilisent des plateformes d'investissement automatisé. Nos agents IA, par exemple, sont conçus pour analyser des quantités massives de données, y compris les annonces réglementaires et les sentiments de marché. Une tendance vers une régulation plus stable en Chine permettrait à ces systèmes d'affiner leurs prévisions et d'optimiser les portefeuilles avec une plus grande précision.</p><p>De plus, cette approche équilibrée pourrait ouvrir de nouvelles opportunités d'investissement dans des secteurs de l'IA jusqu'alors potentiellement bridés par l'incertitude. Les entreprises spécialisées dans l'IA financière, l'IA de la santé ou l'IA industrielle pourraient bénéficier d'un environnement plus propice à l'innovation et à l'expansion. Pour les épargnants soucieux de diversifier leurs placements, l'accès à ces marchés émergents via des solutions d'investissement intelligentes devient un atout majeur. La capacité de nos agents IA à déchiffrer les signaux faibles et à s'adapter aux dynamiques changeantes des marchés mondiaux, y compris ceux influencés par la politique chinoise, est un avantage indéniable dans cette nouvelle donne.</p>
+
+<h2>La Régulation de l'IA : Vers un Modèle Chinois Exportable ?</h2>
+<p>La manière dont la Chine aborde la régulation de l'IA est scrutée avec attention par le reste du monde. Son approche, qui cherche à concilier un contrôle étatique fort avec une ambition technologique démesurée, pourrait-elle devenir un modèle, ou du moins une source d'inspiration, pour d'autres nations ? Alors que l'Occident, notamment l'Union Européenne, privilégie une régulation axée sur l'éthique, la vie privée et la non-discrimination (à travers des initiatives comme l'AI Act), la Chine semble adopter une perspective plus pragmatique, axée sur la souveraineté des données, la stabilité sociale et la compétitivité économique.</p><p>Le 'modèle chinois' de régulation de l'IA se caractérise par :</p><ul><li><strong>Une forte implication gouvernementale :</strong> L'État joue un rôle central dans la définition des standards, l'attribution des ressources et la surveillance des applications.</li><li><strong>Un accent sur la sécurité et la stabilité :</strong> La prévention des risques systémiques, qu'ils soient financiers ou sociaux, est une priorité absolue.</li><li><strong>Une gouvernance des données centralisée :</strong> Le contrôle des données est considéré comme un actif stratégique national.</li><li><strong>Une incitation à l'innovation contrôlée :</strong> Les entreprises sont encouragées à innover, mais dans les limites fixées par le Parti.</li></ul><p>Cette approche équilibrée, si elle est menée à bien, pourrait démontrer qu'il est possible de stimuler l'innovation en IA sans sacrifier la gouvernance. « <em>La Chine est un laboratoire unique pour la régulation de l'IA. Ses succès comme ses échecs fourniront des enseignements précieux pour le monde entier</em> », souligne un expert en politique technologique. Pour les acteurs de l'épargne intelligente, comprendre ces différentes philosophies réglementaires est crucial. Les plateformes d'investissement automatisé qui opèrent à l'échelle mondiale doivent être capables de naviguer dans des cadres législatifs variés, adaptant leurs algorithmes pour assurer la conformité tout en maximisant les opportunités.</p>
+
+<figure><img src="../images/chine-ia-regulations-croissance-equilibre-2026-3.png" alt="Protection de l'Épargne et Opportunités pour l'Investisseur Averti" loading="lazy"><figcaption>Protection de l'Épargne et Opportunités pour l'Investisseur Averti</figcaption></figure>
+<h2>Protection de l'Épargne et Opportunités pour l'Investisseur Averti</h2>
+<p>Au-delà des grands principes géopolitiques et technologiques, l'investisseur individuel se pose une question fondamentale : comment ces évolutions en Chine impactent-elles mon épargne et mes placements ? La réponse est nuancée mais globalement positive à long terme. Une régulation plus claire et plus stable, même si elle est stricte, tend à réduire l'incertitude et la volatilité, créant un environnement plus prévisible pour les marchés. Cela est bénéfique pour la planification financière et la performance des investissements.</p><p>Pour l'épargnant averti, c'est une invitation à considérer les marchés chinois non plus comme un terrain de jeu chaotique, mais comme une opportunité d'investissement structurée. Les entreprises chinoises de l'IA, désormais encadrées, pourraient offrir des perspectives de croissance solides et durables. C'est là que les solutions d'épargne intelligente et d'investissement automatisé par IA trouvent toute leur pertinence. Nos agents IA sont spécifiquement conçus pour :</p><ul><li><strong>Analyser en temps réel :</strong> Ils intègrent les dernières annonces réglementaires et les données de marché pour ajuster les stratégies.</li><li><strong>Diversifier intelligemment :</strong> Ils identifient les secteurs et les entreprises qui bénéficient le plus d'un cadre réglementaire stabilisé.</li><li><strong>Gérer les risques :</strong> En évaluant constamment l'impact des politiques sur les portefeuilles, ils aident à minimiser les expositions indésirables.</li><li><strong>Optimiser les rendements :</strong> En identifiant les opportunités de croissance dans un environnement plus prévisible, ils travaillent à maximiser le potentiel de votre épargne.</li></ul><p>« <em>Dans un monde complexe, l'IA n'est plus un luxe, mais une nécessité pour l'épargnant. Elle démocratise l'accès à une expertise de pointe pour naviguer les marchés mondiaux, y compris les plus complexes</em> », explique Madame Chen, cliente fidèle de solutions d'épargne intelligentes. Un cadre réglementaire chinois plus clair pourrait donc transformer un risque perçu en une opportunité calculée pour ceux qui s'appuient sur des outils d'investissement sophistiqués.</p>
+
+<h2>Conclusion : Naviguer l'Avenir de l'Épargne à l'Ère de l'IA Régulée</h2>
+<p>Le signal envoyé par la Chine concernant sa politique envers les plateformes en ligne et l'intelligence artificielle marque une étape significative. Il illustre une volonté de trouver un équilibre délicat entre le soutien à la croissance et une supervision réglementaire accrue. Ce n'est pas une simple réthorique ; c'est une stratégie de fond qui vise à pérenniser le développement de son économie numérique tout en maîtrisant les risques inhérents aux technologies disruptives comme l'IA.</p><p>Pour l'investisseur et l'épargnant, cette évolution est d'une importance capitale. Elle façonne le paysage des marchés financiers mondiaux, en particulier ceux liés à la technologie et à l'innovation. Un environnement réglementaire plus prévisible en Chine peut non seulement apaiser les craintes passées, mais aussi ouvrir de nouvelles avenues pour des investissements stratégiques et durables. L'ère de l'IA régulée est à nos portes, et elle promet d'être plus stable, bien que toujours dynamique.</p><p>Dans ce contexte en perpétuelle mutation, l'optimisation de votre épargne et de vos placements ne peut plus se faire sans des outils à la hauteur des enjeux. C'est précisément la mission de nos solutions d'épargne intelligente et de notre Agent IA : vous offrir une boussole fiable et performante pour naviguer les complexités des marchés mondiaux 24h/24. En intégrant l'analyse des politiques réglementaires, la détection des opportunités et une gestion des risques sophistiquée, l'IA devient votre alliée indispensable pour sécuriser et faire fructifier votre patrimoine dans ce nouveau chapitre de l'économie mondiale.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#régulation IA</span> <span class="tag">#investissement Chine</span> <span class="tag">#épargne intelligente</span> <span class="tag">#plateformes numériques</span> <span class="tag">#automatisation financière</span>
+</div>
+
+<div class="article-cta">
+  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
+  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
+  <a href="/#inscription" class="btn btn-primary">Découvrir Epargne IA <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="ralentissement-usines-chine-impact-economie-ia-2026">Chine : L'activité manufacturière s'effrite, l'IA pour anticiper</a>
+<a href="ia-afrique-2026-nouvelle-frontiere-fintech">IA en Afrique : 25 startups pour 2026</a>
+<a href="coree-du-sud-primes-ia-partage-richesse-2026">Primes IA en Corée du Sud : La richesse technologique partagée ?</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">EI</span>
+          Epargne IA
+        </a>
+        <p>L'agent IA d'épargne pour les profils exigeants. Conçu en France, supervisé par l'ACPR.</p>
+        <div class="foot-social">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14M8 17v-7H6v7h2M7 8.7a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4M18 17v-3.8c0-1.9-1-2.8-2.4-2.8-1.1 0-1.6.6-1.9 1V10h-2v7h2v-3.9c0-.9.4-1.4 1.2-1.4s1.1.5 1.1 1.4V17h2z"/></svg></a>
+          <a href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18 3h3l-7 8 8 10h-6l-5-6-6 6H2l8-9-8-9h7l4 6 5-6z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#fonctionnalites">Méthode</a></li>
+          <li><a href="#etapes">Comment ça marche</a></li>
+          <li><a href="about.html">Sécurité</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="blog/">Guide épargne</a></li>
+          <li><a href="#signupForm">Simulateur</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Avertissement&nbsp;: Epargne&nbsp;IA est une marque commerciale d'Epargnia&nbsp;SAS, courtier en assurance enregistré à l'ORIAS, supervisé par l'ACPR. La performance cible affichée (jusqu'à +18,9 %/an) correspond aux résultats observés du profil dynamique sur la cohorte 2024–2025 et n'est ni garantie ni indicative des performances futures. Les performances passées ne préjugent pas des performances futures. Les unités de compte présentent un risque de perte en capital&nbsp;: leur valeur peut varier à la hausse comme à la baisse. La fiscalité applicable dépend de la situation personnelle du souscripteur. Avant toute souscription, prenez connaissance du Document d'Informations Clés et des conditions générales du contrat.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 Epargne IA · Tous droits réservés</span>
+      <span>ORIAS · ACPR · Hébergement RGPD</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
