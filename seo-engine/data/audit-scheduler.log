@@ -169,3 +169,38 @@ ouvrebox.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-05-28T07:02:03.032Z] ===== SEO Audit done =====
 [Thu 05/28/2026  9:02:03.08] === SEO audit done ===
+[Mon 06/01/2026  9:00:00.27] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ enable debugging { debug: true }
+[2026-06-01T07:00:04.377Z] ===== SEO Audit start =====
+[2026-06-01T07:00:04.386Z] Auditing crypto-mind...
+[2026-06-01T07:00:06.144Z] Auditing forex-bot...
+  [GSC] Sitemap refreshed: forexbotia.com
+[2026-06-01T07:00:12.538Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-06-01T07:00:19.414Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-06-01T07:00:24.542Z] Auditing trade-pilot...
+[2026-06-01T07:00:27.600Z] Auditing assurvie...
+  [GSC] Sitemap refreshed: assurviea.com
+[2026-06-01T07:00:31.130Z] Auditing boutique-ia...
+[2026-06-01T07:00:31.904Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-06-01T07:00:31.904Z] Re-deploying 7 sites after 9 fixes...
+[2026-06-01T07:01:52.809Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 15 impr, 0 issues, 0 auto-fixed
+forexbotia.com: 3 clicks, 134 impr, 1 issues, 2 auto-fixed
+epargneia.com: 17 clicks, 630 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 4 clicks, 214 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 16 clicks, 412 impr, 0 issues, 1 auto-fixed
+assurviea.com: 3 clicks, 129 impr, 1 issues, 2 auto-fixed
+ouvrebox.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-06-01T07:01:52.810Z] ===== SEO Audit done =====
+[Mon 06/01/2026  9:01:52.86] === SEO audit done ===
