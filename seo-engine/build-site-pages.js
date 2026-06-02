@@ -33,7 +33,12 @@ function extractParts(html) {
   const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/);
   const footer = footerMatch ? footerMatch[0] : '';
 
-  return { fontLinks, preconnects, styles, nav, footer };
+  // Extract QUICK_LEAD_CONFIG block so we can re-inject it on blog/article pages
+  const qlMatch = html.match(/<script>\s*window\.QUICK_LEAD_CONFIG\s*=\s*\{[\s\S]*?\};\s*<\/script>/)
+              || html.match(/window\.QUICK_LEAD_CONFIG\s*=\s*\{[^}]*\};/);
+  const quickLeadConfig = qlMatch ? qlMatch[0] : '';
+
+  return { fontLinks, preconnects, styles, nav, footer, quickLeadConfig };
 }
 
 function pageTemplate({ siteName, domain, lang, parts, title, description, bodyHtml, isLegal = false, canonicalPath = '' }) {
@@ -42,6 +47,13 @@ function pageTemplate({ siteName, domain, lang, parts, title, description, bodyH
   // Examples: '' (home), 'blog/', 'blog/articles/<slug>', 'mentions', 'terms'.
   const cleanPath = String(canonicalPath || '').replace(/^\/+/, '').replace(/\.html$/, '');
   const canonicalUrl = `https://${domain}/${cleanPath}`;
+  // Compute relative path to site root scripts based on canonical depth.
+  // Legal pages live at site root → '' ; blog/ → '../' ; blog/articles/x → '../../'
+  const depth = cleanPath ? cleanPath.split('/').filter(Boolean).length - (cleanPath.endsWith('/') ? 0 : 1) : 0;
+  const rootRel = depth > 0 ? '../'.repeat(depth) : '';
+  const qlBlock = parts.quickLeadConfig
+    ? `\n${parts.quickLeadConfig}\n<script src="${rootRel}quick-lead.js"></script>\n<script src="${rootRel}phone-country.js"></script>`
+    : '';
   return `<!doctype html>
 <html lang="${lang || 'fr'}">
 <head>
@@ -81,6 +93,7 @@ ${bodyHtml}
 </main>
 
 ${parts.footer}
+${qlBlock}
 </body>
 </html>`;
 }
@@ -377,8 +390,35 @@ function buildBlogIndexPage({ siteName, domain, lang, parts, articles }) {
   });
 }
 
+function injectInlineCTAs(content, siteName) {
+  if (!content) return content;
+  // Split at H2 boundaries (keep the H2 with the following block).
+  const h2Re = /<h2[\s>]/gi;
+  const positions = [];
+  let m;
+  while ((m = h2Re.exec(content)) !== null) positions.push(m.index);
+  if (positions.length < 4) return content; // not enough sections to bother
+  // Inject after every 3rd H2 except the final 1-2 (avoid double-CTA with end-of-article)
+  const ctaHtml = `<div class="article-inline-cta">
+  <p><strong>Vous voulez l'appliquer à votre situation&nbsp;?</strong> Un conseiller ${siteName} vous rappelle gratuitement sous 24&nbsp;h pour un audit personnalisé.</p>
+  <a href="/#signupForm" class="btn btn-primary">Réserver mon audit gratuit <span class="arr">→</span></a>
+</div>`;
+  const insertBefore = [];
+  for (let i = 3; i < positions.length - 1; i += 3) insertBefore.push(positions[i]);
+  if (!insertBefore.length) return content;
+  let out = '';
+  let cursor = 0;
+  for (const pos of insertBefore) {
+    out += content.slice(cursor, pos) + ctaHtml + '\n';
+    cursor = pos;
+  }
+  out += content.slice(cursor);
+  return out;
+}
+
 function buildArticlePage({ siteName, domain, lang, parts, article }) {
   const date = article.generatedAt ? new Date(article.generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const enrichedContent = injectInlineCTAs(article.content || '', siteName);
   const articleStyles = `
 .article-hero{padding:70px 0 30px}
 .article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
@@ -400,6 +440,10 @@ function buildArticlePage({ siteName, domain, lang, parts, article }) {
 .article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
 .article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
 .article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-inline-cta{margin:36px 0;padding:22px 26px;background:var(--white,#fff);border-left:3px solid var(--gold,#C8A560);border-top:1px solid var(--line,#E6E1D6);border-right:1px solid var(--line,#E6E1D6);border-bottom:1px solid var(--line,#E6E1D6);border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.article-inline-cta p{margin:0;font-size:15px;color:#3B4A60;flex:1;min-width:240px}
+.article-inline-cta .btn{flex-shrink:0;white-space:nowrap}
+@media(max-width:680px){.article-inline-cta{flex-direction:column;align-items:flex-start}.article-inline-cta .btn{width:100%;text-align:center}}
 .article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
 .article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
 .related{max-width:740px;margin:64px auto 0}
@@ -422,7 +466,7 @@ ${article._heroImage !== false ? `<img class="article-hero-img" src="../images/$
 </div>
 
 <div class="article-body">
-${article.content || ''}
+${enrichedContent}
 </div>
 
 <div class="article-tags">
@@ -430,9 +474,9 @@ ${(article.tags || []).map(t => `<span class="tag">#${t}</span>`).join(' ')}
 </div>
 
 <div class="article-cta">
-  <h3>Vous voulez plus que des analyses&nbsp;?</h3>
-  <p>Notre agent IA optimise votre patrimoine en continu. Premier échange offert avec un conseiller dédié.</p>
-  <a href="/#inscription" class="btn btn-primary">Découvrir ${siteName} <span class="arr">→</span></a>
+  <h3>Passez de la théorie à l'action.</h3>
+  <p>Réservez un audit gratuit avec un conseiller ${siteName}. 30&nbsp;minutes au téléphone, sous 24&nbsp;h, sans engagement — pour transformer ces analyses en plan d'action concret pour votre patrimoine.</p>
+  <a href="/#signupForm" class="btn btn-primary">Réserver mon audit gratuit <span class="arr">→</span></a>
 </div>
 
 ${article._related && article._related.length ? `<div class="related">
