@@ -11,12 +11,12 @@ const ROOT = path.join(__dirname, '..');
 // Fill these in after creating projects at clarity.microsoft.com.
 const PROJECTS = {
   'crypto-mind': 'x1b7002jt8',
-  'epargne-ia':  '',
-  'forex-bot':   '',
-  'gold-trade':  '',
-  'trade-pilot': '',
-  'assurvie':    '',
-  'boutique-ia': '',
+  'epargne-ia':  'x1b96x668k',
+  'forex-bot':   'x1ba9hcgi7',
+  'gold-trade':  'x1bal4iezj',
+  'trade-pilot': 'x1bavvds9f',
+  'assurvie':    'x1bb6swd5x',
+  'boutique-ia': 'x1bbk4x91w',
 };
 
 function snippet(projectId) {
