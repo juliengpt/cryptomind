@@ -10,7 +10,7 @@ const ROOT = path.join(__dirname, '..');
 // site slug → Clarity project ID (10-char alphanumeric, e.g. "abc123de45")
 // Fill these in after creating projects at clarity.microsoft.com.
 const PROJECTS = {
-  'crypto-mind': '',
+  'crypto-mind': 'x1b7002jt8',
   'epargne-ia':  '',
   'forex-bot':   '',
   'gold-trade':  '',
