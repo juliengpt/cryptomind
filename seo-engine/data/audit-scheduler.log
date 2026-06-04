@@ -204,3 +204,38 @@ ouvrebox.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-06-01T07:01:52.810Z] ===== SEO Audit done =====
 [Mon 06/01/2026  9:01:52.86] === SEO audit done ===
+[Thu 06/04/2026  9:00:00.82] === SEO audit start ===
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[2026-06-04T07:00:02.209Z] ===== SEO Audit start =====
+[2026-06-04T07:00:02.216Z] Auditing crypto-mind...
+[2026-06-04T07:00:03.568Z] Auditing forex-bot...
+  [GSC] Sitemap refreshed: forexbotia.com
+[2026-06-04T07:00:08.736Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-06-04T07:00:12.886Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-06-04T07:00:17.736Z] Auditing trade-pilot...
+[2026-06-04T07:00:21.773Z] Auditing assurvie...
+  [GSC] Sitemap refreshed: assurviea.com
+[2026-06-04T07:00:24.406Z] Auditing boutique-ia...
+[2026-06-04T07:00:25.186Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-06-04T07:00:25.187Z] Re-deploying 7 sites after 10 fixes...
+[2026-06-04T07:01:54.365Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 22 impr, 0 issues, 1 auto-fixed
+forexbotia.com: 3 clicks, 134 impr, 1 issues, 2 auto-fixed
+epargneia.com: 16 clicks, 609 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 4 clicks, 219 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 18 clicks, 441 impr, 0 issues, 1 auto-fixed
+assurviea.com: 3 clicks, 169 impr, 1 issues, 2 auto-fixed
+ouvrebox.com: 0 clicks, 0 impr, 0 issues, 0 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-06-04T07:01:54.366Z] ===== SEO Audit done =====
+[Thu 06/04/2026  9:01:54.42] === SEO audit done ===
