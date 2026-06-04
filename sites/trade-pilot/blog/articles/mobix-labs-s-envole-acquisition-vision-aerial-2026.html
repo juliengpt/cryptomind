@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mobix Labs s'envole : L'acquisition de Vision Aerial propulse le secteur des drones — TradePilot AI</title>
+<meta name="description" content="L'acquisition stratégique de Vision Aerial par Mobix Labs redéfinit le marché des drones. Analyse des opportunités d'investissement et du rôle de l'IA." />
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://trade-pilot-ai.com/blog/articles/mobix-labs-s-envole-acquisition-vision-aerial-2026" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F8F9FC;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --slate:#64748B;
+  --slate-2:#94A3B8;
+  --line:#E2E8F0;
+  --line-2:#EEF2F7;
+  --blue:#2563EB;
+  --blue-600:#1D4ED8;
+  --blue-50:#EFF4FF;
+  --green:#10B981;
+  --green-50:#ECFDF5;
+  --red:#EF4444;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.04);
+  --shadow-md: 0 4px 16px -4px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
+  --shadow-lg: 0 24px 48px -16px rgba(15,23,42,.12), 0 8px 16px -8px rgba(15,23,42,.06);
+  --radius:14px;
+  --radius-sm:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);letter-spacing:-0.02em;margin:0;line-height:1.1}
+p{margin:0}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Reading progress */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100;transition:width .08s linear}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;border-bottom:1px solid transparent}
+.nav::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 1px 0 rgba(15,23,42,.04), 0 6px 24px -12px rgba(15,23,42,.10);border-color:var(--line-2)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;letter-spacing:-0.02em;color:var(--ink)}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.logo-mark svg{width:20px;height:20px}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:var(--slate);font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;font-family:'Inter';transition:all .15s ease;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 4px 12px -2px rgba(37,99,235,.35)}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 8px 20px -4px rgba(37,99,235,.45)}
+.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn-outline:hover{border-color:var(--ink);background:#fff}
+.btn-ghost{color:var(--ink);font-weight:500;padding:10px 14px}
+.btn-ghost:hover{color:var(--blue)}
+.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
+
+/* Hero */
+.hero{padding:140px 0 72px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 20%, rgba(37,99,235,.06), transparent 60%),
+  radial-gradient(600px 400px at 10% 60%, rgba(16,185,129,.04), transparent 60%);
+  pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--slate);font-weight:500;box-shadow:var(--shadow-sm)}
+.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.hero h1{font-size:64px;font-weight:800;line-height:1.04;margin:20px 0 22px}
+.hero h1 .accent{color:var(--blue);display:block}
+.hero .lead{font-size:19px;color:var(--slate);max-width:540px;line-height:1.55}
+.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-trust{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--slate);font-size:14px}
+.avatars{display:flex}
+.avatars .av{width:30px;height:30px;border-radius:999px;border:2px solid #fff;background:#dbeafe;margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--blue-600);font-family:'Plus Jakarta Sans'}
+.avatars .av:first-child{margin-left:0}
+.avatars .av:nth-child(2){background:#fef3c7;color:#b45309}
+.avatars .av:nth-child(3){background:#dcfce7;color:#047857}
+.avatars .av:nth-child(4){background:#fce7f3;color:#be185d}
+
+/* Stats strip */
+.stats-strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .v{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.stat .v.green{color:var(--green)}
+.stat .l{font-size:13px;color:var(--slate);margin-top:4px}
+
+/* Trading dashboard mock */
+.dash{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:18px;font-family:'Inter';position:relative}
+.dash::after{content:"";position:absolute;inset:auto -40px -40px auto;width:200px;height:200px;background:radial-gradient(closest-side, rgba(37,99,235,.10), transparent);z-index:-1}
+.dash-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.dash-title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green);font-size:12px;font-weight:600}
+.ai-badge .pulse{width:6px;height:6px;border-radius:999px;background:var(--green);position:relative}
+.ai-badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:999px;background:var(--green);opacity:.4;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}
+.dash-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:14px}
+.dash-row .meta{display:flex;align-items:center;gap:12px}
+.dash-portfolio{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;color:var(--ink);letter-spacing:-0.02em;margin-top:2px}
+.dash-portfolio small{font-family:'Inter';font-weight:500;font-size:13px;color:var(--green);margin-left:8px}
+.dash-chart{height:120px;margin-top:6px;position:relative}
+.dash-chart svg{width:100%;height:100%;overflow:visible}
+.dash-positions{margin-top:14px;border-top:1px solid var(--line-2);padding-top:14px}
+.dash-positions h4{font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.pos{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
+.pos:last-child{border-bottom:none}
+.pos .tk{width:34px;height:34px;border-radius:8px;background:var(--bg-soft);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:11px;letter-spacing:.02em;color:var(--ink)}
+.pos .nm{font-weight:600;color:var(--ink);font-size:13px}
+.pos .nm small{display:block;font-weight:400;font-size:11px;color:var(--slate);margin-top:1px}
+.pos .px{font-family:'JetBrains Mono';font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.pos .ch{font-family:'JetBrains Mono';font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.pos .ch.up{color:var(--green);background:var(--green-50)}
+.pos .ch.dn{color:var(--red);background:#FEF2F2}
+.dash-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg-soft);border-radius:10px;font-size:12px;color:var(--slate)}
+.dash-foot strong{color:var(--ink);font-weight:600}
+
+/* Trust logos */
+.trust{padding:48px 0;border-bottom:1px solid var(--line-2)}
+.trust-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-2);margin-bottom:24px;font-weight:500}
+.trust-row{display:flex;align-items:center;justify-content:center;gap:64px;opacity:.4;flex-wrap:wrap}
+.trust-row .item{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
+.trust-row svg{width:22px;height:22px}
+
+/* Section */
+section{padding:96px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.section-head .kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.section-head h2{font-size:42px;font-weight:800;letter-spacing:-0.025em}
+.section-head p{margin-top:14px;font-size:17px;color:var(--slate)}
+
+/* Why cards */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow-sm)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#D6DEEA}
+.icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
+.icon-wrap svg{width:22px;height:22px}
+.why-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* Features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease}
+.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feat .icon-wrap{background:#fff;border:1px solid var(--line)}
+.feat h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* How */
+.how{position:relative}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.how-line{position:absolute;top:42px;left:14%;right:14%;height:2px;background-image:linear-gradient(to right, var(--blue) 50%, transparent 50%);background-size:14px 2px;background-repeat:repeat-x;z-index:0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;text-align:center;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
+.step-num{width:48px;height:48px;border-radius:999px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;display:grid;place-items:center;margin:0 auto 20px}
+.step h3{font-size:18px;font-weight:700;margin-bottom:10px}
+.step p{font-size:14.5px;color:var(--slate);line-height:1.6}
+
+/* Performance */
+.perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.perf-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease}
+.perf-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.perf-card .lab{font-size:13px;color:var(--slate);font-weight:500}
+.perf-card .num{font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;color:var(--ink)}
+.perf-card .num.green{color:var(--green)}
+.perf-card .delta{font-size:13px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
+.perf-card .delta svg{width:14px;height:14px}
+.spark{margin-top:14px;height:44px}
+.spark svg{width:100%;height:100%;overflow:visible}
+
+/* Compare table */
+.compare{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.compare-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--bg-soft);padding:18px 24px;font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.compare-head .col-ai{color:var(--blue);font-weight:700}
+.compare-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--line-2);font-size:15px;align-items:center}
+.compare-row:last-child{border-bottom:none}
+.compare-row .label{font-weight:500;color:var(--ink)}
+.compare-row .ai,.compare-row .manual{display:flex;align-items:center;gap:10px;color:var(--slate)}
+.check,.cross{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex-shrink:0}
+.check{background:var(--green-50);color:var(--green)}
+.cross{background:#FEF2F2;color:var(--red)}
+.check svg,.cross svg{width:13px;height:13px}
+
+/* Testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.test{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;display:flex;flex-direction:column}
+.test:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{display:flex;gap:2px;color:#F59E0B;margin-bottom:16px}
+.stars svg{width:16px;height:16px}
+.test blockquote{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin:0 0 22px;flex:1}
+.test blockquote::before{content:"« ";color:var(--blue);font-weight:700}
+.test blockquote::after{content:" »";color:var(--blue);font-weight:700}
+.test-foot{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-2)}
+.av-lg{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:#fff;background:var(--ink)}
+.test-foot .nm{font-weight:600;font-size:14px}
+.test-foot .ro{font-size:12.5px;color:var(--slate);margin-top:1px}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease, box-shadow .2s ease}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.plan.recommended{border:2px solid var(--blue);box-shadow:0 24px 48px -16px rgba(37,99,235,.18)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
+.plan h3{font-size:16px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.plan .price{font-family:'Plus Jakarta Sans';font-size:42px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
+.plan .price small{font-family:'Inter';font-size:14px;color:var(--slate);font-weight:500;margin-left:4px}
+.plan .desc{color:var(--slate);font-size:14px;margin:8px 0 22px;min-height:42px}
+.plan ul{list-style:none;padding:0;margin:0 0 28px;flex:1;display:flex;flex-direction:column;gap:12px}
+.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
+.plan li .check{margin-top:1px}
+.plan .btn{width:100%}
+.plan.recommended .btn-outline{background:var(--blue);color:#fff;border-color:var(--blue)}
+.plan.recommended .btn-outline:hover{background:var(--blue-600);border-color:var(--blue-600)}
+
+/* CTA banner */
+.cta-banner{background:var(--ink);color:#fff;padding:64px 0;border-radius:0;position:relative;overflow:hidden}
+.cta-banner::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 360px at 90% 20%, rgba(37,99,235,.4), transparent 65%),
+  radial-gradient(500px 300px at 10% 80%, rgba(37,99,235,.18), transparent 65%);
+  pointer-events:none}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;flex-wrap:wrap}
+.cta-inner h2{color:#fff;font-size:34px;line-height:1.15;max-width:620px}
+.cta-inner h2 span{color:#7DA8FF}
+.cta-inner p{color:#CBD5E1;font-size:15px;margin-top:8px;max-width:560px}
+.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cta-banner .btn-outline{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+.cta-banner .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+
+/* FAQ */
+.faq-wrap{max-width:840px;margin:0 auto}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s, box-shadow .2s}
+.faq-item.open{border-color:#C7D5F0;box-shadow:var(--shadow-md)}
+.faq-q{width:100%;text-align:left;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:16px;color:var(--ink)}
+.faq-q .chev{width:32px;height:32px;border-radius:999px;background:var(--bg-soft);display:grid;place-items:center;color:var(--blue);transition:transform .25s ease, background .2s}
+.faq-item.open .faq-q .chev{transform:rotate(180deg);background:var(--blue-50)}
+.faq-q .chev svg{width:14px;height:14px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:15px;line-height:1.6}
+.faq-a-inner{padding:0 24px 22px}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.form-grid h2{font-size:36px;font-weight:800;letter-spacing:-0.025em;margin-bottom:18px}
+.form-grid h2 .accent{color:var(--blue)}
+.form-grid > .copy > p{color:var(--slate);font-size:16px;margin-bottom:24px;max-width:480px}
+.benefits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.benefits li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--ink-2)}
+.benefits li .check{flex-shrink:0;margin-top:1px}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--shadow-md)}
+.form-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
+.form-card .sub{font-size:14px;color:var(--slate);margin-bottom:22px}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:'Inter';font-size:14.5px;color:var(--ink);background:#fff;transition:border-color .15s, box-shadow .15s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.field input.invalid,.field select.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.10)}
+.cgu{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--slate);margin:14px 0 18px;line-height:1.5}
+.cgu input{margin-top:2px;accent-color:var(--blue)}
+.cgu a{color:var(--blue);text-decoration:underline}
+.form-card .btn{width:100%}
+.form-msg{font-size:13px;margin-top:12px;padding:10px 12px;border-radius:8px;display:none}
+.form-msg.ok{display:block;background:var(--green-50);color:var(--green)}
+.form-msg.err{display:block;background:#FEF2F2;color:var(--red)}
+
+/* Footer */
+footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.foot-grid h4{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.foot-grid a{color:var(--slate);font-size:14px;transition:color .15s}
+.foot-grid a:hover{color:var(--blue)}
+.foot-brand p{font-size:14px;color:var(--slate);max-width:340px;margin-top:14px;line-height:1.6}
+.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:12.5px;color:var(--slate-2);flex-wrap:wrap}
+.disclaimer{font-size:12px;color:var(--slate-2);max-width:1100px;margin:0 auto 24px;line-height:1.55;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.disclaimer strong{color:var(--ink-2)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* Mobile */
+@media (max-width: 1024px){
+  .hero{padding:120px 0 56px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
+  .hero h1{font-size:48px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .perf-grid{grid-template-columns:repeat(2,1fr)}
+  .test-grid{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .form-grid{grid-template-columns:1fr;gap:40px}
+  .how-grid{grid-template-columns:1fr;gap:18px}
+  .how-line{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .nav-links{display:none}
+  .section-head h2{font-size:34px}
+  section{padding:72px 0}
+}
+@media (max-width: 640px){
+  .hero{padding:108px 0 40px}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:16px}
+  .stats-strip{grid-template-columns:1fr;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .why-grid,.feat-grid,.perf-grid{grid-template-columns:1fr}
+  .compare-head,.compare-row{grid-template-columns:1fr 1fr 1fr;font-size:13px;padding:14px}
+  .cta-inner h2{font-size:26px}
+  .form-card{padding:24px}
+  .row2{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .trust-row{gap:32px}
+  .section-head h2{font-size:28px}
+  .section-head p{font-size:15px}
+  .nav-cta .btn-ghost{display:none}
+  .container{padding:0 18px}
+}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+</head>
+<body>
+<nav class="nav-links">
+      <a href="#why">Pourquoi</a>
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Fonctionnement</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+<main class="wrap page-content">
+<div class="article-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · <a href="/blog/">Blog</a> · investissement</nav>
+<div class="article-meta">
+  <span class="cat">investissement</span>
+  <time>4 juin 2026</time>
+  <span>11 min</span>
+</div>
+<h1 style="font-size:clamp(34px,4.4vw,56px);line-height:1.08">Mobix Labs s'envole : L'acquisition de Vision Aerial propulse le secteur des drones</h1>
+<p class="lede" style="margin-top:24px">L'acquisition stratégique de Vision Aerial par Mobix Labs redéfinit le marché des drones. Analyse des opportunités d'investissement et du rôle de l'IA.</p>
+<img class="article-hero-img" src="../images/mobix-labs-s-envole-acquisition-vision-aerial-2026.png" alt="Un drone moderne de haute technologie survolant un paysage urbain au lever du soleil, symbolisant l'innovation et la croissance." loading="eager" />
+</div>
+
+<div class="article-body">
+<h2>L'Envol de Mobix Labs : Une Acquisition Stratégique au Cœur de l'Innovation</h2>
+<p>Le monde de la finance a vibré récemment au rythme d'une annonce qui a propulsé l'action de Mobix Labs vers de nouveaux sommets : l'acquisition de Vision Aerial, un fabricant de drones de premier plan. Cette nouvelle, relayée par des sources fiables comme Seeking Alpha, n'est pas passée inaperçue, générant un engouement significatif et une envolée spectaculaire du titre Mobix Labs. Mais au-delà de la simple réaction boursière, que signifie réellement cette manœuvre stratégique pour l'avenir des deux entreprises et pour le marché des technologies émergentes ?</p><p>Mobix Labs, connue pour ses solutions de connectivité sans fil innovantes, notamment dans les domaines de la 5G et de l'Internet des Objets (IoT), s'offre ainsi une porte d'entrée majeure dans le secteur florissant des systèmes aériens sans pilote (UAS), plus communément appelés drones. Vision Aerial, de son côté, apporte une expertise reconnue dans la conception et la fabrication de drones robustes et performants, utilisés dans des applications variées allant de l'inspection industrielle à la cartographie. Cette union, à première vue, semble être une synergie parfaite. Mobix Labs peut intégrer ses puces et modules de communication avancés directement dans les plateformes de Vision Aerial, offrant ainsi des drones plus connectés, plus autonomes et plus performants. Les investisseurs ont rapidement saisi cette opportunité, anticipant une croissance exponentielle dans un marché en pleine effervescence. C'est précisément le genre d'événement que nos copilotes IA sont entraînés à identifier et à analyser en temps réel, évaluant l'impact potentiel sur les actions concernées et les ETF sectoriels.</p><p>L'opération ne se limite pas à une simple addition de compétences ; elle représente une véritable intégration verticale. En contrôlant à la fois la connectivité et la plateforme physique, Mobix Labs se positionne comme un acteur incontournable, capable de proposer des solutions complètes et optimisées. Cette stratégie audacieuse pourrait bien redéfinir les standards du secteur des drones et ouvrir de nouvelles perspectives d'applications, allant au-delà de ce que nous connaissons aujourd'hui. L'excitation du marché est palpable, et l'analyse de cette acquisition offre un aperçu fascinant des dynamiques d'investissement dans les technologies de pointe.</p>
+
+<figure><img src="../images/mobix-labs-s-envole-acquisition-vision-aerial-2026-1.png" alt="Le Marché des Drones : Un Horizon d'Opportunités pour les Investisseurs Avertis" loading="lazy"><figcaption>Le Marché des Drones : Un Horizon d'Opportunités pour les Investisseurs Avertis</figcaption></figure>
+<h2>Le Marché des Drones : Un Horizon d'Opportunités pour les Investisseurs Avertis</h2>
+<p>Le marché des drones n'est plus une niche futuriste ; il est devenu une réalité économique tangible, affichant des taux de croissance impressionnants année après année. D'après diverses études de marché, sa valorisation devrait atteindre plusieurs dizaines de milliards de dollars dans les prochaines années. Cette croissance est alimentée par une multitude d'applications civiles et commerciales, bien au-delà des usages militaires initiaux. Pensez à l'agriculture de précision, où les drones surveillent la santé des cultures et optimisent l'irrigation. Imaginez l'inspection d'infrastructures critiques – ponts, éoliennes, lignes électriques – où les drones réduisent les risques et les coûts. Sans oublier la logistique, avec des projets de livraison par drone, et bien sûr, la sécurité et la surveillance.</p><p>Cette expansion ouvre des portes immenses pour les investisseurs. Non seulement les fabricants de drones comme Vision Aerial sont concernés, mais aussi toute la chaîne de valeur : les fournisseurs de composants (capteurs, batteries, moteurs), les développeurs de logiciels d'analyse de données et d'intelligence artificielle embarquée, et les entreprises spécialisées dans la connectivité, comme Mobix Labs. L'intégration de l'IA dans les drones est d'ailleurs un facteur clé de leur évolution. Des drones capables d'autonomie accrue, de détection d'obstacles sophistiquée et d'analyse prédictive sur le terrain représentent le futur. « <em>L'IA ne se contente pas de piloter le drone ; elle transforme les données brutes en informations stratégiques, créant une valeur inégalée</em> », souligne un expert fictif de la robotique, Dr. Élodie Fournier. C'est cette convergence technologique qui rend le secteur si attractif.</p><p>Pour les plateformes de trading basées sur l'IA, comme la nôtre, cette dynamique est cruciale. Nos algorithmes sont programmés pour identifier les tendances sectorielles émergentes, suivre les entreprises qui innovent et anticiper les mouvements de marché liés à ces évolutions technologiques. L'acquisition de Vision Aerial par Mobix Labs est un exemple parfait de la façon dont une transaction peut signaler un changement de paradigme, potentiellement stimulant la performance d'ETF dédiés aux technologies émergentes ou à la robotique. Comprendre ces interconnexions est essentiel pour positionner intelligemment un portefeuille dans un environnement de marché en constante mutation.</p>
+
+<h2>Synergies et Potentiel d'Innovation : Au-delà de l'Acquisition Immédiate</h2>
+<p>L'acquisition de Vision Aerial par Mobix Labs n'est pas qu'une simple transaction financière ; c'est une fusion de compétences et de visions qui promet des innovations substantielles. En intégrant les solutions de connectivité de Mobix Labs, notamment ses puces 5G et ses modules IoT ultra-rapides, aux plateformes de drones robustes et éprouvées de Vision Aerial, le potentiel de création de valeur est immense. Imaginez des drones capables de transmettre des flux vidéo en haute définition sans latence depuis des zones reculées, ou de collecter des données massives pour l'analyse en temps réel grâce à l'<em>edge computing</em>. Ces avancées ne sont plus de la science-fiction, mais la promesse concrète de cette synergie.</p><p>Cette intégration pourrait aboutir à des produits de nouvelle génération, offrant des performances inégalées en termes de portée, d'autonomie et de capacité de traitement des données. Le marché pourrait voir émerger des drones plus intelligents, capables d'opérer dans des environnements complexes, de communiquer avec d'autres dispositifs IoT et de prendre des décisions autonomes avec une fiabilité accrue. Pour Mobix Labs, cela signifie non seulement diversifier son offre, mais aussi renforcer sa position concurrentielle en fournissant des solutions complètes, du composant à l'application finale. « <em>Cette démarche transforme Mobix Labs d'un fournisseur de puces en un acteur clé de l'écosystème drone, une évolution stratégique majeure</em> », observe un analyste financier averti.</p><p>Pour les investisseurs, il est crucial de regarder au-delà de la hausse initiale du cours de l'action. Le véritable potentiel réside dans la capacité de l'entité combinée à innover et à capturer des parts de marché significatives à long terme. C'est là que l'analyse fondamentale, souvent complétée par des algorithmes d'IA, prend tout son sens. Elle permet d'évaluer non seulement les chiffres actuels, mais aussi les perspectives de croissance futures, les brevets déposés, les partenariats stratégiques et la capacité de l'entreprise à exécuter sa vision. Les plateformes de trading IA excellent à digérer ces volumes de données complexes pour identifier les entreprises avec le plus grand potentiel de croissance durable, au-delà des fluctuations à court terme.</p>
+
+<figure><img src="../images/mobix-labs-s-envole-acquisition-vision-aerial-2026-2.png" alt="Les Défis et Risques : Une Perspective Équilibrée sur l'Investissement" loading="lazy"><figcaption>Les Défis et Risques : Une Perspective Équilibrée sur l'Investissement</figcaption></figure>
+<div class="article-inline-cta">
+  <p><strong>Vous voulez l'appliquer à votre situation&nbsp;?</strong> Un conseiller TradePilot AI vous rappelle gratuitement sous 24&nbsp;h pour un audit personnalisé.</p>
+  <a href="/#signupForm" class="btn btn-primary">Réserver mon audit gratuit <span class="arr">→</span></a>
+</div>
+<h2>Les Défis et Risques : Une Perspective Équilibrée sur l'Investissement</h2>
+<p>Si l'enthousiasme autour de l'acquisition de Vision Aerial par Mobix Labs est légitime, il est impératif pour tout investisseur avisé d'adopter une perspective équilibrée et d'évaluer les défis et les risques inhérents à une telle opération. Premièrement, l'intégration de deux entreprises, même si elles sont complémentaires, est rarement un processus sans heurts. Des défis culturels, opérationnels et techniques peuvent surgir, ralentissant la réalisation des synergies attendues. La gestion des ressources humaines, l'harmonisation des systèmes et la rationalisation des processus de production exigent une exécution impeccable.</p><p>Deuxièmement, le secteur des drones est soumis à une réglementation en constante évolution. Les questions de sécurité aérienne, de protection de la vie privée et d'utilisation de l'espace aérien sont complexes et varient d'une région à l'autre. Tout changement réglementaire imprévu pourrait impacter significativement les opérations et le potentiel de croissance de l'entreprise fusionnée. De plus, la concurrence dans ce domaine est féroce, avec des géants technologiques et des start-ups agiles qui rivalisent d'innovation. Maintenir un avantage concurrentiel nécessite des investissements continus en R&D et une capacité à s'adapter rapidement aux nouvelles technologies et aux demandes du marché.</p><p>Enfin, il y a toujours le risque lié à la valorisation. Après une envolée spectaculaire du cours de l'action, la question se pose de savoir si le marché n'a pas déjà intégré une grande partie des bonnes nouvelles. Une valorisation élevée peut rendre l'action vulnérable à la moindre déception ou à un ralentissement inattendu de la croissance. « <em>L'euphorie boursière est un puissant moteur, mais un investissement pérenne exige une analyse froide des fondamentaux et une gestion rigoureuse des risques</em> », nous rappelle un gestionnaire de fonds fictif, M. Antoine Dubois. C'est précisément dans ce contexte que les outils d'IA peuvent s'avérer précieux, en fournissant des analyses de risque objectives, en surveillant la volatilité et en aidant à diversifier les portefeuilles pour atténuer les chocs potentiels, allant au-delà de l'émotion humaine.</p>
+
+<h2>L'Intelligence Artificielle face aux Nouvelles Tendances du Marché : Une Nécessité Stratégique</h2>
+<p>L'actualité autour de Mobix Labs et Vision Aerial illustre parfaitement l'importance cruciale de l'intelligence artificielle dans le trading moderne. Dans un marché où l'information circule à la vitesse de la lumière et où les opportunités peuvent apparaître et disparaître en quelques heures, la capacité d'analyser d'énormes volumes de données en temps réel est un avantage concurrentiel décisif. Les plateformes de trading basées sur l'IA ne se contentent pas de réagir aux nouvelles ; elles les anticipent, les digèrent et les traduisent en stratégies d'investissement concrètes avec une efficacité inégalée par l'humain.</p><p>Comment un copilote IA aborderait-il une telle situation ? Il commencerait par une veille informationnelle constante, identifiant la nouvelle de l'acquisition dès sa publication. Ensuite, il analyserait instantanément les bilans financiers des deux entreprises, les rapports de croissance du secteur des drones, les brevets détenus, et même le sentiment général du marché via l'analyse de texte sur des milliers d'articles et de réseaux sociaux. Tout cela en quelques fractions de seconde. Cette analyse multidimensionnelle permettrait de déterminer si l'envolée du cours de l'action est justifiée par des fondamentaux solides ou s'il s'agit d'une réaction spéculative à court terme.</p><p>De plus, l'IA est capable d'identifier les corrélations cachées et les effets d'entraînement sur d'autres actions ou ETF. Une acquisition dans le secteur des drones pourrait, par exemple, signaler un intérêt accru pour les fabricants de batteries pour drones, les développeurs de logiciels de navigation ou les entreprises spécialisées dans la cybersécurité des systèmes embarqués. Nos algorithmes peuvent alors ajuster les portefeuilles, réallouer les actifs et proposer des stratégies de diversification pour capitaliser sur ces tendances émergentes, tout en gérant le risque. C'est une approche proactive qui transforme l'information en opportunités tangibles, permettant aux investisseurs de naviguer avec précision dans la complexité des marchés financiers et de se positionner sur les secteurs à fort potentiel de croissance, comme celui des drones et de la connectivité avancée.</p>
+
+<figure><img src="../images/mobix-labs-s-envole-acquisition-vision-aerial-2026-3.png" alt="Conclusion : Naviguer l'Avenir avec Précision grâce à l'IA" loading="lazy"><figcaption>Conclusion : Naviguer l'Avenir avec Précision grâce à l'IA</figcaption></figure>
+<h2>Conclusion : Naviguer l'Avenir avec Précision grâce à l'IA</h2>
+<p>L'acquisition de Vision Aerial par Mobix Labs est bien plus qu'une simple transaction financière ; elle est un baromètre de l'évolution rapide des marchés technologiques et un signal fort pour les investisseurs. Elle souligne la vitalité du secteur des drones, son potentiel d'innovation et les opportunités qu'il présente pour les entreprises audacieuses. Alors que Mobix Labs s'apprête à consolider sa position dans cet écosystème en pleine expansion, les défis liés à l'intégration et à la réglementation ne manqueront pas de se présenter, tempérant l'enthousiasme initial par une saine dose de prudence.</p><p>Dans ce paysage financier en constante mutation, où la vitesse et la complexité des informations peuvent submerger même les analystes les plus aguerris, l'intelligence artificielle devient un allié indispensable. Les plateformes de trading basées sur l'IA ne sont plus un luxe, mais une nécessité stratégique pour quiconque souhaite tirer parti des dynamiques de marché, identifier les opportunités émergentes et gérer les risques avec une efficacité optimale. Elles permettent de transformer des nouvelles comme celle de Mobix Labs en décisions d'investissement éclairées, que ce soit sur des actions spécifiques, des ETF sectoriels ou des indices globaux. En somme, l'IA offre une vision augmentée et une capacité de réaction sans précédent, essentielle pour prospérer dans l'économie numérique.</p><p>Le futur de l'investissement est intrinsèquement lié à notre capacité à exploiter la puissance de l'IA. Que vous soyez un investisseur aguerri ou un débutant, comprendre comment l'intelligence artificielle analyse et réagit à ces événements majeurs est la clé pour ne pas seulement observer le marché, mais pour le naviguer activement et avec succès. L'ère du copilote IA est là, prête à vous guider vers de nouvelles opportunités.</p>
+
+
+</div>
+
+<div class="article-tags">
+<span class="tag">#Mobix Labs</span> <span class="tag">#Vision Aerial</span> <span class="tag">#drones</span> <span class="tag">#investissement</span> <span class="tag">#intelligence artificielle</span> <span class="tag">#M&A</span> <span class="tag">#marché boursier</span> <span class="tag">#technologie 5G</span> <span class="tag">#ETF</span> <span class="tag">#trading IA</span>
+</div>
+
+<div class="article-cta">
+  <h3>Passez de la théorie à l'action.</h3>
+  <p>Réservez un audit gratuit avec un conseiller TradePilot AI. 30&nbsp;minutes au téléphone, sous 24&nbsp;h, sans engagement — pour transformer ces analyses en plan d'action concret pour votre patrimoine.</p>
+  <a href="/#signupForm" class="btn btn-primary">Réserver mon audit gratuit <span class="arr">→</span></a>
+</div>
+
+<div class="related">
+<h4>À lire aussi</h4>
+<div class="related-grid">
+<a href="insight-haslinda-amin-perspectives-macro-2026">Haslinda Amin 2026 : Décryptage des Marchés par l'IA</a>
+<a href="idt-vise-2026-ebitda-record-levier-croissance">IDT : L'IA anticipe un EBITDA record en 2026</a>
+<a href="northrop-grumman-livre-pieces-fusees-retour-lune-2026">Northrop Grumman: Vers la Lune, un tremplin pour l'investissement IA</a>
+</div>
+</div><style>
+.article-hero{padding:70px 0 30px}
+.article-meta{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#6B7A8C);margin-bottom:18px;align-items:center}
+.article-meta .cat{color:var(--gold,#C8A560);font-weight:600}
+.article-body{max-width:740px;margin:40px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
+.article-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
+.article-body h3{font-family:'Fraunces',serif;font-size:22px;color:var(--ink,#0F2238);font-weight:500;margin:32px 0 12px}
+.article-body p{margin-bottom:18px}
+.article-body ul,.article-body ol{margin:8px 0 22px 24px}
+.article-body li{margin-bottom:8px}
+.article-body strong{color:var(--navy,#1B3A5C);font-weight:600}
+.article-body em{font-family:'Fraunces',serif;font-style:italic;color:var(--navy-soft,#2E5A8C)}
+.article-body img,.article-body figure img{width:100%;height:auto;border-radius:2px;margin:32px 0;border:1px solid var(--line,#E6E1D6)}
+.article-body figure{margin:32px 0}
+.article-body figcaption{text-align:center;font-size:13px;color:var(--muted,#6B7A8C);margin-top:10px;font-style:italic}
+.article-body a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.article-body blockquote{margin:32px 0;padding:24px 28px;border-left:3px solid var(--gold,#C8A560);background:var(--white,#fff);font-family:'Fraunces',serif;font-size:20px;font-style:italic;color:var(--ink,#0F2238);line-height:1.5}
+.article-hero-img{width:100%;height:auto;max-height:420px;object-fit:cover;border:1px solid var(--line,#E6E1D6);border-radius:2px;margin:32px 0 0}
+.article-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
+.article-cta h3{font-family:'Fraunces',serif;font-size:24px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
+.article-cta p{font-size:15px;color:#3B4A60;margin-bottom:20px;max-width:54ch;margin-left:auto;margin-right:auto}
+.article-inline-cta{margin:36px 0;padding:22px 26px;background:var(--white,#fff);border-left:3px solid var(--gold,#C8A560);border-top:1px solid var(--line,#E6E1D6);border-right:1px solid var(--line,#E6E1D6);border-bottom:1px solid var(--line,#E6E1D6);border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.article-inline-cta p{margin:0;font-size:15px;color:#3B4A60;flex:1;min-width:240px}
+.article-inline-cta .btn{flex-shrink:0;white-space:nowrap}
+@media(max-width:680px){.article-inline-cta{flex-direction:column;align-items:flex-start}.article-inline-cta .btn{width:100%;text-align:center}}
+.article-tags{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0;max-width:740px}
+.article-tags .tag{font-size:12px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line,#E6E1D6);color:var(--muted,#6B7A8C);background:var(--white,#fff);border-radius:2px}
+.related{max-width:740px;margin:64px auto 0}
+.related h4{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy-soft,#2E5A8C);margin-bottom:22px}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related a{display:block;padding:18px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);font-family:'Fraunces',serif;font-size:16px;color:var(--ink,#0F2238);line-height:1.35;border-bottom:none}
+.related a:hover{border-color:var(--navy,#1B3A5C)}
+@media(max-width:680px){.article-body{font-size:16px}.article-body h2{font-size:24px}}
+</style>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Avertissement risque.</strong> Le trading d'actions, ETF et indices comporte un risque de perte en capital pouvant aller jusqu'au montant investi. Les performances passées ne préjugent pas des performances futures. Avant de commencer, assurez-vous de comprendre les risques et investissez uniquement les sommes que vous pouvez vous permettre de perdre. TradePilot AI n'est pas un conseiller en investissement et ne fournit pas de conseil personnalisé.
+    </div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="5" r="1.8" fill="#10B981"/></svg>
+          </span>
+          TradePilot<span style="color:var(--blue)">.AI</span>
+        </a>
+        <p>Le copilote IA qui trade les actions, ETF et indices boursiers à votre place. Discipline algorithmique, transparence totale.</p>
+      </div>
+      <div>
+        <h4>Produit</h4>
+        <ul>
+          <li><a href="#why">Pourquoi TradePilot</a></li>
+          <li><a href="#features">Fonctionnalités</a></li>
+          <li><a href="#how">Fonctionnement</a></li>
+          <li><a href="#pricing">Tarifs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Centre d'aide</a></li>
+          <li><a href="#">Sécurité</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique de confidentialité</a></li>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 TradePilot AI · trade-pilot-ai.com — Tous droits réservés.</div>
+      <div>Fait avec rigueur à Paris &amp; Genève.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  window.QUICK_LEAD_CONFIG = { brand: "TradePilot AI", accent: "#2563EB", accentText: "#FFFFFF", bg: "#0F172A", fg: "#F8FAFC", fgMuted: "#94A3B8", line: "rgba(255,255,255,0.14)", field: "rgba(255,255,255,0.04)" };
+</script>
+<script src="../../quick-lead.js"></script>
+<script src="../../phone-country.js"></script>
+</body>
+</html>
