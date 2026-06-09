@@ -57,7 +57,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "forex-bot",
@@ -113,7 +114,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "epargne-ia",
@@ -170,7 +172,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "gold-trade",
@@ -220,7 +223,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "trade-pilot",
@@ -277,7 +281,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "assurvie",
@@ -324,7 +329,8 @@
         "lang": "en"
       }
     ],
-    "active": true
+    "active": true,
+    "paused": true
   },
   {
     "slug": "boutique-ia",
@@ -349,6 +355,7 @@
     ],
     "leadWebhook": "https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec",
     "telegramChatId": "",
-    "active": true
+    "active": true,
+    "paused": true
   }
 ]

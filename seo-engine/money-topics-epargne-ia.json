@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "yomoni-vs-nalo-2026",
+    "title": "Yomoni vs Nalo 2026 : lequel choisir pour son assurance-vie ?",
+    "primaryKeyword": "yomoni vs nalo",
+    "secondaryKeywords": ["yomoni nalo comparatif", "nalo ou yomoni", "yomoni vs nalo avis"],
+    "intent": "comparison",
+    "competitors": ["Yomoni", "Nalo"],
+    "category": "comparatifs"
+  },
+  {
+    "slug": "robo-advisor-vs-gestion-libre",
+    "title": "Robo-advisor vs gestion libre : pour qui chaque approche est faite",
+    "primaryKeyword": "robo advisor vs gestion libre",
+    "secondaryKeywords": ["robo advisor ou banque", "gestion pilotee vs gestion libre", "robo advisor avis"],
+    "intent": "decision",
+    "competitors": ["Yomoni", "Nalo", "Ramify", "Goodvest"],
+    "category": "guides"
+  },
+  {
+    "slug": "avis-ramify-2026",
+    "title": "Avis Ramify 2026 : la nouvelle référence du robo-advisor ?",
+    "primaryKeyword": "avis ramify",
+    "secondaryKeywords": ["ramify avis", "ramify performance", "ramify frais", "ramify ou yomoni"],
+    "intent": "review",
+    "competitors": ["Ramify"],
+    "category": "avis"
+  },
+  {
+    "slug": "optimiser-assurance-vie-apres-8-ans",
+    "title": "Comment optimiser fiscalement son assurance-vie après 8 ans (abattement, rachat partiel)",
+    "primaryKeyword": "optimiser assurance vie 8 ans",
+    "secondaryKeywords": ["abattement assurance vie 8 ans", "rachat partiel assurance vie", "fiscalite assurance vie 8 ans"],
+    "intent": "how-to",
+    "competitors": [],
+    "category": "guides"
+  },
+  {
+    "slug": "fonds-euros-vs-unites-de-compte-2026",
+    "title": "Fonds euros vs unités de compte : faire le bon choix en 2026",
+    "primaryKeyword": "fonds euros vs unites de compte",
+    "secondaryKeywords": ["fond euro ou uc", "uc ou fond euro", "comparatif fonds euros unites de compte"],
+    "intent": "decision",
+    "competitors": [],
+    "category": "guides"
+  },
+  {
+    "slug": "frais-caches-assurance-vie-decryptage",
+    "title": "Frais cachés assurance-vie : ce que personne ne vous dit",
+    "primaryKeyword": "frais assurance vie",
+    "secondaryKeywords": ["frais caches assurance vie", "frais entree assurance vie", "frais gestion assurance vie"],
+    "intent": "investigation",
+    "competitors": [],
+    "category": "guides"
+  },
+  {
+    "slug": "ou-placer-50000-euros-5-ans",
+    "title": "Où placer 50 000 € avec un horizon 5 ans ? 4 stratégies décryptées",
+    "primaryKeyword": "ou placer 50000 euros",
+    "secondaryKeywords": ["placer 50000 euros 5 ans", "investir 50000 euros", "50000 euros placement"],
+    "intent": "outcome",
+    "competitors": ["Yomoni", "Nalo", "Boursorama"],
+    "category": "guides"
+  },
+  {
+    "slug": "rendement-robo-advisor-10-ans",
+    "title": "Combien rapporte vraiment un robo-advisor sur 10 ans ? Étude chiffrée",
+    "primaryKeyword": "rendement robo advisor",
+    "secondaryKeywords": ["robo advisor performance", "rendement yomoni 10 ans", "performance robo advisor reel"],
+    "intent": "outcome",
+    "competitors": ["Yomoni", "Nalo", "Ramify"],
+    "category": "guides"
+  },
+  {
+    "slug": "avis-linxea-2026",
+    "title": "Avis Linxea 2026 : courtier sérieux ou simple agrégateur ?",
+    "primaryKeyword": "avis linxea",
+    "secondaryKeywords": ["linxea avis", "linxea spirit", "linxea spirit 2", "linxea ou yomoni"],
+    "intent": "review",
+    "competitors": ["Linxea"],
+    "category": "avis"
+  },
+  {
+    "slug": "avis-nalo-2026",
+    "title": "Avis Nalo 2026 : performances réelles, frais, expérience client",
+    "primaryKeyword": "avis nalo",
+    "secondaryKeywords": ["nalo avis", "nalo performance", "nalo frais", "nalo ou yomoni"],
+    "intent": "review",
+    "competitors": ["Nalo"],
+    "category": "avis"
+  }
+]

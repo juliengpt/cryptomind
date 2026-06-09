@@ -33,8 +33,10 @@ function log(msg) {
 async function main() {
   log('===== cron-runner start =====');
 
-  const sites = loadSites().filter(s => s.active !== false);
+  const sites = loadSites().filter(s => s.active !== false && s.paused !== true);
+  const paused = loadSites().filter(s => s.paused === true).map(s => s.slug);
   log(`Active sites: ${sites.length}`);
+  if (paused.length) log(`Paused sites (skipped): ${paused.join(', ')}`);
 
   const state = loadState();
   const results = [];

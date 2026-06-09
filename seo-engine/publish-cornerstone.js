@@ -10,6 +10,7 @@ const path = require('path');
 const https = require('https');
 const { generateCornerstone } = require('./llm-gemini');
 const { extractParts, buildArticlePage, buildBlogIndexPage } = require('./build-site-pages');
+const { buildSitemap } = require('./html-builder');
 
 const ROOT = path.join(__dirname, '..');
 const SITES_FILE = path.join(__dirname, 'sites.json');
@@ -190,6 +191,11 @@ async function main() {
     buildBlogIndexPage({ siteName: site.siteName, domain: site.domain, lang: site.lang || 'fr', parts, articles: registry }),
     'utf-8');
   console.log('  Rebuilt blog index');
+
+  // 7. Regenerate sitemap.xml so new cornerstone appears in /sitemap.xml
+  const sitemapXml = buildSitemap(registry, { siteUrl: `https://${site.domain}`, siteName: site.siteName, lang: site.lang || 'fr' });
+  fs.writeFileSync(path.join(siteDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  console.log('  Regenerated sitemap.xml (' + (sitemapXml.match(/<loc>/g) || []).length + ' URLs)');
 
   // Word count + verification
   const wordCount = content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
