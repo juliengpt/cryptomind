@@ -65,15 +65,20 @@ ${card(pc.right)}
 </div>`;
 }
 
-function verdictHtml(v, siteName) {
+function verdictHtml(v, page) {
   if (!v) return '';
+  // Resolve labels with fallback chain: explicit → prosCons → comparisonTable
+  const pc = page?.prosCons || {};
+  const ct = page?.comparisonTable?.[0] || {};
+  const leftLabel = v.rating?.leftLabel || pc.left?.label || ct.leftLabel || 'Option A';
+  const rightLabel = v.rating?.rightLabel || pc.right?.label || ct.rightLabel || 'Option B';
   const winnerBadge = v.winnerLabel
     ? `<div class="mp-winner-badge"><span class="mp-eyebrow">Notre verdict</span><h3>🏆 ${v.winnerLabel}</h3></div>`
     : '<div class="mp-winner-badge"><span class="mp-eyebrow">Notre verdict</span></div>';
   const rating = v.rating
     ? `<div class="mp-ratings">
-        ${v.rating.left != null ? `<div class="mp-rating"><span class="mp-rate-label">${v.rating.leftLabel || 'Option A'}</span><span class="mp-rate-score">${v.rating.left}/10</span></div>` : ''}
-        ${v.rating.right != null ? `<div class="mp-rating"><span class="mp-rate-label">${v.rating.rightLabel || 'Option B'}</span><span class="mp-rate-score">${v.rating.right}/10</span></div>` : ''}
+        ${v.rating.left != null ? `<div class="mp-rating"><span class="mp-rate-label">${leftLabel}</span><span class="mp-rate-score">${v.rating.left}/10</span></div>` : ''}
+        ${v.rating.right != null ? `<div class="mp-rating"><span class="mp-rate-label">${rightLabel}</span><span class="mp-rate-score">${v.rating.right}/10</span></div>` : ''}
       </div>`
     : '';
   return `<div class="mp-verdict">
@@ -150,14 +155,14 @@ function buildMoneyPage({ siteName, domain, lang, parts, page }) {
 .mp-pro:before{content:"+";position:absolute;left:0;color:#10B981;font-weight:700}
 .mp-con:before{content:"–";position:absolute;left:0;color:#DC2626;font-weight:700}
 
-.mp-verdict{margin:56px auto;max-width:740px;padding:32px 36px;background:linear-gradient(135deg, var(--ink,#0F2238), var(--navy,#1B3A5C));border-radius:4px;color:#fff}
-.mp-winner-badge .mp-eyebrow{color:var(--gold,#C8A560)}
+.mp-verdict{margin:56px auto;max-width:740px;padding:32px 36px;background:linear-gradient(135deg, #0F2238, #1B3A5C);border-radius:4px;color:#fff}
+.mp-winner-badge .mp-eyebrow{color:#E0BD80}
 .mp-winner-badge h3{font-family:'Fraunces',serif;font-size:28px;font-weight:500;color:#fff;margin:6px 0 16px}
-.mp-verdict-text{font-size:16px;line-height:1.7;color:#E6E1D6;margin-bottom:18px}
+.mp-verdict-text{font-size:17px !important;line-height:1.7 !important;color:#fff !important;font-weight:500 !important;margin-bottom:18px !important;max-width:none !important}
 .mp-ratings{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap}
-.mp-rating{padding:12px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:2px;min-width:130px}
-.mp-rate-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C8A560;font-weight:600}
-.mp-rate-score{display:block;font-family:'Fraunces',serif;font-size:22px;color:#fff;margin-top:4px}
+.mp-rating{padding:14px 18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:2px;min-width:140px}
+.mp-rate-label{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#E0BD80;font-weight:600}
+.mp-rate-score{display:block;font-family:'Fraunces',serif;font-size:24px;color:#fff;margin-top:4px}
 
 .mp-body{max-width:740px;margin:48px auto 0;font-size:17px;line-height:1.75;color:#3B4A60}
 .mp-body h2{font-family:'Fraunces',serif;font-size:30px;line-height:1.15;color:var(--ink,#0F2238);font-weight:500;margin:48px 0 16px;letter-spacing:-.015em}
@@ -173,9 +178,10 @@ function buildMoneyPage({ siteName, domain, lang, parts, page }) {
 .mp-body table th,.mp-body table td{padding:10px 12px;border:1px solid var(--line,#E6E1D6);text-align:left}
 .mp-body table th{background:#FBFAF7;font-weight:600;color:var(--navy,#1B3A5C)}
 
-.mp-inline-cta{margin:36px 0;padding:22px 26px;background:var(--white,#fff);border-left:3px solid var(--gold,#C8A560);border-top:1px solid var(--line,#E6E1D6);border-right:1px solid var(--line,#E6E1D6);border-bottom:1px solid var(--line,#E6E1D6);border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.mp-inline-cta p{margin:0;font-size:15px;color:#3B4A60;flex:1;min-width:240px}
-.mp-inline-cta .btn{flex-shrink:0;white-space:nowrap}
+.mp-inline-cta{margin:36px 0;padding:22px 26px;background:#fff;border-left:3px solid #10B981;border-top:1px solid #E6E1D6;border-right:1px solid #E6E1D6;border-bottom:1px solid #E6E1D6;border-radius:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.mp-inline-cta p{margin:0 !important;font-size:15px !important;color:#3B4A60 !important;flex:1;min-width:240px;max-width:none !important}
+.mp-inline-cta .btn,.mp-inline-cta .btn-primary{flex-shrink:0;white-space:nowrap;background:#10B981 !important;color:#fff !important;border:none !important;font-weight:600 !important}
+.mp-inline-cta .btn:hover,.mp-inline-cta .btn-primary:hover{background:#059669 !important;color:#fff !important}
 
 .mp-faq{max-width:740px;margin:64px auto 0}
 .mp-faq h2{font-family:'Fraunces',serif;font-size:28px;color:var(--ink,#0F2238);font-weight:500;margin:0 0 24px}
@@ -187,9 +193,11 @@ function buildMoneyPage({ siteName, domain, lang, parts, page }) {
 .mp-faq-item[open] summary:after{content:"−"}
 .mp-faq-answer{padding:0 22px 22px;color:#3B4A60;font-size:15px;line-height:1.65}
 
-.mp-final-cta{margin:64px auto;max-width:740px;padding:40px;background:var(--white,#fff);border:1px solid var(--line,#E6E1D6);text-align:center;border-radius:2px}
-.mp-final-cta h3{font-family:'Fraunces',serif;font-size:26px;color:var(--ink,#0F2238);font-weight:500;margin-bottom:10px}
-.mp-final-cta p{font-size:15px;color:#3B4A60;margin-bottom:22px;max-width:54ch;margin-left:auto;margin-right:auto;line-height:1.6}
+.mp-final-cta{margin:64px auto;max-width:740px;padding:40px;background:#fff;border:1px solid #E6E1D6;text-align:center;border-radius:2px}
+.mp-final-cta h3{font-family:'Fraunces',serif;font-size:26px;color:#0F2238;font-weight:500;margin-bottom:10px}
+.mp-final-cta p{font-size:15px !important;color:#3B4A60 !important;margin-bottom:22px !important;max-width:54ch;margin-left:auto;margin-right:auto;line-height:1.6 !important}
+.mp-final-cta .btn,.mp-final-cta .btn-primary{background:#10B981 !important;color:#fff !important;border:none !important;font-weight:600 !important;padding:16px 32px !important;font-size:16px !important}
+.mp-final-cta .btn:hover,.mp-final-cta .btn-primary:hover{background:#059669 !important;color:#fff !important}
 
 @media(max-width:680px){
   .mp-body{font-size:16px}
@@ -223,7 +231,7 @@ ${content}
 
 ${prosConsHtml(page.prosCons)}
 
-${verdictHtml(page.verdict, siteName)}
+${verdictHtml(page.verdict, page)}
 
 <div class="mp-final-cta">
   <h3>Et avec ${siteName}, ça donne quoi&nbsp;?</h3>
