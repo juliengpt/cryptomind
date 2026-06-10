@@ -338,4 +338,125 @@ async function generateCornerstone(siteConfig, topic) {
   return { ...article, _generatedBy: 'Gemini-Cornerstone', _isCornerstone: true };
 }
 
-module.exports = { generateArticle, generateCornerstone, callGemini, callMistral, callGroq };
+// ============================================================================
+// Money page (buyer-intent) — comparatifs / avis / guides de décision
+// Structured output focused on conversion, not on news.
+// ============================================================================
+
+function buildMoneyPagePrompt(siteConfig, topic) {
+  const competitorsBlock = (topic.competitors && topic.competitors.length)
+    ? `Concurrents à citer nommément (factuellement, sans diffamation) : ${topic.competitors.join(', ')}.`
+    : 'Aucun concurrent spécifique à citer — reste sur les notions génériques.';
+  const intentBlock = {
+    comparison: "L'utilisateur compare 2 options et veut savoir laquelle choisir. Sois tranchant : nomme un vainqueur clair en intro et explique pourquoi. Le verdict doit arriver dans les 3 premières sections.",
+    review: "L'utilisateur considère un service spécifique. Donne un avis honnête : forces, faiblesses, à qui ça convient, à qui ça ne convient pas. Note finale chiffrée (ex : 7/10).",
+    decision: "L'utilisateur hésite entre 2-3 voies. Aide-le à trancher selon son profil. Tableau de décision concret.",
+    "how-to": "L'utilisateur veut une procédure actionnable étape par étape. Donne les étapes numérotées, les pièges à éviter, les chiffres concrets.",
+    investigation: "L'utilisateur veut comprendre ce qu'on lui cache. Sois investigatif : chiffres précis, exemples chiffrés, ce qui surprend.",
+    outcome: "L'utilisateur a un objectif chiffré et veut savoir quelle stratégie l'atteint. Donne 3-5 stratégies avec rendements simulés et leur trade-off."
+  }[topic.intent] || "Réponds clairement à l'intention de l'utilisateur.";
+
+  return `Tu es un journaliste financier français senior qui écrit pour ${siteConfig.siteName} (${siteConfig.domain}). ${siteConfig.siteName} est un agent IA qui ${siteConfig.productPitch || 'optimise les placements de ses clients'}.
+
+INTENTION UTILISATEUR : ${topic.intent}
+${intentBlock}
+
+SUJET : ${topic.title}
+Mot-clé principal : "${topic.primaryKeyword}"
+Mots-clés secondaires : ${(topic.secondaryKeywords || []).join(', ')}
+${competitorsBlock}
+
+CONTRAINTES DE STYLE
+- Français professionnel, ton journalistique, pas de marketing creux
+- Tu cites des chiffres concrets (frais en %, rendements, tickets d'entrée en €) — invente des plages réalistes 2026 basées sur ta connaissance du marché français
+- Tu parles à un Français qui veut prendre une décision financière, pas à un lecteur de news
+- Tu peux nommer ${siteConfig.siteName} comme alternative quand c'est pertinent (max 2 fois dans le corps) — mais le ton reste celui d'un observateur indépendant
+- Pas de fausses promesses de rendement, pas de "garanti", pas de "sans risque"
+- Sois tranchant et opinion-driven : un comparatif sans verdict est un comparatif raté
+
+LONGUEUR : 2500-3500 mots de contenu utile (hors balisage HTML)
+
+STRUCTURE OBLIGATOIRE — réponds en JSON pur uniquement, sans markdown ni \`\`\` :
+
+{
+  "slug": "${topic.slug}",
+  "title": "Le titre H1 final, accrocheur, ≤ 70 caractères",
+  "metaTitle": "Titre SEO ≤ 60 caractères incluant le mot-clé principal",
+  "metaDescription": "Meta description ≤ 155 caractères qui donne le verdict d'une phrase",
+  "tldr": "2-3 phrases qui résument le verdict en haut de page. Mention explicite du gagnant si comparatif.",
+  "comparisonTable": [
+    { "criterion": "Frais annuels", "leftLabel": "Yomoni", "leftValue": "1,6 %", "rightLabel": "Nalo", "rightValue": "1,55 %", "winner": "right" }
+    // 6-10 lignes pour comparison/review/decision ; tableau vide [] pour how-to/investigation/outcome
+  ],
+  "sections": [
+    { "title": "Titre H2 de section", "content": "<p>Contenu HTML…</p><ul><li>…</li></ul>" }
+    // 8-12 sections. Première = intro avec verdict TL;DR. Dernière = verdict détaillé.
+    // Contenu HTML brut autorisé : <p>, <ul>, <ol>, <li>, <strong>, <em>, <h3>, <blockquote>, <table><tr><td>
+  ],
+  "prosCons": {
+    "left": { "label": "Yomoni", "pros": ["3-5 points forts concrets"], "cons": ["3-5 faiblesses honnêtes"] },
+    "right": { "label": "Nalo", "pros": ["…"], "cons": ["…"] }
+    // Si pas de comparaison binaire (how-to, investigation), mets juste { "left": null, "right": null }
+  },
+  "verdict": {
+    "winner": "left" ou "right" ou null si non comparatif,
+    "winnerLabel": "Yomoni" si comparatif, sinon null,
+    "recommendation": "1 paragraphe (3-5 phrases) qui tranche et dit à qui ça convient",
+    "rating": null ou un objet { "left": 7.5, "right": 8.0 } pour les comparatifs/avis
+  },
+  "faq": [
+    { "question": "Question fréquente courte", "answer": "Réponse concise en 2-3 phrases" }
+    // 5-7 questions ciblant des recherches "People Also Ask" Google
+  ],
+  "imageQueries": {
+    "hero": "requête Pexels pour image hero (ex: 'french investor laptop savings')",
+    "inline1": "requête pour 2ème image",
+    "inline2": "requête pour 3ème image"
+  },
+  "tags": ["3-5 tags courts", "lowercase", "avec-tirets"],
+  "category": "${topic.category || 'comparatifs'}"
+}
+
+RAPPEL : JSON pur, pas de \`\`\` autour. ${topic.intent === 'comparison' || topic.intent === 'review' ? 'Le verdict doit être net.' : 'Sois utile au lecteur, pas neutre.'}`;
+}
+
+async function callGeminiMoneyPage(siteConfig, topic) {
+  if (!GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing');
+  const body = JSON.stringify({
+    contents: [{ parts: [{ text: buildMoneyPagePrompt(siteConfig, topic) }] }],
+    generationConfig: { temperature: 0.6, maxOutputTokens: 16384, topP: 0.95 },
+  });
+
+  for (const model of GEMINI_MODELS) {
+    try {
+      const res = await postJson({
+        hostname: 'generativelanguage.googleapis.com',
+        path: `/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`,
+        headers: { 'Content-Type': 'application/json' },
+        body,
+      });
+      if (res.status !== 200) {
+        console.log(`  [LLM] ${model} status ${res.status}, trying next…`);
+        continue;
+      }
+      const data = JSON.parse(res.text);
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) { console.log(`  [LLM] ${model} returned empty, trying next…`); continue; }
+      return { ...extractJson(text), _model: model };
+    } catch (err) {
+      console.log(`  [LLM] ${model} error: ${err.message.slice(0, 100)}, trying next…`);
+    }
+  }
+  throw new Error('All Gemini models failed on money page');
+}
+
+async function generateMoneyPage(siteConfig, topic) {
+  console.log(`  [MoneyPage] "${topic.title}" (${topic.primaryKeyword})`);
+  const page = await callGeminiMoneyPage(siteConfig, topic);
+  if (!page.slug || !page.title || !page.sections || page.sections.length < 6) {
+    throw new Error(`Invalid money page structure: slug=${!!page.slug}, sections=${page.sections?.length}`);
+  }
+  return { ...page, _generatedBy: 'Gemini-MoneyPage' };
+}
+
+module.exports = { generateArticle, generateCornerstone, generateMoneyPage, callGemini, callMistral, callGroq };

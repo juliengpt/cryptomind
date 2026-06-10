@@ -1,1 +1,4 @@
 /blog/articles/*.html /blog/articles/:splat 301
+/comparatifs/*.html /comparatifs/:splat 301
+/avis/*.html /avis/:splat 301
+/guides/*.html /guides/:splat 301
