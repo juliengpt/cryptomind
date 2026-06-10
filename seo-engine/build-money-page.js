@@ -252,4 +252,66 @@ ${faqJsonLd(page.faq)}`;
   });
 }
 
-module.exports = { buildMoneyPage };
+function buildMoneyIndexPage({ siteName, domain, lang, parts, category, pages }) {
+  const CAT_META = {
+    comparatifs: { title: 'Comparatifs', tagline: 'Comparez les solutions d\'épargne et d\'investissement en toute objectivité.', eyebrow: 'Comparatifs honnêtes' },
+    avis: { title: 'Avis', tagline: 'Nos avis détaillés sur les principaux robo-advisors et courtiers.', eyebrow: 'Avis indépendants' },
+    guides: { title: 'Guides', tagline: 'Décryptages, méthodes et stratégies pour décider en connaissance de cause.', eyebrow: 'Guides actionables' },
+  };
+  const meta = CAT_META[category] || { title: category, tagline: '', eyebrow: 'Ressources' };
+  const filtered = pages.filter(p => p.category === category);
+
+  const cardsHtml = filtered.map(p => {
+    const date = p.generatedAt ? new Date(p.generatedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    return `<a href="${p.slug}" class="mi-card">
+  <div class="mi-card-meta"><span class="mi-card-cat">${meta.title}</span><time>${date}</time></div>
+  <h3 class="mi-card-title">${p.title || ''}</h3>
+  <p class="mi-card-excerpt">${(p.excerpt || '').replace(/<[^>]+>/g, '').slice(0, 180)}…</p>
+  <span class="mi-card-link">Lire <span class="arr">→</span></span>
+</a>`;
+  }).join('\n');
+
+  const styles = `
+.mi-hero{padding:80px 0 40px}
+.mi-hero .lede{margin-top:20px;max-width:62ch}
+.mi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:32px;padding-bottom:120px}
+.mi-card{display:flex;flex-direction:column;background:#fff;border:1px solid #E6E1D6;padding:32px;transition:all .25s ease;border-radius:2px;border-left:3px solid #10B981}
+.mi-card:hover{border-color:#10B981;transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(16,185,129,.25)}
+.mi-card-meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6B7A8C;margin-bottom:16px}
+.mi-card-cat{color:#10B981;font-weight:600}
+.mi-card-title{font-family:'Fraunces',serif;font-size:22px;line-height:1.25;color:#0F2238;font-weight:500;margin-bottom:14px}
+.mi-card-excerpt{font-size:15px;line-height:1.6;color:#3B4A60;flex:1;margin-bottom:20px}
+.mi-card-link{font-size:13px;letter-spacing:.04em;color:#10B981;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.mi-nav-tabs{display:flex;gap:14px;margin:24px 0 40px;flex-wrap:wrap}
+.mi-nav-tabs a{padding:10px 20px;border:1px solid #E6E1D6;border-radius:999px;color:#6B7A8C;font-size:14px;font-weight:500;transition:all .2s}
+.mi-nav-tabs a:hover{border-color:#10B981;color:#10B981}
+.mi-nav-tabs a.active{background:#10B981;border-color:#10B981;color:#fff}
+@media(max-width:680px){.mi-grid{grid-template-columns:1fr;gap:20px}}
+`;
+
+  const tabs = ['comparatifs', 'avis', 'guides'].map(c => {
+    const cls = c === category ? 'active' : '';
+    const lbl = (CAT_META[c]?.title) || c;
+    return `<a href="/${c}/" class="${cls}">${lbl}</a>`;
+  }).join('');
+
+  const bodyHtml = `<div class="mi-hero">
+<nav class="breadcrumb"><a href="/">Accueil</a> · ${meta.title}</nav>
+<span class="eyebrow">${meta.eyebrow}</span>
+<h1 style="margin-top:18px">Nos <em style="font-style:italic;color:#2E5A8C">${meta.title.toLowerCase()}</em><br/>${meta.tagline.split('.')[0]}.</h1>
+<p class="lede">${meta.tagline}</p>
+<div class="mi-nav-tabs">${tabs}</div>
+</div>
+<div class="mi-grid">${cardsHtml || '<p>Aucun contenu publié pour le moment.</p>'}</div>`;
+
+  return pageTemplate({
+    siteName, domain, lang, parts,
+    title: meta.title,
+    description: `${meta.tagline} ${meta.title} ${siteName}.`,
+    bodyHtml: bodyHtml + `<style>${styles}</style>`,
+    canonicalPath: `${category}/`,
+    isLegal: false,
+  });
+}
+
+module.exports = { buildMoneyPage, buildMoneyIndexPage };

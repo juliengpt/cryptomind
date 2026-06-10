@@ -2,6 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://epargneia.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://epargneia.com/blog/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://epargneia.com/comparatifs/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/avis/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/avis/avis-nalo-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/avis/avis-linxea-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/rendement-robo-advisor-10-ans</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/ou-placer-50000-euros-5-ans</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/frais-caches-assurance-vie-decryptage</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/fonds-euros-vs-unites-de-compte-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/optimiser-assurance-vie-apres-8-ans</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/avis/avis-ramify-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/guides/robo-advisor-vs-gestion-libre</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://epargneia.com/comparatifs/yomoni-vs-nalo-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://epargneia.com/blog/articles/afrique-du-sud-registre-minier-ia-investissement-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://epargneia.com/blog/articles/production-industrielle-allemande-renoue-avec-la-croissance-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://epargneia.com/blog/articles/xi-kim-chine-coree-du-nord-geopolitique-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -274,5 +287,4 @@
   <url><loc>https://epargneia.com/blog/articles/chute-demandes-chomage-us-optimisme-epargne-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://epargneia.com/blog/articles/dangote-refinery-jet-fuel-europe-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://epargneia.com/blog/articles/slash-ia-revolutionne-finance-startup-valorisee-milliard-2026</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://epargneia.com/comparatifs/yomoni-vs-nalo-2026</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>
