@@ -448,3 +448,37 @@ ouvrebox.com: 0 clicks, 2 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-06-25T07:02:07.703Z] ===== SEO Audit done =====
 [Thu 06/25/2026  9:02:07.74] === SEO audit done ===
+[Mon 06/29/2026  9:00:00.53] === SEO audit start ===
+◇ injected env (10) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[2026-06-29T07:00:04.838Z] ===== SEO Audit start =====
+[2026-06-29T07:00:04.843Z] Auditing crypto-mind...
+[2026-06-29T07:00:32.777Z] Auditing forex-bot...
+[2026-06-29T07:00:35.011Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-06-29T07:00:40.711Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-06-29T07:00:57.588Z] Auditing trade-pilot...
+[2026-06-29T07:01:03.945Z] Auditing assurvie...
+  [GSC] Sitemap refreshed: assurviea.com
+[2026-06-29T07:01:05.718Z] Auditing boutique-ia...
+[2026-06-29T07:01:06.232Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-06-29T07:01:06.232Z] Re-deploying 7 sites after 9 fixes...
+[2026-06-29T07:02:56.056Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 25 impr, 0 issues, 1 auto-fixed
+forexbotia.com: 0 clicks, 11 impr, 0 issues, 1 auto-fixed
+epargneia.com: 19 clicks, 394 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 5 clicks, 83 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 13 clicks, 190 impr, 0 issues, 1 auto-fixed
+assurviea.com: 1 clicks, 183 impr, 1 issues, 2 auto-fixed
+ouvrebox.com: 0 clicks, 2 impr, 0 issues, 0 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-06-29T07:02:56.057Z] ===== SEO Audit done =====
+[Mon 06/29/2026  9:02:56.12] === SEO audit done ===
