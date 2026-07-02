@@ -482,3 +482,37 @@ ouvrebox.com: 0 clicks, 2 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-06-29T07:02:56.057Z] ===== SEO Audit done =====
 [Mon 06/29/2026  9:02:56.12] === SEO audit done ===
+[Thu 07/02/2026  9:00:00.54] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[2026-07-02T07:00:08.363Z] ===== SEO Audit start =====
+[2026-07-02T07:00:08.379Z] Auditing crypto-mind...
+[2026-07-02T07:00:13.749Z] Auditing forex-bot...
+[2026-07-02T07:00:15.119Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-07-02T07:00:19.576Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-07-02T07:00:24.918Z] Auditing trade-pilot...
+[2026-07-02T07:00:31.097Z] Auditing assurvie...
+  [GSC] Sitemap refreshed: assurviea.com
+[2026-07-02T07:00:32.916Z] Auditing boutique-ia...
+[2026-07-02T07:00:33.670Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-07-02T07:00:33.671Z] Re-deploying 7 sites after 10 fixes...
+[2026-07-02T07:02:27.493Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 16 impr, 0 issues, 1 auto-fixed
+forexbotia.com: 0 clicks, 8 impr, 0 issues, 1 auto-fixed
+epargneia.com: 19 clicks, 324 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 5 clicks, 80 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 11 clicks, 147 impr, 0 issues, 1 auto-fixed
+assurviea.com: 1 clicks, 134 impr, 1 issues, 2 auto-fixed
+ouvrebox.com: 0 clicks, 3 impr, 0 issues, 1 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-07-02T07:02:27.494Z] ===== SEO Audit done =====
+[Thu 07/02/2026  9:02:27.69] === SEO audit done ===
