@@ -14700,3 +14700,401 @@ KO row 5 → mefomicu@denipl.net → ERREUR | Trackbox validation: Phone Number 
 }
 ----------------------------------------
 KO row 7 → test+crypto-mind@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "EPARGNE-IA",
+    "email": "test+epargne-ia@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "x929kAnP3EA1!",
+    "so": "epargne-ia",
+    "sub": "webhook_test_epargne-ia",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:05",
+    "campaign": "epargne-ia",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "f6c8dec5bce3f83a5d3344d8e384f48c",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "f6c8dec5bce3f83a5d3344d8e384f48c",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 8 → test+epargne-ia@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "FOREX-BOT",
+    "email": "test+forex-bot@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "FnrxPAHAtQA1!",
+    "so": "forex-bot",
+    "sub": "webhook_test_forex-bot",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:06",
+    "campaign": "forex-bot",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "cb50830879dddff84eb65aa39c5c6e16",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "cb50830879dddff84eb65aa39c5c6e16",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 9 → test+forex-bot@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "GOLD-TRADE",
+    "email": "test+gold-trade@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "b7zutfGp3jA1!",
+    "so": "gold-trade",
+    "sub": "webhook_test_gold-trade",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:08",
+    "campaign": "gold-trade",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "4d9e4f8e8f94fb005b6ad9c52a5e49d4",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "4d9e4f8e8f94fb005b6ad9c52a5e49d4",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 10 → test+gold-trade@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "TRADE-PILOT",
+    "email": "test+trade-pilot@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "eQyTXAhjrGA1!",
+    "so": "trade-pilot",
+    "sub": "webhook_test_trade-pilot",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:10",
+    "campaign": "trade-pilot",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "6a05f49434adc9b0396cf6ab1543a41e",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "6a05f49434adc9b0396cf6ab1543a41e",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 11 → test+trade-pilot@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "ASSURVIE",
+    "email": "test+assurvie@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "LjhEjAAbWjA1!",
+    "so": "assurvie",
+    "sub": "webhook_test_assurvie",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:12",
+    "campaign": "assurvie",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "afad33ff29143821ff1c171027f7d824",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "afad33ff29143821ff1c171027f7d824",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 12 → test+assurvie@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "45.67.220.150",
+    "firstname": "William",
+    "lastname": "Summers",
+    "email": "arthursloan@gmail.com",
+    "phone": "493176569451",
+    "password": "gYnYNpC2aEA1!",
+    "so": "crypto-mind",
+    "sub": "crypto-mind.net",
+    "MPC_1": "",
+    "MPC_2": "13/06/2026 20:04:52",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "5fbbf4547c610fef05fe7cc008511c85",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "5fbbf4547c610fef05fe7cc008511c85",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 13 → arthursloan@gmail.com → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "155.254.40.28",
+    "firstname": "Antonio",
+    "lastname": "Medina",
+    "email": "ka.t.e.faj.erfo.a@gmail.com",
+    "phone": "31268705297",
+    "password": "rEvGwAGaavA1!",
+    "so": "crypto-mind",
+    "sub": "crypto-mind.net",
+    "MPC_1": "",
+    "MPC_2": "13/06/2026 20:14:57",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "0cdb48be91dc56587897f7d4f15dc039",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "0cdb48be91dc56587897f7d4f15dc039",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 14 → ka.t.e.faj.erfo.a@gmail.com → ERREUR | Trackbox validation: User with the same ip exists in the system
+KO row 15 → ka.t.e.faj.erfo.a@gmail.com → ERREUR | Champs requis manquants (firstname / lastname / email)
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "37.19.205.148",
+    "firstname": "com",
+    "lastname": "com",
+    "email": "gqa95795@jioso.com",
+    "phone": "+33641841156",
+    "password": "d5K2KMcBwyA1!",
+    "so": "crypto-mind",
+    "sub": "crypto-mind.net",
+    "MPC_1": "",
+    "MPC_2": "03/07/2026 1:07:48",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "a8f1a884ad89489c323f200a3e724223",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "a8f1a884ad89489c323f200a3e724223",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 16 → gqa95795@jioso.com → ERREUR | Trackbox validation: User with the same ip exists in the system
+Recap: envoyes=0, ignores=5, echecs=12
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "Phone Number is not valid",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "61.3.193.223",
+    "firstname": "cccfcd",
+    "lastname": "DASSAQ",
+    "email": "7j8cdtqzi8@xkxkud.com",
+    "phone": "337700900123",
+    "password": "SNNH7c6wXDA1!",
+    "so": "crypto-mind",
+    "sub": "crypto-mind.net",
+    "MPC_1": "",
+    "MPC_2": "16/05/2026 10:14:31",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "7e4c89e8bd71aee442bbd65ec8f52371",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "7e4c89e8bd71aee442bbd65ec8f52371",
+      "id": null
+    }
+  },
+  "errorMessage": "Phone Number is not valid"
+}
+----------------------------------------
+KO row 4 → 7j8cdtqzi8@xkxkud.com → ERREUR | Trackbox validation: Phone Number is not valid
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "Phone Number is not valid",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "61.3.193.223",
+    "firstname": "hgfds",
+    "lastname": "DASSAQ",
+    "email": "mefomicu@denipl.net",
+    "phone": "337654321467",
+    "password": "Lp9JHpA5WTA1!",
+    "so": "crypto-mind",
+    "sub": "crypto-mind.net",
+    "MPC_1": "",
+    "MPC_2": "16/05/2026 10:14:51",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "3a3c2ba9a511be52f50068b1ddac0142",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "3a3c2ba9a511be52f50068b1ddac0142",
+      "id": null
+    }
+  },
+  "errorMessage": "Phone Number is not valid"
+}
+----------------------------------------
+KO row 5 → mefomicu@denipl.net → ERREUR | Trackbox validation: Phone Number is not valid
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "CRYPTO-MIND",
+    "email": "test+crypto-mind@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "MB7gCPAhKuA1!",
+    "so": "crypto-mind",
+    "sub": "webhook_test_crypto-mind",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:03",
+    "campaign": "crypto-mind",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "ab4c85b3b8b204144601f1ae6c0c21d1",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "ab4c85b3b8b204144601f1ae6c0c21d1",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 7 → test+crypto-mind@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "User with the same ip exists in the system",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "0.0.0.0",
+    "firstname": "TEST-CLAUDE",
+    "lastname": "EPARGNE-IA",
+    "email": "test+epargne-ia@claude-debug.local",
+    "phone": "+33600000000",
+    "password": "2P572vUUAXA1!",
+    "so": "epargne-ia",
+    "sub": "webhook_test_epargne-ia",
+    "MPC_1": "Webhook smoke test 2026-06-02 15:42 (a supprimer)",
+    "MPC_2": "02/06/2026 17:42:05",
+    "campaign": "epargne-ia",
+    "medium": "organic",
+    "lg": "FR",
+    "uniqueid": "5575650c4e65d45aa793d7449a2a9c45",
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "5575650c4e65d45aa793d7449a2a9c45",
+      "id": null
+    }
+  },
+  "errorMessage": "User with the same ip exists in the system"
+}
+----------------------------------------
+KO row 8 → test+epargne-ia@claude-debug.local → ERREUR | Trackbox validation: User with the same ip exists in the system
