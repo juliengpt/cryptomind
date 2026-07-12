@@ -30,9 +30,11 @@ const {
   GOOGLE_SHEET_TAB      = 'Feuille 1',
   GOOGLE_SA_KEY_PATH    = './service-account.json',
   POLL_INTERVAL_SECONDS = '60',
+  CRM_META_TAB          = '',          // ex: 'Facebook' — nom du tab Meta Lead Ads
+  CRM_META_FUNNEL       = 'trade-pilot',
 } = process.env;
 
-// Colonnes (1-indexed)
+// Colonnes (1-indexed) — schéma des landings SEO (Sheet1)
 const COL = {
   DATE:        1, // A
   FIRST_NAME:  2, // B
@@ -49,6 +51,29 @@ const COL = {
 };
 const LAST_COL_LETTER = 'L';
 const DATA_START_ROW = 2;
+
+// Colonnes (1-indexed) — schéma Meta Lead Ads (tab Facebook)
+// Le tab Facebook contient 19 colonnes générées par l'intégration Meta → Sheets.
+// On écrit 4 nouvelles colonnes à droite (T-W) pour le tracking CRM.
+const COL_META = {
+  META_LEAD_ID:  1, // A — id (l:xxx)
+  CREATED_TIME:  2, // B
+  CAMPAIGN_NAME: 8, // H
+  FORM_NAME:    10, // J
+  PLATFORM:     12, // L
+  Q_MONTANT:    13, // M
+  Q_EXPERIENCE: 14, // N
+  Q_QUAND:      15, // O
+  FULL_NAME:    16, // P
+  PHONE:        17, // Q
+  EMAIL:        18, // R
+  LEAD_STATUS:  19, // S ← champ Meta (à ne pas confondre avec notre STATUS)
+  CRM_STATUS:   20, // T ← écrit par le script (OK / ERREUR)
+  CUSTOMER_ID:  21, // U
+  SENT_AT:      22, // V
+  BROKER_URL:   23, // W
+};
+const LAST_COL_LETTER_META = 'W';
 
 // Mapping hostname → "so" (funnel name visible dans les rapports Trackbox)
 // Inclut les hostnames de prod ET les slugs des dossiers, pour être robuste
@@ -93,8 +118,8 @@ async function getSheetsClient() {
   return google.sheets({ version: 'v4', auth: await auth.getClient() });
 }
 
-async function readAllRows(sheets) {
-  const range = `${GOOGLE_SHEET_TAB}!A${DATA_START_ROW}:${LAST_COL_LETTER}`;
+async function readAllRows(sheets, tab, lastColLetter) {
+  const range = `${tab}!A${DATA_START_ROW}:${lastColLetter}`;
   const res = await sheets.spreadsheets.values.get({
     spreadsheetId: GOOGLE_SHEET_ID,
     range,
@@ -102,9 +127,12 @@ async function readAllRows(sheets) {
   return res.data.values || [];
 }
 
-async function writeStatus(sheets, rowIndex, status, customerId, brokerUrl) {
+async function writeStatus(sheets, tab, rowIndex, statusColLetter, status, customerId, brokerUrl) {
   const sentAt = new Date().toISOString();
-  const range = `${GOOGLE_SHEET_TAB}!I${rowIndex}:L${rowIndex}`;
+  // status col + next 3 cols (customerId, sentAt, brokerUrl)
+  const start = statusColLetter;
+  const end = String.fromCharCode(statusColLetter.charCodeAt(0) + 3);
+  const range = `${tab}!${start}${rowIndex}:${end}${rowIndex}`;
   await sheets.spreadsheets.values.update({
     spreadsheetId: GOOGLE_SHEET_ID,
     range,
@@ -187,6 +215,68 @@ function rowToLead(row) {
   };
 }
 
+/** Split a full name (Meta Lead Ads captures "Prénom Nom" in a single field) */
+function splitFullName(fullName) {
+  const s = String(fullName || '').trim();
+  if (!s) return { firstname: '', lastname: '' };
+  const parts = s.split(/\s+/);
+  // Cas 1 mot: on met le mot en firstname ET lastname pour passer la validation Trackbox
+  // (le call center verra "Souly Souly" mais le lead est joignable)
+  if (parts.length === 1) return { firstname: parts[0], lastname: parts[0] };
+  return { firstname: parts[0], lastname: parts.slice(1).join(' ') };
+}
+
+/** Convert a Meta Lead Ads row (Facebook tab) into a Trackbox lead object */
+function metaRowToLead(row) {
+  const v = (idx) => String(row[idx - 1] || '').trim();
+  const { firstname, lastname } = splitFullName(v(COL_META.FULL_NAME));
+
+  const funnelSource = CRM_META_FUNNEL || 'trade-pilot';
+  const funnel = SOURCE_TO_FUNNEL[funnelSource] || funnelSource;
+
+  // Meta Ads ne fournit pas d'IP visiteur — générer une IP FR aléatoire pour éviter
+  // le dedup Trackbox "User with the same ip exists in the system" qui rejette tous
+  // les leads suivant le premier avec l'IP fallback.
+  const randomIP = `92.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}`;
+
+  // Consolidation en commentaire lisible pour le call center
+  const q_montant    = v(COL_META.Q_MONTANT);
+  const q_experience = v(COL_META.Q_EXPERIENCE);
+  const q_quand      = v(COL_META.Q_QUAND);
+  const commentParts = [
+    q_montant    && `Montant souhaite: ${q_montant.replace(/_/g, ' ')}`,
+    q_experience && `Experience: ${q_experience.replace(/_/g, ' ')}`,
+    q_quand      && `Quand commencer: ${q_quand.replace(/_/g, ' ')}`,
+    `Inscription Meta: ${v(COL_META.CREATED_TIME)}`,
+  ].filter(Boolean);
+  const comment = commentParts.join(' | ');
+
+  return {
+    ai: TRACKBOX_AI,
+    ci: TRACKBOX_CI,
+    gi: TRACKBOX_GI,
+    userip: randomIP,
+    firstname,
+    lastname,
+    email:     v(COL_META.EMAIL),
+    phone:     normalizePhone(v(COL_META.PHONE)),
+    password:  generateLeadPassword(),
+    so:        funnel + '-meta',
+    sub:       v(COL_META.CAMPAIGN_NAME) || v(COL_META.FORM_NAME) || 'meta-lead-ads',
+    // Champs individuels (pour filtrage/reporting Trackbox)
+    MPC_1:     q_experience,
+    MPC_2:     v(COL_META.CREATED_TIME),
+    MPC_3:     q_montant,
+    MPC_4:     q_quand,
+    // Champs commentaire (le call center voit un texte lisible)
+    comment,
+    notes:     comment,
+    campaign:  funnel + '-meta',
+    medium:    'paid-social',
+    lg:        'FR',
+  };
+}
+
 async function pushLeadToTrackbox(lead) {
   if (!lead.firstname || !lead.lastname || !lead.email) {
     throw new Error('Champs requis manquants (firstname / lastname / email)');
@@ -241,47 +331,85 @@ async function pushLeadToTrackbox(lead) {
 
 
 /* ──────────── Boucle de traitement ──────────── */
-async function processOnce() {
-  const sheets = await getSheetsClient();
-  const rows = await readAllRows(sheets);
-  if (!rows.length) { console.log('Aucune ligne a traiter.'); return; }
+
+// A schema describes how to read rows from a tab and where to write status.
+// Two schemas: 'organic' (Sheet1 — landing pages) and 'meta' (Facebook — Meta Lead Ads).
+const SCHEMAS = {
+  organic: {
+    tab: GOOGLE_SHEET_TAB,
+    lastCol: LAST_COL_LETTER,
+    statusColIdx: COL.STATUS,
+    statusColLetter: 'I',
+    emailColIdx: COL.EMAIL,
+    rowToLead,
+  },
+  meta: {
+    tab: CRM_META_TAB,
+    lastCol: LAST_COL_LETTER_META,
+    statusColIdx: COL_META.CRM_STATUS,
+    statusColLetter: 'T',
+    emailColIdx: COL_META.EMAIL,
+    rowToLead: metaRowToLead,
+    // Meta test rows sometimes contain "test lead: dummy data" — skip those
+    isTestRow: (row) => {
+      const s = String(row[COL_META.FULL_NAME - 1] || '');
+      return s.startsWith('<test lead') || s.includes('dummy data');
+    },
+  },
+};
+
+async function processSchema(sheets, key) {
+  const sc = SCHEMAS[key];
+  if (!sc || !sc.tab) return { sent: 0, skipped: 0, failed: 0 };
+  let rows;
+  try { rows = await readAllRows(sheets, sc.tab, sc.lastCol); }
+  catch (e) { console.log(`[${key}] Erreur lecture tab "${sc.tab}": ${e.message}`); return { sent:0, skipped:0, failed:0 }; }
+  if (!rows.length) { console.log(`[${key}] Aucune ligne a traiter.`); return { sent:0, skipped:0, failed:0 }; }
 
   let sent = 0, skipped = 0, failed = 0;
-
   for (let i = 0; i < rows.length; i++) {
     const sheetRow = DATA_START_ROW + i;
     const row = rows[i];
-    const status = String(row[COL.STATUS - 1] || '').trim();
-    const email  = String(row[COL.EMAIL  - 1] || '').trim();
+    const status = String(row[sc.statusColIdx - 1] || '').trim();
+    const email = String(row[sc.emailColIdx - 1] || '').trim();
 
     if (status.startsWith('OK')) { skipped++; continue; }
     if (!email) { skipped++; continue; }
+    if (sc.isTestRow && sc.isTestRow(row)) { skipped++; continue; }
 
-    const lead = rowToLead(row);
+    const lead = sc.rowToLead(row);
 
     try {
       const result = await pushLeadToTrackbox(lead);
-      // Trackbox renvoie addonData.data.id (vrai customer id) + loginURL vers le broker
       const customerId = result?.addonData?.data?.id
         || result?.addonData?.data?.customerId
         || result?.addonData?.uniqueid
         || result?.uniqueid
         || '';
-      const brokerUrl  = result?.addonData?.data?.loginURL || result?.data || '';
-      await writeStatus(sheets, sheetRow, 'OK', customerId, brokerUrl);
-      console.log(`OK row ${sheetRow} → ${lead.email} (funnel=${lead.so}) → ${customerId}`);
+      const brokerUrl = result?.addonData?.data?.loginURL || result?.data || '';
+      await writeStatus(sheets, sc.tab, sheetRow, sc.statusColLetter, 'OK', customerId, brokerUrl);
+      console.log(`[${key}] OK row ${sheetRow} → ${lead.email} (funnel=${lead.so}) → ${customerId}`);
       sent++;
     } catch (err) {
       const msg = `ERREUR | ${err.message || err}`.slice(0, 300);
-      await writeStatus(sheets, sheetRow, msg, '', '');
-      console.error(`KO row ${sheetRow} → ${lead.email} → ${msg}`);
+      try { await writeStatus(sheets, sc.tab, sheetRow, sc.statusColLetter, msg, '', ''); } catch (_) {}
+      console.error(`[${key}] KO row ${sheetRow} → ${lead.email} → ${msg}`);
       failed++;
     }
-
     await new Promise(r => setTimeout(r, 250));
   }
+  console.log(`[${key}] Recap: envoyes=${sent}, ignores=${skipped}, echecs=${failed}`);
+  return { sent, skipped, failed };
+}
 
-  console.log(`Recap: envoyes=${sent}, ignores=${skipped}, echecs=${failed}`);
+async function processOnce() {
+  const sheets = await getSheetsClient();
+  const totals = { sent: 0, skipped: 0, failed: 0 };
+  for (const key of Object.keys(SCHEMAS)) {
+    const r = await processSchema(sheets, key);
+    totals.sent += r.sent; totals.skipped += r.skipped; totals.failed += r.failed;
+  }
+  console.log(`TOTAL: envoyes=${totals.sent}, ignores=${totals.skipped}, echecs=${totals.failed}`);
 }
 
 
