@@ -582,3 +582,36 @@ ouvrebox.com: 0 clicks, 5 impr, 0 issues, 1 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-07-09T07:02:20.209Z] ===== SEO Audit done =====
 [Thu 07/09/2026  9:02:20.35] === SEO audit done ===
+[Mon 07/13/2026  9:00:00.67] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+◇ injected env (0) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[2026-07-13T07:00:05.528Z] ===== SEO Audit start =====
+[2026-07-13T07:00:05.533Z] Auditing crypto-mind...
+[2026-07-13T07:00:07.459Z] Auditing forex-bot...
+[2026-07-13T07:00:08.494Z] Auditing epargne-ia...
+  [GSC] Sitemap refreshed: epargneia.com
+[2026-07-13T07:00:15.605Z] Auditing gold-trade...
+  [GSC] Sitemap refreshed: goldtradeia.com
+[2026-07-13T07:00:21.331Z] Auditing trade-pilot...
+[2026-07-13T07:00:26.338Z] Auditing assurvie...
+[2026-07-13T07:00:27.472Z] Auditing boutique-ia...
+[2026-07-13T07:00:28.395Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-07-13T07:00:28.396Z] Re-deploying 7 sites after 8 fixes...
+[2026-07-13T07:02:00.138Z] Deploy complete
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 8 impr, 0 issues, 1 auto-fixed
+forexbotia.com: 1 clicks, 5 impr, 0 issues, 0 auto-fixed
+epargneia.com: 17 clicks, 259 impr, 1 issues, 2 auto-fixed
+goldtradeia.com: 3 clicks, 69 impr, 1 issues, 2 auto-fixed
+trade-pilot-ai.com: 10 clicks, 128 impr, 0 issues, 1 auto-fixed
+assurviea.com: 4 clicks, 141 impr, 0 issues, 1 auto-fixed
+ouvrebox.com: 0 clicks, 5 impr, 0 issues, 1 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-07-13T07:02:00.139Z] ===== SEO Audit done =====
+[Mon 07/13/2026  9:02:00.19] === SEO audit done ===
