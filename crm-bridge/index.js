@@ -373,7 +373,10 @@ async function processSchema(sheets, key) {
     const status = String(row[sc.statusColIdx - 1] || '').trim();
     const email = String(row[sc.emailColIdx - 1] || '').trim();
 
-    if (status.startsWith('OK')) { skipped++; continue; }
+    // Skip rows deja traitees (OK) OU en echec permanent (ERREUR).
+    // Pour retenter un lead: effacer manuellement la colonne status dans la sheet.
+    // Sinon on entre dans une boucle de retry infini qui fait exploser le log + spam l'API Trackbox.
+    if (status.startsWith('OK') || status.startsWith('ERREUR')) { skipped++; continue; }
     if (!email) { skipped++; continue; }
     if (sc.isTestRow && sc.isTestRow(row)) { skipped++; continue; }
 

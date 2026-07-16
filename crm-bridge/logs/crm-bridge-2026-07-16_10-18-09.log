@@ -1,0 +1,64 @@
+[Thu 07/16/2026 10:18:09.28] CRM Bridge launcher started 
+[Thu 07/16/2026 10:18:09.30] Starting node index.js --watch 
+Mode watch. Poll toutes les 60s.
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] OK row 51 → davidbordy@gmail.com (funnel=trade-pilot-meta) → 0ae79ae3-ee80-f111-969a-005056b16e94
+[meta] OK row 52 → antoine.puch@orange.fr (funnel=trade-pilot-meta) → 6a90b0e9-ee80-f111-9133-005056b17b74
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "Cant register lead, no more fallbacks available",
+  "error": {
+    "status": "failed",
+    "data": "Registration blocked - Account Already Exists",
+    "failLog": true
+  },
+  "addonData": {
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "35b2207cdf7291f48f178f3ecb282a04",
+      "id": null
+    }
+  },
+  "originalData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "92.232.132.48",
+    "firstname": "John",
+    "lastname": "Hurel",
+    "email": "john.johnfinance@gmail.com",
+    "phone": "669259148",
+    "password": "xA3Y5gHp63A1!",
+    "so": "trade-pilot-meta",
+    "sub": "Nouvelle campagne de Prospects",
+    "MPC_1": "débutant",
+    "MPC_2": "2026-07-15T15:07:39-05:00",
+    "MPC_3": "250_€_à_500_€",
+    "MPC_4": "je_souhaite_simplement_obtenir_des_informations",
+    "comment": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-15T15:07:39-05:00",
+    "notes": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-15T15:07:39-05:00",
+    "campaign": "1",
+    "medium": "paid-social",
+    "lg": "FR",
+    "co": "FR",
+    "code": "FR",
+    "countrycode": "FR",
+    "group": "115",
+    "camp": "trade-pilot-meta",
+    "username": "john.johnfinance@gmail.com",
+    "prefix": 33,
+    "source": "trade-pilot-meta",
+    "redirect": 2,
+    "generatedPassword": null
+  },
+  "errorMessage": ""
+}
+----------------------------------------
+[meta] KO row 53 → john.johnfinance@gmail.com → ERREUR | Trackbox validation: {"status":false,"data":"Cant register lead, no more fallbacks available","error":{"status":"failed","data":"Registration blocked - Account Already Exists","failLog":true},"addonData":{"fallbackURL":false,"data":{"brokerUrl":"xxx","uniqueid":"35b2207cdf7291f48f178f3ecb28
+[meta] OK row 54 → kyllianboutet87@gmail.com (funnel=trade-pilot-meta) → 8e9068ef-ee80-f111-9696-005056b186fc
+[meta] OK row 55 → bogdanmatei2108@gmail.com (funnel=trade-pilot-meta) → a69c8ef5-ee80-f111-9696-005056b186fc
+[meta] OK row 56 → fmedjgal2@gmail.com (funnel=trade-pilot-meta) → a85a86fb-ee80-f111-9696-005056b186fc
+[meta] Recap: envoyes=5, ignores=49, echecs=1
+TOTAL: envoyes=5, ignores=66, echecs=1
