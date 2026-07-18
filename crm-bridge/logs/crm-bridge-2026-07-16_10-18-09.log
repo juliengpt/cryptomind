@@ -10822,3 +10822,233 @@ TOTAL: envoyes=0, ignores=144, echecs=0
 [organic] Recap: envoyes=0, ignores=17, echecs=0
 [meta] Recap: envoyes=0, ignores=127, echecs=0
 TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=127, echecs=0
+TOTAL: envoyes=0, ignores=144, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "Cant register lead, no more fallbacks available",
+  "error": {
+    "status": "failed",
+    "data": "Registration blocked - Account Already Exists",
+    "failLog": true
+  },
+  "addonData": {
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": "839c0d0469aab8ca92948c7ad5a3848a",
+      "id": null
+    }
+  },
+  "originalData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "92.96.113.194",
+    "firstname": "Simone",
+    "lastname": "daugas",
+    "email": "daugas.simone64@79.com",
+    "phone": "608701536",
+    "password": "PFHC4hzYrbA1!",
+    "so": "trade-pilot-meta",
+    "sub": "Nouvelle campagne de Prospects",
+    "MPC_1": "débutant",
+    "MPC_2": "2026-07-18T03:41:20-05:00",
+    "MPC_3": "250_€_à_500_€",
+    "MPC_4": "je_souhaite_simplement_obtenir_des_informations",
+    "comment": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-18T03:41:20-05:00",
+    "notes": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-18T03:41:20-05:00",
+    "campaign": "1",
+    "medium": "paid-social",
+    "lg": "FR",
+    "co": "FR",
+    "code": "FR",
+    "countrycode": "FR",
+    "group": "115",
+    "camp": "trade-pilot-meta",
+    "username": "daugas.simone64@79.com",
+    "prefix": 33,
+    "source": "trade-pilot-meta",
+    "redirect": 2,
+    "generatedPassword": null
+  },
+  "errorMessage": ""
+}
+----------------------------------------
+[meta] KO row 69 → daugas.simone64@79.com → ERREUR | Trackbox validation: {"status":false,"data":"Cant register lead, no more fallbacks available","error":{"status":"failed","data":"Registration blocked - Account Already Exists","failLog":true},"addonData":{"fallbackURL":false,"data":{"brokerUrl":"xxx","uniqueid":"839c0d0469aab8ca92948c7ad5a3
+[meta] Recap: envoyes=0, ignores=127, echecs=1
+TOTAL: envoyes=0, ignores=144, echecs=1
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=128, echecs=0
+TOTAL: envoyes=0, ignores=145, echecs=0
