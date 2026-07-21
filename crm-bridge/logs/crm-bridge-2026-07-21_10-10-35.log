@@ -2155,3 +2155,218 @@ TOTAL: envoyes=0, ignores=155, echecs=0
 [organic] Recap: envoyes=0, ignores=17, echecs=0
 [meta] Recap: envoyes=0, ignores=138, echecs=0
 TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=138, echecs=0
+TOTAL: envoyes=0, ignores=155, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+--- Trackbox response (status:false) ---
+{
+  "status": false,
+  "data": "No matching campaign based on country logic. Box: MIA (115). country: th ",
+  "addonData": {
+    "ai": "2958129",
+    "ci": "1",
+    "gi": "115",
+    "userip": "92.46.237.146",
+    "firstname": "Jean-louis",
+    "lastname": "Fayolle Taxi",
+    "email": "jlfayollethai@gmail.com",
+    "phone": "+66996486890",
+    "password": "nVWLbgeCXeA1!",
+    "so": "trade-pilot-meta",
+    "sub": "Nouvelle campagne de Prospects",
+    "MPC_1": "débutant",
+    "MPC_2": "2026-07-21T15:34:47-05:00",
+    "MPC_3": "250_€_à_500_€",
+    "MPC_4": "je_souhaite_simplement_obtenir_des_informations",
+    "comment": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-21T15:34:47-05:00",
+    "notes": "Montant souhaite: 250 € à 500 € | Experience: débutant | Quand commencer: je souhaite simplement obtenir des informations | Inscription Meta: 2026-07-21T15:34:47-05:00",
+    "campaign": "trade-pilot-meta",
+    "medium": "paid-social",
+    "lg": "FR",
+    "uniqueid": null,
+    "fallbackURL": false,
+    "data": {
+      "brokerUrl": "xxx",
+      "uniqueid": null,
+      "id": null
+    }
+  },
+  "errorMessage": "No matching campaign based on country logic. Box: MIA (115). country: th "
+}
+----------------------------------------
+[meta] KO row 80 → jlfayollethai@gmail.com → ERREUR | Trackbox validation: No matching campaign based on country logic. Box: MIA (115). country: th 
+[meta] Recap: envoyes=0, ignores=138, echecs=1
+TOTAL: envoyes=0, ignores=155, echecs=1
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=139, echecs=0
+TOTAL: envoyes=0, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] OK row 81 → cristian.130856@gmail.com (funnel=trade-pilot-meta) → 90e5ece8-4785-f111-9133-005056b17b74
+[meta] Recap: envoyes=1, ignores=139, echecs=0
+TOTAL: envoyes=1, ignores=156, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
+[organic] Recap: envoyes=0, ignores=17, echecs=0
+[meta] Recap: envoyes=0, ignores=140, echecs=0
+TOTAL: envoyes=0, ignores=157, echecs=0
