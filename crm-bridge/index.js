@@ -32,6 +32,8 @@ const {
   POLL_INTERVAL_SECONDS = '60',
   CRM_META_TAB          = '',          // ex: 'Facebook' — nom du tab Meta Lead Ads
   CRM_META_FUNNEL       = 'trade-pilot',
+  CRM_META_V2_TAB       = '',          // ex: 'Meta' — nom du 2ème tab Meta Lead Ads (form v2)
+  CRM_META_V2_FUNNEL    = 'trade-pilot',
 } = process.env;
 
 // Colonnes (1-indexed) — schéma des landings SEO (Sheet1)
@@ -74,6 +76,31 @@ const COL_META = {
   BROKER_URL:   23, // W
 };
 const LAST_COL_LETTER_META = 'W';
+
+// Colonnes (1-indexed) — schéma Meta Lead Ads v2 (tab Meta)
+// Ordre différent + question "principal objectif" en plus + inbox_url.
+// Le tab contient 21 colonnes générées par Meta ; on écrit V-Y à droite pour le tracking CRM.
+const COL_META_V2 = {
+  META_LEAD_ID:  1,  // A — id
+  CREATED_TIME:  2,  // B
+  CAMPAIGN_NAME: 8,  // H
+  FORM_NAME:    10,  // J
+  PLATFORM:     12,  // L
+  Q_MONTANT:    13,  // M
+  Q_EXPERIENCE: 14,  // N
+  Q_OBJECTIF:   15,  // O ← nouvelle question dans ce form
+  Q_QUAND:      16,  // P
+  EMAIL:        17,  // Q
+  FULL_NAME:    18,  // R
+  PHONE:        19,  // S
+  INBOX_URL:    20,  // T
+  LEAD_STATUS:  21,  // U ← champ Meta
+  CRM_STATUS:   22,  // V ← écrit par le script
+  CUSTOMER_ID:  23,  // W
+  SENT_AT:      24,  // X
+  BROKER_URL:   25,  // Y
+};
+const LAST_COL_LETTER_META_V2 = 'Y';
 
 // Mapping hostname → "so" (funnel name visible dans les rapports Trackbox)
 // Inclut les hostnames de prod ET les slugs des dossiers, pour être robuste
@@ -226,6 +253,54 @@ function splitFullName(fullName) {
   return { firstname: parts[0], lastname: parts.slice(1).join(' ') };
 }
 
+/** Convert a Meta Lead Ads row v2 (Meta tab, form avec question objectif) */
+function metaV2RowToLead(row) {
+  const v = (idx) => String(row[idx - 1] || '').trim();
+  const { firstname, lastname } = splitFullName(v(COL_META_V2.FULL_NAME));
+
+  const funnelSource = CRM_META_V2_FUNNEL || 'trade-pilot';
+  const funnel = SOURCE_TO_FUNNEL[funnelSource] || funnelSource;
+
+  const randomIP = `92.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}`;
+
+  const q_montant    = v(COL_META_V2.Q_MONTANT);
+  const q_experience = v(COL_META_V2.Q_EXPERIENCE);
+  const q_objectif   = v(COL_META_V2.Q_OBJECTIF);
+  const q_quand      = v(COL_META_V2.Q_QUAND);
+  const commentParts = [
+    q_montant    && `Montant souhaite: ${q_montant.replace(/_/g, ' ')}`,
+    q_experience && `Experience: ${q_experience.replace(/_/g, ' ')}`,
+    q_objectif   && `Objectif: ${q_objectif.replace(/_/g, ' ')}`,
+    q_quand      && `Quand commencer: ${q_quand.replace(/_/g, ' ')}`,
+    `Inscription Meta: ${v(COL_META_V2.CREATED_TIME)}`,
+  ].filter(Boolean);
+  const comment = commentParts.join(' | ');
+
+  return {
+    ai: TRACKBOX_AI,
+    ci: TRACKBOX_CI,
+    gi: TRACKBOX_GI,
+    userip: randomIP,
+    firstname,
+    lastname,
+    email:     v(COL_META_V2.EMAIL),
+    phone:     normalizePhone(v(COL_META_V2.PHONE)),
+    password:  generateLeadPassword(),
+    so:        funnel + '-meta',
+    sub:       v(COL_META_V2.CAMPAIGN_NAME) || v(COL_META_V2.FORM_NAME) || 'meta-lead-ads-v2',
+    MPC_1:     q_experience,
+    MPC_2:     v(COL_META_V2.CREATED_TIME),
+    MPC_3:     q_montant,
+    MPC_4:     q_quand,
+    MPC_5:     q_objectif,
+    comment,
+    notes:     comment,
+    campaign:  funnel + '-meta',
+    medium:    'paid-social',
+    lg:        'FR',
+  };
+}
+
 /** Convert a Meta Lead Ads row (Facebook tab) into a Trackbox lead object */
 function metaRowToLead(row) {
   const v = (idx) => String(row[idx - 1] || '').trim();
@@ -353,6 +428,18 @@ const SCHEMAS = {
     // Meta test rows sometimes contain "test lead: dummy data" — skip those
     isTestRow: (row) => {
       const s = String(row[COL_META.FULL_NAME - 1] || '');
+      return s.startsWith('<test lead') || s.includes('dummy data');
+    },
+  },
+  metaV2: {
+    tab: CRM_META_V2_TAB,
+    lastCol: LAST_COL_LETTER_META_V2,
+    statusColIdx: COL_META_V2.CRM_STATUS,
+    statusColLetter: 'V',
+    emailColIdx: COL_META_V2.EMAIL,
+    rowToLead: metaV2RowToLead,
+    isTestRow: (row) => {
+      const s = String(row[COL_META_V2.FULL_NAME - 1] || '');
       return s.startsWith('<test lead') || s.includes('dummy data');
     },
   },
