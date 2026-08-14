@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CryptoMind AI — Démarrer avec l'agent IA</title>
+<meta name="description" content="Vérifiez en 30 secondes si CryptoMind AI est fait pour vous. Analyse crypto par IA, accompagnement humain, dès 250 €." />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-748LF742E8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-748LF742E8');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0612; --bg-soft:#120A1F; --fg:#FAFAFA; --fg-muted:#A8A4B8; --fg-dim:#6C6680;
+    --violet:#9C88FF; --violet-soft:#C4B5FD; --cyan:#22D3EE; --green:#34D399; --red:#F87171;
+    --line:rgba(255,255,255,0.08); --line-strong:rgba(255,255,255,0.14);
+    --glass:rgba(255,255,255,0.04); --glass-strong:rgba(255,255,255,0.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--fg);
+    font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+  }
+  .mesh{position:fixed;inset:-200px;pointer-events:none;z-index:0;filter:blur(80px) saturate(140%);opacity:.5}
+  .mesh::before{content:"";position:absolute;border-radius:50%;top:-10%;left:-5%;width:55%;height:55%;background:radial-gradient(circle,#A855F7,transparent 70%)}
+  .mesh::after{content:"";position:absolute;border-radius:50%;bottom:-10%;right:-5%;width:50%;height:50%;background:radial-gradient(circle,#22D3EE,transparent 70%)}
+  main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:28px 20px 60px}
+
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:34px}
+  .brand img{width:28px;height:28px}
+  .brand span{font-weight:700;letter-spacing:-.02em;font-size:17px}
+  .brand em{font-style:normal;color:var(--violet)}
+
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violet-soft);font-weight:600}
+  h1{font-size:clamp(30px,6vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.06;margin:10px 0 12px}
+  h1 .serif{font-family:'Instrument Serif',serif;font-weight:400;font-style:italic;color:var(--violet-soft)}
+  .lede{color:var(--fg-muted);font-size:16.5px;max-width:52ch}
+
+  .trust{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0 30px}
+  .trust div{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fg-muted)}
+  .trust svg{color:var(--green);flex-shrink:0}
+
+  /* ===== carte formulaire ===== */
+  .card{
+    background:var(--bg-soft);border:1px solid var(--line-strong);border-radius:22px;
+    padding:30px 26px;box-shadow:0 50px 120px -40px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.04) inset;
+  }
+  .progress{height:4px;border-radius:99px;background:rgba(255,255,255,.08);margin-bottom:26px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .45s cubic-bezier(.16,1,.3,1)}
+  .step{display:none;animation:fadeUp .4s cubic-bezier(.16,1,.3,1)}
+  .step.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .qnum{font-size:12px;color:var(--fg-dim);margin-bottom:6px}
+  .step h2{font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px}
+
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--glass);border:1px solid var(--line-strong);border-radius:14px;
+    padding:15px 16px;color:var(--fg);font:500 15px 'Inter',sans-serif;cursor:pointer;
+    transition:border-color .2s, background .2s, transform .15s;
+  }
+  .opt:hover{border-color:var(--violet);background:var(--glass-strong);transform:translateY(-1px)}
+  .opt .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--fg-dim);flex-shrink:0;transition:all .2s}
+  .opt:hover .dot{border-color:var(--violet)}
+  .opt small{display:block;color:var(--fg-dim);font-weight:400;font-size:12.5px;margin-top:2px}
+
+  .back{background:none;border:none;color:var(--fg-dim);font:500 13px 'Inter',sans-serif;cursor:pointer;margin-top:18px;display:inline-flex;align-items:center;gap:6px}
+  .back:hover{color:var(--fg-muted)}
+
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+  .field label{font:600 11px/1 'Inter',sans-serif;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase}
+  .field input{
+    background:var(--glass);border:1px solid var(--line-strong);padding:14px;border-radius:11px;
+    font:400 15px 'Inter',sans-serif;color:var(--fg);transition:border-color .2s;
+  }
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus{outline:none;border-color:var(--violet)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row2{grid-template-columns:1fr}}
+  .check{display:flex;gap:9px;align-items:flex-start;font:400 12.5px/1.5 'Inter',sans-serif;color:var(--fg-muted);margin:8px 0 18px}
+  .check input{margin-top:3px;accent-color:var(--violet)}
+  .submit{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    padding:16px 22px;border-radius:999px;border:none;cursor:pointer;
+    background:#FAFAFA;color:#0A0612;font:700 15px 'Inter',sans-serif;letter-spacing:-.005em;
+    box-shadow:0 24px 60px -20px rgba(156,136,255,.45);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .submit:hover{transform:translateY(-2px)}
+  .submit:disabled{opacity:.55;cursor:not-allowed}
+  .err{color:var(--red);font-size:12.5px;margin:-6px 0 10px;display:none}
+
+  /* ===== fins de parcours ===== */
+  .end{text-align:center;padding:14px 0}
+  .end .ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.14);color:var(--green)}
+  .end .ic.warn{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.12);color:#FBBF24}
+  .end h2{font-size:24px;margin-bottom:10px}
+  .end p{color:var(--fg-muted);font-size:15px;max-width:44ch;margin:0 auto 8px}
+  .end a{color:var(--violet-soft);text-decoration:underline}
+
+  .risk{margin-top:26px;text-align:center;font-size:12px;color:var(--fg-dim)}
+  footer{position:relative;z-index:2;text-align:center;padding:18px;font-size:12px;color:var(--fg-dim)}
+  footer a{color:var(--fg-dim);text-decoration:underline;margin:0 8px}
+</style>
+</head>
+<body>
+<div class="mesh" aria-hidden="true"></div>
+<main>
+  <div class="brand"><img src="favicon.svg" alt="" /><span>CryptoMind <em>AI</em></span></div>
+
+  <span class="eyebrow">Vérification d'éligibilité — 30 secondes</span>
+  <h1>Votre agent IA d'analyse crypto, <span class="serif">êtes-vous prêt ?</span></h1>
+  <p class="lede">Répondez à 4 questions pour vérifier que CryptoMind AI correspond à votre situation. Un conseiller vous rappelle ensuite sous 24 h.</p>
+
+  <div class="trust">
+    <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Analyse de marché 24/7</div>
+    <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Accompagnement humain</div>
+    <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Dès 250 € de capital</div>
+  </div>
+
+  <div class="card">
+    <div class="progress"><i id="bar"></i></div>
+
+    <!-- Q1 : capital (question filtrante en premier) -->
+    <section class="step active" data-step="1">
+      <div class="qnum">Question 1 sur 4</div>
+      <h2>Quel capital de départ pouvez-vous consacrer à votre compte de trading ?</h2>
+      <div class="opts">
+        <button class="opt" data-q="capital" data-v="250-500€">
+          <span class="dot"></span><span>250 € à 500 €<small>Le ticket d'entrée recommandé</small></span>
+        </button>
+        <button class="opt" data-q="capital" data-v="500-1000€">
+          <span class="dot"></span><span>500 € à 1 000 €</span>
+        </button>
+        <button class="opt" data-q="capital" data-v="+1000€">
+          <span class="dot"></span><span>Plus de 1 000 €</span>
+        </button>
+        <button class="opt" data-q="capital" data-v="moins-de-250€" data-disqualify="1">
+          <span class="dot"></span><span>Moins de 250 € pour l'instant</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Q2 : expérience -->
+    <section class="step" data-step="2">
+      <div class="qnum">Question 2 sur 4</div>
+      <h2>Avez-vous déjà une expérience du trading ?</h2>
+      <div class="opts">
+        <button class="opt" data-q="exp" data-v="debutant"><span class="dot"></span><span>Non, je débute<small>L'accompagnement est fait pour ça</small></span></button>
+        <button class="opt" data-q="exp" data-v="occasionnel"><span class="dot"></span><span>Oui, occasionnellement</span></button>
+        <button class="opt" data-q="exp" data-v="regulier"><span class="dot"></span><span>Oui, régulièrement</span></button>
+      </div>
+      <button class="back" data-back>← Retour</button>
+    </section>
+
+    <!-- Q3 : objectif -->
+    <section class="step" data-step="3">
+      <div class="qnum">Question 3 sur 4</div>
+      <h2>Quel est votre principal objectif ?</h2>
+      <div class="opts">
+        <button class="opt" data-q="objectif" data-v="decouvrir-ia"><span class="dot"></span><span>Découvrir une solution basée sur l'IA</span></button>
+        <button class="opt" data-q="objectif" data-v="automatiser"><span class="dot"></span><span>Automatiser certaines tâches</span></button>
+        <button class="opt" data-q="objectif" data-v="gagner-du-temps"><span class="dot"></span><span>Gagner du temps dans mes analyses</span></button>
+      </div>
+      <button class="back" data-back>← Retour</button>
+    </section>
+
+    <!-- Q4 : timing -->
+    <section class="step" data-step="4">
+      <div class="qnum">Question 4 sur 4</div>
+      <h2>Quand souhaitez-vous commencer ?</h2>
+      <div class="opts">
+        <button class="opt" data-q="quand" data-v="maintenant"><span class="dot"></span><span>Dès maintenant</span></button>
+        <button class="opt" data-q="quand" data-v="7-jours"><span class="dot"></span><span>Dans les 7 prochains jours</span></button>
+        <button class="opt" data-q="quand" data-v="ce-mois"><span class="dot"></span><span>Dans le mois</span></button>
+        <button class="opt" data-q="quand" data-v="infos-seulement" data-softflag="1"><span class="dot"></span><span>Je veux d'abord des informations</span></button>
+      </div>
+      <button class="back" data-back>← Retour</button>
+    </section>
+
+    <!-- Étape 5 : coordonnées -->
+    <section class="step" data-step="5">
+      <div class="qnum">Dernière étape</div>
+      <h2>Parfait, vous êtes éligible. Où peut-on vous joindre ?</h2>
+      <form id="lead-form" novalidate>
+        <div class="row2">
+          <div class="field"><label for="firstName">Prénom</label><input id="firstName" name="firstName" type="text" placeholder="Thomas" required /></div>
+          <div class="field"><label for="lastName">Nom</label><input id="lastName" name="lastName" type="text" placeholder="Durand" required /></div>
+        </div>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" placeholder="thomas@exemple.fr" required /></div>
+        <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" placeholder="06 12 34 56 78" required /></div>
+        <div class="err" id="form-err">Merci de remplir tous les champs et d'accepter la politique RGPD.</div>
+        <label class="check"><input type="checkbox" id="terms" required />J'accepte d'être recontacté(e) par CryptoMind AI, conformément à la politique RGPD.</label>
+        <button type="submit" class="submit"><span id="btn-text">Être rappelé sous 24 h</span> →</button>
+      </form>
+      <button class="back" data-back>← Retour</button>
+    </section>
+
+    <!-- Fin : succès -->
+    <section class="step" data-step="success">
+      <div class="end">
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></div>
+        <h2>Demande confirmée.</h2>
+        <p>Un conseiller vous appelle sous 24 h pour configurer votre agent IA avec vous. Gardez votre téléphone à portée de main.</p>
+      </div>
+    </section>
+
+    <!-- Fin : non éligible (capital insuffisant) -->
+    <section class="step" data-step="disqualified">
+      <div class="end">
+        <div class="ic warn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h2>Pas encore le bon moment.</h2>
+        <p>CryptoMind AI nécessite un capital de départ de 250 € minimum pour fonctionner dans de bonnes conditions. Investir sans marge de sécurité, ce n'est pas notre philosophie.</p>
+        <p>Revenez quand vous serez prêt — en attendant, découvrez nos <a href="index.html#faq">réponses aux questions fréquentes</a>.</p>
+      </div>
+    </section>
+  </div>
+
+  <p class="risk">Investir comporte des risques de perte en capital. CryptoMind AI est un outil d'aide à la décision — aucune performance n'est garantie.</p>
+</main>
+<footer>
+  <a href="mentions.html">Mentions légales</a><a href="privacy.html">Confidentialité</a><a href="terms.html">CGU</a>
+</footer>
+
+<script>
+(function(){
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+  var answers = {};
+  var softFlag = false;
+  var history = [];
+  var current = '1';
+  var bar = document.getElementById('bar');
+  var STEPS_TOTAL = 5;
+
+  var userIP = '';
+  fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){userIP = d.ip||''}).catch(function(){});
+
+  function show(step){
+    document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});
+    var el = document.querySelector('.step[data-step="'+step+'"]');
+    if (el) el.classList.add('active');
+    history.push(current); current = String(step);
+    var n = parseInt(step,10);
+    bar.style.width = isNaN(n) ? '100%' : Math.round((n-1)/STEPS_TOTAL*100+8)+'%';
+    try{ gtag('event','lp_qualif_step',{step:String(step)}) }catch(_){}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      answers[btn.dataset.q] = btn.dataset.v;
+      if (btn.dataset.softflag) softFlag = true;
+      if (btn.dataset.disqualify){
+        sendLead('nonqualifie');
+        show('disqualified');
+        try{ gtag('event','lp_qualif_disqualified',{}) }catch(_){}
+        return;
+      }
+      var next = parseInt(btn.closest('.step').dataset.step,10)+1;
+      show(next);
+    });
+  });
+
+  document.querySelectorAll('[data-back]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var prev = history.pop() || '1';
+      document.querySelectorAll('.step').forEach(function(s){s.classList.remove('active')});
+      document.querySelector('.step[data-step="'+prev+'"]').classList.add('active');
+      current = prev;
+      var n = parseInt(prev,10);
+      bar.style.width = isNaN(n) ? '8%' : Math.round((n-1)/STEPS_TOTAL*100+8)+'%';
+    });
+  });
+
+  function qualString(){
+    return 'capital:'+(answers.capital||'')+' | exp:'+(answers.exp||'')+' | obj:'+(answers.objectif||'')+' | quand:'+(answers.quand||'');
+  }
+
+  function sendLead(tag, contact){
+    contact = contact || {};
+    var lead = {
+      firstName: contact.firstName||'', lastName: contact.lastName||'',
+      email: contact.email||('nonqualifie@'+Date.now()+'.local'),
+      phone: contact.phone||'',
+      experience: qualString(),
+      date: new Date().toLocaleString('fr-FR'),
+      source: window.location.hostname + '_lp_qualif_' + tag,
+      userip: userIP
+    };
+    var img = new Image();
+    img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+  }
+
+  document.getElementById('lead-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var f = e.target;
+    var err = document.getElementById('form-err');
+    var data = {
+      firstName: f.firstName.value.trim(), lastName: f.lastName.value.trim(),
+      email: f.email.value.trim(), phone: f.phone.value.trim()
+    };
+    if (!data.firstName || !data.email || !data.phone || !document.getElementById('terms').checked){
+      err.style.display = 'block'; return;
+    }
+    err.style.display = 'none';
+    var btn = f.querySelector('.submit'); btn.disabled = true;
+    document.getElementById('btn-text').textContent = 'Envoi…';
+
+    var tag = softFlag ? 'tiede' : 'chaud';
+    sendLead(tag, data);
+    try{
+      gtag('event', 'generate_lead_qualified', {currency:'EUR', value:0, lead_tag:tag});
+    }catch(_){}
+    setTimeout(function(){ show('success'); }, 400);
+  });
+
+  bar.style.width = '8%';
+})();
+</script>
+</body>
+</html>
