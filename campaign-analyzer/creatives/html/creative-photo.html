@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Créa photo Angle A</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; }
+
+  .photo {
+    position: absolute; inset: 0;
+    background: url('../out/A-higgsfield-fond.png') center 30% / cover no-repeat;
+  }
+  /* scrim : dégradé sombre pour la lisibilité du texte */
+  .scrim {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(5,8,15,0.55) 0%, rgba(5,8,15,0.05) 35%, rgba(5,8,15,0.15) 60%, rgba(5,8,15,0.88) 100%);
+  }
+  .scrim.portrait {
+    background:
+      linear-gradient(180deg, rgba(5,8,15,0.6) 0%, rgba(5,8,15,0.08) 32%, rgba(5,8,15,0.2) 55%, rgba(5,8,15,0.92) 100%);
+  }
+
+  .content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 6% 7% 9%;
+    gap: 2.2vh;
+  }
+  .badge {
+    letter-spacing: .35em; font-weight: 700; font-size: 2.2vh;
+    color: #e8c268; text-transform: uppercase;
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+  }
+  h1 {
+    font-size: 7vh; line-height: 1.07; font-weight: 800; letter-spacing: -0.015em;
+    text-shadow: 0 3px 18px rgba(0,0,0,.55);
+  }
+  h1 span { color: #e8c268; }
+  .sub {
+    font-size: 2.9vh; line-height: 1.4; opacity: .95; max-width: 88%;
+    text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  }
+  .cta {
+    align-self: flex-start; margin-top: .6vh;
+    padding: 2vh 4.4vh; border-radius: 100px;
+    font-size: 2.9vh; font-weight: 700;
+    background: #e8c268; color: #081226;
+    box-shadow: 0 8px 30px rgba(0,0,0,.45);
+  }
+  .risk {
+    position: absolute; bottom: 2.2%; left: 0; right: 0; z-index: 2;
+    text-align: center; font-size: 1.55vh; color: rgba(255,255,255,.65);
+    text-shadow: 0 1px 6px rgba(0,0,0,.8);
+  }
+</style>
+</head>
+<body>
+  <div class="photo"></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <div class="badge">Crypto-Mind</div>
+    <h1>Un capital dès <span>250&nbsp;€</span>&nbsp;?</h1>
+    <div class="sub">Découvrez l’analyse crypto assistée par IA. Un outil sérieux, pour investisseurs préparés.</div>
+    <div class="cta">En savoir plus</div>
+  </div>
+  <div class="risk">Investir comporte des risques de perte en capital.</div>
+  <script>
+    if (window.innerHeight > window.innerWidth * 1.2) {
+      document.getElementById('scrim').classList.add('portrait');
+    }
+  </script>
+</body>
+</html>

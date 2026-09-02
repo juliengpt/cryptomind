@@ -1,0 +1,31 @@
+{
+  "_comment": "Angles créatifs. Éditable à la main. `prompt` décrit le VISUEL (en anglais : les modèles vidéo y répondent mieux). `hook` et `copy` sont les textes français destinés à l'annonce — ils doivent rester conformes : pas de 'crypto', 'trading' ni 'broker' dans le champ texte de l'annonce, la revue Meta les sanctionne sur cette verticale.",
+  "_contrainte_prompt": "⚠️ Seedance 2.0 en plan unique (multi_shots=false) ÉCHOUE si le prompt décrit un changement de scène ou de temps ('puis', 'ensuite', nuit->aube). Vérifié le 25/08 : le job part en 'failed' sans message. Décrire UN SEUL moment continu ; exprimer une progression par un mouvement de caméra ininterrompu, pas par une coupe. La longueur et la richesse du prompt, elles, ne posent aucun problème.",
+  "_contrainte_duree": "12 s validé en 1080p. 15 s a échoué — ne pas remonter sans retester.",
+  "duration": 12,
+  "aspectRatio": "9:16",
+  "resolution": "1080p",
+  "angles": [
+    {
+      "id": "D-analyste-nuit",
+      "label": "L'analyste qui ne dort jamais",
+      "hook": "Pendant que vous dormez, elle analyse.",
+      "copy": "Les marchés bougent 24h/24. Une IA suit les tendances en continu et vous présente les signaux clairs au réveil. Vous gardez la décision. Capital de départ dès 250 €. Investir comporte des risques de perte en capital.",
+      "prompt": "A quiet modern apartment at night, city lights glowing through tall floor-to-ceiling windows, a sleek minimal desk where a large curved monitor emits soft light with abstract flowing data visualisations in deep navy and warm gold, slow continuous camera push-in toward the screen, shallow depth of field, volumetric light rays, drifting dust particles, calm and premium atmosphere, photorealistic, no on-screen text"
+    },
+    {
+      "id": "E-signal-clair",
+      "label": "Du bruit au signal",
+      "hook": "Trop d'informations tue l'information.",
+      "copy": "Des dizaines d'indicateurs, des avis contradictoires, et au final aucune décision. Notre agent IA filtre le bruit et ne remonte que ce qui compte. Accompagnement humain inclus. Dès 250 € de capital. Investir comporte des risques de perte en capital.",
+      "prompt": "Continuous forward camera flight through a dense three-dimensional cloud of translucent overlapping chart panels and drifting numbers in cold blue tones, the cluttered layers parting and thinning as the camera advances deeper, revealing at the end of the tunnel a single clean elegant golden line chart glowing calmly on deep navy, one uninterrupted dolly move, volumetric depth, cinematic lighting, abstract data visualisation, photorealistic, no on-screen text"
+    },
+    {
+      "id": "F-premier-pas",
+      "label": "Le premier pas accompagné",
+      "hook": "Débuter sans être seul.",
+      "copy": "Vous n'avez jamais investi ? C'est justement le moment d'être bien accompagné. Une IA simple à prendre en main, un conseiller qui vous rappelle, et vous avancez à votre rythme. Dès 250 € de capital. Investir comporte des risques de perte en capital.",
+      "prompt": "A person in their thirties sitting on a sofa in a comfortable living room bathed in warm morning light, holding a tablet showing a clean minimal interface with soft navy and gold accents and simple abstract charts, calm attentive expression with a faint confident smile, slow continuous orbital camera move around the sofa, warm golden tones, shallow depth of field, documentary realism, photorealistic, no on-screen text"
+    }
+  ]
+}

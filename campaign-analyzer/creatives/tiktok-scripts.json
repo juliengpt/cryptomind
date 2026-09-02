@@ -1,0 +1,45 @@
+{
+  "_comment": "Scripts TikTok organique — TradePilot AI. Éditable à la main.",
+  "_regles": [
+    "Hook dans les 2 premières secondes, sinon la vidéo est scrollée.",
+    "AUCUNE promesse de rendement, aucun chiffre de performance inventé.",
+    "Ne pas vendre frontalement : démontrer, laisser le produit se déduire.",
+    "TikTok impose de DÉCLARER les contenus générés par IA — cocher la mention à la publication.",
+    "Le contenu financier qui sent le gain rapide n'est pas banni, il est juste moins diffusé. C'est invisible et donc indétectable sans surveiller la portée."
+  ],
+  "_format": {
+    "duree": 15,
+    "resolution": "720p",
+    "aspect": "9:16",
+    "mode": "ugc"
+  },
+  "_avatar_retenu": {
+    "nom": "Margot",
+    "id": "1da384ed-3856-45e4-bf4c-a496c7aa95ff"
+  },
+  "scripts": [
+    {
+      "id": "T1-signal-du-jour",
+      "pilier": "Le signal du jour",
+      "hook": "Ce matin 9h12, l'agent m'a signalé le CAC 40. Je n'ai pas ouvert la position.",
+      "pourquoi_ca_marche": "Un compte finance qui dit « je n'ai pas pris le trade » prend le contre-pied de tout le reste de la plateforme. C'est ce qui crée la crédibilité, et ça démontre le positionnement — l'agent signale, l'humain décide.",
+      "script": "Ce matin 9h12, l'agent m'a signalé le CAC 40. Rupture du plus haut de séance, volumes au-dessus de la moyenne. Le signal était propre. Et je ne l'ai pas pris. Parce qu'à 9h12 on était à quarante minutes d'une publication macro, et que je n'avais pas envie de subir la mèche. L'agent voit la configuration technique. Il ne voit pas mon agenda, ni mon niveau de tolérance ce jour-là. C'est pour ça que la décision reste la mienne. Un outil qui déciderait à ma place déciderait sans ces informations."
+    },
+    {
+      "id": "T2-erreur-debutant",
+      "pilier": "Pédagogie",
+      "hook": "L'erreur que j'ai mis deux ans à comprendre : ce n'est pas de rater des opportunités.",
+      "pourquoi_ca_marche": "Format « erreur » = très performant en organique. Élargit l'audience au-delà des initiés, et amène naturellement à l'idée du filtre.",
+      "script": "L'erreur que j'ai mis deux ans à comprendre, ce n'est pas de rater des opportunités. C'est de les prendre toutes. Quand on débute, chaque mouvement ressemble à un signal. On entre, on sort, on entre encore. À la fin du mois le capital a fondu, pas à cause d'une grosse perte, mais de trente petites. Ce qui change tout, c'est d'avoir un critère écrit à l'avance, et de ne rien prendre en dehors. Peu importe lequel. Ce qui compte c'est qu'il soit décidé à froid, pas devant l'écran."
+    },
+    {
+      "id": "T3-coulisses",
+      "pilier": "Coulisses",
+      "hook": "Non, mon agent IA ne passe pas mes ordres. Et c'est un choix.",
+      "pourquoi_ca_marche": "Différencie frontalement des comptes qui promettent l'automatisation miracle. Installe la confiance en assumant une limite.",
+      "script": "Non, mon agent IA ne passe pas mes ordres à ma place. Et ce n'est pas une limite technique, c'est un choix. Un système qui exécute tout seul fait deux choses : il vous enlève la décision, et il vous enlève l'apprentissage. Au bout de six mois vous ne savez toujours pas lire un marché. Là, l'agent surveille en continu, il me dit ce qu'il voit et pourquoi. Moi je tranche. Je me trompe parfois, mais je comprends pourquoi. Investir comporte un risque de perte en capital, avec ou sans outil."
+    }
+  ],
+  "_contrainte_duree": "⚠️ Marketing Studio ECHOUE en silence a 22s. 15s valide (le prompt enrichi par leur backend mentionne lui-meme 15s). Ne pas remonter sans retester. Cout : 5 credits/seconde, soit 75 credits pour 15s.",
+  "_limite": "⚠️ Je ne peux PAS ecouter l audio genere : verifier a l oreille que le francais est correct et que le script est bien dit avant toute publication."
+}

@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TradePilot AI — Les opportunités en temps réel, la décision reste la vôtre</title>
+<meta name="description" content="Un agent IA qui surveille les marchés en continu et vous signale les opportunités d'ouverture. Vous décidez, vous exécutez. Licence à vie." />
+<meta name="robots" content="noindex,follow" />
+<link rel="icon" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<!-- Design system partagé, extrait de index.html : la landing reste visuellement
+     identique au site. Toute évolution du design se fait dans tp-design.css. -->
+<link rel="stylesheet" href="tp-design.css" />
+<style>
+  /* Uniquement ce qui n'existe pas déjà dans le design system. */
+  .plan.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
+  /* min-width:0 — un élément de grille refuse par défaut de descendre sous la
+     largeur min-content de son contenu. Un prix ou un nom d'entité un peu long
+     ferait alors déborder toute la page en mobile. */
+  .plan{cursor:pointer;position:relative;min-width:0}
+  .plan .price{overflow-wrap:anywhere}
+  .plan input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+  .plan-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .tag-you{background:var(--green-50);color:var(--green)}
+  .tag-auto{background:var(--blue-50);color:var(--blue)}
+  .warn{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;
+    border-radius:var(--radius-sm);padding:12px 14px;font-size:13.5px;line-height:1.55;margin-top:14px}
+  .nots{list-style:none;margin:0;padding:0}
+  .nots li{position:relative;padding-left:30px;margin:11px 0;color:var(--slate);font-size:15px;line-height:1.55}
+  .nots li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;
+    background:#FEF2F2;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:12px}
+  .nots li::after{content:"✕";position:absolute;left:5px;top:2px;color:var(--red);font-size:12px;font-weight:800;line-height:20px}
+  .hide{display:none !important}
+  .pay-amount{font:800 40px/1.1 'Plus Jakarta Sans',system-ui;color:var(--ink);letter-spacing:-.03em;margin:10px 0 4px}
+  .pay-recap{color:var(--slate);font-size:15px}
+  .stepbar{display:flex;gap:8px;margin-bottom:22px}
+  .stepbar i{height:4px;flex:1;border-radius:999px;background:var(--line)}
+  .stepbar i.on{background:var(--blue)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#3B82F6"/></svg>
+      </span>
+      TradePilot <span style="color:var(--blue)">.AI</span>
+    </a>
+    <div class="nav-cta">
+      <a href="#choix" class="btn btn-primary">Voir les formules</a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════ ÉTAPE 1 ══════════════ -->
+<div id="stage-intro">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Agent d'analyse de marché · 24/5</span>
+        <h1>Les opportunités en temps réel.<br><span style="color:var(--blue)">La décision reste la vôtre.</span></h1>
+        <p class="lead">
+          TradePilot surveille les marchés en continu et vous signale les configurations qu'il
+          détecte, au moment où elles apparaissent. Vous recevez le signal, vous jugez,
+          et c'est vous qui ouvrez la position — ou pas.
+        </p>
+        <div class="hero-ctas">
+          <a href="#choix" class="btn btn-primary btn-lg">Choisir ma formule
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="btn btn-outline btn-lg">Comment ça marche</a>
+        </div>
+      </div>
+
+      <div class="form-card" id="signupForm-wrap" style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:32px 28px;box-shadow:0 30px 80px -30px rgba(15,23,42,.25);position:relative">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:16px 16px 0 0"></div>
+        <div class="stepbar"><i class="on"></i><i></i></div>
+        <h3 style="font-size:22px;margin-bottom:6px;letter-spacing:-.02em;line-height:1.2">Recevoir mon accès</h3>
+        <div class="sub" style="font-size:13.5px;color:var(--slate);margin-bottom:22px;line-height:1.5">
+          Vos coordonnées créent votre accès. Elles nous permettent aussi de vous joindre
+          en cas de problème sur la commande.
+        </div>
+        <form id="signupForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name" placeholder="Thomas"/></div>
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required autocomplete="family-name" placeholder="Marchand"/></div>
+          </div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="thomas@exemple.fr"/></div>
+          <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="6 12 34 56 78"/></div>
+          <label class="cgu"><input type="checkbox" id="cgu" required/><span>J'accepte les <a href="terms.html" target="_blank">CGU</a> et la <a href="privacy.html" target="_blank">politique RGPD</a>. Investir comporte un risque de perte en capital.</span></label>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Continuer
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="form-msg" id="formMsg" style="margin-top:10px;font-size:13px"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section id="how" class="section-soft how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Le principe</span>
+        <h2>Trois temps, et vous gardez la main.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>1. L'agent surveille</h3>
+          <p>En continu, sans pause. Il applique les mêmes critères à 3 h du matin qu'à midi.</p>
+        </div>
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6L4.5 4.5M18 6l1.5-1.5M6 18l-1.5 1.5M18 18l1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>2. Il vous signale</h3>
+          <p>Notification en temps réel : l'instrument, ce qui a déclenché le signal, le niveau observé.</p>
+        </div>
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>3. Vous décidez</h3>
+          <p>Vous ouvrez la position si elle vous convient, vous l'ignorez sinon. Aucun ordre sans vous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formules -->
+  <section id="choix">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Formules</span>
+        <h2>Une licence, payée une fois.</h2>
+      </div>
+
+      <div class="price-grid">
+        <label class="plan sel" data-plan="signal" data-price="249">
+          <input type="radio" name="plan" value="signal" checked />
+          <h3>Signal <span class="plan-tag tag-you">vous exécutez</span></h3>
+          <div class="price">249 €<small>licence à vie</small></div>
+          <p class="desc">L'agent détecte et vous alerte. Vous gardez la main sur chaque décision.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Signaux en temps réel</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Motif du déclenchement expliqué</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Vous passez vos ordres vous-même</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Accompagnement à la prise en main</li>
+          </ul>
+        </label>
+
+
+      </div>
+
+      <div style="text-align:center;margin-top:26px">
+        <a href="#signupForm" class="btn btn-primary btn-lg">Continuer avec cette formule
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ce que ce n'est pas -->
+  <section class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Transparence</span>
+        <h2>Ce que TradePilot n'est pas.</h2>
+      </div>
+      <div style="max-width:640px;margin:0 auto">
+        <ul class="nots">
+          <li>Une promesse de gain. Aucun rendement n'est garanti, à aucune formule.</li>
+          <li>Un conseil en investissement personnalisé adapté à votre situation patrimoniale.</li>
+          <li>Un moyen de récupérer des pertes passées.</li>
+          <li>Un outil sans risque : vous pouvez perdre tout ou partie du capital engagé.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════ ÉTAPE 2 : PAIEMENT ══════════════ -->
+<section id="stage-pay" class="hide" style="padding:56px 0">
+  <div class="container" style="max-width:560px">
+    <div class="form-card" style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:32px 28px;box-shadow:0 30px 80px -30px rgba(15,23,42,.25);position:relative;text-align:center">
+      <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:16px 16px 0 0"></div>
+      <div class="stepbar"><i class="on"></i><i class="on"></i></div>
+      <h2 style="font-size:26px;letter-spacing:-.02em;margin-bottom:6px">Finaliser la commande</h2>
+      <div class="pay-recap" id="pay-recap"></div>
+      <div class="pay-amount" id="pay-amount"></div>
+      <p class="desc" style="margin-bottom:22px">Paiement unique. Aucun prélèvement récurrent.</p>
+      <div id="payment-mount"></div>
+      <div class="form-msg" id="pay-msg" style="font-size:13.5px"></div>
+    </div>
+    <p class="desc" style="text-align:center;margin-top:16px;font-size:13.5px">
+      Vos coordonnées sont enregistrées. Si vous ne finalisez pas maintenant,
+      un conseiller pourra vous recontacter.
+    </p>
+  </div>
+</section>
+
+<div class="container">
+  <p class="disclaimer">
+    <strong>Avertissement sur les risques.</strong> Investir comporte un risque de perte en capital,
+    pouvant aller jusqu'à la totalité des sommes engagées. Les performances passées ne préjugent pas
+    des performances futures. TradePilot AI est un outil d'aide à la décision et ne constitue pas un
+    conseil en investissement personnalisé. N'engagez que des sommes dont vous n'avez pas besoin.
+  </p>
+</div>
+
+<footer class="footer">
+  <div class="container foot-bottom">
+    <span>© 2026 TradePilot AI</span>
+    <span>
+      <a href="mentions.html">Mentions légales</a> ·
+      <a href="terms.html">CGU</a> ·
+      <a href="privacy.html">Confidentialité</a> ·
+      <a href="contact.html">Contact</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Paiement Atlas — script fourni (tradepilot_site_snippet.html), collé tel quel. -->
+<script>
+const TP_API = "https://api.trade-pilot-ai.com";
+
+/**
+ * Lance la generation du lien de paiement puis redirige le client.
+ * plan: "signal" (249€). Le montant est verrouille cote serveur.
+ * (L'API accepte aussi "pilote", non commercialise sur ce site depuis le 31/08.)
+ * Appeler par ex.: onclick="tpPay('signal')"
+ */
+async function tpPay(plan) {
+  const prenom = document.querySelector('[name="prenom"], #prenom')?.value?.trim();
+  const nom    = document.querySelector('[name="nom"], #nom')?.value?.trim();
+  const email  = document.querySelector('[name="email"], #email')?.value?.trim();
+  const phone  = document.querySelector('[name="phone"], [name="telephone"], #phone')?.value?.trim();
+
+  if (!prenom || !nom || !email) {
+    alert("Merci de remplir le formulaire (prénom, nom, e-mail) avant de passer au paiement.");
+    return;
+  }
+
+  // Overlay "generation en cours"
+  const ov = document.createElement("div");
+  ov.id = "tp-pay-overlay";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(10,15,30,.92);z-index:99999;" +
+    "display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;" +
+    "font-family:inherit;text-align:center;padding:24px;";
+  ov.innerHTML = "<div style='width:44px;height:44px;border:4px solid #334;border-top-color:#4da3ff;" +
+    "border-radius:50%;animation:tpspin 1s linear infinite;margin-bottom:22px'></div>" +
+    "<style>@keyframes tpspin{to{transform:rotate(360deg)}}</style>" +
+    "<h3 style='margin:0 0 8px'>Génération de votre lien de paiement sécurisé…</h3>" +
+    "<p style='opacity:.75;margin:0'>Cela prend généralement moins d'une minute.<br>" +
+    "Ne fermez pas cette page.</p>";
+  document.body.appendChild(ov);
+
+  try {
+    const r = await fetch(TP_API + "/api/pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prenom, nom, email, phone, plan, website: "" }), // website = honeypot, laisser vide
+    });
+    const j = await r.json();
+    if (!r.ok || !j.id) throw new Error(j.error || "Erreur serveur");
+
+    // Poll jusqu'a 3 minutes
+    const t0 = Date.now();
+    while (Date.now() - t0 < 180000) {
+      await new Promise(res => setTimeout(res, 3000));
+      const s = await (await fetch(TP_API + "/api/pay/" + j.id)).json();
+      if (s.status === "ok" && s.link) { window.location.href = s.link; return; }
+      if (s.status === "error") throw new Error(s.message || "Échec de génération");
+    }
+    throw new Error("Délai dépassé — veuillez réessayer.");
+  } catch (e) {
+    ov.remove();
+    alert("Impossible de générer le lien de paiement : " + e.message);
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  // Même webhook Apps Script que les autres pages du réseau : le lead retombe dans
+  // la Google Sheet, puis crm-bridge l'envoie au CRM. Ne pas changer sans mettre à
+  // jour crm-bridge.
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+
+  var userIP = '';
+  fetch('https://api.ipify.org?format=json')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ userIP = d.ip || ''; })
+    .catch(function(){});
+
+  // ── Sélection de formule ──────────────────────────────────────────────
+  var plans = Array.prototype.slice.call(document.querySelectorAll('.plan'));
+  plans.forEach(function(p){
+    p.addEventListener('click', function(){
+      plans.forEach(function(x){ x.classList.remove('sel'); });
+      p.classList.add('sel');
+      var r = p.querySelector('input[type=radio]');
+      if (r) r.checked = true;
+    });
+  });
+  function selectedPlan(){
+    var el = document.querySelector('.plan.sel') || plans[0];
+    return {
+      id: el.getAttribute('data-plan'),
+      name: el.querySelector('h3').childNodes[0].textContent.trim(),
+      price: el.getAttribute('data-price')
+    };
+  }
+
+  // ── Envoi du lead ─────────────────────────────────────────────────────
+  // Beacon par <img> plutôt que fetch : pas de préflight CORS, et la requête part
+  // même si l'utilisateur quitte la page juste après.
+  function sendLead(contact, plan){
+    var lead = {
+      firstName: contact.firstName,
+      lastName:  contact.lastName,
+      email:     contact.email,
+      phone:     contact.phone,
+      experience:'formule:' + plan.id + ' | prix:' + plan.price + ' | etape:avant_paiement',
+      date:      new Date().toLocaleString('fr-FR'),
+      source:    window.location.hostname + '_lp_offre_' + plan.id,
+      userip:    userIP
+    };
+    var img = new Image();
+    img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+  }
+
+  // ── Soumission ────────────────────────────────────────────────────────
+  var form = document.getElementById('signupForm');
+  var msg  = document.getElementById('formMsg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = {
+      firstName: form.prenom.value.trim(),
+      lastName:  form.nom.value.trim(),
+      email:     form.email.value.trim(),
+      phone:     form.phone.value.trim()
+    };
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email);
+    var phoneOk = data.phone.replace(/\D/g,'').length >= 8;
+
+    if (!data.firstName || !data.lastName || !emailOk || !phoneOk || !document.getElementById('cgu').checked){
+      msg.textContent = 'Merci de compléter tous les champs et d’accepter les conditions.';
+      msg.style.color = '#EF4444';
+      return;
+    }
+    msg.textContent = '';
+
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Enregistrement…';
+
+    var plan = selectedPlan();
+    sendLead(data, plan);
+
+    // On avance même si le beacon échoue : le lead est déjà parti, inutile de
+    // bloquer l'acheteur sur une erreur réseau invisible.
+    setTimeout(function(){
+      document.getElementById('stage-intro').classList.add('hide');
+      document.getElementById('stage-pay').classList.remove('hide');
+      document.getElementById('pay-recap').textContent =
+        'Formule ' + plan.name + ' — licence à vie, pour ' + data.firstName + ' ' + data.lastName;
+      document.getElementById('pay-amount').textContent = plan.price + ' €';
+      tpPay(plan.id);
+    }, 450);
+  });
+
+  /**
+   * POINT DE BRANCHEMENT DU PAIEMENT.
+   *
+   * Tout ce dont un prestataire a besoin est déjà réuni dans `order` : identité
+   * complète du client, formule choisie et montant.
+   *
+   * Pour brancher, définir `window.TradePilotPayment.start(order, mountEl)`.
+   * Exemples :
+   *
+   *   Stripe Checkout (nécessite un endpoint serveur qui crée la session) :
+   *     fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'},
+   *       body: JSON.stringify(order)})
+   *       .then(r => r.json()).then(s => location.href = s.url);
+   *
+   *   Paddle / Lemon Squeezy (surcouche hébergée, TVA gérée par eux) :
+   *     Paddle.Checkout.open({ items:[{priceId:'pri_xxx', quantity:1}],
+   *       customer:{ email: order.contact.email } });
+   *
+   * Tant que rien n'est branché, on affiche un message honnête plutôt qu'un bouton
+   * mort : un acheteur qui clique dans le vide est un client perdu.
+   */
+  function startPayment(order){
+    window.TradePilotOrder = order; // exposé pour le branchement
+    var mount = document.getElementById('payment-mount');
+
+    if (window.TradePilotPayment && typeof window.TradePilotPayment.start === 'function'){
+      window.TradePilotPayment.start(order, mount);
+      return;
+    }
+    var m = document.getElementById('pay-msg');
+    m.style.color = '#64748B';
+    m.textContent = 'Le paiement en ligne n’est pas encore activé. Vos coordonnées sont ' +
+                    'enregistrées : un conseiller vous recontacte pour finaliser.';
+  }
+})();
+</script>
+</body>
+</html>

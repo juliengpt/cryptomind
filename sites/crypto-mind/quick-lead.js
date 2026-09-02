@@ -134,7 +134,7 @@
           <div class="ql-field"><label for="ql-firstName">Prénom</label><input type="text" id="ql-firstName" name="firstName" placeholder="Thomas" required/></div>
           <div class="ql-field"><label for="ql-email">E-mail</label><input type="email" id="ql-email" name="email" placeholder="thomas@exemple.fr" required/></div>
           <div class="ql-field"><label for="ql-phone">Téléphone</label><input type="tel" id="ql-phone" name="phone" placeholder="6 12 34 56 78" required/></div>
-          <label class="ql-check"><input type="checkbox" id="ql-terms" required/>J'accepte d'être recontacté(e) par ${CFG.brand}, conformément à la politique RGPD.</label>
+          <label class="ql-check"><input type="checkbox" id="ql-terms" required/>J'accepte que Webpilot Limited collecte mes coordonnées pour être recontacté(e), et qu'elles soient transmises à un partenaire courtier régulé situé à Chypre (UE) pouvant me proposer l'ouverture d'un compte de trading. J'ai lu la <a href="privacy.html" style="color:${CFG.accent};text-decoration:underline" target="_blank">politique de confidentialité</a> et je comprends que le trading comporte un risque de perte en capital.</label>
           <button type="submit" class="ql-submit"><span data-btn-text>Activer mon agent IA avec 250&nbsp;€</span> <span class="arr">→</span></button>
         </form>
       </div>

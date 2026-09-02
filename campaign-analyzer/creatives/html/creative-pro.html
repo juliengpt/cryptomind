@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Créa pro Higgsfield</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100vw; height: 100vh; overflow: hidden; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; }
+
+  .photo { position: absolute; inset: 0; background: center 30% / cover no-repeat; }
+  .scrim { position: absolute; inset: 0; }
+
+  .content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 6% 7% 9%; gap: 2.2vh;
+  }
+  .badge {
+    letter-spacing: .35em; font-weight: 700; font-size: 2.2vh;
+    text-transform: uppercase; text-shadow: 0 2px 12px rgba(0,0,0,.55);
+  }
+  h1 {
+    font-size: 6.8vh; line-height: 1.07; font-weight: 800; letter-spacing: -0.015em;
+    text-shadow: 0 3px 18px rgba(0,0,0,.5);
+  }
+  .sub {
+    font-size: 2.9vh; line-height: 1.4; opacity: .96; max-width: 88%;
+    text-shadow: 0 2px 10px rgba(0,0,0,.55);
+  }
+  .cta {
+    align-self: flex-start; margin-top: .6vh;
+    padding: 2vh 4.4vh; border-radius: 100px;
+    font-size: 2.9vh; font-weight: 700;
+    box-shadow: 0 8px 30px rgba(0,0,0,.4);
+  }
+  .risk {
+    position: absolute; bottom: 2.2%; left: 0; right: 0; z-index: 2;
+    text-align: center; font-size: 1.55vh;
+    text-shadow: 0 1px 6px rgba(0,0,0,.7);
+  }
+</style>
+</head>
+<body>
+  <div class="photo" id="photo"></div>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <div class="badge" id="badge">Crypto-Mind</div>
+    <h1 id="headline"></h1>
+    <div class="sub" id="sub"></div>
+    <div class="cta" id="cta"></div>
+  </div>
+  <div class="risk" id="risk">Investir comporte des risques de perte en capital.</div>
+  <script>
+    const angle = new URLSearchParams(location.search).get('angle') || 'A';
+    const DATA = {
+      A: {
+        photo: '../out/A-pro-fond.png',
+        accent: '#e8c268', accentText: '#081226', fg: '#fff',
+        headline: 'Un capital dès <span style="color:#e8c268">250&nbsp;€</span>&nbsp;?',
+        sub: 'Découvrez l’analyse crypto assistée par IA. Un outil sérieux, pour investisseurs préparés.',
+        cta: 'En savoir plus',
+        scrim: 'linear-gradient(180deg, rgba(5,8,15,.45) 0%, rgba(5,8,15,.05) 34%, rgba(5,8,15,.18) 58%, rgba(5,8,15,.88) 100%)',
+        risk: 'rgba(255,255,255,.65)',
+      },
+      B: {
+        photo: '../out/B-pro-fond.png',
+        accent: '#35e0ff', accentText: '#04121c', fg: '#fff',
+        headline: 'L’IA d’analyse, <span style="color:#35e0ff">en toute transparence</span>',
+        sub: 'Voyez exactement ce que l’outil fait — données réelles, démonstration à l’appui.',
+        cta: 'Demander une démo',
+        scrim: 'linear-gradient(180deg, rgba(2,10,16,.4) 0%, rgba(2,10,16,.04) 32%, rgba(2,10,16,.2) 55%, rgba(2,10,16,.9) 100%)',
+        risk: 'rgba(255,255,255,.65)',
+      },
+      C: {
+        photo: '../out/C-pro-fond.png',
+        accent: '#0a6cff', accentText: '#ffffff', fg: '#fff',
+        headline: 'Débutant&nbsp;? <span style="color:#8ec4ff">Soyez bien accompagné</span>',
+        sub: 'Une IA simple à prendre en main, un accompagnement humain. Capital de départ dès 250&nbsp;€.',
+        cta: 'Commencer',
+        scrim: 'linear-gradient(180deg, rgba(10,20,40,.28) 0%, rgba(10,20,40,.02) 30%, rgba(10,20,40,.3) 55%, rgba(8,16,34,.9) 100%)',
+        risk: 'rgba(255,255,255,.75)',
+      },
+    };
+    const d = DATA[angle];
+    document.getElementById('photo').style.backgroundImage = `url('${d.photo}')`;
+    document.getElementById('scrim').style.background = d.scrim;
+    document.getElementById('badge').style.color = d.accent;
+    document.getElementById('headline').innerHTML = d.headline;
+    document.getElementById('sub').innerHTML = d.sub;
+    const cta = document.getElementById('cta');
+    cta.textContent = d.cta; cta.style.background = d.accent; cta.style.color = d.accentText;
+    document.getElementById('risk').style.color = d.risk;
+    document.body.style.color = d.fg;
+  </script>
+</body>
+</html>

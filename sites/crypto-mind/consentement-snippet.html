@@ -1,0 +1,27 @@
+<!--
+  Case de consentement RGPD à insérer dans CHAQUE formulaire de capture de leads
+  (demarrer.html, quick-lead.js, index.html…), juste avant le bouton d'envoi.
+  Règles : case NON pré-cochée, obligatoire (required), lien visible vers la politique.
+  Le formulaire ne doit PAS pouvoir être soumis si la case n'est pas cochée.
+-->
+<label class="rgpd-consent" style="display:flex;gap:9px;align-items:flex-start;font:400 12.5px/1.5 'Inter',system-ui,sans-serif;color:#A8A4B8;margin:8px 0 16px">
+  <input type="checkbox" name="consent" required style="margin-top:3px;accent-color:#9C88FF" />
+  <span>
+    J'accepte que <strong>Webpilot Limited</strong> collecte mes coordonnées pour être
+    recontacté(e), et qu'elles soient transmises à un <strong>partenaire courtier régulé
+    situé à Chypre (UE)</strong> susceptible de me proposer l'ouverture d'un compte de trading.
+    J'ai lu la <a href="/politique-confidentialite" style="color:#C4B5FD;text-decoration:underline">politique de confidentialité</a>
+    et je comprends que <strong>le trading comporte un risque de perte en capital</strong>.
+  </span>
+</label>
+
+<!--
+  Côté JavaScript de soumission, ajouter la vérification :
+
+    if (!form.consent.checked) {
+      // afficher une erreur, NE PAS envoyer
+      return;
+    }
+
+  Et n'envoyer le lead au webhook que si consent === true.
+-->

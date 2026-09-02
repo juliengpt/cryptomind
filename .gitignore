@@ -15,3 +15,15 @@ seo-engine/run-hourly.bat
 seo-engine/gsc-credentials.json
 my-video/node_modules/
 my-video/.browser-data/
+
+# --- Campagne Meta / pilotage automatique (secrets & sessions navigateur) ---
+campaign-analyzer/.env
+campaign-analyzer/.browser-profile/
+campaign-analyzer/.browser-profile-2/
+campaign-analyzer/node_modules/
+campaign-analyzer/analyzer-daily.log
+campaign-analyzer/state/
+crm-bridge/.env
+crm-bridge/service-account.json
+crm-bridge/node_modules/
+crm-bridge/logs/

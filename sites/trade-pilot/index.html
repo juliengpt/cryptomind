@@ -2,999 +2,625 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>TradePilot AI — Le copilote IA qui trade pour vous, 24h/24</title>
-<meta name="description" content="TradePilot AI est un copilote autonome qui analyse et exécute vos trades sur actions, ETF et indices boursiers. Investissez sereinement à partir de 250 €." />
-<meta property="og:title" content="TradePilot AI — Votre copilote IA pour la bourse" />
-<meta property="og:description" content="Un agent IA qui trade actions, ETF et indices à votre place, 24h/24. Précision 97,3 %. À partir de 250 €." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>TradePilot AI — L'agent qui repère les opportunités. Vous décidez.</title>
+<meta name="description" content="TradePilot surveille les marchés en continu et vous signale les opportunités d'ouverture en temps réel. Vous jugez, vous décidez. Licence à vie dès 249 €." />
+<link rel="canonical" href="https://trade-pilot-ai.com/" />
+<meta property="og:title" content="TradePilot AI — L'agent qui repère les opportunités. Vous décidez." />
+<meta property="og:description" content="Un agent qui surveille les marchés 24/5 et vous signale les configurations qu'il détecte. La décision reste la vôtre." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://trade-pilot-ai.com" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="TradePilot AI — Le copilote IA qui trade pour vous" />
-<meta name="twitter:description" content="Un agent IA qui trade actions, ETF et indices à votre place, 24h/24." />
-<link rel="icon" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230F172A"/><path d="M5 22 L11 14 L16 18 L22 9 L27 12" fill="none" stroke="%232563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="12" r="2.2" fill="%2310B981"/></svg>' />
+<meta property="og:url" content="https://trade-pilot-ai.com/" />
+<link rel="icon" href="favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "Quel est l'investissement minimum ?", "acceptedAnswer": { "@type": "Answer", "text": "L'investissement minimum est de 250 € pour le plan Starter. Vous pouvez augmenter votre capital à tout moment." } },
-    { "@type": "Question", "name": "Mon argent est-il en sécurité ?", "acceptedAnswer": { "@type": "Answer", "text": "Vos fonds sont conservés chez un courtier partenaire régulé en Europe. TradePilot AI n'a jamais accès au retrait de vos capitaux." } },
-    { "@type": "Question", "name": "L'IA peut-elle perdre de l'argent ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Le trading comporte un risque de perte en capital. Notre IA applique des stratégies de gestion de risque mais ne garantit aucun rendement." } },
-    { "@type": "Question", "name": "Sur quels marchés l'IA intervient-elle ?", "acceptedAnswer": { "@type": "Answer", "text": "Actions US et européennes, ETF (S&P 500, Nasdaq 100, CAC 40, Euro Stoxx 50) et principaux indices boursiers." } },
-    { "@type": "Question", "name": "Puis-je retirer mes fonds à tout moment ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Vos retraits sont disponibles sous 1 à 3 jours ouvrés via virement SEPA." } },
-    { "@type": "Question", "name": "Comment l'IA prend-elle ses décisions ?", "acceptedAnswer": { "@type": "Answer", "text": "Elle combine analyse technique multi-timeframes, données fondamentales, flux de news et sentiment de marché. Chaque ordre est validé par un module de gestion du risque." } }
-  ]
-}
-</script>
+<link rel="stylesheet" href="tp-design.css" />
 <style>
-:root{
-  --bg:#FFFFFF;
-  --bg-soft:#F8F9FC;
-  --ink:#0F172A;
-  --ink-2:#1E293B;
-  --slate:#64748B;
-  --slate-2:#94A3B8;
-  --line:#E2E8F0;
-  --line-2:#EEF2F7;
-  --blue:#2563EB;
-  --blue-600:#1D4ED8;
-  --blue-50:#EFF4FF;
-  --green:#10B981;
-  --green-50:#ECFDF5;
-  --red:#EF4444;
-  --shadow-sm: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.04);
-  --shadow-md: 0 4px 16px -4px rgba(15,23,42,.08), 0 2px 6px rgba(15,23,42,.04);
-  --shadow-lg: 0 24px 48px -16px rgba(15,23,42,.12), 0 8px 16px -8px rgba(15,23,42,.06);
-  --radius:14px;
-  --radius-sm:10px;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-h1,h2,h3,h4{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);letter-spacing:-0.02em;margin:0;line-height:1.1}
-p{margin:0}
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
+  /* Deltas uniquement — le reste vient du design system partagé. */
+  .plan{position:relative;min-width:0}
+  .plan .price{overflow-wrap:anywhere}
 
-/* Reading progress */
-.progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--blue);z-index:100;transition:width .08s linear}
+  /* Offre unique : plus de sélecteur, juste ce qu'on achète et son prix. */
+  .pick{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;
+    border:1.5px solid var(--blue);background:var(--blue-50);border-radius:var(--radius-sm);
+    padding:14px 16px;margin-bottom:18px}
+  .pick .pn{font-weight:700;font-size:14.5px;color:var(--ink);display:block}
+  .pick .px{display:block;font-size:11.5px;color:var(--slate);line-height:1.35;margin-top:3px}
+  .pick .pp{font-family:'Plus Jakarta Sans';font-weight:800;font-size:26px;color:var(--ink);
+    letter-spacing:-.02em;white-space:nowrap}
 
-/* Nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;border-bottom:1px solid transparent}
-.nav::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue)}
-.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);box-shadow:0 1px 0 rgba(15,23,42,.04), 0 6px 24px -12px rgba(15,23,42,.10);border-color:var(--line-2)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;letter-spacing:-0.02em;color:var(--ink)}
-.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
-.logo-mark svg{width:20px;height:20px}
-.nav-links{display:flex;align-items:center;gap:32px}
-.nav-links a{font-size:14px;color:var(--slate);font-weight:500;transition:color .15s}
-.nav-links a:hover{color:var(--ink)}
-.nav-cta{display:flex;align-items:center;gap:12px}
+  .plan-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;padding:4px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .tag-you{background:var(--green-50);color:var(--green)}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;font-family:'Inter';transition:all .15s ease;white-space:nowrap}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 4px 12px -2px rgba(37,99,235,.35)}
-.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 8px 20px -4px rgba(37,99,235,.45)}
-.btn-outline{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.btn-outline:hover{border-color:var(--ink);background:#fff}
-.btn-ghost{color:var(--ink);font-weight:500;padding:10px 14px}
-.btn-ghost:hover{color:var(--blue)}
-.btn-lg{padding:14px 22px;font-size:15px;border-radius:12px}
+  .nots{list-style:none;margin:0;padding:0}
+  .nots li{position:relative;padding-left:30px;margin:11px 0;color:var(--slate);font-size:15px;line-height:1.55}
+  .nots li::after{content:"✕";position:absolute;left:0;top:0;color:var(--red);font-size:13px;font-weight:800;
+    width:20px;height:20px;background:#FEF2F2;border-radius:50%;display:grid;place-items:center}
 
-/* Hero */
-.hero{padding:140px 0 72px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(900px 500px at 85% 20%, rgba(37,99,235,.06), transparent 60%),
-  radial-gradient(600px 400px at 10% 60%, rgba(16,185,129,.04), transparent 60%);
-  pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--slate);font-weight:500;box-shadow:var(--shadow-sm)}
-.eyebrow .dot{width:6px;height:6px;border-radius:999px;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
-.hero h1{font-size:64px;font-weight:800;line-height:1.04;margin:20px 0 22px}
-.hero h1 .accent{color:var(--blue);display:block}
-.hero .lead{font-size:19px;color:var(--slate);max-width:540px;line-height:1.55}
-.hero-ctas{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-.hero-trust{margin-top:36px;display:flex;align-items:center;gap:14px;color:var(--slate);font-size:14px}
-.avatars{display:flex}
-.avatars .av{width:30px;height:30px;border-radius:999px;border:2px solid #fff;background:#dbeafe;margin-left:-8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:var(--blue-600);font-family:'Plus Jakarta Sans'}
-.avatars .av:first-child{margin-left:0}
-.avatars .av:nth-child(2){background:#fef3c7;color:#b45309}
-.avatars .av:nth-child(3){background:#dcfce7;color:#047857}
-.avatars .av:nth-child(4){background:#fce7f3;color:#be185d}
+  /* ── Maquette de signal : montrer le produit vaut mieux que le décrire ── */
+  .demo-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+  /* Les enfants directs d'une grille ont min-width:auto : sans ce reset, ils
+     refusent de descendre sous la largeur min-content de leur contenu et font
+     déborder la page entière en mobile. */
+  .demo-grid>div{min-width:0}
+  /* Les rangées en flex doivent pouvoir se replier : sur un écran étroit, un nom
+     d'instrument un peu long élargissait toute la maquette et faisait déborder
+     la page entière. */
+  .dash{min-width:0}
+  .dash-title{min-width:0}
+  /* tp-design.css place un halo décoratif en .dash::after à right:-40px, donc
+     hors du cadre : invisible à l'œil (z-index:-1) mais il élargit le document
+     et crée un défilement horizontal en mobile. On le ramène dans les bords. */
+  .dash::after{right:0 !important;bottom:0 !important}
+  .sig-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+  .sig-live{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--green)}
+  .sig-live i{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+  .sig{padding:14px 0;border-bottom:1px solid var(--line-2)}
+  .sig:last-of-type{border-bottom:0}
+  .sig-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .sig-inst{font-weight:700;font-size:15px;color:var(--ink)}
+  .sig-time{font-family:'JetBrains Mono';font-size:11.5px;color:var(--slate-2)}
+  .sig-why{font-size:13px;color:var(--slate);margin:5px 0 10px;line-height:1.5}
+  .sig-acts{display:flex;gap:8px}
+  .sig-acts span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+  .sig-yes{color:var(--blue);border-color:#C7D5F0 !important;background:var(--blue-50)}
+  .sig-no{color:var(--slate)}
+  .sig-foot{margin-top:14px;padding:11px 13px;background:var(--bg-soft);border-radius:var(--radius-sm);
+    font-size:12.5px;color:var(--slate);text-align:center}
+  .demo-note{font-size:11.5px;color:var(--slate-2);text-align:center;margin-top:10px}
+  .demo-video{border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);background:#0B1220;aspect-ratio:16/9}
+  .demo-video video{width:100%;height:100%;object-fit:cover;display:block}
 
-/* Stats strip */
-.stats-strip{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:22px 24px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:none}
-.stat .v{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
-.stat .v.green{color:var(--green)}
-.stat .l{font-size:13px;color:var(--slate);margin-top:4px}
+  /* ── Bande sombre : casse le blanc et relance l'attention ── */
+  .band{background:var(--ink);color:#fff;padding:62px 0;position:relative;overflow:hidden}
+  .band::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(700px 360px at 88% 15%, rgba(37,99,235,.42), transparent 65%),
+    radial-gradient(520px 300px at 8% 85%, rgba(16,185,129,.20), transparent 65%)}
+  .band>.container{position:relative;z-index:1;text-align:center}
+  .band h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.025em;margin-bottom:12px;color:#fff}
+  .band p{color:#CBD5E1;max-width:560px;margin:0 auto 26px;font-size:16.5px}
+  .band .btn-primary{background:#fff;color:var(--ink)}
+  .band .btn-primary:hover{background:#E2E8F0}
 
-/* Trading dashboard mock */
-.dash{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);padding:18px;font-family:'Inter';position:relative}
-.dash::after{content:"";position:absolute;inset:auto -40px -40px auto;width:200px;height:200px;background:radial-gradient(closest-side, rgba(37,99,235,.10), transparent);z-index:-1}
-.dash-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
-.dash-title{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
-.ai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--green-50);color:var(--green);font-size:12px;font-weight:600}
-.ai-badge .pulse{width:6px;height:6px;border-radius:999px;background:var(--green);position:relative}
-.ai-badge .pulse::after{content:"";position:absolute;inset:-4px;border-radius:999px;background:var(--green);opacity:.4;animation:pulse 1.6s ease-out infinite}
-@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.8);opacity:0}}
-.dash-row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:14px}
-.dash-row .meta{display:flex;align-items:center;gap:12px}
-.dash-portfolio{font-family:'Plus Jakarta Sans';font-weight:800;font-size:28px;color:var(--ink);letter-spacing:-0.02em;margin-top:2px}
-.dash-portfolio small{font-family:'Inter';font-weight:500;font-size:13px;color:var(--green);margin-left:8px}
-.dash-chart{height:120px;margin-top:6px;position:relative}
-.dash-chart svg{width:100%;height:100%;overflow:visible}
-.dash-positions{margin-top:14px;border-top:1px solid var(--line-2);padding-top:14px}
-.dash-positions h4{font-size:11px;font-weight:600;color:var(--slate);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.pos{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:13px}
-.pos:last-child{border-bottom:none}
-.pos .tk{width:34px;height:34px;border-radius:8px;background:var(--bg-soft);display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:11px;letter-spacing:.02em;color:var(--ink)}
-.pos .nm{font-weight:600;color:var(--ink);font-size:13px}
-.pos .nm small{display:block;font-weight:400;font-size:11px;color:var(--slate);margin-top:1px}
-.pos .px{font-family:'JetBrains Mono';font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
-.pos .ch{font-family:'JetBrains Mono';font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
-.pos .ch.up{color:var(--green);background:var(--green-50)}
-.pos .ch.dn{color:var(--red);background:#FEF2F2}
-.dash-foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--bg-soft);border-radius:10px;font-size:12px;color:var(--slate)}
-.dash-foot strong{color:var(--ink);font-weight:600}
+  /* ── Réassurance : faits vérifiables, pas de promesses ── */
+  .reassure{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .reassure div{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:16px 14px;text-align:center}
+  .reassure b{display:block;font-family:'Plus Jakarta Sans';font-size:16px;color:var(--ink);margin-bottom:3px}
+  .reassure span{font-size:12.5px;color:var(--slate);line-height:1.45}
 
-/* Trust logos */
-.trust{padding:48px 0;border-bottom:1px solid var(--line-2)}
-.trust-label{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--slate-2);margin-bottom:24px;font-weight:500}
-.trust-row{display:flex;align-items:center;justify-content:center;gap:64px;opacity:.4;flex-wrap:wrap}
-.trust-row .item{display:flex;align-items:center;gap:10px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:18px;color:var(--ink);letter-spacing:-.01em}
-.trust-row svg{width:22px;height:22px}
+  .hide{display:none !important}
+  .stepbar{display:flex;gap:8px;margin-bottom:20px}
+  .stepbar i{height:4px;flex:1;border-radius:999px;background:var(--line)}
+  .stepbar i.on{background:var(--blue)}
 
-/* Section */
-section{padding:96px 0}
-.section-soft{background:var(--bg-soft)}
-.section-head{text-align:center;max-width:680px;margin:0 auto 56px}
-.section-head .kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--blue-50);color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
-.section-head h2{font-size:42px;font-weight:800;letter-spacing:-0.025em}
-.section-head p{margin-top:14px;font-size:17px;color:var(--slate)}
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:none}
+  .sticky-cta .btn{width:100%;justify-content:center}
 
-/* Why cards */
-.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;box-shadow:var(--shadow-sm)}
-.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:#D6DEEA}
-.icon-wrap{width:44px;height:44px;border-radius:10px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;margin-bottom:18px}
-.icon-wrap svg{width:22px;height:22px}
-.why-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
-.why-card p{font-size:14.5px;color:var(--slate);line-height:1.6}
-
-/* Features */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease}
-.feat:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.feat .icon-wrap{background:#fff;border:1px solid var(--line)}
-.feat h3{font-size:17px;font-weight:700;margin-bottom:8px}
-.feat p{font-size:14.5px;color:var(--slate);line-height:1.6}
-
-/* How */
-.how{position:relative}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
-.how-line{position:absolute;top:42px;left:14%;right:14%;height:2px;background-image:linear-gradient(to right, var(--blue) 50%, transparent 50%);background-size:14px 2px;background-repeat:repeat-x;z-index:0}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;text-align:center;position:relative;z-index:1;box-shadow:var(--shadow-sm)}
-.step-num{width:48px;height:48px;border-radius:999px;background:#fff;border:1.5px solid var(--blue);color:var(--blue);font-family:'Plus Jakarta Sans';font-weight:800;font-size:18px;display:grid;place-items:center;margin:0 auto 20px}
-.step h3{font-size:18px;font-weight:700;margin-bottom:10px}
-.step p{font-size:14.5px;color:var(--slate);line-height:1.6}
-
-/* Performance */
-.perf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.perf-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .2s ease, box-shadow .2s ease}
-.perf-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.perf-card .lab{font-size:13px;color:var(--slate);font-weight:500}
-.perf-card .num{font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;letter-spacing:-0.02em;margin:8px 0 4px;color:var(--ink)}
-.perf-card .num.green{color:var(--green)}
-.perf-card .delta{font-size:13px;color:var(--green);font-weight:600;display:flex;align-items:center;gap:5px}
-.perf-card .delta svg{width:14px;height:14px}
-.spark{margin-top:14px;height:44px}
-.spark svg{width:100%;height:100%;overflow:visible}
-
-/* Compare table */
-.compare{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
-.compare-head{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:var(--bg-soft);padding:18px 24px;font-size:13px;font-weight:600;color:var(--slate);letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
-.compare-head .col-ai{color:var(--blue);font-weight:700}
-.compare-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;padding:18px 24px;border-bottom:1px solid var(--line-2);font-size:15px;align-items:center}
-.compare-row:last-child{border-bottom:none}
-.compare-row .label{font-weight:500;color:var(--ink)}
-.compare-row .ai,.compare-row .manual{display:flex;align-items:center;gap:10px;color:var(--slate)}
-.check,.cross{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex-shrink:0}
-.check{background:var(--green-50);color:var(--green)}
-.cross{background:#FEF2F2;color:var(--red)}
-.check svg,.cross svg{width:13px;height:13px}
-
-/* Testimonials */
-.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.test{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .2s ease, box-shadow .2s ease;display:flex;flex-direction:column}
-.test:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.stars{display:flex;gap:2px;color:#F59E0B;margin-bottom:16px}
-.stars svg{width:16px;height:16px}
-.test blockquote{font-size:15.5px;line-height:1.6;color:var(--ink-2);margin:0 0 22px;flex:1}
-.test blockquote::before{content:"« ";color:var(--blue);font-weight:700}
-.test blockquote::after{content:" »";color:var(--blue);font-weight:700}
-.test-foot{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line-2)}
-.av-lg{width:42px;height:42px;border-radius:999px;display:grid;place-items:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:14px;color:#fff;background:var(--ink)}
-.test-foot .nm{font-weight:600;font-size:14px}
-.test-foot .ro{font-size:12.5px;color:var(--slate);margin-top:1px}
-
-/* Pricing */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 28px;display:flex;flex-direction:column;position:relative;transition:transform .2s ease, box-shadow .2s ease}
-.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.plan.recommended{border:2px solid var(--blue);box-shadow:0 24px 48px -16px rgba(37,99,235,.18)}
-.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px}
-.plan h3{font-size:16px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.plan .price{font-family:'Plus Jakarta Sans';font-size:42px;font-weight:800;letter-spacing:-0.025em;color:var(--ink)}
-.plan .price small{font-family:'Inter';font-size:14px;color:var(--slate);font-weight:500;margin-left:4px}
-.plan .desc{color:var(--slate);font-size:14px;margin:8px 0 22px;min-height:42px}
-.plan ul{list-style:none;padding:0;margin:0 0 28px;flex:1;display:flex;flex-direction:column;gap:12px}
-.plan li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);align-items:flex-start}
-.plan li .check{margin-top:1px}
-.plan .btn{width:100%}
-.plan.recommended .btn-outline{background:var(--blue);color:#fff;border-color:var(--blue)}
-.plan.recommended .btn-outline:hover{background:var(--blue-600);border-color:var(--blue-600)}
-
-/* CTA banner */
-.cta-banner{background:var(--ink);color:#fff;padding:64px 0;border-radius:0;position:relative;overflow:hidden}
-.cta-banner::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(700px 360px at 90% 20%, rgba(37,99,235,.4), transparent 65%),
-  radial-gradient(500px 300px at 10% 80%, rgba(37,99,235,.18), transparent 65%);
-  pointer-events:none}
-.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;position:relative;flex-wrap:wrap}
-.cta-inner h2{color:#fff;font-size:34px;line-height:1.15;max-width:620px}
-.cta-inner h2 span{color:#7DA8FF}
-.cta-inner p{color:#CBD5E1;font-size:15px;margin-top:8px;max-width:560px}
-.cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-.cta-banner .btn-outline{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
-.cta-banner .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.06)}
-
-/* FAQ */
-.faq-wrap{max-width:840px;margin:0 auto}
-.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .2s, box-shadow .2s}
-.faq-item.open{border-color:#C7D5F0;box-shadow:var(--shadow-md)}
-.faq-q{width:100%;text-align:left;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:16px;color:var(--ink)}
-.faq-q .chev{width:32px;height:32px;border-radius:999px;background:var(--bg-soft);display:grid;place-items:center;color:var(--blue);transition:transform .25s ease, background .2s}
-.faq-item.open .faq-q .chev{transform:rotate(180deg);background:var(--blue-50)}
-.faq-q .chev svg{width:14px;height:14px}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--slate);font-size:15px;line-height:1.6}
-.faq-a-inner{padding:0 24px 22px}
-
-/* Form */
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.form-grid h2{font-size:36px;font-weight:800;letter-spacing:-0.025em;margin-bottom:18px}
-.form-grid h2 .accent{color:var(--blue)}
-.form-grid > .copy > p{color:var(--slate);font-size:16px;margin-bottom:24px;max-width:480px}
-.benefits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
-.benefits li{display:flex;align-items:flex-start;gap:12px;font-size:15px;color:var(--ink-2)}
-.benefits li .check{flex-shrink:0;margin-top:1px}
-.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:var(--shadow-md)}
-.form-card h3{font-size:20px;font-weight:700;margin-bottom:6px}
-.form-card .sub{font-size:14px;color:var(--slate);margin-bottom:22px}
-.field{margin-bottom:14px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field label{display:block;font-size:13px;font-weight:500;color:var(--ink-2);margin-bottom:6px}
-.field input,.field select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:'Inter';font-size:14.5px;color:var(--ink);background:#fff;transition:border-color .15s, box-shadow .15s}
-.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.field input.invalid,.field select.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.10)}
-.cgu{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--slate);margin:14px 0 18px;line-height:1.5}
-.cgu input{margin-top:2px;accent-color:var(--blue)}
-.cgu a{color:var(--blue);text-decoration:underline}
-.form-card .btn{width:100%}
-.form-msg{font-size:13px;margin-top:12px;padding:10px 12px;border-radius:8px;display:none}
-.form-msg.ok{display:block;background:var(--green-50);color:var(--green)}
-.form-msg.err{display:block;background:#FEF2F2;color:var(--red)}
-
-/* Footer */
-footer{background:var(--bg-soft);padding:64px 0 32px;border-top:1px solid var(--line)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
-.foot-grid h4{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
-.foot-grid ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.foot-grid a{color:var(--slate);font-size:14px;transition:color .15s}
-.foot-grid a:hover{color:var(--blue)}
-.foot-brand p{font-size:14px;color:var(--slate);max-width:340px;margin-top:14px;line-height:1.6}
-.foot-bottom{padding-top:28px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:12.5px;color:var(--slate-2);flex-wrap:wrap}
-.disclaimer{font-size:12px;color:var(--slate-2);max-width:1100px;margin:0 auto 24px;line-height:1.55;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.disclaimer strong{color:var(--ink-2)}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-
-/* Mobile */
-@media (max-width: 1024px){
-  .hero{padding:120px 0 56px}
-  .hero-grid{grid-template-columns:1fr;gap:48px}
-  .hero h1{font-size:48px}
-  .why-grid{grid-template-columns:repeat(2,1fr)}
-  .feat-grid{grid-template-columns:repeat(2,1fr)}
-  .perf-grid{grid-template-columns:repeat(2,1fr)}
-  .test-grid{grid-template-columns:1fr}
-  .price-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
-  .form-grid{grid-template-columns:1fr;gap:40px}
-  .how-grid{grid-template-columns:1fr;gap:18px}
-  .how-line{display:none}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:32px}
-  .nav-links{display:none}
-  .section-head h2{font-size:34px}
-  section{padding:72px 0}
-}
-@media (max-width: 640px){
-  .hero{padding:108px 0 40px}
-  .hero h1{font-size:36px}
-  .hero .lead{font-size:16px}
-  .stats-strip{grid-template-columns:1fr;border-left:1px solid var(--line);border-right:1px solid var(--line)}
-  .stat{border-right:none;border-bottom:1px solid var(--line)}
-  .stat:last-child{border-bottom:none}
-  .why-grid,.feat-grid,.perf-grid{grid-template-columns:1fr}
-  .compare-head,.compare-row{grid-template-columns:1fr 1fr 1fr;font-size:13px;padding:14px}
-  .cta-inner h2{font-size:26px}
-  .form-card{padding:24px}
-  .row2{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .trust-row{gap:32px}
-  .section-head h2{font-size:28px}
-  .section-head p{font-size:15px}
-  .nav-cta .btn-ghost{display:none}
-  .container{padding:0 18px}
-}
+  @media (max-width:900px){
+    .sticky-cta{display:block} body{padding-bottom:74px}
+    .demo-grid{grid-template-columns:1fr;gap:22px}
+    .reassure{grid-template-columns:1fr}
+  }
 </style>
-<link rel="canonical" href="https://trade-pilot-ai.com/" />
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-(function(c,l,a,r,i,t,y){
-  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-})(window, document, "clarity", "script", "x1bavvds9f");
-</script>
-<!-- End Microsoft Clarity -->
 </head>
 <body>
 
-<div class="progress" id="progress"></div>
-
-<!-- NAV -->
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a href="#" class="logo">
+    <a class="logo" href="/">
       <span class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="5" r="1.8" fill="#10B981"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-width="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#3B82F6"/></svg>
       </span>
-      TradePilot<span style="color:var(--blue)">.AI</span>
+      TradePilot <span style="color:var(--blue)">.AI</span>
     </a>
     <nav class="nav-links">
-      <a href="#why">Pourquoi</a>
-      <a href="#features">Fonctionnalités</a>
+      <a href="#demo">Le signal</a>
       <a href="#how">Fonctionnement</a>
-      <a href="#pricing">Tarifs</a>
-      <a href="#faq">FAQ</a>
+      <a href="#pricing">Formules</a>
+      <a href="#faq">Questions</a>
     </nav>
     <div class="nav-cta">
-      <button class="btn btn-ghost">Connexion</button>
-      <a href="#signupForm" class="btn btn-primary">Démarrer</a>
+      <a href="#signupForm" class="btn btn-primary">Obtenir l'accès</a>
     </div>
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow"><span class="dot"></span> Copilote IA · Marchés ouverts 24/5</span>
-      <h1>
-        L'IA qui trade la bourse
-        <span class="accent">pendant que vous vivez.</span>
-      </h1>
-      <p class="lead">Notre IA déploie sa propre stratégie sur les actions, ETF et indices boursiers, 24h/24. Vous ne configurez rien — nos analystes pilotent. Aucun écran, aucune émotion, juste de la discipline algorithmique. Dès 250&nbsp;€.</p>
-      <div class="hero-ctas">
-        <a href="#signupForm" class="btn btn-primary btn-lg">Ouvrir mon compte
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#how" class="btn btn-outline btn-lg">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
-          Voir une démo
-        </a>
-      </div>
-      <div class="hero-trust">
-        <div class="avatars">
-          <div class="av">JL</div>
-          <div class="av">MR</div>
-          <div class="av">SC</div>
-          <div class="av">+</div>
+<div id="stage-intro">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Agent d'analyse de marché · 24/5</span>
+        <h1>L'agent repère les opportunités.<br><span style="color:var(--blue)">Vous décidez.</span></h1>
+        <p class="lead">
+          TradePilot surveille les marchés en continu et vous signale les configurations qu'il
+          détecte, au moment où elles apparaissent. Vous recevez le signal, vous jugez,
+          et c'est vous qui ouvrez la position — ou pas.
+        </p>
+        <div class="hero-ctas">
+          <a href="#signupForm" class="btn btn-primary btn-lg">Obtenir mon accès
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#demo" class="btn btn-outline btn-lg">Voir un signal</a>
         </div>
-        Rejoint par <strong style="color:var(--ink);font-weight:600">15 000+ investisseurs</strong> francophones
+        <div class="reassure">
+          <div><b>Paiement unique</b><span>Licence à vie, aucun abonnement</span></div>
+          <div><b>14 jours</b><span>Droit de rétractation légal</span></div>
+          <div><b>Vous décidez</b><span>Aucun ordre sans votre accord</span></div>
+        </div>
+      </div>
+
+      <div class="form-card" id="signupForm-wrap" style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:30px 26px;box-shadow:0 30px 80px -30px rgba(15,23,42,.25);position:relative">
+        <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:16px 16px 0 0"></div>
+        <div class="stepbar"><i class="on"></i><i></i></div>
+        <h3 style="font-size:21px;margin-bottom:4px;letter-spacing:-.02em;line-height:1.2">Obtenir mon accès</h3>
+        <div class="sub" style="font-size:13.5px;color:var(--slate);margin-bottom:18px;line-height:1.5">
+          Choisissez votre formule, laissez vos coordonnées, et vous passez au paiement.
+        </div>
+
+        <div class="pick" id="pick" data-plan="signal" data-price="249">
+          <div style="min-width:0">
+            <span class="pn">Licence TradePilot</span>
+            <span class="px">Alertes en temps réel · vous gardez la décision</span>
+          </div>
+          <span class="pp">249 €</span>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name" placeholder="Thomas"/></div>
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required autocomplete="family-name" placeholder="Marchand"/></div>
+          </div>
+          <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="thomas@exemple.fr"/></div>
+          <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="6 12 34 56 78"/></div>
+          <label class="cgu"><input type="checkbox" id="cgu" required/><span>J'accepte les <a href="terms.html" target="_blank">CGU</a> et la <a href="privacy.html" target="_blank">politique RGPD</a>. Investir comporte un risque de perte en capital.</span></label>
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Passer au paiement
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="form-msg" id="formMsg" style="margin-top:10px;font-size:13px"></div>
+        </form>
       </div>
     </div>
+  </section>
 
-    <!-- Hero form -->
-    <div class="form-card reveal" id="signupForm-wrap" style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:32px 28px;box-shadow:0 30px 80px -30px rgba(15,23,42,.25);position:relative">
-      <div style="position:absolute;top:-1px;left:-1px;right:-1px;height:3px;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:16px 16px 0 0"></div>
-      <h3 style="font-size:22px;margin-bottom:6px;letter-spacing:-.02em;line-height:1.2">Activer mon agent IA</h3>
-      <div class="sub" style="font-size:13.5px;color:var(--slate,#64748B);margin-bottom:22px;line-height:1.5">Un conseiller va vous appeler sous 24&nbsp;h pour finaliser votre inscription.</div>
-      <form id="signupForm" novalidate>
-        <div class="row2">
-          <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name" placeholder="Thomas"/></div>
-          <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" type="text" required autocomplete="family-name" placeholder="Marchand"/></div>
+  <!-- LE SIGNAL, CONCRÈTEMENT -->
+  <section id="demo" class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Concrètement</span>
+        <h2>Voilà ce que vous recevez.</h2>
+        <p>Pas un tableau de bord de plus à surveiller. Une alerte, quand il y a quelque chose à voir.</p>
+      </div>
+
+      <div class="demo-grid">
+        <div>
+          <div class="dash">
+            <div class="sig-head">
+              <div class="dash-title">
+                <span class="logo-mark" style="width:26px;height:26px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" stroke="#fff" stroke-width="2.4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#3B82F6"/></svg>
+                </span>
+                Signaux du jour
+              </div>
+              <div class="sig-live"><i></i> En veille</div>
+            </div>
+
+            <div class="sig">
+              <div class="sig-top">
+                <span class="sig-inst">CAC 40 · indice</span>
+                <span class="sig-time">14:32</span>
+              </div>
+              <p class="sig-why">Rupture du plus haut de séance après trois tentatives, volumes au-dessus de la moyenne 20 jours.</p>
+              <div class="sig-acts"><span class="sig-yes">J'ouvre</span><span class="sig-no">Je passe</span></div>
+            </div>
+
+            <div class="sig">
+              <div class="sig-top">
+                <span class="sig-inst">EUR / USD</span>
+                <span class="sig-time">11:07</span>
+              </div>
+              <p class="sig-why">Retour sur support hebdomadaire, ralentissement de la baisse depuis deux séances.</p>
+              <div class="sig-acts"><span class="sig-yes">J'ouvre</span><span class="sig-no">Je passe</span></div>
+            </div>
+
+            <div class="sig-foot">Aucun ordre n'est passé sans vous — en formule Signal.</div>
+          </div>
+          <p class="demo-note">Exemple d'affichage. Les instruments et horaires sont illustratifs.</p>
         </div>
-        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="thomas@exemple.fr"/></div>
-        <div class="field"><label for="phone">Téléphone</label><input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="6 12 34 56 78"/></div>
-        <label class="cgu"><input type="checkbox" id="cgu" required/><span>J'accepte les <a href="terms.html" target="_blank">CGU</a> et la <a href="privacy.html">politique RGPD</a>. Le trading comporte un risque de perte en capital.</span></label>
-        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Activer mon agent IA avec 250&nbsp;€
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-        <div class="form-msg" id="formMsg" style="margin-top:10px;font-size:13px"></div>
-      </form>
-    </div>
-  </div>
 
-  <div class="container">
-    <div class="stats-strip">
-      <div class="stat"><div class="v">97,3 %</div><div class="l">Précision des signaux IA</div></div>
-      <div class="stat"><div class="v">24/7</div><div class="l">Surveillance des marchés</div></div>
-      <div class="stat"><div class="v green">+ 127 %</div><div class="l">Rendement cumulé 2023-2025*</div></div>
+        <div>
+          <div class="demo-video">
+            <!-- poster obligatoire : si l'autoplay est refusé (mode économie
+                 d'énergie iOS, préférence système), l'utilisateur voit l'image
+                 au lieu d'un rectangle noir. -->
+            <video src="media/signal-loop.mp4" poster="media/signal-poster.jpg"
+                   autoplay muted loop playsinline preload="metadata"
+                   aria-label="Illustration animée : du bruit du marché au signal isolé"></video>
+          </div>
+          <p class="demo-note">Des dizaines d'indicateurs contradictoires, une seule chose à retenir.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Trust logos -->
-<div class="trust">
-  <div class="container">
-    <div class="trust-label">Conforme aux standards les plus exigeants</div>
-    <div class="trust-row">
-      <div class="item"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-7H10v7H5a1 1 0 01-1-1V11z" stroke="currentColor" stroke-width="1.6"/></svg>AMF</div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" stroke="currentColor" stroke-width="1.4"/></svg>SEPA</div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" stroke-width="1.6"/></svg>SSL 256-bit</div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ISO 27001</div>
-      <div class="item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>RGPD</div>
+  <!-- FONCTIONNEMENT -->
+  <section id="how" class="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Le principe</span>
+        <h2>Trois temps, et vous gardez la main.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>1. L'agent surveille</h3>
+          <p>En continu, sans pause. Il applique les mêmes critères à 3 h du matin qu'à midi, sans fatigue ni émotion.</p>
+        </div>
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6L4.5 4.5M18 6l1.5-1.5M6 18l-1.5 1.5M18 18l1.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+          </div>
+          <h3>2. Il vous signale</h3>
+          <p>Notification en temps réel : l'instrument concerné, ce qui a déclenché le signal, et le niveau observé.</p>
+        </div>
+        <div class="feat">
+          <div class="icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>3. Vous décidez</h3>
+          <p>Vous ouvrez la position si elle vous convient, vous l'ignorez sinon. En formule Signal, rien ne bouge sans vous.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- BANDE SOMBRE -->
+  <section class="band">
+    <div class="container">
+      <h2>Le marché ne vous attend pas.</h2>
+      <p>
+        Une configuration se forme en quelques minutes et disparaît aussi vite. L'agent la voit
+        même quand vous êtes en réunion, en voiture ou endormi.
+      </p>
+      <a href="#signupForm" class="btn btn-primary btn-lg">Obtenir mon accès — dès 249 €
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- FORMULES -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Formules</span>
+        <h2>Une licence, payée une fois.</h2>
+      </div>
+
+      <div class="price-grid" style="grid-template-columns:1fr;max-width:420px;margin:0 auto">
+        <div class="plan">
+          <h3>Signal <span class="plan-tag tag-you">vous exécutez</span></h3>
+          <div class="price">249 €<small>licence à vie</small></div>
+          <p class="desc">L'agent détecte et vous alerte. Vous gardez la main sur chaque décision.</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Signaux en temps réel</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Motif du déclenchement expliqué</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Vous passez vos ordres vous-même</li>
+            <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Accompagnement à la prise en main</li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-lg" onclick="tpChoose('signal')">Obtenir ma licence — 249 €</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSPARENCE -->
+  <section id="why" class="section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Transparence</span>
+        <h2>Ce que TradePilot n'est pas.</h2>
+        <p>Autant le dire tout de suite : cela vous évitera d'acheter quelque chose que vous n'attendiez pas.</p>
+      </div>
+      <div style="max-width:640px;margin:0 auto">
+        <ul class="nots">
+          <li>Une promesse de gain. Aucun rendement n'est garanti, à aucune formule.</li>
+          <li>Un conseil en investissement personnalisé adapté à votre situation patrimoniale.</li>
+          <li>Un moyen de récupérer des pertes passées.</li>
+          <li>Un outil sans risque : vous pouvez perdre tout ou partie du capital engagé.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Questions</span>
+        <h2>Ce qu'on nous demande le plus.</h2>
+      </div>
+      <div class="faq-wrap">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Faut-il un capital minimum ?
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">TradePilot est un logiciel : vous achetez une licence, pas un placement. Le capital que vous engagez ensuite sur les marchés reste chez vous, chez votre courtier, et vous seul en décidez le montant.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">L'agent passe-t-il les ordres à ma place ?
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Non, jamais. L'agent surveille et vous alerte ; c'est vous qui passez l'ordre chez votre courtier. Aucune position ne s'ouvre sans votre accord, et TradePilot ne touche jamais à vos fonds.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Puis-je changer d'avis après l'achat ?
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Vous disposez du droit de rétractation de 14 jours prévu par le droit européen pour les services numériques. Les modalités exactes figurent dans nos <a href="terms.html">conditions générales</a>.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Est-ce un paiement unique ?
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Oui. Licence à vie, un seul règlement, aucun prélèvement récurrent.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">Puis-je perdre de l'argent ?
+            <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Oui. Investir comporte un risque de perte en capital pouvant aller jusqu'à la totalité des sommes engagées. Aucun outil, aussi bon soit-il, ne supprime ce risque. N'engagez que des sommes dont vous n'avez pas besoin.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
 
-<!-- WHY -->
-<section id="why" class="section-soft">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Pourquoi TradePilot</span>
-      <h2>Investir en bourse, sans y passer vos soirées.</h2>
-      <p>Notre IA combine la rigueur d'un fonds quantitatif et la simplicité d'une appli mobile. Vous fixez votre cap, elle pilote.</p>
-    </div>
-    <div class="why-grid">
-      <div class="why-card reveal">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/></svg>
-        </div>
-        <h3>Décisions rationnelles</h3>
-        <p>Aucune émotion, aucun biais. L'IA exécute votre stratégie avec une discipline absolue, jour et nuit.</p>
-      </div>
-      <div class="why-card reveal">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Actif 24h/24</h3>
-        <p>Pré-marché, séance, after-hours, marchés européens et US — votre copilote ne dort jamais.</p>
-      </div>
-      <div class="why-card reveal">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>Risque maîtrisé</h3>
-        <p>Stop-loss dynamiques, diversification automatique et plafonds par position : votre capital est protégé.</p>
-      </div>
-      <div class="why-card reveal">
-        <div class="icon-wrap">
-          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h10M7 13h7M7 17h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        </div>
-        <h3>Transparence totale</h3>
-        <p>Chaque ordre est tracé, expliqué et consultable. Vous gardez le contrôle, à tout moment.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="container">
+  <p class="disclaimer">
+    <strong>Avertissement sur les risques.</strong> Investir comporte un risque de perte en capital,
+    pouvant aller jusqu'à la totalité des sommes engagées. Les performances passées ne préjugent pas
+    des performances futures. TradePilot AI est un outil d'aide à la décision et ne constitue pas un
+    conseil en investissement personnalisé. N'engagez que des sommes dont vous n'avez pas besoin.
+  </p>
+</div>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Fonctionnalités</span>
-      <h2>Une plateforme pensée pour les investisseurs sérieux.</h2>
-      <p>Des outils institutionnels, packagés dans une expérience accessible aux particuliers.</p>
-    </div>
-    <div class="feat-grid">
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><path d="M3 17l5-5 4 3 8-9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6h6v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h3>Analyse multi-marchés</h3>
-        <p>Plus de 4 500 actions, 200 ETF et 30 indices analysés en temps réel — NYSE, Nasdaq, Euronext, Xetra.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Stratégies personnalisées</h3>
-        <p>Profil prudent, équilibré ou dynamique. L'IA adapte son agressivité à votre tolérance au risque.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v6M16 3v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Reporting fiscal automatique</h3>
-        <p>IFU prêt à l'emploi, plus-values calculées, déclaration simplifiée. Aucun calcul à faire.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><path d="M21 15a4 4 0 01-4 4H8l-5 3V7a4 4 0 014-4h10a4 4 0 014 4v8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11h6M9 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Alertes intelligentes</h3>
-        <p>L'IA vous notifie uniquement quand cela compte : grosse position, événement marché, retrait conseillé.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12l9-5M12 12v9M12 12L3 8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-        <h3>Diversification automatique</h3>
-        <p>Répartition sectorielle, géographique et factorielle gérée seule, pour réduire le risque concentré.</p>
-      </div>
-      <div class="feat reveal">
-        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h6M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>App mobile native</h3>
-        <p>iOS et Android. Suivez votre portefeuille, ajustez vos préférences, retirez en deux gestes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW -->
-<section id="how" class="section-soft how">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Fonctionnement</span>
-      <h2>Trois étapes, et l'IA prend le relais.</h2>
-      <p>Comptez 5 minutes pour ouvrir votre compte. Le reste, c'est nous.</p>
-    </div>
-    <div class="how-grid">
-      <div class="how-line"></div>
-      <div class="step reveal">
-        <div class="step-num">1</div>
-        <h3>Vous laissez vos coordonnées</h3>
-        <p>Prénom, nom, e-mail, téléphone. Un conseiller vous rappelle sous 24&nbsp;h pour valider votre identité.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">2</div>
-        <h3>Notre équipe configure pour vous</h3>
-        <p>Nos analystes définissent la stratégie (actions, ETF, indices), l'allocation et les stops. Vous n'avez rien à régler.</p>
-      </div>
-      <div class="step reveal">
-        <div class="step-num">3</div>
-        <h3>L'IA prend le pilotage</h3>
-        <p>Dépôt 250&nbsp;€ chez notre courtier partenaire régulé. L'IA exécute la stratégie 24/5. Vous suivez en temps réel.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PERFORMANCE -->
-<section id="perf">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Performance</span>
-      <h2>Des résultats vérifiés, pas des promesses.</h2>
-      <p>Performances historiques de notre stratégie équilibrée, audit indépendant disponible sur demande.*</p>
-    </div>
-    <div class="perf-grid">
-      <div class="perf-card reveal">
-        <div class="lab">Rendement annualisé</div>
-        <div class="num green">+ 38,4 %</div>
-        <div class="delta">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          vs S&amp;P 500 +12,1 %
-        </div>
-        <div class="spark"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,32 12,28 24,30 36,22 48,24 60,16 72,18 84,8 100,4" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-      <div class="perf-card reveal">
-        <div class="lab">Volatilité contrôlée</div>
-        <div class="num">8,2 %</div>
-        <div class="delta" style="color:var(--slate)"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Inférieure de 41 %</div>
-        <div class="spark"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,18 12,24 24,16 36,22 48,14 60,20 72,12 84,18 100,14" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-      <div class="perf-card reveal">
-        <div class="lab">Trades gagnants</div>
-        <div class="num">71,8 %</div>
-        <div class="delta">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M5 15l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          + 3,2 pts vs 2024
-        </div>
-        <div class="spark"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,28 12,22 24,24 36,18 48,16 60,12 72,14 84,10 100,6" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-      <div class="perf-card reveal">
-        <div class="lab">Drawdown max.</div>
-        <div class="num">-6,1 %</div>
-        <div class="delta" style="color:var(--slate)"><svg viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Limité par l'IA</div>
-        <div class="spark"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline points="0,8 12,12 24,18 36,14 48,20 60,16 72,12 84,10 100,8" fill="none" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </div>
-    </div>
-    <p style="text-align:center;font-size:12px;color:var(--slate-2);margin-top:24px">*Performances passées non indicatives des performances futures. Le trading comporte un risque de perte en capital.</p>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="section-soft">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Comparaison</span>
-      <h2>IA TradePilot vs trading manuel.</h2>
-      <p>Deux approches, un seul gagnant sur le long terme.</p>
-    </div>
-    <div class="compare reveal">
-      <div class="compare-head">
-        <div>Critère</div>
-        <div class="col-ai">TradePilot AI</div>
-        <div>Trading manuel</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Disponibilité</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 24h/24, 7j/7</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> Heures de bureau</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Décisions émotionnelles</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Aucune, jamais</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> Risque élevé</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Temps requis</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> 5 min / mois</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> 10 h+ / semaine</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Vitesse d'exécution</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> &lt; 50 ms</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> Plusieurs secondes</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Diversification automatique</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Sur 60+ actifs</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> Manuelle, fastidieuse</div>
-      </div>
-      <div class="compare-row">
-        <div class="label">Reporting fiscal</div>
-        <div class="ai"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Inclus, automatique</div>
-        <div class="manual"><span class="cross"><svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span> À votre charge</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="reviews">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Témoignages</span>
-      <h2>Ils ont délégué leurs trades. Voilà ce qu'ils en disent.</h2>
-    </div>
-    <div class="test-grid">
-      <div class="test reveal">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-        </div>
-        <blockquote>J'ai testé une dizaine de plateformes. TradePilot est la première qui me fait gagner du temps ET de l'argent. La transparence sur chaque ordre m'a convaincu.</blockquote>
-        <div class="test-foot">
-          <div class="av-lg" style="background:#0F172A">JL</div>
-          <div>
-            <div class="nm">Julien Laurent</div>
-            <div class="ro">Cadre commercial · Lyon</div>
-          </div>
-        </div>
-      </div>
-      <div class="test reveal">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-        </div>
-        <blockquote>Je n'avais ni le temps ni l'envie de surveiller les marchés tous les jours. En 6 mois, mon portefeuille a fait + 22 %. Je recommande pour quiconque veut investir intelligemment.</blockquote>
-        <div class="test-foot">
-          <div class="av-lg" style="background:#2563EB">MR</div>
-          <div>
-            <div class="nm">Marie Rousseau</div>
-            <div class="ro">Avocate · Bruxelles</div>
-          </div>
-        </div>
-      </div>
-      <div class="test reveal">
-        <div class="stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>
-        </div>
-        <blockquote>L'app est limpide, le support réactif et l'IA bien plus disciplinée que je ne le serai jamais. Mes anciennes erreurs de débutant ne se reproduisent plus.</blockquote>
-        <div class="test-foot">
-          <div class="av-lg" style="background:#10B981">SC</div>
-          <div>
-            <div class="nm">Sébastien Coulon</div>
-            <div class="ro">Médecin · Genève</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section id="pricing" class="section-soft">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">Tarifs</span>
-      <h2>Un plan pour chaque profil d'investisseur.</h2>
-      <p>Aucun frais caché. Pas d'engagement. Vous retirez quand vous voulez.</p>
-    </div>
-    <div class="price-grid">
-      <div class="plan reveal">
-        <h3>Starter</h3>
-        <div class="price">250 €<small>de capital</small></div>
-        <p class="desc">Idéal pour découvrir TradePilot AI et tester votre profil de risque.</p>
-        <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Stratégie équilibrée par défaut</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Trading actions US &amp; ETF</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Reporting mensuel</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support par email</li>
-        </ul>
-        <a href="#signupForm" class="btn btn-outline btn-lg">Démarrer avec 250 €</a>
-      </div>
-      <div class="plan recommended reveal">
-        <span class="plan-badge">Recommandé</span>
-        <h3>Pro</h3>
-        <div class="price">1 000 €<small>de capital</small></div>
-        <p class="desc">L'expérience complète, avec tous les outils d'optimisation et de personnalisation.</p>
-        <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Stratégies prudent / équilibré / dynamique</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Actions US, EU + indices &amp; ETF</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Reporting fiscal IFU automatique</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Alertes intelligentes &amp; insights</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Support prioritaire 7j/7</li>
-        </ul>
-        <a href="#signupForm" class="btn btn-outline btn-lg">Choisir Pro</a>
-      </div>
-      <div class="plan reveal">
-        <h3>VIP</h3>
-        <div class="price">10 000 €<small>de capital</small></div>
-        <p class="desc">Stratégies avancées, gestionnaire dédié et accès aux marchés premium.</p>
-        <ul>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Tout le plan Pro, et&nbsp;:</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Stratégies long/short avancées</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Conseiller patrimoine dédié</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Accès marchés EM &amp; small caps</li>
-          <li><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Optimisation fiscale sur-mesure</li>
-        </ul>
-        <a href="#signupForm" class="btn btn-outline btn-lg">Demander un accès</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA Banner -->
-<section class="cta-banner" style="padding:0">
-  <div class="container" style="padding-top:64px;padding-bottom:64px">
-    <div class="cta-inner">
-      <div>
-        <h2>Prenez de l'avance sur les marchés. <span>Laissez l'IA travailler pour vous.</span></h2>
-        <p>Ouvrez votre compte en moins de 5 minutes et commencez à trader dès aujourd'hui, à partir de 250 €.</p>
-      </div>
-      <div class="cta-actions">
-        <a href="#signupForm" class="btn btn-primary btn-lg">Démarrer maintenant
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#how" class="btn btn-outline btn-lg">Parler à un conseiller</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="kicker">FAQ</span>
-      <h2>Vos questions, nos réponses.</h2>
-    </div>
-    <div class="faq-wrap">
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Quel est l'investissement minimum ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">L'investissement minimum est de <strong>250 €</strong> avec le plan Starter. Vous pouvez augmenter votre capital à tout moment, sans frais et sans engagement.</div></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Mon argent est-il en sécurité ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">Vos fonds sont conservés chez un courtier partenaire régulé en Europe (AMF / BaFin), avec ségrégation des comptes clients. TradePilot AI n'a jamais accès au retrait de vos capitaux : seul vous pouvez initier un virement vers votre compte bancaire personnel.</div></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">L'IA peut-elle perdre de l'argent ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">Oui. Le trading comporte un <strong>risque de perte en capital</strong>. Notre IA applique des stratégies strictes de gestion du risque (stop-loss dynamiques, plafonds de position, diversification) mais aucune performance future n'est garantie.</div></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Sur quels marchés l'IA intervient-elle ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">Actions américaines (NYSE, Nasdaq) et européennes (Euronext, Xetra), ETF majeurs (S&amp;P 500, Nasdaq 100, CAC 40, Euro Stoxx 50, MSCI World) et principaux indices boursiers.</div></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Puis-je retirer mes fonds à tout moment ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">Oui. Vos retraits sont disponibles sous <strong>1 à 3 jours ouvrés</strong> via virement SEPA, sans frais et sans pénalité. Aucune période de blocage.</div></div>
-      </div>
-      <div class="faq-item reveal">
-        <button class="faq-q" aria-expanded="false">Comment l'IA prend-elle ses décisions ?
-          <span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </button>
-        <div class="faq-a"><div class="faq-a-inner">Elle combine analyse technique multi-timeframes, données fondamentales (résultats, valorisations), flux de news en temps réel et sentiment de marché. Chaque ordre est validé par un module de gestion du risque avant exécution.</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="disclaimer">
-      <strong>Avertissement risque.</strong> Le trading d'actions, ETF et indices comporte un risque de perte en capital pouvant aller jusqu'au montant investi. Les performances passées ne préjugent pas des performances futures. Avant de commencer, assurez-vous de comprendre les risques et investissez uniquement les sommes que vous pouvez vous permettre de perdre. TradePilot AI n'est pas un conseiller en investissement et ne fournit pas de conseil personnalisé.
-    </div>
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a href="#" class="logo">
-          <span class="logo-mark">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 5" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="5" r="1.8" fill="#10B981"/></svg>
-          </span>
-          TradePilot<span style="color:var(--blue)">.AI</span>
-        </a>
-        <p>Le copilote IA qui trade les actions, ETF et indices boursiers à votre place. Discipline algorithmique, transparence totale.</p>
-      </div>
-      <div>
-        <h4>Produit</h4>
-        <ul>
-          <li><a href="#why">Pourquoi TradePilot</a></li>
-          <li><a href="#features">Fonctionnalités</a></li>
-          <li><a href="#how">Fonctionnement</a></li>
-          <li><a href="#pricing">Tarifs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Ressources</h4>
-        <ul>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Centre d'aide</a></li>
-          <li><a href="#">Sécurité</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Légal</h4>
-        <ul>
-          <li><a href="terms.html">CGU</a></li>
-          <li><a href="privacy.html">Politique de confidentialité</a></li>
-          <li><a href="mentions.html">Mentions légales</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <div>© 2026 TradePilot AI · trade-pilot-ai.com — Tous droits réservés.</div>
-      <div>Fait avec rigueur à Paris &amp; Genève.</div>
-    </div>
+<footer class="footer">
+  <div class="container foot-bottom">
+    <span>© 2026 TradePilot AI</span>
+    <span>
+      <a href="about.html">À propos</a> ·
+      <a href="blog/">Blog</a> ·
+      <a href="mentions.html">Mentions légales</a> ·
+      <a href="terms.html">CGU</a> ·
+      <a href="privacy.html">Confidentialité</a> ·
+      <a href="contact.html">Contact</a>
+    </span>
   </div>
 </footer>
 
+<div class="sticky-cta">
+  <a href="#signupForm" class="btn btn-primary btn-lg">Obtenir mon accès — dès 249 €</a>
+</div>
+
+<!-- ============================================================
+  Paiement Atlas — script fourni (tradepilot_site_snippet.html).
+  Collé tel quel pour rester alignable sur la source. Le montant est
+  verrouillé côté serveur ; aucune clé secrète ne transite ici.
+  ============================================================ -->
 <script>
-// Reading progress
-const progress = document.getElementById('progress');
-const nav = document.getElementById('nav');
-function onScroll(){
-  const h = document.documentElement;
-  const max = h.scrollHeight - h.clientHeight;
-  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-  progress.style.width = pct + '%';
-  if (window.scrollY > 8) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
-}
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
+const TP_API = "https://api.trade-pilot-ai.com";
 
-// Reveal on scroll
-const io = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/**
+ * Lance la generation du lien de paiement puis redirige le client.
+ * plan: "signal" (249€). Le montant est verrouille cote serveur.
+ * (L'API accepte aussi "pilote", non commercialise sur ce site depuis le 31/08.)
+ * Appeler par ex.: onclick="tpPay('signal')"
+ */
+async function tpPay(plan) {
+  const prenom = document.querySelector('[name="prenom"], #prenom')?.value?.trim();
+  const nom    = document.querySelector('[name="nom"], #nom')?.value?.trim();
+  const email  = document.querySelector('[name="email"], #email')?.value?.trim();
+  const phone  = document.querySelector('[name="phone"], [name="telephone"], #phone')?.value?.trim();
 
-// Smooth in-page links
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', (e) => {
-    const id = a.getAttribute('href');
-    if (id.length > 1) {
-      const t = document.querySelector(id);
-      if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 64, behavior: 'smooth' }); }
-    }
-  });
-});
+  if (!prenom || !nom || !email) {
+    alert("Merci de remplir le formulaire (prénom, nom, e-mail) avant de passer au paiement.");
+    return;
+  }
 
-// FAQ accordion (one open at a time)
-const faqItems = document.querySelectorAll('.faq-item');
-faqItems.forEach(item => {
-  const q = item.querySelector('.faq-q');
-  const a = item.querySelector('.faq-a');
-  q.addEventListener('click', () => {
-    const isOpen = item.classList.contains('open');
-    faqItems.forEach(other => {
-      other.classList.remove('open');
-      const oa = other.querySelector('.faq-a');
-      oa.style.maxHeight = '0px';
-      other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+  // Overlay "generation en cours"
+  const ov = document.createElement("div");
+  ov.id = "tp-pay-overlay";
+  ov.style.cssText = "position:fixed;inset:0;background:rgba(10,15,30,.92);z-index:99999;" +
+    "display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;" +
+    "font-family:inherit;text-align:center;padding:24px;";
+  ov.innerHTML = "<div style='width:44px;height:44px;border:4px solid #334;border-top-color:#4da3ff;" +
+    "border-radius:50%;animation:tpspin 1s linear infinite;margin-bottom:22px'></div>" +
+    "<style>@keyframes tpspin{to{transform:rotate(360deg)}}</style>" +
+    "<h3 style='margin:0 0 8px'>Génération de votre lien de paiement sécurisé…</h3>" +
+    "<p style='opacity:.75;margin:0'>Cela prend généralement moins d'une minute.<br>" +
+    "Ne fermez pas cette page.</p>";
+  document.body.appendChild(ov);
+
+  try {
+    const r = await fetch(TP_API + "/api/pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prenom, nom, email, phone, plan, website: "" }), // website = honeypot, laisser vide
     });
-    if (!isOpen) {
-      item.classList.add('open');
-      a.style.maxHeight = a.scrollHeight + 'px';
-      q.setAttribute('aria-expanded','true');
+    const j = await r.json();
+    if (!r.ok || !j.id) throw new Error(j.error || "Erreur serveur");
+
+    // Poll jusqu'a 3 minutes
+    const t0 = Date.now();
+    while (Date.now() - t0 < 180000) {
+      await new Promise(res => setTimeout(res, 3000));
+      const s = await (await fetch(TP_API + "/api/pay/" + j.id)).json();
+      if (s.status === "ok" && s.link) { window.location.href = s.link; return; }
+      if (s.status === "error") throw new Error(s.message || "Échec de génération");
     }
-  });
-});
-
-// Open first FAQ by default
-if (faqItems[0]) {
-  faqItems[0].querySelector('.faq-q').click();
+    throw new Error("Délai dépassé — veuillez réessayer.");
+  } catch (e) {
+    ov.remove();
+    alert("Impossible de générer le lien de paiement : " + e.message);
+  }
 }
-
-// Form validation + real webhook submission
-const form = document.getElementById('signupForm');
-const msg = document.getElementById('formMsg');
-const emailRx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-window.__userIP = '';
-fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{window.__userIP=d.ip||'';}).catch(()=>{});
-if(form) form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  msg.className = 'form-msg';
-  msg.textContent = '';
-  let ok = true;
-  ['prenom','nom','email','phone'].forEach(id => {
-    const el = document.getElementById(id);
-    el.classList.remove('invalid');
-    if (!el.value || (id === 'email' && !emailRx.test(el.value))) { el.classList.add('invalid'); ok = false; }
-  });
-  if (!document.getElementById('cgu').checked) ok = false;
-  if (!ok) { msg.classList.add('err'); msg.textContent = 'Vérifiez les champs et acceptez les CGU.'; return; }
-
-  const lead = {
-    firstName: document.getElementById('prenom').value || '',
-    lastName: document.getElementById('nom').value || '',
-    email: document.getElementById('email').value || '',
-    phone: document.getElementById('phone').value || '',
-    experience: '',
-    date: new Date().toLocaleString('fr-FR'),
-    source: window.location.hostname, userip: window.__userIP || ''
-  };
-  console.log('[LEAD] trade-pilot submit', lead);
-  const WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
-  const img = new Image(); img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
-  try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency:'EUR', value:0 }); } catch(_){}
-
-  msg.classList.add('ok');
-  msg.textContent = '✓ Demande reçue. Un analyste vous rappelle sous 24 h.';
-  form.reset();
-});
 </script>
+
 <script>
-  window.QUICK_LEAD_CONFIG = { brand: "TradePilot AI", accent: "#2563EB", accentText: "#FFFFFF", bg: "#0F172A", fg: "#F8FAFC", fgMuted: "#94A3B8", line: "rgba(255,255,255,0.14)", field: "rgba(255,255,255,0.04)" };
+(function(){
+  'use strict';
+
+  // Même webhook Apps Script que le reste du réseau : le lead retombe dans la
+  // Google Sheet, puis crm-bridge l'envoie au CRM. Ne pas changer sans mettre à
+  // jour crm-bridge.
+  var WEBHOOK = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+
+  var userIP = '';
+  fetch('https://api.ipify.org?format=json')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ userIP = d.ip || ''; })
+    .catch(function(){});
+
+  // ── Offre ─────────────────────────────────────────────────────────────
+  // Une seule formule depuis le 31/08 : plus de sélection, on lit simplement
+  // ce que le bloc déclare. Garder les données dans le DOM évite de recopier
+  // le prix dans le JS et de le voir diverger de l'affichage.
+  var pickEl = document.getElementById('pick');
+  /**
+   * Boutons de la grille tarifaire.
+   *
+   * tpPay() exige prénom, nom et e-mail : appelé depuis le bas de page avec un
+   * formulaire vide, il ne produirait qu'une alerte sèche. On remonte donc
+   * l'acheteur au formulaire, formule déjà cochée, plutôt que de le bloquer.
+   * Formulaire complet → on va directement au paiement.
+   */
+  window.tpChoose = function(plan){
+    var rempli = ['#prenom','#nom','#email'].every(function(s){
+      var el = document.querySelector(s); return el && el.value.trim();
+    });
+    if (rempli){ tpPay(plan); return; }
+    var wrap = document.getElementById('signupForm-wrap');
+    wrap.scrollIntoView({ behavior:'smooth', block:'center' });
+    setTimeout(function(){
+      var vide = ['#prenom','#nom','#email','#phone'].map(function(s){return document.querySelector(s);})
+        .find(function(el){ return el && !el.value.trim(); });
+      if (vide) vide.focus({ preventScroll:true });
+    }, 500);
+  };
+
+  function selectedPlan(){
+    return {
+      id: pickEl.getAttribute('data-plan'),
+      name: pickEl.querySelector('.pn').textContent.trim(),
+      price: pickEl.getAttribute('data-price')
+    };
+  }
+
+  // ── Vidéo d'illustration ──────────────────────────────────────────────
+  // Certains navigateurs refusent l'autoplay malgré muted+playsinline. On tente
+  // explicitement, et on avale l'échec : le poster prend alors le relais.
+  var demoVid = document.querySelector('.demo-video video');
+  if (demoVid){
+    var tryPlay = function(){ var pr = demoVid.play(); if (pr && pr.catch) pr.catch(function(){}); };
+    tryPlay();
+    document.addEventListener('touchstart', tryPlay, { once:true, passive:true });
+  }
+
+  // ── Accordéon FAQ ─────────────────────────────────────────────────────
+  // .faq-a reste à max-height:0 dans le CSS : c'est le JS qui l'ouvre en lui
+  // donnant sa hauteur réelle. Sans ça, le clic ne produit rien de visible.
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        var a = i.querySelector('.faq-a'); if (a) a.style.maxHeight = '0px';
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if (!wasOpen){
+        item.classList.add('open');
+        var a = item.querySelector('.faq-a');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  // ── Envoi du lead ─────────────────────────────────────────────────────
+  // Beacon par <img> plutôt que fetch : pas de préflight CORS, et la requête part
+  // même si l'utilisateur quitte la page juste après.
+  function sendLead(contact, plan){
+    var lead = {
+      firstName: contact.firstName,
+      lastName:  contact.lastName,
+      email:     contact.email,
+      phone:     contact.phone,
+      experience:'formule:' + plan.id + ' | prix:' + plan.price + ' | etape:avant_paiement',
+      date:      new Date().toLocaleString('fr-FR'),
+      source:    window.location.hostname + '_lp_home_' + plan.id,
+      userip:    userIP
+    };
+    var img = new Image();
+    img.src = WEBHOOK + '?' + new URLSearchParams(lead).toString();
+  }
+
+  // ── Soumission ────────────────────────────────────────────────────────
+  var form = document.getElementById('signupForm');
+  var msg  = document.getElementById('formMsg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = {
+      firstName: form.prenom.value.trim(),
+      lastName:  form.nom.value.trim(),
+      email:     form.email.value.trim(),
+      phone:     form.phone.value.trim()
+    };
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email);
+    var phoneOk = data.phone.replace(/\D/g,'').length >= 8;
+
+    if (!data.firstName || !data.lastName || !emailOk || !phoneOk || !document.getElementById('cgu').checked){
+      msg.style.color = '#EF4444';
+      msg.textContent = 'Merci de compléter tous les champs et d’accepter les conditions.';
+      return;
+    }
+    msg.textContent = '';
+
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Enregistrement…';
+
+    var plan = selectedPlan();
+
+    // Le lead part TOUJOURS avant le paiement : si l'acheteur abandonne au
+    // moment de payer, on l'a quand même dans le CRM.
+    sendLead(data, plan);
+
+    // Court délai pour laisser partir le beacon, puis on passe la main au
+    // paiement. tpPay affiche son propre overlay et redirige lui-même.
+    setTimeout(function(){
+      tpPay(plan.id);
+      // Si tpPay échoue, il retire son overlay et alerte : on rend le bouton.
+      setTimeout(function(){
+        if (!document.getElementById('tp-pay-overlay')){
+          btn.disabled = false;
+          btn.textContent = 'Passer au paiement';
+        }
+      }, 1200);
+    }, 400);
+  });
+
+})();
 </script>
-<script src="quick-lead.js"></script>
-<script src="phone-country.js"></script>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "05c97faece574304ac034993686fc3c1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

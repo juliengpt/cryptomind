@@ -1,0 +1,15 @@
+{
+  "name": "crypto-mind-ads",
+  "private": true,
+  "description": "Vidéos publicitaires animées (Remotion) pour la campagne Crypto-Mind",
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  }
+}
