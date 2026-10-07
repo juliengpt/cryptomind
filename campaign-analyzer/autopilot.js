@@ -16,7 +16,7 @@
 const fs = require('fs');
 const path = require('path');
 const api = require('./lib/meta-api');
-const { CFG, daysSince, targetBudget, budgetForGoal, expectedLeadsPerDay } = require('./lib/ramp');
+const { CFG, daysSince, weekIndex, weeklyBudget, targetBudget, expectedLeadsPerDay, dailyCap } = require('./lib/ramp');
 
 const CONFIG = path.join(__dirname, 'config.js');
 const REPORTS = path.join(__dirname, 'reports');
@@ -102,22 +102,57 @@ function clientsFromReport(report) {
   // jamais, à lui seul, autoriser une montée en budget.
   say(`Clients CRM (historique, tous comptes confondus) : ${clients === null ? 'inconnu' : clients}`);
 
-  // ── 4. Décision budgétaire, pilotée par l'objectif de volume ──
+  // ── 4. Décision budgétaire, pilotée par le coût par lead ──
   const days = daysSince(CFG.startDate, TODAY);
-  const target = targetBudget(days, cpl);
-  const needed = budgetForGoal(cpl);
+  const target = targetBudget(days);
+  const semaine = weekIndex(days);
+  const hebdo = weeklyBudget(days);
   const holds = [];
 
-  say(`\n--- Objectif : ${CFG.leadsPerDayGoal} leads/jour ---`);
+  // Jours de diffusion : lundi-jeudi. Le vendredi, on met la campagne en pause au
+  // lieu de laisser tourner un budget que personne ne suivra pendant le week-end.
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const jour = new Date().getDay();
+  const jourActif = !CFG.activeWeekdays || CFG.activeWeekdays.includes(jour);
+  say(`\n--- Calendrier ---`);
+  say(`  ${JOURS[jour]} : ${jourActif ? 'jour de diffusion' : 'HORS diffusion (lundi-jeudi uniquement)'}`);
+
+  if (!jourActif) {
+    if (campaign.effective_status === 'ACTIVE') {
+      journal({ action: 'pause_campaign', campaign: campaign.id, reason: 'hors jours de diffusion' });
+      if (DRY) say(`  (simulation) mise en pause de la campagne`);
+      else {
+        await api.setCampaignStatus(campaign.id, 'PAUSED');
+        say(`  ⏸️ campagne mise en pause jusqu'à lundi`);
+      }
+    } else {
+      say(`  campagne déjà en pause — rien à faire`);
+    }
+    const logPath0 = path.join(REPORTS, `autopilot-${TODAY}.md`);
+    fs.mkdirSync(REPORTS, { recursive: true });
+    fs.writeFileSync(logPath0, `# Autopilot — ${TODAY}\n\n\`\`\`\n${out.join('\n')}\n\`\`\`\n`, 'utf8');
+    journal({ action: 'run_complete', decision: 'HORS DIFFUSION' });
+    return;
+  }
+
+  // Lundi : on relance si le vendredi précédent avait mis en pause.
+  if (jourActif && campaign.effective_status === 'PAUSED') {
+    journal({ action: 'resume_campaign', campaign: campaign.id });
+    if (DRY) say(`  (simulation) réactivation de la campagne`);
+    else {
+      await api.setCampaignStatus(campaign.id, 'ACTIVE');
+      say(`  ▶️ campagne réactivée`);
+    }
+  }
+
+  say(`\n--- Objectif : CPL ${CFG.targetCplUsd} $ ---`);
   if (cpl === null) {
-    say(`  CPL non mesurable (0 lead) — budget nécessaire inconnu. C'est le préalable à tout.`);
+    say(`  CPL non mesurable (0 lead) — rien à évaluer pour l'instant.`);
   } else {
-    const nowPerDay = expectedLeadsPerDay(currentBudget || 0, cpl);
-    say(`  CPL mesuré       : $${cpl.toFixed(2)}`);
-    say(`  Budget nécessaire: $${needed}/j pour ${CFG.leadsPerDayGoal} leads/j`);
-    say(`  Au budget actuel : ~${nowPerDay ? nowPerDay.toFixed(1) : '?'} leads/j ($${currentBudget}/j)`);
-    const pct = nowPerDay ? Math.round((nowPerDay / CFG.leadsPerDayGoal) * 100) : 0;
-    say(`  Avancement       : ${pct}% de l'objectif`);
+    const parJour = expectedLeadsPerDay(currentBudget || 0, cpl);
+    const ecart = ((cpl - CFG.targetCplUsd) / CFG.targetCplUsd) * 100;
+    say(`  CPL mesuré : $${cpl.toFixed(2)} (${ecart >= 0 ? '+' : ''}${ecart.toFixed(0)} % vs cible)`);
+    say(`  Rendement  : ~${parJour ? parJour.toFixed(0) : '?'} leads/jour au budget actuel ($${currentBudget}/j)`);
   }
 
   // Règle absolue, évaluée en premier : pas un seul lead = rien à scaler.
@@ -133,7 +168,10 @@ function clientsFromReport(report) {
   }
   if (cpl !== null && cpl > CFG.cplMaxUsd) holds.push(`CPL $${cpl.toFixed(2)} > garde-fou $${CFG.cplMaxUsd}`);
   if (rejected.length) holds.push(`${rejected.length} annonce(s) en problème`);
-  if (target > CFG.provenClient.aboveBudget && (clients ?? 0) < CFG.provenClient.minClients) {
+  // provenClient est désactivé depuis le 09/09 (politique volume) : on ne conditionne
+  // plus la montée en budget à un client prouvé. Le test reste, inerte, pour pouvoir
+  // le réactiver en remettant l'objet dans ramp.js.
+  if (CFG.provenClient && target > CFG.provenClient.aboveBudget && (clients ?? 0) < CFG.provenClient.minClients) {
     holds.push(
       `budget cible $${target} > $${CFG.provenClient.aboveBudget} sans client prouvé (${clients ?? 0})`
     );
@@ -147,9 +185,10 @@ function clientsFromReport(report) {
 
   say(`\n--- Budget ---`);
   say(
-    `Jour J+${days} | cible du jour $${target}/j (+${Math.round(CFG.ratePerDay * 100)}%/j, ` +
-      `plafonné par l'objectif${needed ? ` à $${needed}` : ''}, filet absolu $${CFG.absoluteCapUsd})`
+    `Semaine ${semaine + 1} | enveloppe $${hebdo}/semaine ` +
+      `(+${Math.round(CFG.ratePerWeek * 100)} %/semaine, plafond $${CFG.capWeeklyUsd})`
   );
+  say(`Répartie sur ${CFG.activeWeekdays.length} jours de diffusion → $${target}/jour (plafond $${dailyCap()}/j)`);
   say(`Décision : ${decision}`);
   for (const h of holds) say(`  · ${h}`);
 

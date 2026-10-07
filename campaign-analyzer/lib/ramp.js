@@ -2,31 +2,42 @@
 /**
  * Paramètres de pilotage — source de vérité unique.
  *
- * ⚠️ Changement d'orientation le 25/08/2026 : l'objectif n'est plus un budget cible
- * ($1000/j en dur) mais un **volume de leads** — 50 leads/jour. Le budget devient une
- * conséquence : budget nécessaire = 50 × CPL réel. Viser un budget quand on veut du
- * volume, c'est confondre le moyen et la fin ; si le CPL s'améliore, il faut dépenser
- * MOINS pour le même résultat, et l'ancienne rampe ne savait pas le voir.
+ * ⚠️ CHANGEMENT DE POLITIQUE le 09/09/2026, décidé par l'utilisateur : on ne cherche
+ * plus des leads qualifiés mais du **volume à bas coût**. Cible CPL 7-8 $, budget
+ * plafonné à 500 $/jour, du lundi au jeudi uniquement.
+ *
+ * Ce que ça implique, et qui ne se règle PAS ici : le CPL de 21-22 $ venait surtout
+ * de la question filtrante sur le capital et du formulaire « Higher intent ». Sans
+ * retirer cette friction côté formulaire, aucun réglage d'enchère n'amènera à 7-8 $.
+ *
+ * Historique : objectif « 50 leads/jour » (25/08), avant ça budget fixe 1000 $/j.
  */
 
 const CFG = {
   campaignName: 'CryptoMind - Leads FR',
 
-  // ── Objectif ──
-  leadsPerDayGoal: 50,
+  // ── Objectif : coût par lead ──
+  targetCplUsd: 7.5, // fourchette visée 7-8 $
+  // Jours de diffusion : 1 = lundi … 4 = jeudi. Vendredi à dimanche : pas de dépense.
+  activeWeekdays: [1, 2, 3, 4],
 
-  // ── Rampe ──
-  startDate: '2026-08-24',
-  startBudget: 170, // $/jour au départ
-  ratePerDay: 0.12, // +12 %/jour : au-delà, Meta relance sa phase d'apprentissage
-  // Filet absolu : même si le CPL mesuré est aberrant, on ne dépasse jamais ce montant.
-  // 50 leads à $21 (CPL historique) ≈ $1050 ; on garde une marge, pas un blanc-seing.
-  absoluteCapUsd: 1200,
+  // ── Rampe HEBDOMADAIRE (et non plus quotidienne) ──
+  // Décidée le 09/09 : départ à 700 $/semaine, +30 % chaque semaine, plafond 2000 $.
+  // Une marche par semaine plutôt qu'une hausse quotidienne : la campagne garde des
+  // budgets stables sur 4 jours consécutifs, ce dont l'algorithme a besoin pour sortir
+  // de sa phase d'apprentissage. Monter tous les jours l'y renvoie en permanence.
+  startDate: '2026-09-09',
+  startWeeklyUsd: 700,
+  ratePerWeek: 0.3,
+  capWeeklyUsd: 2000,
   currency: 'USD',
 
   // ── Garde-fous : au-delà, on ne scale pas ──
-  cplMaxUsd: 26, // CPL réel plafond (cible ~$22)
-  provenClient: { aboveBudget: 400, minClients: 1 }, // au-delà de $400/j, exiger un client prouvé
+  // Cible 7,50 $ ; on tolère jusqu'à 10 $ avant de bloquer la montée. Au-delà,
+  // monter le budget ne ferait qu'acheter plus cher le même mauvais lead.
+  cplMaxUsd: 10,
+  // Volume assumé, qualité non : on ne conditionne plus le scaling à un client prouvé.
+  provenClient: null,
 
   // Règle absolue : une campagne qui n'a produit AUCUN lead ne se scale pas, quel que
   // soit le montant dépensé. Sans ça, un CPL à `null` (division par zéro lead) traverse
@@ -60,29 +71,37 @@ function daysSince(startDate, todayISO) {
   return Math.max(0, Math.round((b - a) / 86400000));
 }
 
-/**
- * Budget nécessaire pour atteindre l'objectif de volume au CPL observé.
- * Renvoie null tant qu'aucun CPL n'est mesurable — on ne devine pas.
- */
-function budgetForGoal(cplUsd) {
-  if (!cplUsd || !Number.isFinite(cplUsd) || cplUsd <= 0) return null;
-  return Math.min(CFG.absoluteCapUsd, Math.round(CFG.leadsPerDayGoal * cplUsd));
+/** Numéro de la semaine de diffusion : 0 la première, 1 la suivante… */
+function weekIndex(days) {
+  return Math.floor(days / 7);
+}
+
+/** Budget hebdomadaire de la semaine n, plafonné. */
+function weeklyBudget(days) {
+  const raw = CFG.startWeeklyUsd * Math.pow(1 + CFG.ratePerWeek, weekIndex(days));
+  return Math.min(CFG.capWeeklyUsd, Math.round(raw));
 }
 
 /**
- * Budget théorique du jour J+n, plafonné par l'objectif s'il est connu.
- * Sans CPL mesuré, on retombe sur le filet absolu.
+ * Budget QUOTIDIEN à appliquer, = budget hebdomadaire réparti sur les seuls jours
+ * de diffusion. Avec 4 jours actifs, 700 $/semaine donne 175 $/jour — et non 100 $,
+ * ce que donnerait une division par 7 alors qu'on ne diffuse pas le week-end.
  */
-function targetBudget(days, cplUsd = null) {
-  const raw = CFG.startBudget * Math.pow(1 + CFG.ratePerDay, days);
-  const goalCap = budgetForGoal(cplUsd) ?? CFG.absoluteCapUsd;
-  return Math.min(goalCap, CFG.absoluteCapUsd, Math.round(raw));
+function targetBudget(days) {
+  const jours = CFG.activeWeekdays ? CFG.activeWeekdays.length : 7;
+  return Math.round(weeklyBudget(days) / jours);
 }
 
-/** Leads/jour attendus au budget et au CPL donnés. */
+/** Nombre de leads attendus pour un budget et un CPL donnés. */
 function expectedLeadsPerDay(budgetUsd, cplUsd) {
   if (!cplUsd || cplUsd <= 0) return null;
   return budgetUsd / cplUsd;
 }
 
-module.exports = { CFG, daysSince, targetBudget, budgetForGoal, expectedLeadsPerDay };
+/** Plafond absolu quotidien, pour les garde-fous. */
+function dailyCap() {
+  const jours = CFG.activeWeekdays ? CFG.activeWeekdays.length : 7;
+  return Math.round(CFG.capWeeklyUsd / jours);
+}
+
+module.exports = { CFG, daysSince, weekIndex, weeklyBudget, targetBudget, expectedLeadsPerDay, dailyCap };
