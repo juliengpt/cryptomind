@@ -1535,3 +1535,34 @@ ouvrebox.com: 0 clicks, 3 impr, 0 issues, 0 auto-fixed
 Full report: data/seo-audit-report.md
 [2026-10-22T07:03:50.868Z] ===== SEO Audit done =====
 [Thu 10/22/2026  9:03:50.92] === SEO audit done ===
+[Mon 10/26/2026  9:00:00.11] === SEO audit start ===
+◇ injected env (10) from .env // tip: ⌘ override existing { override: true }
+◇ injected env (0) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+◇ injected env (0) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+[2026-10-26T08:00:08.284Z] ===== SEO Audit start =====
+[2026-10-26T08:00:08.292Z] Auditing crypto-mind...
+[2026-10-26T08:00:17.265Z] Auditing forex-bot...
+[2026-10-26T08:00:19.773Z] Auditing epargne-ia...
+[2026-10-26T08:00:29.401Z] Auditing gold-trade...
+[2026-10-26T08:00:34.544Z] Auditing trade-pilot...
+[2026-10-26T08:00:37.853Z] Auditing assurvie...
+[2026-10-26T08:00:41.336Z] Auditing boutique-ia...
+[2026-10-26T08:00:42.964Z] Report written: C:\Users\v2cloud\Documents\Landing-page\seo-engine\data\seo-audit-report.md
+[2026-10-26T08:00:42.965Z] Re-deploying 7 sites after 3 fixes...
+[2026-10-26T08:03:43.059Z] Deploy error: spawnSync C:\Windows\system32\cmd.exe ETIMEDOUT
+
+============================================================
+AUDIT SUMMARY
+============================================================
+crypto-mind.net: 0 clicks, 4 impr, 0 issues, 0 auto-fixed
+forexbotia.com: 0 clicks, 6 impr, 0 issues, 0 auto-fixed
+epargneia.com: 11 clicks, 291 impr, 0 issues, 1 auto-fixed
+goldtradeia.com: 2 clicks, 86 impr, 0 issues, 1 auto-fixed
+trade-pilot-ai.com: 0 clicks, 16 impr, 0 issues, 0 auto-fixed
+assurviea.com: 10 clicks, 260 impr, 0 issues, 1 auto-fixed
+ouvrebox.com: 0 clicks, 3 impr, 0 issues, 0 auto-fixed
+
+Full report: data/seo-audit-report.md
+[2026-10-26T08:03:43.081Z] ===== SEO Audit done =====
+[Mon 10/26/2026  9:03:43.48] === SEO audit done ===
