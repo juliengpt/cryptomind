@@ -75,12 +75,17 @@ function version() {
 class GraphError extends Error {
   constructor(payload, status) {
     const e = (payload && payload.error) || {};
-    super(e.message || `Erreur Graph (HTTP ${status})`);
+    // error_user_title porte la vraie cause ; e.message se contente souvent
+    // d'« Invalid parameter », ce qui ne permet de rien diagnostiquer.
+    const lisible = [e.error_user_title, e.error_user_msg].filter(Boolean).join(' — ');
+    super(lisible || e.message || `Erreur Graph (HTTP ${status})`);
     this.name = 'GraphError';
     this.status = status;
     this.code = e.code;
     this.subcode = e.error_subcode;
     this.type = e.type;
+    this.userTitle = e.error_user_title;
+    this.userMsg = e.error_user_msg;
     this.payload = payload;
   }
   /** Le token est-il mort (expiré / révoqué / permissions retirées) ? */
