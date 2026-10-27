@@ -29,12 +29,40 @@ function parse(text) {
 
 let cached = null;
 
-/** Renvoie la config fusionnée (.env + process.env, process.env gagne). */
+/**
+ * Nom du profil client à superposer : `--client <nom>` ou la variable CLIENT.
+ * Sans profil, le comportement est celui d'avant — les tâches planifiées existantes
+ * ne changent pas.
+ */
+function clientName() {
+  const i = process.argv.indexOf('--client');
+  if (i !== -1 && process.argv[i + 1]) return process.argv[i + 1];
+  return process.env.CLIENT || null;
+}
+
+/**
+ * Renvoie la config fusionnée, du moins au plus prioritaire :
+ *   .env  →  .env.<client>  →  process.env
+ *
+ * Un compte client a son propre token, sa propre Page, son propre compte publicitaire
+ * et sa propre Sheet : mélanger les deux dans un seul .env finirait par écrire les
+ * leads d'un client dans la feuille d'un autre.
+ */
 function load() {
   if (cached) return cached;
   let fileVals = {};
   if (fs.existsSync(ENV_PATH)) fileVals = parse(fs.readFileSync(ENV_PATH, 'utf8'));
-  cached = { ...fileVals };
+
+  const client = clientName();
+  if (client) {
+    const clientPath = `${ENV_PATH}.${client}`;
+    if (!fs.existsSync(clientPath)) {
+      throw new Error(`Profil client introuvable : ${path.basename(clientPath)}`);
+    }
+    fileVals = { ...fileVals, ...parse(fs.readFileSync(clientPath, 'utf8')) };
+  }
+
+  cached = { ...fileVals, CLIENT_PROFILE: client || '' };
   for (const [k, v] of Object.entries(process.env)) {
     if (v !== undefined && v !== '') cached[k] = v;
   }
@@ -53,7 +81,11 @@ function required(key) {
  * Utilisé pour persister le token Meta une fois généré.
  */
 function update(patch) {
-  const lines = fs.existsSync(ENV_PATH) ? fs.readFileSync(ENV_PATH, 'utf8').split(/\r?\n/) : [];
+  // Avec un profil client actif, on écrit dans SON fichier : le token d'un client
+  // n'a rien à faire dans le .env principal.
+  const client = clientName();
+  const target = client ? `${ENV_PATH}.${client}` : ENV_PATH;
+  const lines = fs.existsSync(target) ? fs.readFileSync(target, 'utf8').split(/\r?\n/) : [];
   const remaining = { ...patch };
   const next = lines.map((raw) => {
     const line = raw.trim();
@@ -69,9 +101,9 @@ function update(patch) {
     return raw;
   });
   for (const [k, v] of Object.entries(remaining)) next.push(`${k}=${v}`);
-  fs.writeFileSync(ENV_PATH, next.join('\n'), 'utf8');
+  fs.writeFileSync(target, next.join('\n'), 'utf8');
   cached = null;
   return load();
 }
 
-module.exports = { load, required, update, ENV_PATH };
+module.exports = { load, required, update, clientName, ENV_PATH };

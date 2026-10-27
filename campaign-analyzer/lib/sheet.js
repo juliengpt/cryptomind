@@ -8,6 +8,7 @@
  */
 const path = require('path');
 const fs = require('fs');
+const env = require('./env');
 
 const BRIDGE = path.join(__dirname, '..', '..', 'crm-bridge');
 const BRIDGE_MODULES = path.join(BRIDGE, 'node_modules');
@@ -38,7 +39,11 @@ async function getSheets() {
   clientPromise = (async () => {
     const { google } = requireFromBridge('googleapis');
     const cfg = bridgeEnv();
-    const keyFile = path.resolve(BRIDGE, cfg.GOOGLE_SA_KEY_PATH || './service-account.json');
+    // Un profil client peut fournir son propre compte de service ; sinon celui de crm-bridge.
+    const local = env.load().GOOGLE_SA_KEY_PATH;
+    const keyFile = local
+      ? path.resolve(__dirname, '..', local)
+      : path.resolve(BRIDGE, cfg.GOOGLE_SA_KEY_PATH || './service-account.json');
     const auth = new google.auth.GoogleAuth({
       keyFile,
       scopes: ['https://www.googleapis.com/auth/spreadsheets'],
@@ -48,7 +53,8 @@ async function getSheets() {
   return clientPromise;
 }
 
-const sheetId = () => bridgeEnv().GOOGLE_SHEET_ID;
+/** La Sheet du profil client si elle est définie, sinon celle de crm-bridge. */
+const sheetId = () => env.load().GOOGLE_SHEET_ID || bridgeEnv().GOOGLE_SHEET_ID;
 
 /** Noms de tous les onglets. */
 async function listTabs() {
@@ -85,4 +91,26 @@ async function append(tab, rows) {
   return res.data;
 }
 
-module.exports = { getSheets, listTabs, read, append, sheetId, bridgeEnv };
+/**
+ * Crée l'onglet s'il n'existe pas et y pose la ligne d'en-têtes.
+ * Ne touche à rien si l'onglet existe déjà : on ne réécrit jamais sur des leads.
+ */
+async function ensureTab(tab, headers) {
+  const sheets = await getSheets();
+  const tabs = await listTabs();
+  if (tabs.some((t) => t.title === tab)) return { created: false };
+
+  await sheets.spreadsheets.batchUpdate({
+    spreadsheetId: sheetId(),
+    requestBody: { requests: [{ addSheet: { properties: { title: tab } } }] },
+  });
+  await sheets.spreadsheets.values.update({
+    spreadsheetId: sheetId(),
+    range: `${tab}!A1`,
+    valueInputOption: 'RAW',
+    requestBody: { values: [headers] },
+  });
+  return { created: true };
+}
+
+module.exports = { getSheets, listTabs, read, append, ensureTab, sheetId, bridgeEnv };

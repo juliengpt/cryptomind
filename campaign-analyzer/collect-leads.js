@@ -22,12 +22,15 @@ const env = require('./lib/env');
 const api = require('./lib/meta-api');
 const sheet = require('./lib/sheet');
 
-const TAB = 'Meta';
-const STATE = path.join(__dirname, 'state', 'leads-state.json');
-
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry');
 const SINCE_DAYS = args.includes('--since') ? Number(args[args.indexOf('--since') + 1]) || 30 : 30;
+
+// Un profil client écrit dans son propre onglet et garde son propre état,
+// sinon deux clients se marcheraient dessus.
+const CLIENT = env.clientName();
+const TAB = env.load().SHEET_TAB || 'Meta';
+const STATE = path.join(__dirname, 'state', CLIENT ? `leads-state.${CLIENT}.json` : 'leads-state.json');
 
 const log = (...m) => console.log(...m);
 

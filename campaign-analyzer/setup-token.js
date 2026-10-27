@@ -75,7 +75,12 @@ async function check() {
 }
 
 (async () => {
-  const arg = process.argv[2];
+  // On retire « --client <nom> » avant de lire l'argument : sinon le nom du profil
+  // serait pris pour le token court.
+  const brut = process.argv.slice(2);
+  const i = brut.indexOf('--client');
+  if (i !== -1) brut.splice(i, 2);
+  const arg = brut[0];
   const cfg = env.load();
 
   if (arg === '--url') {
