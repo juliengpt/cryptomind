@@ -30,6 +30,15 @@ const ecrire = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); f
 const etatInitial = { offset: 0, creations: {}, enAttenteDeRaison: null };
 const charger = () => ({ ...etatInitial, ...lire(ETAT, {}) });
 
+/**
+ * Telegram invalide un clic de plus d'une minute. Si l'accusé de réception échoue,
+ * la décision reste valable : on ne perd pas le choix de l'utilisateur pour autant.
+ */
+const sansCasser = async (promesse, quoi) => {
+  try { return await promesse; }
+  catch (e) { console.log(`  (${quoi} ignoré : ${String(e.message).slice(0, 60)})`); return null; }
+};
+
 const echapper = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function clavier(id) {
@@ -112,16 +121,16 @@ async function ecouter() {
       const q = maj.callback_query;
       const [action, id] = String(q.data || '').split(':');
       const c = parId[id];
-      if (!c) { await tg.repondreBouton(q.id, 'Création inconnue'); continue; }
+      if (!c) { await sansCasser(tg.repondreBouton(q.id, 'Création inconnue'), 'accusé'); continue; }
 
       if (action === 'ok') {
         etat.creations[id] = { ...etat.creations[id], statut: 'validee', decide: new Date().toISOString() };
         consigner(c, 'VALIDÉE', null);
-        await tg.repondreBouton(q.id, 'Validée');
-        await tg.modifierClavier(q.message.chat.id, q.message.message_id, [[{ text: '✅ Validée', callback_data: 'rien' }]]);
+        await sansCasser(tg.repondreBouton(q.id, 'Validée'), 'accusé');
+        await sansCasser(tg.modifierClavier(q.message.chat.id, q.message.message_id, [[{ text: '✅ Validée', callback_data: 'rien' }]]), 'clavier');
       } else if (action === 'no') {
         etat.enAttenteDeRaison = { id, chat: q.message.chat.id };
-        await tg.repondreBouton(q.id, 'Dis-moi pourquoi');
+        await sansCasser(tg.repondreBouton(q.id, 'Dis-moi pourquoi'), 'accusé');
         await tg.envoyerTexte(
           `❌ <b>${echapper(c.titre)}</b> refusée.\n\n` +
           `Réponds à ce message en expliquant ce qui ne va pas — c'est ce qui me permet ` +
@@ -129,7 +138,7 @@ async function ecouter() {
           { chat: q.message.chat.id });
       } else if (action === 'var') {
         etat.creations[id] = { ...etat.creations[id], statut: 'variante_demandee' };
-        await tg.repondreBouton(q.id, 'Variante notée');
+        await sansCasser(tg.repondreBouton(q.id, 'Variante notée'), 'accusé');
         consigner(c, 'VARIANTE DEMANDÉE', 'Variante demandée sans refus.');
         await tg.envoyerTexte(`✏️ Variante notée pour <b>${echapper(c.titre)}</b>.`, { chat: q.message.chat.id });
       }
