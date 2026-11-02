@@ -33,5 +33,19 @@
     "titre": "Reel v2 · Vous partez de zéro",
     "fichier": "creatives/capital-nexus/reels/v2-A1.mp4",
     "texte": "Version 2 : ouverture en mouvement, accroche mot par mot, duotone vert, typo Anton."
+  },
+  {
+    "id": "ugc-A1",
+    "angle": "UGC — l aveu (Livret A)",
+    "titre": "UGC · Helen · J ai 34 ans",
+    "fichier": "creatives/capital-nexus/ugc/ugc-A1-livret-a.mp4",
+    "texte": "Première publicité UGC. Actrice Helen, voix française Katelyn (calme), 16 s. Script : « J'ai 34 ans, et jusqu'à l'an dernier je laissais tout sur mon Livret A... ». À juger sur trois points : naturel du français, synchronisation des lèvres, et si l'accroche retient les 2 premières secondes."
+  },
+  {
+    "id": "ugc-A1-montee",
+    "angle": "UGC monté — l aveu (Livret A)",
+    "titre": "UGC monté · Vous partez de zéro ?",
+    "fichier": "creatives/capital-nexus/ugc/ugc-A1-montee.mp4",
+    "texte": "Version montée : accroche incrustée dès la 1re seconde, sous-titres, deux resserrages de cadre, carte de fin avec appel à l'action et avertissement. 18 s, 1080x1920. C'est la version prête à diffuser."
   }
 ]
