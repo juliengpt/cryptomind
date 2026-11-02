@@ -1,6 +1,7 @@
 import React from 'react';
 import { Composition } from 'remotion';
 import { Reel, ReelProps } from './Reel';
+import { ReelV2 } from './ReelV2';
 
 /**
  * Un reel par angle publicitaire, 1080 × 1920, 18 s à 30 i/s.
@@ -33,8 +34,31 @@ const ANGLES: Array<{ id: string } & ReelProps> = [
   },
 ];
 
+// Version 2 : même angle, traitement visuel et rythme repris de zéro.
+const V2 = [
+  {
+    id: 'v2-A1-part-de-zero',
+    image: 'A1.png',
+    motsAccroche: ['Vous', 'partez', 'de', 'zéro', '?'],
+    ligne2: "C'est à ça qu'on sert",
+    ligne3: 'ETF, horizon de placement, diversification — expliqués sans jargon.',
+  },
+];
+
 export const Root: React.FC = () => (
   <>
+    {V2.map(({ id, ...props }) => (
+      <Composition
+        key={id}
+        id={id}
+        component={ReelV2}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={props}
+      />
+    ))}
     {ANGLES.map(({ id, ...props }) => (
       <Composition
         key={id}
