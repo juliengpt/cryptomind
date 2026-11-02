@@ -1,0 +1,37 @@
+[
+  {
+    "id": "img-A1",
+    "angle": "Le débutant rassuré",
+    "titre": "Vous partez de zéro ?",
+    "fichier": "creatives/capital-nexus/A1-part-de-zero-11.png",
+    "texte": "Vous partez de zéro ? C'est exactement à ça qu'on sert. On vous explique les bases — ETF, horizon, diversification — et un conseiller vous rappelle. Investir comporte un risque de perte en capital."
+  },
+  {
+    "id": "img-A2",
+    "angle": "Pédagogie ETF",
+    "titre": "Un ETF, c'est quoi ?",
+    "fichier": "creatives/capital-nexus/A2-etf-explique-11.png",
+    "texte": "Un ETF, c'est un panier d'actions acheté en une seule fois. Ni magique, ni réservé aux initiés. On vous explique avant toute décision. Investir comporte un risque de perte en capital."
+  },
+  {
+    "id": "img-A3",
+    "angle": "Honnêteté",
+    "titre": "Personne ne commence en sachant",
+    "fichier": "creatives/capital-nexus/A3-personne-ne-sait-11.png",
+    "texte": "Personne ne commence en sachant. On répond à vos questions sans jargon, et vous décidez ensuite — ou pas. Investir comporte un risque de perte en capital."
+  },
+  {
+    "id": "reel-v1-A1",
+    "angle": "Reel v1 — carte de titre",
+    "titre": "Reel v1 · Vous partez de zéro",
+    "fichier": "creatives/capital-nexus/reels/A1-part-de-zero.mp4",
+    "texte": "Version 1 : carte de titre fixe, typo Arial. La version que tu as trouvée moche."
+  },
+  {
+    "id": "reel-v2-A1",
+    "angle": "Reel v2 — duotone, Anton",
+    "titre": "Reel v2 · Vous partez de zéro",
+    "fichier": "creatives/capital-nexus/reels/v2-A1.mp4",
+    "texte": "Version 2 : ouverture en mouvement, accroche mot par mot, duotone vert, typo Anton."
+  }
+]
