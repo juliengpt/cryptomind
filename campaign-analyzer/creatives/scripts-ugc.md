@@ -103,6 +103,34 @@ ou très mal.
 
 ---
 
+## Groupe E — l'âge dit à voix haute
+
+Écrit pour les 50 ans et plus. **Le ciblage par âge est impossible** : la campagne
+est en catégorie spéciale « Services financiers », où Meta interdit le ciblage par
+âge et par genre. Le tri ne peut donc venir que de la création elle-même — l'âge
+est annoncé dans la première seconde, les plus jeunes font défiler, et l'algorithme
+apprend à qui servir la vidéo.
+
+Ton : digne, jamais apitoyé. Ne jamais sous-entendre qu'il est trop tard, ni
+l'inverse — « il faut investir à votre âge » serait un conseil en investissement,
+que nous n'avons pas le droit de donner.
+
+### E1 · « À votre âge, c'est trop tard »
+> J'ai 58 ans. Quand j'ai posé des questions sur mes placements, on m'a répondu :
+> « à votre âge, c'est trop tard. »
+> On ne m'a pas expliqué pourquoi. On m'a juste fait sentir que la question était bête.
+> Elle ne l'est pas. À 58 ans, on ne se pose pas les mêmes questions qu'à 30.
+> Si personne ne vous a jamais rien expliqué, laissez vos coordonnées.
+
+Accroche incrustée : **« À VOTRE ÂGE, / C'EST TROP TARD »** (entre guillemets : c'est
+la phrase qu'on lui a dite, pas la nôtre).
+
+Interprète : femme d'environ 58 ans, cheveux gris, intérieur ordinaire, lumière de
+fenêtre. Pas de bureau, pas de costume, pas de décor de cabinet — tout ce qui
+ressemble à un conseiller financier fait fuir cette cible précise.
+
+---
+
 ## Comment tester
 
 1. Lancer **A1, B1 et C1** d'abord : un par groupe, pour voir quelle famille

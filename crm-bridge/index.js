@@ -34,6 +34,8 @@ const {
   CRM_META_FUNNEL       = 'trade-pilot',
   CRM_META_V2_TAB       = '',          // ex: 'Meta' — nom du 2ème tab Meta Lead Ads (form v2)
   CRM_META_V2_FUNNEL    = 'trade-pilot',
+  CRM_CAPNEX_TAB        = '',          // ex: 'Capital Nexus' — tab alimenté par Zapier
+  CRM_CAPNEX_FUNNEL     = 'trade-pilot',
 } = process.env;
 
 // Colonnes (1-indexed) — schéma des landings SEO (Sheet1)
@@ -101,6 +103,30 @@ const COL_META_V2 = {
   BROKER_URL:   25,  // Y
 };
 const LAST_COL_LETTER_META_V2 = 'Y';
+
+// Colonnes de l'onglet "Capital Nexus" — rempli par ZAPIER depuis Meta, donc
+// dans un ordre qui lui est propre : email et téléphone en début de ligne.
+// R, S et T sont à l'équipe (Statut appel / Rappelé le / Notes) : les
+// colonnes du bridge commencent en U pour ne pas les écraser.
+const COL_CAPNEX = {
+  META_LEAD_ID:  1,  // A — id
+  CREATED_TIME:  2,  // B
+  PLATFORM:      3,  // C
+  FULL_NAME:     4,  // D
+  EMAIL:         5,  // E
+  PHONE:         6,  // F
+  Q_EXPERIENCE:  7,  // G — "Avez-vous déjà investi ?"
+  CAMPAIGN_NAME: 8,  // H
+  ADSET_NAME:    9,  // I
+  AD_NAME:      10,  // J
+  FORM_NAME:    11,  // K
+  LEAD_STATUS:  12,  // L — champ Meta
+  CRM_STATUS:   21,  // U ← écrit par le script
+  CUSTOMER_ID:  22,  // V
+  SENT_AT:      23,  // W
+  BROKER_URL:   24,  // X
+};
+const LAST_COL_LETTER_CAPNEX = 'X';
 
 // Mapping hostname → "so" (funnel name visible dans les rapports Trackbox)
 // Inclut les hostnames de prod ET les slugs des dossiers, pour être robuste
@@ -301,6 +327,47 @@ function metaV2RowToLead(row) {
   };
 }
 
+/** Convert a "Capital Nexus" row (Meta Lead Ads via Zapier) */
+function capNexRowToLead(row) {
+  const v = (idx) => String(row[idx - 1] || '').trim();
+  const { firstname, lastname } = splitFullName(v(COL_CAPNEX.FULL_NAME));
+
+  const funnelSource = CRM_CAPNEX_FUNNEL || 'trade-pilot';
+  const funnel = SOURCE_TO_FUNNEL[funnelSource] || funnelSource;
+
+  const randomIP = `92.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}.${Math.floor(Math.random() * 254) + 1}`;
+
+  // Ce formulaire ne pose qu'une question, contrairement aux quatre des
+  // autres onglets : le commentaire est donc plus court, c'est normal.
+  const q_experience = v(COL_CAPNEX.Q_EXPERIENCE);
+  const commentParts = [
+    q_experience && `Experience: ${q_experience.replace(/_/g, ' ')}`,
+    `Inscription Meta: ${v(COL_CAPNEX.CREATED_TIME)}`,
+  ].filter(Boolean);
+  const comment = commentParts.join(' | ');
+
+  return {
+    ai: TRACKBOX_AI,
+    ci: TRACKBOX_CI,
+    gi: TRACKBOX_GI,
+    userip: randomIP,
+    firstname,
+    lastname,
+    email:     v(COL_CAPNEX.EMAIL),
+    phone:     normalizePhone(v(COL_CAPNEX.PHONE)),
+    password:  generateLeadPassword(),
+    so:        funnel + '-meta',
+    sub:       v(COL_CAPNEX.CAMPAIGN_NAME) || v(COL_CAPNEX.FORM_NAME) || 'capital-nexus',
+    MPC_1:     q_experience,
+    MPC_2:     v(COL_CAPNEX.CREATED_TIME),
+    comment,
+    notes:     comment,
+    campaign:  funnel + '-meta',
+    medium:    'paid-social',
+    lg:        'FR',
+  };
+}
+
 /** Convert a Meta Lead Ads row (Facebook tab) into a Trackbox lead object */
 function metaRowToLead(row) {
   const v = (idx) => String(row[idx - 1] || '').trim();
@@ -428,6 +495,18 @@ const SCHEMAS = {
     // Meta test rows sometimes contain "test lead: dummy data" — skip those
     isTestRow: (row) => {
       const s = String(row[COL_META.FULL_NAME - 1] || '');
+      return s.startsWith('<test lead') || s.includes('dummy data');
+    },
+  },
+  capitalNexus: {
+    tab: CRM_CAPNEX_TAB,
+    lastCol: LAST_COL_LETTER_CAPNEX,
+    statusColIdx: COL_CAPNEX.CRM_STATUS,
+    statusColLetter: 'U',
+    emailColIdx: COL_CAPNEX.EMAIL,
+    rowToLead: capNexRowToLead,
+    isTestRow: (row) => {
+      const s = String(row[COL_CAPNEX.FULL_NAME - 1] || '');
       return s.startsWith('<test lead') || s.includes('dummy data');
     },
   },

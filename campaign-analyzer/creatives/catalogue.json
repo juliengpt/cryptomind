@@ -47,5 +47,12 @@
     "titre": "UGC monté · Vous partez de zéro ?",
     "fichier": "creatives/capital-nexus/ugc/ugc-A1-montee.mp4",
     "texte": "Version montée : accroche incrustée dès la 1re seconde, sous-titres, deux resserrages de cadre, carte de fin avec appel à l'action et avertissement. 18 s, 1080x1920. C'est la version prête à diffuser."
+  },
+  {
+    "id": "ugc-E1-montee",
+    "angle": "UGC monte — l age dit a voix haute (50+)",
+    "titre": "UGC 50+ · A votre age, c est trop tard",
+    "fichier": "creatives/ugc/ugc-E1-montee.mp4",
+    "texte": "Premiere creation visant les 50 ans et plus. Rappel : Meta interdit le ciblage par age en categorie « services financiers » — c'est donc l'accroche qui fait le tri, l'age est dit a la premiere seconde. Produite entierement sur Higgsfield : visage Soul 2.0, voix francaise Seed Audio, lip-sync Seedance pilote par cette voix. 24 s, 1080x1920. A juger sur trois points : la synchronisation des levres, le naturel du francais, et si « j'ai 58 ans » retient ou fait fuir."
   }
 ]

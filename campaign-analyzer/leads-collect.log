@@ -21947,3 +21947,19 @@
 → Vérification de l’accès API…
 
 ❌ Cannot call API for app 2215333325922157 on behalf of user 122196100850907427
+[Tue 11/03/2026 11:35:03.03] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ API access blocked.
+[Tue 11/03/2026 11:50:02.31] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ Cannot call API for app 2215333325922157 on behalf of user 122196100850907427
+[Tue 11/03/2026 12:05:02.17] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ API access blocked.
+[Tue 11/03/2026 12:20:02.57] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ API access blocked.
