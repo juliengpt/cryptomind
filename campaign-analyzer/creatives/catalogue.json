@@ -124,5 +124,40 @@
     "titre": "GASTON · le billet en bateau",
     "fichier": "creatives/gaston/spot-G1-billet.mp4",
     "texte": "Premier essai du format que tu voulais. Personne ne parle : on lui tend un billet, il l examine comme une piece de musee, le plie en bateau et le pose dans son espresso. Texte : « Il n a jamais su quoi en faire. » puis « Vous non plus ? ». 16,5 s. DEUX DEFAUTS que je te signale : 1) le billet est un DOLLAR, pas un euro — un spectateur francais le verra ; 2) la video est MUETTE, sans ambiance de terrasse. Les deux se corrigent, mais je voulais que tu valides l IDEE avant que je paie la finition. Juge seulement : est-ce que ca fait sourire et est-ce que ca donne envie de cliquer ?"
+  },
+  {
+    "id": "spot-G1-billet-euro",
+    "angle": "Format Gaston — version finie, euros et son natif",
+    "titre": "GASTON · le billet en bateau (finie)",
+    "fichier": "creatives/gaston/spot-G1-billet-euro.mp4",
+    "texte": "Version finie de celle que tu as aimee. Billet en EUROS et SON NATIF de terrasse parisienne (circulation, tasses, conversations) normalise au niveau des reseaux. 16,5 s, 1080x1920. DEUX RACCORDS IMPARFAITS que je signale : le billet passe de 50 a 500 euros entre deux instants du meme plan, et la table change entre les deux plans (marbre rond + baguette, puis table noire + croissant). Ca vient du generateur, pas du montage. Dis-moi si ca te gene : je relance le plan 2 pour qu il raccorde."
+  },
+  {
+    "id": "spot-G1-voix",
+    "angle": "Format Gaston — avec voix off (voix 4)",
+    "titre": "GASTON · le billet en bateau + voix off",
+    "fichier": "creatives/gaston/spot-G1-voix.mp4",
+    "texte": "Meme film, avec la voix off que tu as choisie (voix 4, ElevenLabs Nadine). Elle n intervient qu a partir de 10 s : « Il n a jamais su quoi en faire. Vous non plus ? Un conseiller vous rappelle, et prend le temps de vous expliquer. » L ambiance de terrasse baisse sous elle puis revient. Le gag se joue d abord en silence, la voix ne sert qu a amener l appel a l action. 16,5 s. A juger sur un seul point : est-ce que cette voix sonne enfin francaise ? La version sans voix reste disponible si tu la preferes."
+  },
+  {
+    "id": "spot-G2-rythme",
+    "angle": "Gaston — la voix des la 1re seconde",
+    "titre": "GASTON v2 · 13,3 s, comprehensible d entree",
+    "fichier": "creatives/gaston/spot-G2-rythme.mp4",
+    "texte": "Reponse a « on ne comprend pas, c est trop long avant la voix ». La question tombe a la PREMIERE seconde : « Vous ne savez pas quoi faire de votre argent ? » / « Lui non plus. » Puis la voix commente le gag pendant qu il se joue. 16,5 s -> 13,3 s. Sous-titres sur tout, cales au centieme : on comprend aussi sans le son. L ambiance de terrasse reste sous la voix au lieu de disparaitre. Voix 4 (ElevenLabs Nadine), celle que tu as choisie."
+  },
+  {
+    "id": "comparatif-meritez",
+    "angle": "Correction ciblee — la ligne a consonance anglaise",
+    "titre": "TEST · 3 versions de « Vous meritez mieux »",
+    "fichier": "creatives/gaston/comparatif-meritez.mp4",
+    "texte": "5 secondes. Tu as repere que « Vous meritez mieux » sonnait anglais. Mon hypothese : la phrase est trop courte, le moteur n a pas assez de contexte pour poser la prosodie francaise. Trois variantes : 1) la meme, re-generee ; 2) « Vous, vous meritez mieux que ca. » ; 3) « Franchement, vous meritez mieux. » Dis-moi le numero et je remplace UNIQUEMENT ce segment — la voix off est construite phrase par phrase, donc le reste ne bouge pas."
+  },
+  {
+    "id": "spot-G3-final",
+    "angle": "Gaston — version finale",
+    "titre": "GASTON · version finale, 13,4 s",
+    "fichier": "creatives/gaston/spot-G3-final.mp4",
+    "texte": "Version finale. Seul le segment que tu as signale a change : « Franchement, vous meritez mieux. » (variante 3). Le reste du film est identique, et le calage des sous-titres s est recalcule tout seul. 13,4 s, 1080x1920, euros, ambiance de terrasse sous la voix, sous-titres sur tout. Si tu la valides, je la mets en ligne et j enchaine sur la serie."
   }
 ]

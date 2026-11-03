@@ -1,0 +1,27 @@
+[
+  {
+    "fichier": "1.wav",
+    "texte": "Vous ne savez pas quoi faire\nde votre argent ?",
+    "apres": 0.22
+  },
+  {
+    "fichier": "2.wav",
+    "texte": "Lui non plus.",
+    "apres": 0.45
+  },
+  {
+    "fichier": "3.wav",
+    "texte": "Alors il le plie, et il le met\ndans son café.",
+    "apres": 0.4
+  },
+  {
+    "fichier": "4.wav",
+    "texte": "Franchement, vous méritez mieux.",
+    "apres": 0.3
+  },
+  {
+    "fichier": "5.wav",
+    "texte": "Un conseiller vous rappelle,\net prend le temps de vous expliquer.",
+    "apres": 0.0
+  }
+]

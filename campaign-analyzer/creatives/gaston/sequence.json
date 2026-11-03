@@ -1,4 +1,4 @@
 [
-  { "source": "plan1.mp4", "depuis": 0.2, "debut": 0.00, "fin": 7.00, "zoom": "avant" },
-  { "source": "plan2.mp4", "depuis": 0.3, "debut": 7.00, "fin": 14.00, "zoom": "arriere", "texte": "Il n'a jamais su\nquoi en faire." }
+  { "source": "plan1.mp4", "depuis": 0.4, "debut": 0.00, "fin": 3.05, "zoom": "avant" },
+  { "source": "plan2.mp4", "depuis": 0.3, "debut": 3.05, "fin": 11.28, "zoom": "arriere" }
 ]

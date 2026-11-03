@@ -166,7 +166,10 @@ function sousTitre(texte, t0, t1) {
     ff([
       '-ss', String(s.depuis), '-i', entree,
       '-t', duree.toFixed(3),
-      '-an',
+      // Le son natif du plan est conserve dans tous les cas : c est l ambiance du
+      // lieu. La voix off, quand il y en a une, viendra se MELANGER par-dessus,
+      // pas la remplacer.
+      '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2',
       '-vf', filtres.join(','),
       '-r', '30',
       '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
@@ -191,6 +194,9 @@ function sousTitre(texte, t0, t1) {
   const carte = path.join(dossier, '_fin.mp4');
   ff([
     '-f', 'lavfi', '-i', `color=c=${VERT}:s=${W}x${H}:d=${FIN}:r=30`,
+    // Les entrees doivent precéder les options de sortie : la piste silencieuse
+    // de la carte de fin se declare ici, pas apres le filtre video.
+    '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
     '-vf', [
       `drawtext=fontfile='${INTER}':textfile='${fAccroche}':fontcolor=0xF2EADF@0.75:fontsize=52:` +
         `x=(w-text_w)/2:y=h*0.38:alpha='min(1,t/0.4)'`,
@@ -199,8 +205,11 @@ function sousTitre(texte, t0, t1) {
       `drawtext=fontfile='${INTER}':textfile='${fRisque}':fontcolor=0xF2EADF@0.6:fontsize=34:` +
         `x=(w-text_w)/2:y=h*0.82:line_spacing=12:alpha='min(1,max(0,(t-0.5)/0.4))'`,
     ].join(','),
+    '-shortest',
     '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-    '-crf', '19', '-preset', 'medium', '-an', carte,
+    '-crf', '19', '-preset', 'medium',
+    '-c:a', 'aac', '-b:a', '160k',
+    carte,
   ]);
   morceaux.push(carte);
 
@@ -211,9 +220,14 @@ function sousTitre(texte, t0, t1) {
   ff(['-f', 'concat', '-safe', '0', '-i', liste, '-c', 'copy', muet]);
 
   if (voix) {
+    // L ambiance passe sous la voix (28 %) au lieu de disparaitre : un spot ou le
+    // son du lieu se coupe net quand quelqu un parle sonne faux.
     ff([
       '-i', muet, '-i', voix,
-      '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
+      '-filter_complex',
+      '[0:a]volume=0.28[amb];[1:a]volume=1.1[vo];' +
+      '[amb][vo]amix=inputs=2:duration=first:normalize=0,' +
+      'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
       '-map', '0:v', '-map', '[a]',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
       '-movflags', '+faststart', sortie,
@@ -221,9 +235,10 @@ function sousTitre(texte, t0, t1) {
   } else {
     // Piste silencieuse : un fichier sans flux audio se comporte mal sur Meta.
     ff([
-      '-i', muet, '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
-      '-shortest', '-map', '0:v', '-map', '1:a',
-      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+      '-i', muet,
+      '-filter_complex', '[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
+      '-map', '0:v', '-map', '[a]',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k',
       '-movflags', '+faststart', sortie,
     ]);
   }

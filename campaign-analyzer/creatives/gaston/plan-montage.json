@@ -1,0 +1,31 @@
+{
+  "voix": "vo.wav",
+  "duree": 11.284,
+  "cues": [
+    {
+      "t0": 0,
+      "t1": 1.84,
+      "texte": "Vous ne savez pas quoi faire\nde votre argent ?"
+    },
+    {
+      "t0": 2.06,
+      "t1": 2.683,
+      "texte": "Lui non plus."
+    },
+    {
+      "t0": 3.133,
+      "t1": 5.786,
+      "texte": "Alors il le plie, et il le met\ndans son café."
+    },
+    {
+      "t0": 6.186,
+      "t1": 7.911,
+      "texte": "Franchement, vous méritez mieux."
+    },
+    {
+      "t0": 8.211,
+      "t1": 11.284,
+      "texte": "Un conseiller vous rappelle,\net prend le temps de vous expliquer."
+    }
+  ]
+}
