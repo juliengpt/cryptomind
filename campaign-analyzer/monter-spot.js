@@ -47,7 +47,7 @@ const INTER = 'C\\:/Windows/Fonts/arialbd.ttf';
  * `texte` = la question en gros plein ecran. Quand un plan en porte une, les
  * sous-titres y sont supprimes : la meme phrase deux fois a l'ecran encombre.
  */
-const SEQUENCE = [
+const SEQUENCE_DEFAUT = [
   { source: 'plan2.mp4', depuis: 0.0, debut: 0.00,  fin: 1.10,  zoom: 'avant' },
   { source: 'plan8.mp4', depuis: 0.3, debut: 1.10,  fin: 2.23,  zoom: 'arriere' },
   { source: 'plan1.mp4', depuis: 0.0, debut: 2.23,  fin: 3.30,  zoom: 'avant' },
@@ -108,11 +108,20 @@ function sousTitre(texte, t0, t1) {
   const [dossier, sortie] = process.argv.slice(2);
   if (!dossier || !sortie) throw new Error('Usage : node monter-spot.js <dossier> <sortie.mp4>');
 
+  // Un spot peut etre muet : la voix off et les sous-titres sont optionnels.
   const planFichier = path.join(dossier, 'plan-montage.json');
-  if (!fs.existsSync(planFichier)) throw new Error(`minutage absent : ${planFichier} (lancer batir-voix.js)`);
-  const plan = JSON.parse(fs.readFileSync(planFichier, 'utf8'));
-  const voix = path.join(dossier, plan.voix);
-  if (!fs.existsSync(voix)) throw new Error(`voix off absente : ${voix}`);
+  const plan = fs.existsSync(planFichier)
+    ? JSON.parse(fs.readFileSync(planFichier, 'utf8'))
+    : { cues: [] };
+
+  // Le decoupage vient de <dossier>/sequence.json quand il existe. Le laisser en
+  // dur interdisait de monter deux spots differents sans editer ce fichier.
+  const sequenceFichier = path.join(dossier, 'sequence.json');
+  const SEQUENCE = fs.existsSync(sequenceFichier)
+    ? JSON.parse(fs.readFileSync(sequenceFichier, 'utf8'))
+    : SEQUENCE_DEFAUT;
+  const voix = plan.voix ? path.join(dossier, plan.voix) : null;
+  if (voix && !fs.existsSync(voix)) throw new Error(`voix off absente : ${voix}`);
 
   const morceaux = [];
 
@@ -171,8 +180,12 @@ function sousTitre(texte, t0, t1) {
   // 2. Carte de fin, muette.
   // Pas de nom de marque : l'annonceur est deja declare au titre du DSA et nomme
   // dans la mention de consentement du formulaire.
-  const fAccroche = fichierTexte('Vos questions. Un appel.', 'accroche-fin');
-  const fCta = fichierTexte('Être rappelé', 'cta');
+  const carteFichier = path.join(dossier, 'carte.json');
+  const C = Object.assign(
+    { accroche: 'Vos questions. Un appel.', cta: 'Être rappelé' },
+    fs.existsSync(carteFichier) ? JSON.parse(fs.readFileSync(carteFichier, 'utf8')) : {});
+  const fAccroche = fichierTexte(C.accroche, 'accroche-fin');
+  const fCta = fichierTexte(C.cta, 'cta');
   const fRisque = fichierTexte(
     'Investir comporte un risque de perte en capital.\nContenu pédagogique — ni conseil, ni recommandation.', 'risque');
   const carte = path.join(dossier, '_fin.mp4');
@@ -197,13 +210,23 @@ function sousTitre(texte, t0, t1) {
   const muet = path.join(dossier, '_muet.mp4');
   ff(['-f', 'concat', '-safe', '0', '-i', liste, '-c', 'copy', muet]);
 
-  ff([
-    '-i', muet, '-i', voix,
-    '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
-    '-map', '0:v', '-map', '[a]',
-    '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-    '-movflags', '+faststart', sortie,
-  ]);
+  if (voix) {
+    ff([
+      '-i', muet, '-i', voix,
+      '-filter_complex', '[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]',
+      '-map', '0:v', '-map', '[a]',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+      '-movflags', '+faststart', sortie,
+    ]);
+  } else {
+    // Piste silencieuse : un fichier sans flux audio se comporte mal sur Meta.
+    ff([
+      '-i', muet, '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000',
+      '-shortest', '-map', '0:v', '-map', '1:a',
+      '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+      '-movflags', '+faststart', sortie,
+    ]);
+  }
 
   for (const f of [...morceaux, liste, muet]) { try { fs.unlinkSync(f); } catch {} }
   const mo = (fs.statSync(sortie).size / 1048576).toFixed(1);

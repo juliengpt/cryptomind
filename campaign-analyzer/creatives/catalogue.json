@@ -103,5 +103,26 @@
     "titre": "PERSONA C · cheveux lilas, cape",
     "fichier": "creatives/persona/persona-c-theatrale.png",
     "texte": "Extravagante, version maximale. Longs cheveux lilas, lunettes rondes dorees, camee, cape noire, semelles compensees. Plus spectaculaire que la B — mais je te mets en garde : sur un sujet d argent, cette silhouette evoque la voyance. Predire l avenir est exactement l association a eviter en publicite financiere."
+  },
+  {
+    "id": "spot-B1-persona",
+    "angle": "Personnage B — premiere publicite, franc-parler",
+    "titre": "PERSONA B · Arretez de regarder des videos",
+    "fichier": "creatives/spot-b/spot-B1-persona.mp4",
+    "texte": "Premiere publicite portee par le personnage que tu as valide. Script B1 : « Arretez de regarder des videos sur la bourse. Serieusement. » Son visage sert de reference d identite, donc on la retrouvera identique sur toutes les suivantes. Voix off francaise, levres pilotees par cette voix, sous-titres cales au centieme. 17,8 s, 1080x1920, sans marque a l image. A juger sur : la synchronisation des levres, et si sa tete arrete le defilement."
+  },
+  {
+    "id": "comparatif-voix",
+    "angle": "Test de voix — lequel sonne francais",
+    "titre": "TEST VOIX · 4 timbres sur la meme phrase",
+    "fichier": "creatives/voix/comparatif-voix.mp4",
+    "texte": "Pas une creation : un test. Quatre moteurs de synthese sur la meme phrase. Tu avais raison sur l accent anglais — j avais pris des voix preregle es sans verifier leur langue, et je ne peux pas ecouter ce que je produis. Dis-moi simplement le numero qui sonne francais (1, 2, 3 ou 4) et je refais toutes les voix avec celui-la. Si aucune ne va, dis-le aussi : on passera par une voix clonee."
+  },
+  {
+    "id": "spot-G1-billet",
+    "angle": "Format Gaston — scene absurde muette",
+    "titre": "GASTON · le billet en bateau",
+    "fichier": "creatives/gaston/spot-G1-billet.mp4",
+    "texte": "Premier essai du format que tu voulais. Personne ne parle : on lui tend un billet, il l examine comme une piece de musee, le plie en bateau et le pose dans son espresso. Texte : « Il n a jamais su quoi en faire. » puis « Vous non plus ? ». 16,5 s. DEUX DEFAUTS que je te signale : 1) le billet est un DOLLAR, pas un euro — un spectateur francais le verra ; 2) la video est MUETTE, sans ambiance de terrasse. Les deux se corrigent, mais je voulais que tu valides l IDEE avant que je paie la finition. Juge seulement : est-ce que ca fait sourire et est-ce que ca donne envie de cliquer ?"
   }
 ]

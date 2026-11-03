@@ -1,0 +1,13 @@
+{
+  "_pourquoi": "Voix retenue par le client apres ecoute du comparatif (03/11/2026). Les voix preregle es de seed_audio prononcent le francais avec un accent anglais : ne plus les utiliser pour du francais. Je ne peux pas ecouter ce que je produis, donc tout changement de voix doit repasser par une ecoute humaine.",
+  "model": "text2speech_v2",
+  "variant": "elevenlabs",
+  "voice_type": "preset",
+  "voice_id": "165d9309-bb17-56ff-964a-5d6a38dab92f",
+  "nom": "Nadine",
+  "genre": "female",
+  "a_eviter": {
+    "seed_audio": "accent anglais sur le francais",
+    "voice_id_celine": "57ccb351-84d7-54ba-afd4-26b566ca6023"
+  }
+}
