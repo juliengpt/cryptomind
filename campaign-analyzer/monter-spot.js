@@ -1,28 +1,29 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Montage d'un vrai spot publicitaire : plans muets + voix off + typographie.
+ * Montage d'un vrai spot publicitaire : plans muets + voix off + typographie
+ * + sous-titres incrustes.
  *
  *   node monter-spot.js <dossier> <sortie.mp4>
  *
- * Pourquoi ce fichier existe à côté de monter-ugc.js : ce dernier monte UN plan
- * où quelqu'un parle face caméra. Ici personne ne parle à l'image. La voix off
- * porte le film, les plans l'illustrent, et les questions s'affichent en grand.
- * Deux formats, deux monteurs — les mélanger produirait un script illisible.
+ * Pourquoi ce fichier existe a cote de monter-ugc.js : ce dernier monte UN plan
+ * ou quelqu'un parle face camera. Ici personne ne parle a l'image. La voix off
+ * porte le film, les plans l'illustrent.
  *
  * Ce que le montage fait, et pourquoi :
  *
  *  - il cale les coupes sur les SILENCES de la voix off. Une coupe au milieu
  *    d'une phrase s'entend ; une coupe dans une respiration est invisible ;
- *  - il applique le même étalonnage à tous les plans. Des plans générés
- *    séparément n'ont pas la même colorimétrie : sans cette passe, l'œil voit
- *    six images sans rapport au lieu d'un film ;
- *  - il ajoute une vignette discrète, qui fait le même travail de liant ;
- *  - les questions apparaissent en fondu et montent de quelques pixels. Un texte
- *    parfaitement immobile fait diaporama.
+ *  - il applique le meme etalonnage a tous les plans. Des plans generes
+ *    separement n'ont pas la meme colorimetrie : sans cette passe, l'oeil voit
+ *    huit images sans rapport au lieu d'un film ;
+ *  - il incruste les sous-titres. Sur Meta l'ecrasante majorite des vues se font
+ *    sans le son : un spot porte par une voix off et non sous-titre ne dit rien ;
+ *  - les sous-titres restent AU-DESSUS du quart inferieur de l'image, que
+ *    l'interface de Meta recouvre.
  *
- * La carte de fin n'est pas lue par la voix off : la mention légale récitée
- * casserait le ton. Elle s'affiche, c'est tout.
+ * Le minutage vient de plan-montage.json, ecrit par batir-voix.js a partir des
+ * durees reelles de chaque phrase : le calage est exact, jamais estime.
  */
 const fs = require('fs');
 const path = require('path');
@@ -35,26 +36,31 @@ const W = 1080;
 const H = 1920;
 const VERT = '0x0B1F14';
 const CREME = '#F2EADF';
-const FIN = 3.2;                       // durée de la carte de fin, en secondes
+const FIN = 2.5;                       // duree de la carte de fin, en secondes
+const AMPLEUR_ZOOM = 0.09;             // 9 % de course : perceptible, jamais voyant
 
 const ANTON = 'C\\:/Windows/Fonts/impact.ttf';
 const INTER = 'C\\:/Windows/Fonts/arialbd.ttf';
 
 /**
- * Le découpage, calé sur les silences relevés dans la voix off.
- * `debut`/`fin` = position dans le film. `source` = le plan, `depuis` = où y entrer.
- * `vitesse` < 1 ralentit le plan (le dernier est ralenti pour tenir la fin).
+ * Le decoupage, cale sur le minutage de la voix off.
+ * `texte` = la question en gros plein ecran. Quand un plan en porte une, les
+ * sous-titres y sont supprimes : la meme phrase deux fois a l'ecran encombre.
  */
 const SEQUENCE = [
-  { source: 'plan1.mp4', depuis: 0, debut: 0.0,  fin: 4.0 },
-  { source: 'plan3.mp4', depuis: 0, debut: 4.0,  fin: 5.6,  texte: 'Par où commencer ?' },
-  { source: 'plan2.mp4', depuis: 0, debut: 5.6,  fin: 7.5,  texte: 'Comment ça marche\nvraiment ?' },
-  { source: 'plan5.mp4', depuis: 0, debut: 7.5,  fin: 9.3,  texte: 'Pour combien\nde temps ?' },
-  { source: 'plan4.mp4', depuis: 0, debut: 9.3,  fin: 13.3 },
-  { source: 'plan6.mp4', depuis: 0, debut: 13.3, fin: 18.8, vitesse: 0.727 },
+  { source: 'plan2.mp4', depuis: 0.0, debut: 0.00,  fin: 1.10,  zoom: 'avant' },
+  { source: 'plan8.mp4', depuis: 0.3, debut: 1.10,  fin: 2.23,  zoom: 'arriere' },
+  { source: 'plan1.mp4', depuis: 0.0, debut: 2.23,  fin: 3.30,  zoom: 'avant' },
+  { source: 'plan7.mp4', depuis: 0.2, debut: 3.30,  fin: 4.61,  zoom: 'arriere' },
+  { source: 'plan3.mp4', depuis: 0.0, debut: 4.61,  fin: 5.49,  zoom: 'avant',   texte: 'Un ETF ?' },
+  { source: 'plan5.mp4', depuis: 0.0, debut: 5.49,  fin: 7.29,  zoom: 'arriere', texte: 'Combien pour\ndébuter ?' },
+  { source: 'plan1.mp4', depuis: 1.8, debut: 7.29,  fin: 8.85,  zoom: 'avant',   texte: 'Et si j\'en ai\nbesoin avant ?' },
+  { source: 'plan7.mp4', depuis: 1.8, debut: 8.85,  fin: 10.60, zoom: 'arriere' },
+  { source: 'plan4.mp4', depuis: 0.0, debut: 10.60, fin: 12.45, zoom: 'avant' },
+  { source: 'plan6.mp4', depuis: 0.6, debut: 12.45, fin: 13.28, zoom: 'arriere' },
 ];
 
-// Étalonnage commun + vignette : c'est ce qui fait tenir six plans ensemble.
+// Etalonnage commun + vignette : c'est ce qui fait tenir huit plans ensemble.
 const ETALONNAGE = 'eq=contrast=1.06:saturation=0.90:gamma=0.98,vignette=PI/5';
 
 function ff(args) {
@@ -62,24 +68,39 @@ function ff(args) {
   if (r.status !== 0) throw new Error(`ffmpeg : ${(r.stderr || '').slice(0, 500)}`);
 }
 
-/** Écrit le texte dans un fichier : les accents ne traversent jamais le shell. */
+/** Ecrit le texte dans un fichier : les accents ne traversent jamais le shell. */
 function fichierTexte(texte, nom) {
-  const p = path.join(require('os').tmpdir(), `${nom}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.txt`);
+  const p = path.join(require('os').tmpdir(),
+    `${nom}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}.txt`);
   fs.writeFileSync(p, texte, 'utf8');
   return p.replace(/\\/g, '/').replace(/:/g, '\\:');
 }
 
-/** Incrustation d'une question : fondu en entrée et en sortie, léger mouvement vers le haut. */
-function incrustation(texte, duree) {
+/** Question en gros : fondu en entree et en sortie, leger mouvement vers le haut. */
+function question(texte, duree) {
   const f = fichierTexte(texte.toUpperCase(), 'question');
-  const entree = 0.25;
-  const sortie = Math.max(duree - 0.3, entree + 0.2);
+  // Les fondus sont indexes sur la duree du plan : avec des valeurs fixes, un plan
+  // d'une seconde n'atteint jamais sa pleine opacite et le texte reste fantomatique.
+  const fondu = Math.min(0.22, duree * 0.16);
+  const e = Math.min(0.14, duree * 0.10);
+  const s = Math.max(duree - fondu, e + fondu + 0.1);
   return (
     `drawtext=fontfile='${ANTON}':textfile='${f}':fontcolor=${CREME}:fontsize=104:` +
-    `x=(w-text_w)/2:y=h*0.42-20*min(1\\,max(0\\,(t-${entree})/0.4)):line_spacing=14:` +
-    `box=1:boxcolor=0x0B1F14@0.62:boxborderw=34:` +
-    `alpha='if(lt(t,${entree}),0,if(lt(t,${entree + 0.35}),(t-${entree})/0.35,` +
-    `if(lt(t,${sortie}),1,if(lt(t,${sortie + 0.3}),(${sortie + 0.3}-t)/0.3,0))))'`
+    `x=(w-text_w)/2:y=h*0.42-20*min(1\\,max(0\\,(t-${e})/0.4)):line_spacing=14:` +
+    `box=1:boxcolor=0x0B1F14@0.72:boxborderw=34:` +
+    `alpha='if(lt(t,${e}),0,if(lt(t,${e + fondu}),(t-${e})/${fondu},` +
+    `if(lt(t,${s}),1,if(lt(t,${s + fondu}),(${s + fondu}-t)/${fondu},0))))'`
+  );
+}
+
+/** Sous-titre : a 70 % de la hauteur, donc au-dessus du quart que Meta recouvre. */
+function sousTitre(texte, t0, t1) {
+  const f = fichierTexte(texte, 'st');
+  return (
+    `drawtext=fontfile='${INTER}':textfile='${f}':fontcolor=${CREME}:fontsize=46:` +
+    `x=(w-text_w)/2:y=h*0.70:line_spacing=12:` +
+    `box=1:boxcolor=0x0B1F14@0.70:boxborderw=20:` +
+    `enable='between(t,${t0.toFixed(3)},${t1.toFixed(3)})'`
   );
 }
 
@@ -87,12 +108,15 @@ function incrustation(texte, duree) {
   const [dossier, sortie] = process.argv.slice(2);
   if (!dossier || !sortie) throw new Error('Usage : node monter-spot.js <dossier> <sortie.mp4>');
 
-  const voix = path.join(dossier, 'vo-homme.wav');
+  const planFichier = path.join(dossier, 'plan-montage.json');
+  if (!fs.existsSync(planFichier)) throw new Error(`minutage absent : ${planFichier} (lancer batir-voix.js)`);
+  const plan = JSON.parse(fs.readFileSync(planFichier, 'utf8'));
+  const voix = path.join(dossier, plan.voix);
   if (!fs.existsSync(voix)) throw new Error(`voix off absente : ${voix}`);
 
   const morceaux = [];
 
-  // 1. Chaque plan : recadrage, vitesse, étalonnage, incrustation.
+  // 1. Chaque plan : recadrage, vitesse, etalonnage, question, sous-titres.
   SEQUENCE.forEach((s, i) => {
     const entree = path.join(dossier, s.source);
     if (!fs.existsSync(entree)) throw new Error(`plan absent : ${entree}`);
@@ -104,8 +128,31 @@ function incrustation(texte, duree) {
       `crop=${W}:${H}`,
     ];
     if (s.vitesse) filtres.push(`setpts=${(1 / s.vitesse).toFixed(4)}*PTS`);
+
+    // Zoom continu, alterne d'un plan a l'autre. Une image parfaitement fixe fait
+    // diaporama ; une course de 9 % suffit a donner du mouvement sans se voir.
+    if (s.zoom) {
+      const z = s.zoom === 'avant'
+        ? `1+${AMPLEUR_ZOOM}*t/${duree.toFixed(3)}`
+        : `${1 + AMPLEUR_ZOOM}-${AMPLEUR_ZOOM}*t/${duree.toFixed(3)}`;
+      filtres.push(`scale=iw*'${z}':-2:eval=frame`, `crop=${W}:${H}`);
+    }
+
     filtres.push(ETALONNAGE);
-    if (s.texte) filtres.push(incrustation(s.texte, duree));
+    if (s.texte) filtres.push(question(s.texte, duree));
+
+    // Sous-titres chevauchant ce plan, ramenes en temps local.
+    let nst = 0;
+    if (!s.texte) {
+      for (const c of plan.cues) {
+        if (c.t1 <= s.debut || c.t0 >= s.fin) continue;
+        const t0 = Math.max(0, c.t0 - s.debut);
+        const t1 = Math.min(duree, c.t1 - s.debut);
+        if (t1 - t0 < 0.3) continue;      // un sous-titre trop bref clignote
+        filtres.push(sousTitre(c.texte, t0, t1));
+        nst++;
+      }
+    }
 
     ff([
       '-ss', String(s.depuis), '-i', entree,
@@ -117,11 +164,14 @@ function incrustation(texte, duree) {
       '-crf', '19', '-preset', 'medium', tmp,
     ]);
     morceaux.push(tmp);
-    console.log(`  plan ${i + 1} : ${s.source} → ${duree.toFixed(1)} s${s.texte ? ' + texte' : ''}`);
+    console.log(`  plan ${i + 1} : ${s.source} → ${duree.toFixed(2)} s` +
+      `${s.texte ? ' + question' : ''}${nst ? ` + ${nst} sous-titre(s)` : ''}`);
   });
 
   // 2. Carte de fin, muette.
-  const fMarque = fichierTexte('CAPITAL NEXUS', 'marque');
+  // Pas de nom de marque : l'annonceur est deja declare au titre du DSA et nomme
+  // dans la mention de consentement du formulaire.
+  const fAccroche = fichierTexte('Vos questions. Un appel.', 'accroche-fin');
   const fCta = fichierTexte('Être rappelé', 'cta');
   const fRisque = fichierTexte(
     'Investir comporte un risque de perte en capital.\nContenu pédagogique — ni conseil, ni recommandation.', 'risque');
@@ -129,8 +179,8 @@ function incrustation(texte, duree) {
   ff([
     '-f', 'lavfi', '-i', `color=c=${VERT}:s=${W}x${H}:d=${FIN}:r=30`,
     '-vf', [
-      `drawtext=fontfile='${ANTON}':textfile='${fMarque}':fontcolor=${CREME}:fontsize=86:` +
-        `x=(w-text_w)/2:y=h*0.36:alpha='min(1,t/0.4)'`,
+      `drawtext=fontfile='${INTER}':textfile='${fAccroche}':fontcolor=0xF2EADF@0.75:fontsize=52:` +
+        `x=(w-text_w)/2:y=h*0.38:alpha='min(1,t/0.4)'`,
       `drawtext=fontfile='${ANTON}':textfile='${fCta}':fontcolor=${CREME}:fontsize=128:` +
         `x=(w-text_w)/2:y=h*0.46:alpha='min(1,max(0,(t-0.25)/0.4))'`,
       `drawtext=fontfile='${INTER}':textfile='${fRisque}':fontcolor=0xF2EADF@0.6:fontsize=34:` +
@@ -157,7 +207,8 @@ function incrustation(texte, duree) {
 
   for (const f of [...morceaux, liste, muet]) { try { fs.unlinkSync(f); } catch {} }
   const mo = (fs.statSync(sortie).size / 1048576).toFixed(1);
-  console.log(`\n✓ ${path.basename(sortie)} — ${(18.8 + FIN).toFixed(1)} s, ${W}×${H}, ${mo} Mo`);
+  const duree = SEQUENCE[SEQUENCE.length - 1].fin + FIN;
+  console.log(`\n✓ ${path.basename(sortie)} — ${duree.toFixed(1)} s, ${W}×${H}, ${mo} Mo`);
 })().catch((e) => {
   console.error(`❌ ${e.message}`);
   process.exit(1);

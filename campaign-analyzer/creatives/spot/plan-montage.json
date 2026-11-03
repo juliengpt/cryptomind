@@ -1,0 +1,41 @@
+{
+  "voix": "vo.wav",
+  "duree": 13.278,
+  "cues": [
+    {
+      "t0": 0,
+      "t1": 2.05,
+      "texte": "La bourse, tout le monde en parle."
+    },
+    {
+      "t0": 2.23,
+      "t1": 4.31,
+      "texte": "Personne ne vous explique par où commencer."
+    },
+    {
+      "t0": 4.61,
+      "t1": 5.33,
+      "texte": "Un ETF ?"
+    },
+    {
+      "t0": 5.49,
+      "t1": 7.131,
+      "texte": "Combien pour débuter ?"
+    },
+    {
+      "t0": 7.291,
+      "t1": 8.847,
+      "texte": "Et si j'en ai besoin avant ?"
+    },
+    {
+      "t0": 9.127,
+      "t1": 12.451,
+      "texte": "Ce ne sont pas des questions de débutant.\nCe sont les bonnes."
+    },
+    {
+      "t0": 12.671,
+      "t1": 13.278,
+      "texte": "On vous rappelle."
+    }
+  ]
+}

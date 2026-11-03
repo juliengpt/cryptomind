@@ -61,5 +61,26 @@
     "titre": "SPOT · Les questions qu on n ose plus poser",
     "fichier": "creatives/spot/spot-F1-questions.mp4",
     "texte": "Premier vrai spot, plus aucun visage parlant. Six plans cinematiques, voix off masculine, trois questions en gros a l ecran, carte de fin. 22 s, 1080x1920. Il manque la musique : aucun generateur musical n est disponible sur Higgsfield. A juger sur : le rythme, la voix off, et si ca ressemble enfin a une publicite."
+  },
+  {
+    "id": "spot-F2-bourse",
+    "angle": "Spot — le sujet annonce des la 1re seconde, sans marque",
+    "titre": "SPOT v2 · La bourse, tout le monde en parle",
+    "fichier": "creatives/spot/spot-F2-bourse.mp4",
+    "texte": "Correction de tes deux reproches sur la v1. 1) Le sujet est nomme en trois mots : « La bourse, tout le monde en parle. Personne ne vous explique par ou commencer. » 2) Plus aucune mention de Capital Nexus a l image — l annonceur reste declare au titre du DSA et dans la mention du formulaire, l obligation de transparence est satisfaite ailleurs. Questions raccourcies (UN ETF ? / COMBIEN ? / ET SI J EN AI BESOIN AVANT ?) pour tenir le debit rapide de la voix off. 18,7 s, 1080x1920. Toujours sans musique."
+  },
+  {
+    "id": "spot-F3-soustitre",
+    "angle": "Spot sous-titre — pour la lecture sans le son",
+    "titre": "SPOT v3 · sous-titre, 24,7 s",
+    "fichier": "creatives/spot/spot-F3-soustitre.mp4",
+    "texte": "Ajout des sous-titres, indispensables : la majorite des vues Meta se font sans le son, et ce spot est entierement porte par une voix off. Voix off reconstruite phrase par phrase pour que le calage soit exact, pas estime. Sous-titres a 70 % de la hauteur, donc au-dessus du quart que l interface de Meta recouvre. Pas de doublon : le sous-titre disparait sur les plans qui portent deja la question en gros. Deux nouveaux plans ajoutes car la bande est passee de 15,5 a 21,4 s. 24,7 s, 1080x1920. Toujours sans musique."
+  },
+  {
+    "id": "spot-F4-rythme",
+    "angle": "Spot resserre — rythme de fil d actualite",
+    "titre": "SPOT v4 · 15,8 s, 10 plans",
+    "fichier": "creatives/spot/spot-F4-rythme.mp4",
+    "texte": "Reponse a « trop long, pas dynamique ». 24,7 s -> 15,8 s. Texte raccourci, debit accelere de 12 %, 10 plans au lieu de 7 (cadence moyenne 1,3 s, le plus court 0,83 s), et un zoom continu alterne avant/arriere sur chaque plan pour qu aucune image ne soit figee. Sous-titres conserves. A juger sur le rythme des trois premieres secondes : c est la que tout se joue."
   }
 ]
