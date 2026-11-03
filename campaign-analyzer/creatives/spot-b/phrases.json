@@ -1,0 +1,8 @@
+[
+  { "fichier": "1.wav", "texte": "Arrêtez de regarder des vidéos sur la bourse.", "apres": 0.20 },
+  { "fichier": "2.wav", "texte": "Sérieusement.",                                  "apres": 0.40 },
+  { "fichier": "3.wav", "texte": "Vous n'avez pas besoin d'une quarantième vidéo.", "apres": 0.25 },
+  { "fichier": "4.wav", "texte": "Vous avez besoin de vingt minutes\navec quelqu'un qui répond à vos questions.", "apres": 0.35 },
+  { "fichier": "5.wav", "texte": "C'est ce qu'on fait.",                           "apres": 0.22 },
+  { "fichier": "6.wav", "texte": "Laissez vos coordonnées.",                       "apres": 0.00 }
+]

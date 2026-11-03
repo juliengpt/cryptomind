@@ -82,5 +82,26 @@
     "titre": "SPOT v4 · 15,8 s, 10 plans",
     "fichier": "creatives/spot/spot-F4-rythme.mp4",
     "texte": "Reponse a « trop long, pas dynamique ». 24,7 s -> 15,8 s. Texte raccourci, debit accelere de 12 %, 10 plans au lieu de 7 (cadence moyenne 1,3 s, le plus court 0,83 s), et un zoom continu alterne avant/arriere sur chaque plan pour qu aucune image ne soit figee. Sous-titres conserves. A juger sur le rythme des trois premieres secondes : c est la que tout se joue."
+  },
+  {
+    "id": "persona-claire",
+    "angle": "Personnage recurrent — franc-parler credible",
+    "titre": "PERSONA · le visage recurrent de la campagne",
+    "fichier": "creatives/persona/persona-planche.png",
+    "texte": "Pas une créa : le PERSONNAGE qui portera toutes les suivantes. Femme d environ 52 ans, cheveux gris tres courts, lunettes noires, blouson de cuir sur chemise a carreaux. Volontairement a l oppose du conseiller financier en costume — c est ce qui la rend memorable dans un fil. Valide-la ou refuse-la MAINTENANT : tout ce qu on produira ensuite reposera sur ce visage. Si tu la refuses, dis ce qui ne va pas (age, allure, tenue) et j en refais une."
+  },
+  {
+    "id": "persona-b-mohawk",
+    "angle": "Personnage extravagant — la punk",
+    "titre": "PERSONA B · crête rouge",
+    "fichier": "creatives/persona/persona-b-mohawk.png",
+    "texte": "Extravagante, version que je recommande. Crête rouge vif, grosses lunettes noires, veste en jean, pantalon large. Impossible a faire defiler sans la voir, et elle reste une vraie personne qui a des opinions. C est ce qui la rend utilisable sur un sujet financier."
+  },
+  {
+    "id": "persona-c-theatrale",
+    "angle": "Personnage extravagant — la theatrale",
+    "titre": "PERSONA C · cheveux lilas, cape",
+    "fichier": "creatives/persona/persona-c-theatrale.png",
+    "texte": "Extravagante, version maximale. Longs cheveux lilas, lunettes rondes dorees, camee, cape noire, semelles compensees. Plus spectaculaire que la B — mais je te mets en garde : sur un sujet d argent, cette silhouette evoque la voyance. Predire l avenir est exactement l association a eviter en publicite financiere."
   }
 ]

@@ -1,0 +1,36 @@
+{
+  "voix": "vo.wav",
+  "duree": 15.284,
+  "cues": [
+    {
+      "t0": 0,
+      "t1": 3.742,
+      "texte": "Arrêtez de regarder des vidéos sur la bourse."
+    },
+    {
+      "t0": 3.942,
+      "t1": 4.767,
+      "texte": "Sérieusement."
+    },
+    {
+      "t0": 5.167,
+      "t1": 7.53,
+      "texte": "Vous n'avez pas besoin d'une quarantième vidéo."
+    },
+    {
+      "t0": 7.78,
+      "t1": 12.231,
+      "texte": "Vous avez besoin de vingt minutes\navec quelqu'un qui répond à vos questions."
+    },
+    {
+      "t0": 12.581,
+      "t1": 13.564,
+      "texte": "C'est ce qu'on fait."
+    },
+    {
+      "t0": 13.784,
+      "t1": 15.284,
+      "texte": "Laissez vos coordonnées."
+    }
+  ]
+}

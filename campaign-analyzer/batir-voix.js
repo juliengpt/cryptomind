@@ -27,7 +27,12 @@ const FFPROBE = FFMPEG.replace('ffmpeg.exe', 'ffprobe.exe');
  * de lire le sous-titre, et separent les trois questions pour qu'elles ne se
  * confondent pas.
  */
-const PHRASES = [
+/**
+ * Les phrases viennent de <dossier>/phrases.json quand il existe. La liste
+ * ci-dessous n'est que le repli historique du premier spot : coder les phrases
+ * en dur interdisait d'avoir deux montages en cours.
+ */
+const PHRASES_DEFAUT = [
   { fichier: '1.wav', texte: 'La bourse, tout le monde en parle.',          apres: 0.18 },
   { fichier: '2.wav', texte: 'Personne ne vous explique par où commencer.', apres: 0.30 },
   { fichier: '3.wav', texte: 'Un ETF ?',                                    apres: 0.16 },
@@ -55,6 +60,11 @@ const DETOURE =
   const dossier = process.argv[2];
   if (!dossier) throw new Error('Usage : node batir-voix.js <dossier>');
   const vo = path.join(dossier, 'vo');
+
+  const surMesure = path.join(dossier, 'phrases.json');
+  const PHRASES = fs.existsSync(surMesure)
+    ? JSON.parse(fs.readFileSync(surMesure, 'utf8'))
+    : PHRASES_DEFAUT;
 
   const morceaux = [];
   const cues = [];

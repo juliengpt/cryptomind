@@ -18,3 +18,13 @@ _Validée._
 
 _Validée._
 
+## persona-claire — REFUSÉE
+*2026-11-03 15:50 — angle : Personnage recurrent — franc-parler credible*
+
+**Raison :** Je veux vraiment quelqu'un d extravagant
+
+## persona-b-mohawk — VALIDÉE
+*2026-11-03 16:17 — angle : Personnage extravagant — la punk*
+
+_Validée._
+
