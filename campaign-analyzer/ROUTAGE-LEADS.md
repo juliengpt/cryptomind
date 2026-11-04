@@ -12,6 +12,23 @@ Mis en place le 04/11/2026. **À lire avant de renommer un formulaire Meta.**
 
 Un Zap s'ouvre directement par `https://zapier.com/editor/<identifiant>`.
 
+## Quelle campagne alimente quel onglet
+
+| Campagne Meta | Budget | Pays | Formulaire | Onglet |
+|---|---|---|---|---|
+| `FR \| Prospects \| UGC \| S1` | 200 $/j | France | Premier pas en bourse | `Capital Nexus` |
+| `BE-CH \| Prospects \| Spot \| S1` | 30 $/j | Belgique, Suisse | Belgique et Suisse | `Belgique-Suisse` |
+| `AFR \| Prospects \| Spot \| S1` | 20 $/j | SN, CI, CM, GA, BJ, TG, MA, TN | Afrique francophone | `Afrique` |
+
+Chaque marché a **sa propre campagne**, et non un ensemble ajouté à celle de
+France. En budget de campagne partagé, Meta arbitre vers le coût par lead le plus
+bas : l'Afrique, où les CPM sont bien plus faibles, absorberait tout et les deux
+autres marchés cesseraient de diffuser sans qu'aucune alerte ne le signale.
+
+Les trois ensembles sont restreints à la **langue française** (`French (All)`).
+Sans cela, la Belgique diffuserait surtout en néerlandais, la Suisse en allemand
+et le Maghreb en arabe, pour des créations et des formulaires en français.
+
 ## Le mappage des colonnes
 
 Les trois Zaps écrivent les mêmes 16 colonnes et en laissent 4 vides
