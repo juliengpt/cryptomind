@@ -4,11 +4,30 @@ Mis en place le 04/11/2026. **À lire avant de renommer un formulaire Meta.**
 
 ## Le dispositif
 
-| Zap | Déclencheur | Filtre | Destination |
-|---|---|---|---|
-| `Capital Nexus - Leads Meta vers Google Sheets` (v6) | Page « Premier Pas en Bourse », **Any Form** | Form Name **ne contient pas** `ique` | onglet `Capital Nexus` |
-| `(Copy) Capital Nexus - Leads Meta vers Google Sheets` | Formulaire **Afrique francophone** (id `29129623460031472`) | — | onglet `Afrique` |
-| *(à créer)* Belgique/Suisse | Formulaire **Belgique et Suisse** (id `913637448382715`) | — | onglet `Belgique-Suisse` |
+| Zap | Identifiant | Déclencheur | Filtre | Destination |
+|---|---|---|---|---|
+| `Capital Nexus - Leads Meta vers Google Sheets` (v6) | `385577237` | Page « Premier Pas en Bourse », **Any Form** | Form Name **ne contient pas** `ique` | onglet `Capital Nexus` |
+| `(Copy) Capital Nexus - Leads Meta vers Google Sheets` | `385721004` | Formulaire **Afrique francophone** (id `29129623460031472`) | — | onglet `Afrique` |
+| `Capital Nexus - Leads Belgique-Suisse vers Google Sheets` | `385726372` | Formulaire **Belgique et Suisse** (id `913637448382715`) | — | onglet `Belgique-Suisse` |
+
+Un Zap s'ouvre directement par `https://zapier.com/editor/<identifiant>`.
+
+## Le mappage des colonnes
+
+Les trois Zaps écrivent les mêmes 16 colonnes et en laissent 4 vides
+(`lead_status`, `is_organic`, `Statut appel`, `Rappelé le`, `Notes`). Les colonnes
+`R` à `T` sont réservées au suivi d'appel, saisi à la main : un Zap qui y écrirait
+écraserait le travail du téléprospecteur.
+
+La colonne `phone_number` reçoit une **apostrophe collée devant le jeton**, sans
+espace. Sans elle, Google Sheets avale le `+` de l'indicatif : il le supprime à
+l'**analyse** de la valeur, avant même de regarder le format de la cellule, donc
+passer la colonne en texte ne suffit pas.
+
+Attention en recréant un mappage : le sélecteur de données propose deux champs
+homonymes qui ne diffèrent que par la casse. `EMAIL` et `FULL NAME` (en capitales)
+sont les **questions du formulaire** ; `Email` et `Full Name` sont les valeurs
+**analysées par Meta**. Ce sont ces dernières qu'il faut prendre.
 
 ## Le filtre `ique` — pourquoi cette valeur bizarre
 
