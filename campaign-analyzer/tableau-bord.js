@@ -124,7 +124,7 @@ async function lireCampagnes(page) {
   const releve = new Date().toISOString();
   fs.writeFileSync(path.join(sortie, 'leads.json'), JSON.stringify(leads, null, 1));
   fs.writeFileSync(path.join(sortie, 'campagnes.json'), JSON.stringify(campagnes, null, 1));
-  fs.writeFileSync(path.join(sortie, 'releve.json'), JSON.stringify({ releve }, null, 1));
+  fs.writeFileSync(path.join(sortie, 'releve.json'), JSON.stringify([{ releve }], null, 1));
   console.log(`✓ ecrit dans ${sortie} (releve ${releve})`);
 })().catch((e) => {
   console.error(`ERREUR: ${String(e.stack || e.message).split('\n').slice(0, 3).join('\n')}`);
