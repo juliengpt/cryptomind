@@ -112,3 +112,16 @@
 [2026-11-06T13:35:01.354Z] etat=ok | depense=243.60$
 [2026-11-06T13:50:01.342Z] etat=ok | depense=250.59$
 [2026-11-06T14:05:01.370Z] etat=ok | depense=257.69$
+[2026-11-06T14:20:01.483Z] etat=ok | depense=260.70$
+[2026-11-06T14:35:01.484Z] etat=ok | depense=263.15$
+[2026-11-06T14:50:01.450Z] etat=ok | depense=266.21$
+[2026-11-06T15:05:01.383Z] etat=ok | depense=270.10$
+[2026-11-06T15:20:01.720Z] etat=ok | depense=275.40$
+[2026-11-06T15:35:02.118Z] etat=coupe | depense=280.78$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+ALERTE envoyee
+[2026-11-06T15:50:01.416Z] etat=coupe | depense=281.48$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-06T16:05:01.443Z] etat=coupe | depense=281.64$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-06T16:20:01.674Z] etat=coupe | depense=281.88$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-06T16:35:01.435Z] etat=coupe | depense=282.05$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-06T16:50:01.421Z] etat=coupe | depense=282.29$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-06T17:05:01.458Z] etat=coupe | depense=282.32$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
