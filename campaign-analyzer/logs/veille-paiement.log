@@ -245,3 +245,9 @@ ALERTE envoyee
 [2026-11-07T22:35:01.528Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
 [2026-11-07T22:50:01.824Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
 [2026-11-07T23:05:02.247Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-07T23:20:01.591Z] etat=ok | depense=illisible
+retour a la normale signale
+[2026-11-07T23:35:01.855Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+ALERTE envoyee
+[2026-11-07T23:50:01.557Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-08T00:05:01.561Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
