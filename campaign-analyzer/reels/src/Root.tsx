@@ -2,6 +2,7 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { Reel, ReelProps } from './Reel';
 import { ReelV2 } from './ReelV2';
+import { SpotRobot, DUREE_S } from './SpotRobot';
 
 /**
  * Un reel par angle publicitaire, 1080 × 1920, 18 s à 30 i/s.
@@ -45,8 +46,28 @@ const V2 = [
   },
 ];
 
+// Spot « robot » : la durée vient des fichiers de voix réellement mesurés,
+// pas d'un chiffre rond choisi à l'avance.
+const ROBOT = Math.round(DUREE_S * 30);
+
 export const Root: React.FC = () => (
   <>
+    <Composition
+      id="spot-robot-9x16"
+      component={SpotRobot}
+      durationInFrames={ROBOT}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+    <Composition
+      id="spot-robot-4x5"
+      component={SpotRobot}
+      durationInFrames={ROBOT}
+      fps={30}
+      width={1080}
+      height={1350}
+    />
     {V2.map(({ id, ...props }) => (
       <Composition
         key={id}
