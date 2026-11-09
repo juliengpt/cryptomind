@@ -24,21 +24,37 @@ On aura moins de leads, mais des leads qui savent ce qu'on va leur proposer.
 
 ## Visuels
 
-| Fichier | Accroche |
-|---|---|
-| `images/fr-robot-A.jpg` | LA STRATÉGIE EST HUMAINE. / L'EXÉCUTION EST AUTOMATIQUE. |
-| `images/fr-robot-B.jpg` | VOUS NE POUVEZ PAS SUIVRE LES MARCHÉS 24 H SUR 24. / LE ROBOT, SI. |
+Quatre visuels photo, 1080 × 1350 (4:5 — le format qui occupe le plus de place dans le fil).
 
-1080 × 1920, JPEG q92, charte d'origine (menthe `#08FAE1` sur fond `#000F26`).
-Générés par `scratchpad/crea_robot.py`. Les deux portent le même bandeau
-**« Mise de départ requise pour activer le robot »** et le même avertissement de risque.
+| Fichier | Image | Accroche |
+|---|---|---|
+| `images/fr-photo-A-terrasse.jpg` | Homme ~60, café, téléphone retourné sur la table | Vous ne suivez plus les marchés. **Le robot s'en charge.** |
+| `images/fr-photo-B-logiciel.jpg` | Ordinateur sur une table de cuisine, interrupteur allumé | Une stratégie conçue par un trader. **Exécutée automatiquement.** |
+| `images/fr-photo-C-femme.jpg` | Femme ~58 à sa table de cuisine | Pas besoin d'apprendre à trader. **Le robot applique la stratégie.** |
+| `images/fr-photo-D-jardin.jpg` | Homme ~62 qui taille ses rosiers | Pendant que vous vivez, **le robot applique la stratégie.** |
 
-> **À trancher :** le bandeau ne donne pas le montant, conformément à la consigne
+Photos générées via Higgsfield (GPT Image 2.6, 2,75 crédits pièce), habillées par
+`scratchpad/habille.py`. Les photos nues sont dans `images/photo/`.
+
+**Trois éléments de texte par image, pas davantage** : une accroche, la ligne de
+qualification, l'avertissement de risque. La version vectorielle précédente
+(`fr-robot-A.jpg`, `fr-robot-B.jpg`) en comptait sept, illisibles à la taille d'un pouce
+dans le fil. Elle reste au dépôt pour comparaison et **ne doit pas être publiée**.
+
+**Accroches à la deuxième personne, délibérément.** Les personnes représentées sont
+générées par IA. Leur faire porter une expérience client (« il ne regarde plus les
+marchés ») fabriquerait un témoignage. « Vous » décrit le fonctionnement sans attribuer
+de résultat à personne.
+
+**Format Stories/Reels à produire** : le 9:16 se fera sur la seule accroche gagnante,
+après le test — recadrer le 4:5 couperait le sujet.
+
+> **À trancher :** la bande ne donne pas le montant, conformément à la consigne
 > permanente de ne jamais afficher le dépôt. Si l'objectif est de filtrer plus dur,
-> le remplacer par **« À partir de 249 € pour activer le robot »**. C'est le réglage
+> la remplacer par **« À partir de 249 € pour activer le robot »**. C'est le réglage
 > le plus puissant sur la qualité des leads.
 
-## Texte de l'annonce (identique sur A et B)
+## Texte de l'annonce (identique sur les quatre visuels)
 
 **Texte principal**
 
@@ -91,14 +107,16 @@ Campagne neuve et isolée, pour ne pas polluer l'historique de S1/S3 :
   duplication — à vérifier à la main).
 - **Ensemble** `FR | Robot | Spot | S4` — France uniquement (**retirer Moldova**, valeur
   par défaut du champ Countries), budget **$100/jour** pour le test.
-- **Annonces** `FR | Robot | Visuel A` et `FR | Robot | Visuel B` — texte identique, seule
-  l'image change, pour que le test soit lisible.
+- **Annonces** `FR | Robot | A` à `FR | Robot | D` — **texte strictement identique**,
+  seule l'image change : c'est la seule façon de savoir ce qui fait cliquer. Si le budget
+  de test paraît mince pour quatre, ne garder que A (terrasse) et B (logiciel), les deux
+  angles les plus éloignés l'un de l'autre.
 
 ## Ordre d'exécution dès que le compte rouvre
 
 1. **Éteindre `AFR | Prospects | Spot | S1`** — 83 leads, zéro rappelé.
 2. Laisser `FR | Prospects | UGC | S1` et `FR | Plateforme | Images | S3` **éteintes** le
    temps du test S4 (à confirmer).
-3. Créer le formulaire, puis la campagne S4, puis les deux annonces.
+3. Créer le formulaire, puis la campagne S4, puis les annonces.
 4. Publier **en sélection** : la file contient 4 brouillons anciens, dont une édition
    dormante sur `FR | 50+ | Spot | S1` qui ne doit jamais partir.
