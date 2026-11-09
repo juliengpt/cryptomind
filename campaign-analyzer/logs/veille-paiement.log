@@ -380,3 +380,26 @@ ALERTE envoyee
 [2026-11-09T07:50:02.334Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
 [2026-11-09T08:05:01.802Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
 [2026-11-09T08:20:05.493Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+inspection impossible (1e fois) : browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws connecting> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+[2m  - <ws connected> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+
+inspection impossible (2e fois) : browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws connecting> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+[2m  - <ws connected> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+
+inspection impossible (3e fois) : browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws connecting> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+[2m  - <ws connected> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+
+inspection impossible (4e fois) : browserType.connectOverCDP: Timeout 30000ms exceeded.
+Call log:
+[2m  - <ws connecting> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+[2m  - <ws connected> ws://127.0.0.1:54538/devtools/browser/070d6e1a-5479-4680-a8fc-09bbd3e0b34c[22m
+
+[2026-11-09T09:35:03.118Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-09T09:50:01.750Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
+[2026-11-09T10:05:01.807Z] etat=coupe | depense=0.00$ | Ad account restricted / couldn't process your last payment / Payment error / Your ads are not delivering
