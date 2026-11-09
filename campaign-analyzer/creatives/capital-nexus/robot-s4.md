@@ -1,7 +1,11 @@
 # Capital Nexus — campagne « Robot de trading » (S4)
 
-Prête à publier. **Rien n'est poussé** : le compte `act_1213269786328068` est restreint
-pour impayé et `Review and publish` est `aria-disabled`.
+> **État au 09/11/2026, 18 h.** Le compte **n'est plus restreint** : il est sorti de
+> l'impayé à **10 h 20 UTC** et a diffusé sur l'ancien angle jusqu'à ce qu'on l'arrête
+> (156 $ dépensés dans la journée). Toutes les campagnes sont désormais **éteintes** :
+> `AFR | Prospects | Spot | S1` et `FR | Plateforme | Images | S3` par moi,
+> `FR | Prospects | UGC | S1` par l'utilisateur, `BE-CH` l'était déjà.
+> Le **formulaire est créé et publié**. Restent la campagne, l'ensemble et les annonces.
 
 ## Pourquoi on refait tout
 
@@ -94,10 +98,36 @@ La vidéo se comprend entièrement en muet, ce qui est la moitié du travail sur
 **Description** — Démonstration en 15 minutes, sans engagement.
 **Appel à l'action** — `En savoir plus`
 
-## Formulaire instantané — à recréer
+## Formulaire instantané — ✅ CRÉÉ ET PUBLIÉ le 09/11/2026
 
-Le formulaire `Capital Nexus - Premier pas en bourse (2026-10-27)` ne doit plus servir :
-son titre dément la créa.
+**`Capital Nexus - Robot de trading (2026-11)`**, sur la Page *Premier Pas en Bourse*.
+18 contrôles vérifiés un par un avant publication. Réglages effectifs :
+
+| Réglage | Valeur | Remarque |
+|---|---|---|
+| Type | `More volume` | et non `Higher intent` — voir plus bas |
+| Langue | **`fr_FR`** | le défaut était `en_US`, corrigé |
+| Livraison flexible | **coupée** | activée par défaut, elle autorisait Meta à *retirer* la question filtrante |
+| Vérification SMS | décochée | |
+| Champs | E-mail, Nom complet, **Numéro de téléphone** | le téléphone n'est pas inclus par défaut |
+| Question filtrante | « Êtes-vous prêt à investir une mise de départ pour activer le robot ? » | deux réponses, voir ci-dessous |
+| Politique | `https://capital-nexus-privacy.pages.dev` | |
+| Écran de fin | « Merci, c'est enregistré. » / « Votre conseiller vous rappelle sous 24 heures ouvrées. » | bouton « Voir le site Web » |
+
+**Deux réserves à connaître :**
+
+1. **Pas de case de consentement dédiée.** Le bloc « custom disclaimer » empêchait la
+   publication : même complété, `Create form` échouait sans message, à cause de deux
+   boutons radio du bloc restés non sélectionnés. Retiré, la publication est passée.
+   Le formulaire garde le texte de confidentialité standard de Meta, qui nomme la Page et
+   renvoie à la politique. Un formulaire étant **immuable**, ajouter la case impose d'en
+   recréer un.
+2. **Le bouton de l'écran de fin pointe vers la page de politique de confidentialité**,
+   faute de site public connu pour Capital Nexus. À corriger si le client en a un.
+
+L'ancien formulaire `Capital Nexus - Premier pas en bourse (2026-10-27)` ne doit plus
+servir : son titre dément la créa. Il est **archivé** (il n'apparaît plus dans la liste
+filtrée sur « Active »).
 
 - **Nom** — `Capital Nexus - Robot de trading (2026-11)`
 - **Type** — **`More volume` (volume standard)**, et **pas** `Higher intent`.
@@ -210,14 +240,28 @@ impression**, pas de la création de la campagne — donc après que le client a
 12,33 $ et fait la vérification de compte. Prévoir aussi que Meta met quelques heures à
 sortir les annonces de revue.
 
-## Ordre d'exécution dès que le compte rouvre
+## Ordre d'exécution — état au 09/11/2026, 18 h
 
-1. **Éteindre `AFR | Prospects | Spot | S1`** — 83 leads, zéro rappelé.
-2. Laisser `FR | Prospects | UGC | S1` et `FR | Plateforme | Images | S3` **éteintes** le
-   temps du test S4 (à confirmer).
-3. Créer le formulaire (**`More volume`**, pas `Higher intent`), puis la campagne S4
-   (catégorie spéciale, Moldova retirée, 100 $/jour), puis les **deux** annonces.
-4. Publier **en sélection** : la file contient 4 brouillons anciens, dont une édition
-   dormante sur `FR | 50+ | Spot | S1` qui ne doit jamais partir.
-5. Noter l'heure de la première impression — c'est elle qui lance les 48 h, et les bornes
-   de journée Meta sont décalées (la journée démarre à 21 h UTC).
+1. ✅ **`AFR | Prospects | Spot | S1` éteinte** — 88 leads, zéro rappelé.
+2. ✅ `FR | Prospects | UGC | S1` et `FR | Plateforme | Images | S3` **éteintes** (la
+   première par l'utilisateur, la seconde par moi). Décision confirmée : le test tourne
+   **seul**, à 100 $/jour.
+3. ✅ **Formulaire créé et publié.**
+4. ⬜ Créer la campagne `FR | Robot | S4` (catégorie spéciale, **Moldova à retirer**,
+   100 $/jour), l'ensemble, puis les **deux** annonces.
+5. ⬜ Publier **en sélection** : la file contient des brouillons anciens, dont
+   `FR | Prospects | UGC 50+ | S2` — un brouillon **dont l'interrupteur est sur ON**, qui
+   partirait en diffusion s'il était publié par mégarde.
+6. ⬜ Allumer de préférence à **21 h UTC** : les 48 h couvrent alors deux journées Meta
+   entières au lieu de deux fragments. Noter l'heure de la **première impression**, c'est
+   elle qui lance le chronomètre.
+
+### Ce que le compte a coûté le 09/11 avant qu'on l'arrête
+
+Sorti de restriction à 10 h 20 UTC, il a dépensé **156,40 $** jusqu'à 15 h 35 sur l'ancien
+angle. Le bilan cumulé de cet angle, lui, justifie à lui seul le changement : **977 $ pour
+6 leads réellement appelables** sur 30 (16 non qualifiés, 7 doublons, 1 à traiter), soit
+~163 $ le lead exploitable contre un objectif de 20 $. Le CPL de 33 $ affiché par Meta
+était un mirage : il compte les doublons et les non qualifiés.
+
+**Conséquence sur la mesure du test S4 : compter les leads « à appeler », pas les leads.**
