@@ -46,8 +46,25 @@ générées par IA. Leur faire porter une expérience client (« il ne regarde p
 marchés ») fabriquerait un témoignage. « Vous » décrit le fonctionnement sans attribuer
 de résultat à personne.
 
-**Format Stories/Reels à produire** : le 9:16 se fera sur la seule accroche gagnante,
-après le test — recadrer le 4:5 couperait le sujet.
+**Format Stories/Reels des visuels fixes** : le 9:16 se fera sur la seule accroche
+gagnante, après le test — recadrer le 4:5 couperait le sujet.
+
+### Vidéo
+
+`reels/out/spot-robot-9x16.mp4` et `reels/out/spot-robot-4x5.mp4` — **24,8 s**, voix
+française (ElevenLabs « Nadine »), sous-titres incrustés, construite sous Remotion
+(`reels/src/SpotRobot.tsx`, compositions `spot-robot-9x16` et `spot-robot-4x5`).
+
+Déroulé : *pas envie d'apprendre* → *pas le temps de suivre* → *stratégie de trader
+appliquée automatiquement* → *vous gardez la main, vos fonds restent sur votre compte* →
+**l'activation demande une mise de départ** → carte de fin avec l'avertissement de risque.
+
+La phrase sur la mise de départ est isolée à l'écran, en menthe, près de deux secondes :
+c'est le filtre de qualification, au même titre que la bande des visuels fixes. Le montant
+n'est pas affiché. Aucun chiffre de performance, et l'avertissement de risque est
+**affiché, jamais lu** — conformément à la doctrine de `scripts-ugc.md`.
+
+La vidéo se comprend entièrement en muet, ce qui est la moitié du travail sur Reels.
 
 > **À trancher :** la bande ne donne pas le montant, conformément à la consigne
 > permanente de ne jamais afficher le dépôt. Si l'objectif est de filtrer plus dur,
@@ -83,8 +100,18 @@ Le formulaire `Capital Nexus - Premier pas en bourse (2026-10-27)` ne doit plus 
 son titre dément la créa.
 
 - **Nom** — `Capital Nexus - Robot de trading (2026-11)`
-- **Type** — Intention renforcée (`More volume` → `Higher intent`), écran de vérification
-  activé. C'est le second filtre après le bandeau de l'image.
+- **Type** — **`More volume` (volume standard)**, et **pas** `Higher intent`.
+  C'est un changement par rapport à la version précédente de ce document, et il est
+  important : l'ensemble `FR | 50+ | Spot | Form HI` tournait précisément avec un
+  formulaire à intention renforcée et a fait **0 lead en deux jours** avant d'être mis
+  en pause. Le remettre ici, sur une création neuve et à 100 $/jour, c'est risquer de
+  finir à 48 h avec deux leads — et d'être incapable de dire si c'est la créa ou le
+  formulaire qui a échoué. Un test qui ne peut pas être interprété ne sert à rien.
+  La qualification est déjà faite trois fois en amont (bande de l'image, phrase de la
+  vidéo, texte de l'annonce), puis une quatrième fois par la question qualifiante
+  ci-dessous. C'est assez pour ce test.
+  `Higher intent` redevient le bon réglage **après** le test, si le volume est là et que
+  la qualité des leads ne suit pas.
 - **Titre d'accroche** — Découvrez le robot de trading
 - **Description** — Un conseiller vous montre en 15 minutes comment la stratégie est
   appliquée automatiquement. L'activation du robot demande une mise de départ.
@@ -107,16 +134,90 @@ Campagne neuve et isolée, pour ne pas polluer l'historique de S1/S3 :
   duplication — à vérifier à la main).
 - **Ensemble** `FR | Robot | Spot | S4` — France uniquement (**retirer Moldova**, valeur
   par défaut du champ Countries), budget **$100/jour** pour le test.
-- **Annonces** `FR | Robot | A` à `FR | Robot | D` — **texte strictement identique**,
-  seule l'image change : c'est la seule façon de savoir ce qui fait cliquer. Si le budget
-  de test paraît mince pour quatre, ne garder que A (terrasse) et B (logiciel), les deux
-  angles les plus éloignés l'un de l'autre.
+- **Annonces** — **deux seulement**, décidé à cause du budget (voir le protocole
+  ci-dessous), **texte strictement identique** sur les deux :
+  - `FR | Robot | Vidéo` — le spot de 24,8 s. Charger le **9:16 et le 4:5 séparément**
+    par groupe de placements : un seul média par groupe, sinon Meta recadre tout seul
+    et coupe les sous-titres.
+  - `FR | Robot | A` — la photo terrasse, 4:5.
+
+  Pourquoi pas quatre : 200 $ sur 48 h achètent ~4 250 impressions au CPM France actuel.
+  Réparties sur quatre annonces, cela fait ~1 060 impressions et une poignée de clics
+  chacune — un CTR calculé là-dessus ne distingue rien. À deux, chaque annonce a de quoi
+  être lue. Et Meta n'arbitrera pas 50/50 : il poussera celle qui démarre. C'est
+  acceptable ici, parce que la question à 48 h n'est pas « quelle image gagne » mais
+  « est-ce que l'angle robot + mise de départ produit des leads ».
+
+  B, C et D restent prêts pour la montée en budget, quand il y aura de quoi les lire.
+
+## Protocole de test — 100 $/jour, 48 h
+
+Validé par l'utilisateur le 09/11/2026. **Le compte facture en dollars** (le solde dû est
+libellé en $) : « 100 € » est posé à **100 $/jour**. Si le montant doit être exactement
+100 €, c'est 108 $ — à dire, sinon je mets 100 $.
+
+### Ce que 200 $ peuvent dire, et ce qu'ils ne peuvent pas dire
+
+Au CPM France constaté (47 $), 200 $ achètent **~4 250 impressions**. Selon le CTR
+obtenu, et avec le taux clic-vers-lead France de 27 % :
+
+| CTR lien obtenu | Clics | Leads sur 48 h | CPL |
+|---|---|---|---|
+| 0,69 % (la pub UGC, le pire du compte) | 29 | **~8** | ~25 $ |
+| 1,39 % (la créa Spot en France) | 59 | **~16** | ~13 $ |
+
+Donc **8 à 16 leads attendus sur les 48 h**, soit 4 à 8 par jour. À comparer à
+l'objectif de 20/jour : ce test ne le mesure pas, il mesure si l'angle mérite les
+400 $/jour qui, eux, le mesureraient.
+
+**La décision à 48 h se prend sur le CTR, pas sur le CPL.** Ce n'est pas une préférence
+de méthode, c'est une question de taille d'échantillon : 4 250 impressions suffisent
+largement à lire un CTR, 8 à 16 leads ne suffisent pas à lire un CPL — un lead de plus
+ou de moins déplace le chiffre de 10 %. S'ajoute à cela la phase d'apprentissage, qui
+demande ~50 conversions par semaine par ensemble : à ce budget on n'en sortira pas, et
+le CPL affiché à 48 h sera donc **structurellement pessimiste**. Le juger sévèrement
+serait condamner la créa pour une faute du budget.
+
+### Seuils fixés à l'avance
+
+Écrits maintenant, pour ne pas les négocier après coup devant un chiffre décevant.
+
+| CTR lien à 48 h | Lecture | Décision |
+|---|---|---|
+| **≥ 1,4 %** | L'angle robot accroche mieux que tout ce que le compte a produit en France | Monter le budget, ajouter B/C/D, viser les 400 $/jour |
+| **0,9 – 1,4 %** | Mieux que l'UGC, pas encore assez | Prolonger 48 h ou changer **l'accroche seule** — ne pas toucher à la structure |
+| **< 0,9 %** | Pas mieux que la pub la plus faible du compte | Changer la **création**, garder la campagne et le formulaire |
+
+Indicateurs secondaires à relever mais sur lesquels **on n'agit pas** à 48 h : CPM (ni le
+ciblage ni les placements ne le feront baisser, les deux l'aggraveraient), taux
+clic-vers-lead (il valide le nouveau formulaire ; en dessous de 15 %, c'est le formulaire
+qui est en cause, pas la créa), et vidéo vs photo (indicatif seulement, la répartition du
+budget n'étant pas égale).
+
+### Pendant les 48 h : ne rien toucher
+
+La campagne France a subi une perturbation par jour depuis sa création, et sa seule
+journée calme est aussi sa meilleure (8 leads à 21,36 $). Toute édition relance
+l'apprentissage et invalide le test. Donc pendant 48 h : pas de changement de budget,
+pas d'ajout d'annonce, pas de retouche de texte, pas de bascule d'interrupteur. Je relève,
+je ne corrige pas.
+
+### Quand le chronomètre démarre
+
+**Pas aujourd'hui.** Le compte est restreint pour impayé : `Review and publish` est
+`aria-disabled`, rien ne peut partir. Les 48 h courent à partir de la **première
+impression**, pas de la création de la campagne — donc après que le client a réglé les
+12,33 $ et fait la vérification de compte. Prévoir aussi que Meta met quelques heures à
+sortir les annonces de revue.
 
 ## Ordre d'exécution dès que le compte rouvre
 
 1. **Éteindre `AFR | Prospects | Spot | S1`** — 83 leads, zéro rappelé.
 2. Laisser `FR | Prospects | UGC | S1` et `FR | Plateforme | Images | S3` **éteintes** le
    temps du test S4 (à confirmer).
-3. Créer le formulaire, puis la campagne S4, puis les annonces.
+3. Créer le formulaire (**`More volume`**, pas `Higher intent`), puis la campagne S4
+   (catégorie spéciale, Moldova retirée, 100 $/jour), puis les **deux** annonces.
 4. Publier **en sélection** : la file contient 4 brouillons anciens, dont une édition
    dormante sur `FR | 50+ | Spot | S1` qui ne doit jamais partir.
+5. Noter l'heure de la première impression — c'est elle qui lance les 48 h, et les bornes
+   de journée Meta sont décalées (la journée démarre à 21 h UTC).
