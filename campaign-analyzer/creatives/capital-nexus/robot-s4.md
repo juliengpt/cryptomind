@@ -1,11 +1,14 @@
 # Capital Nexus — campagne « Robot de trading » (S4)
 
-> **État au 09/11/2026, 18 h.** Le compte **n'est plus restreint** : il est sorti de
-> l'impayé à **10 h 20 UTC** et a diffusé sur l'ancien angle jusqu'à ce qu'on l'arrête
-> (156 $ dépensés dans la journée). Toutes les campagnes sont désormais **éteintes** :
-> `AFR | Prospects | Spot | S1` et `FR | Plateforme | Images | S3` par moi,
-> `FR | Prospects | UGC | S1` par l'utilisateur, `BE-CH` l'était déjà.
-> Le **formulaire est créé et publié**. Restent la campagne, l'ensemble et les annonces.
+> **État au 10/11/2026, 8 h 54 UTC** (relevé ce matin, pas reporté d'hier).
+> Compte **non restreint**, `etat=ok` en continu depuis le 09/11 à 10 h 20 UTC, et
+> **`depense=0.00$` sur toute la journée du 10/11** — c'est la preuve que plus rien ne
+> diffuse, le relevé d'interrupteurs d'Ads Manager renvoyant `inconnu` (illisible, pas
+> éteint ; voir `lire-ads-manager-par-colonnes`).
+>
+> **La campagne `FR | Robot | S4` n'existe pas encore** : Ads Manager ne liste que les
+> cinq anciennes lignes. Le **formulaire est créé et publié**, les médias sont prêts.
+> Restent la campagne, l'ensemble et les deux annonces.
 
 ## Pourquoi on refait tout
 
@@ -234,11 +237,14 @@ je ne corrige pas.
 
 ### Quand le chronomètre démarre
 
-**Pas aujourd'hui.** Le compte est restreint pour impayé : `Review and publish` est
-`aria-disabled`, rien ne peut partir. Les 48 h courent à partir de la **première
-impression**, pas de la création de la campagne — donc après que le client a réglé les
-12,33 $ et fait la vérification de compte. Prévoir aussi que Meta met quelques heures à
-sortir les annonces de revue.
+**La restriction n'est plus un obstacle.** Le compte en est sorti le 09/11 à 10 h 20 UTC
+et le journal de veille le donne `etat=ok` sans interruption depuis — vérifié le 10/11 à
+8 h 54 UTC, avec `depense=0.00$` sur la journée, donc rien ne diffuse. Conséquence à ne pas
+perdre de vue : `Review and publish` est de nouveau **actif**. Une publication par mégarde
+partirait pour de vrai, et la file contient encore des brouillons allumés.
+
+Les 48 h courent à partir de la **première impression**, pas de la création de la
+campagne. Prévoir que Meta met quelques heures à sortir les annonces de revue.
 
 ## Ordre d'exécution — état au 09/11/2026, 18 h
 
