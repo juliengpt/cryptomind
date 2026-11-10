@@ -40,12 +40,29 @@ const VUE = `https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${C
 const ARRET_HEURES = 3;
 const JOURNEE = { debut: 6, fin: 23 };   // heures, fuseau de Paris
 
-/** Les formulations par lesquelles Meta annonce une coupure pour paiement. */
+/**
+ * Les formulations par lesquelles Meta annonce une coupure.
+ *
+ * Deux familles, et il a fallu le 10/11/2026 pour s'en apercevoir :
+ *   - le PAIEMENT (les quatre premieres) ;
+ *   - la DESACTIVATION du compte pour motif de police publicitaire. Ce jour-la,
+ *     `act_1213269786328068` affichait « Account has been disabled. You can't use
+ *     this account to create ads. » dans l'editeur, bouton Publish grise, pendant
+ *     que cette veille repetait `etat=ok` toutes les quinze minutes. Elle ne
+ *     cherchait que des mots de paiement : un compte desactive lui etait invisible.
+ */
 const SIGNES = [
+  // paiement
   'Ad account restricted',
   "couldn't process your last payment",
   'Payment error',
   'Your ads are not delivering',
+  // desactivation / police publicitaire
+  'Account has been disabled',
+  'Account Disabled',
+  "can't use this account to create ads",
+  'Your ad account has been disabled',
+  'account is restricted from advertising',
 ];
 
 const lireEtat = () => {
@@ -72,11 +89,16 @@ async function inspecter() {
       if (sc) sc.scrollLeft = sc.scrollWidth;
     });
     await page.waitForTimeout(4000);
+    // innerText ignore ce qui est masque. Or les bandeaux d'Ads Manager sont un
+    // CARROUSEL (« 1/2 ») : le second est dans le DOM mais pas rendu, et c'est
+    // precisement la qu'a pu se cacher l'avis de desactivation du 10/11/2026.
+    // On lit donc aussi textContent, qui, lui, ne cache rien.
     const vu = await page.evaluate(() => document.body.innerText);
+    const vuCache = await page.evaluate(() => document.body.textContent || '');
     const capture = path.join(__dirname, 'state', 'veille-derniere.png');
     await page.screenshot({ path: capture, timeout: 20000 }).catch(() => {});
 
-    const touches = SIGNES.filter((s) => vu.includes(s));
+    const touches = SIGNES.filter((s) => vu.includes(s) || vuCache.includes(s));
     // Montant dû, quand Meta l'affiche.
     const du = (vu.match(/Outstanding balance[^$]*\$([\d.,]+)/) || [])[1] || null;
 
@@ -120,14 +142,65 @@ async function inspecter() {
 
     // depense === null : colonne introuvable. On ne la fait surtout pas passer
     // pour une dépense nulle, sinon la veille crierait à l'arrêt silencieux.
-    return { coupe: touches.length > 0, touches, du, depense, capture };
+    /**
+     * Troisieme filet : l INTERFACE GELEE.
+     *
+     * Le 10/11/2026, Meta a desactive le compte (« Account has been disabled »)
+     * sans rien ecrire sur la grille : ni innerText ni textContent ne portaient
+     * le message, qui n apparait que dans l editeur. La veille a donc repete
+     * `etat=ok` pendant que plus rien ne pouvait partir.
+     *
+     * Le signe qui, lui, est sur la grille et ne depend d aucune formulation :
+     * Meta GELE les controles. « Create » passe aria-disabled et tous les
+     * interrupteurs marche/arret deviennent disabled + pointer-events:none.
+     * C etait deja vrai de la restriction pour impaye du 09/11. Un seul test
+     * couvre donc les deux causes, et toute cause future.
+     */
+    const gele = await page.evaluate(() => {
+      const ZW = String.fromCharCode(0x200b);
+      const net = (el) => (el.textContent || '').split(ZW).join('').replace(/[\s]+/g, ' ').trim();
+      let creerBloque = false;
+      document.querySelectorAll('[role=button],button').forEach((el) => {
+        if (net(el) !== 'Create') return;
+        const r = el.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0)) return;
+        if (el.getAttribute('aria-disabled') === 'true' || el.disabled === true) creerBloque = true;
+      });
+      const inters = [...document.querySelectorAll('input[type=checkbox][aria-label="On/off"]')];
+      const tousGeles = inters.length > 0 && inters.every(
+        (el) => el.disabled === true || getComputedStyle(el).pointerEvents === 'none'
+      );
+      return { creerBloque, tousGeles, nbInterrupteurs: inters.length };
+    });
+    const bloque = gele.creerBloque || gele.tousGeles;
+
+    return { coupe: touches.length > 0 || bloque, gele: bloque, detailGele: gele,
+      touches, du, depense, capture };
   } finally {
     await page.close().catch(() => {});
     await ads.disconnect(session);
   }
 }
 
+/**
+ * INTERRUPTEUR DE PAUSE.
+ *
+ * Cette veille ouvre Ads Manager dans un navigateur pilote, 96 fois par jour.
+ * Le 10/11/2026, Meta a restreint `act_1213269786328068` au motif explicite
+ * « an automation that doesn't follow our rules / automations that mimic human
+ * activity ». Cette veille EST cette automatisation, et elle tournait en fond
+ * depuis des jours.
+ *
+ * Tant que le fichier state/VEILLE-EN-PAUSE existe, on ne touche pas au compte.
+ * Pour reprendre : supprimer ce fichier.
+ */
+const PAUSE = path.join(__dirname, 'state', 'VEILLE-EN-PAUSE');
+
 (async () => {
+  if (fs.existsSync(PAUSE)) {
+    console.log(`[${new Date().toISOString()}] veille EN PAUSE (state/VEILLE-EN-PAUSE) — aucun acces au compte`);
+    return;
+  }
   const test = process.argv.includes('--test');
   const avant = lireEtat();
   const horodatage = new Date().toISOString();
@@ -155,7 +228,8 @@ async function inspecter() {
   const etat = vu.coupe ? 'coupe' : 'ok';
   const lisible = typeof vu.depense === 'number';
   console.log(`[${horodatage}] etat=${etat} | depense=${lisible ? vu.depense.toFixed(2) + '$' : 'illisible'}`
-    + (vu.touches.length ? ' | ' + vu.touches.join(' / ') : ''));
+    + (vu.touches.length ? ' | ' + vu.touches.join(' / ') : '')
+    + (vu.gele && !vu.touches.length ? ' | interface gelee (cause non annoncee)' : ''));
 
   // --- second filet : l'arret silencieux -------------------------------------
   // La depense du jour repart a zero au changement de journee Meta (fuseau du
@@ -199,6 +273,26 @@ async function inspecter() {
   if (etat !== avant.etat && avant.etat !== 'inconnu') {
     if (etat === 'coupe') {
       const montant = vu.du ? `\nSolde dû : <b>${vu.du} $</b>` : '';
+      // Ne pas accuser le paiement quand Meta n'a rien annoncé : le 10/11/2026
+      // l'interface était gelée par une DÉSACTIVATION de compte, pas un impayé.
+      // Dire « Pay now » dans ce cas envoie le client sur une fausse piste.
+      if (!vu.touches.length && vu.gele) {
+        const corpsBloc =
+          '\u{1F534} <b>Compte bloqué — cause non annoncée</b>\n\n' +
+          'Ads Manager a <b>gelé les contrôles</b> : « Create » est inactif et tous les ' +
+          'interrupteurs marche/arrêt sont verrouillés. Rien ne peut partir.\n\n' +
+          "Meta n'affiche aucun message de paiement sur la grille. Les deux causes " +
+          'possibles sont un <b>impayé</b> ou une <b>désactivation du compte</b> : ' +
+          "ouvrez une campagne dans l'éditeur, le motif y est écrit.\n\n" +
+          '<i>Je ne règle ni les paiements ni les recours moi-même.</i>';
+        await tg.envoyerPhoto(vu.capture, corpsBloc).catch(async (e) => {
+          console.log(`photo impossible (${e.message}), envoi en texte`);
+          await tg.envoyerTexte(corpsBloc);
+        });
+        console.log('ALERTE blocage sans message envoyee');
+        ecrireEtat({ etat, depense: lisible ? vu.depense : avant.depense, bougeDepuis, aPlat, echecs: 0, dernier: horodatage });
+        return;
+      }
       await tg.envoyerPhoto(
         vu.capture,
         '🔴 <b>Diffusion coupée — paiement refusé</b>\n\n' +

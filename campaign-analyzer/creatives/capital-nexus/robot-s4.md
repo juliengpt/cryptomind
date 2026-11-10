@@ -1,14 +1,22 @@
 # Capital Nexus — campagne « Robot de trading » (S4)
 
-> **État au 10/11/2026, 8 h 54 UTC** (relevé ce matin, pas reporté d'hier).
-> Compte **non restreint**, `etat=ok` en continu depuis le 09/11 à 10 h 20 UTC, et
-> **`depense=0.00$` sur toute la journée du 10/11** — c'est la preuve que plus rien ne
-> diffuse, le relevé d'interrupteurs d'Ads Manager renvoyant `inconnu` (illisible, pas
-> éteint ; voir `lire-ads-manager-par-colonnes`).
+> ## 🔴 ARRÊT — compte désactivé par Meta, 10/11/2026 vers 10 h 20 UTC
 >
-> **La campagne `FR | Robot | S4` n'existe pas encore** : Ads Manager ne liste que les
-> cinq anciennes lignes. Le **formulaire est créé et publié**, les médias sont prêts.
-> Restent la campagne, l'ensemble et les deux annonces.
+> L'éditeur affiche, aux trois niveaux et après rechargement : **« Account has been
+> disabled. You can't use this account to create ads. »** Le bouton **Publish est grisé**
+> (`aria-disabled`), `Create` l'est aussi, et les six interrupteurs de la grille sont
+> `disabled` + `pointer-events: none`. **Rien ne peut être publié ni allumé.**
+>
+> Ce n'est **pas** l'impayé du 09/11 : la grille ne porte aucun bandeau de paiement, et le
+> message n'apparaît que dans l'éditeur. La veille `veille-paiement.js` ne l'a pas vu — elle
+> ne cherchait que des formulations de paiement ; elle teste désormais le gel de l'interface.
+>
+> **Tout le travail est fait et sauvegardé en brouillon.** Rien n'est perdu. Il ne reste,
+> le jour où le compte revient, que la seconde annonce et la publication sélective.
+>
+> Recours possible : **Request review** sur Account Quality. C'est une action sur le compte
+> du client — elle revient à l'utilisateur, comme le paiement.
+
 
 ## Pourquoi on refait tout
 
@@ -246,21 +254,41 @@ partirait pour de vrai, et la file contient encore des brouillons allumés.
 Les 48 h courent à partir de la **première impression**, pas de la création de la
 campagne. Prévoir que Meta met quelques heures à sortir les annonces de revue.
 
-## Ordre d'exécution — état au 09/11/2026, 18 h
+## Ordre d'exécution — état au 10/11/2026, 10 h 30 UTC
 
-1. ✅ **`AFR | Prospects | Spot | S1` éteinte** — 88 leads, zéro rappelé.
-2. ✅ `FR | Prospects | UGC | S1` et `FR | Plateforme | Images | S3` **éteintes** (la
-   première par l'utilisateur, la seconde par moi). Décision confirmée : le test tourne
-   **seul**, à 100 $/jour.
-3. ✅ **Formulaire créé et publié.**
-4. ⬜ Créer la campagne `FR | Robot | S4` (catégorie spéciale, **Moldova à retirer**,
-   100 $/jour), l'ensemble, puis les **deux** annonces.
-5. ⬜ Publier **en sélection** : la file contient des brouillons anciens, dont
-   `FR | Prospects | UGC 50+ | S2` — un brouillon **dont l'interrupteur est sur ON**, qui
-   partirait en diffusion s'il était publié par mégarde.
-6. ⬜ Allumer de préférence à **21 h UTC** : les 48 h couvrent alors deux journées Meta
-   entières au lieu de deux fragments. Noter l'heure de la **première impression**, c'est
-   elle qui lance le chronomètre.
+Tout ce qui suit est **construit et sauvegardé en brouillon** sur le compte
+`act_1213269786328068`. Identifiants : campagne `120253438539810763`, ensemble
+`120253438539820763`, annonce `120253438539830763`.
+
+1. ✅ Anciennes campagnes éteintes (AFR, Images S3, UGC S1, BE-CH).
+2. ✅ **Formulaire créé et publié** — `Capital Nexus - Robot de trading (2026-11)`.
+3. ✅ **Campagne `FR | Robot | S4`** : objectif Leads, enchère au volume, A/B test off,
+   budget au niveau de l'ensemble, partage de budget entre ensembles **coupé**,
+   catégorie spéciale **Financial products and services**, pays **France**
+   (la Moldavie pré-remplie a été retirée aux deux endroits où elle apparaît).
+4. ✅ **Ensemble `FR | Robot | Spot | S4`** : destination **Instant forms** seul
+   (le mixte « Website and instant forms » exigeait un Pixel que le compte n'a pas),
+   Page **Premier Pas en Bourse** (le défaut était « Marchés Décodés » — le formulaire
+   aurait été inaccessible), localisation **France seule**, **100 $/jour**,
+   départ programmé au **11/11/2026 00 h 00 GMT+3 = 10/11 21 h UTC**, soit la frontière
+   de journée Meta.
+5. ✅ **Annonce `FR | Robot | Vidéo`** : format vidéo unique, spot **9:16** par défaut et
+   **4:5 (1080 × 1350)** affecté au groupe *Feeds, In-stream* — sans cela Meta recadre le
+   9:16 pour le fil et coupe les sous-titres incrustés. Texte principal, titre, description
+   et **CTA « Learn more »** posés et relus. Formulaire rattaché. Case **« média créé ou
+   édité avec de l'IA » cochée** : les personnes des visuels et la voix du spot sont
+   générées, c'est la réponse vraie.
+6. 🔴 **Seconde annonce `FR | Robot | A`** (photo terrasse 4:5) — **bloquée** : la
+   duplication est refusée, `Permission Error (#1487194)`, compte désactivé.
+7. 🔴 **Publication sélective** — **impossible**, `Publish` est grisé. Quand elle
+   redeviendra possible : décocher ligne par ligne, la file contient des brouillons
+   anciens dont `FR | Prospects | UGC 50+ | S2`, **interrupteur sur ON**, qui partirait
+   en diffusion s'il était publié par mégarde. Notre propre campagne a elle aussi son
+   interrupteur sur ON (normal pour un brouillon neuf).
+8. 🔴 **Allumage** — sans objet tant que le compte est désactivé. Le départ programmé au
+   11/11 00 h 00 GMT+3 sera à repousser : une date passée fait démarrer la diffusion
+   immédiatement à la publication.
+
 
 ### Ce que le compte a coûté le 09/11 avant qu'on l'arrête
 
