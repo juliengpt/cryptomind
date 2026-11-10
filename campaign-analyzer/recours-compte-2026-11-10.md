@@ -107,3 +107,37 @@ permanently.
   publicitaire peut s'étendre au portefeuille business (c'est ce qui s'est passé en août
   2026 sur QK 395080).
 - **Les 118 leads** déjà collectés sont dans la feuille, hors de Meta.
+
+---
+
+## ⚠️ Vérifié le 10/11/2026 au soir — les portefeuilles étaient déjà restreints le 2 novembre
+
+Relevé dans Account Quality (profil AdsPower du client), onglet « Recent account issues »,
+fenêtre Oct 12 → Nov 10 :
+
+| Portefeuille | Statut | Date | Comptes pub |
+|---|---|---|---|
+| **ADH 03654158692** | 🔴 Restricted | **2 nov. 2026** | 1 |
+| **Adhunt Apex Core 425** | 🔴 Restricted | **2 nov. 2026** | 0 |
+| **Adhunt Apex Core 449** | pas dans les litiges en cours | — | 1 |
+
+**Conséquence sur le récit du recours :** la restriction des portefeuilles **précède de huit
+jours** la session d'automatisation du 10/11. Elle ne peut pas en découler. Ce qui reste
+attribuable à l'automatisation, c'est la restriction du **compte publicitaire**
+`act_1213269786328068` du 10/11, dont Meta affiche explicitement le motif « automation ».
+Ce sont deux sanctions distinctes, à deux niveaux différents, à deux dates différentes.
+
+**Ne pas empiler les demandes de révision.** Trois boutons « Request review » sont
+disponibles (deux portefeuilles + le compte pub). Les envoyer ensemble le même jour est
+exactement le signal de masse qu'on cherche à éviter. Ordre recommandé :
+1. lire le **motif affiché** de chaque restriction de portefeuille (clic sur la ligne ou « … ») ;
+2. vérifier l'état réel d'**Adhunt Apex Core 449** dans « View my accounts » — « Recent account
+   issues » ne couvre que 30 jours, une sanction plus ancienne n'y figure pas ;
+3. décider ensuite quoi contester, et une seule chose à la fois.
+
+**Signal de réseau — à prendre au sérieux.** La nomenclature `Adhunt Apex Core 425` /
+`Adhunt Apex Core 449` / `ADH 03654158692`, trois portefeuilles à **0 Page** et **2 personnes**
+chacun, dont deux tombés le même jour, est le profil exact du réseau `Xmeta ###### / QK ######`
+démantelé en août 2026 (voir `restriction-business-qk395080` en mémoire). Motif Meta
+correspondant : « association avec des comptes non fiables ». Un recours sur un actif isolé
+de ce type aboutit rarement.
