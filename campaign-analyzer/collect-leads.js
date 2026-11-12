@@ -93,7 +93,17 @@ function buildRow(headers, lead, ctx) {
   });
 }
 
+// Interrupteur de pause, même principe que veille-paiement.js : tant que ce fichier
+// existe, la tâche planifiée sort sans appeler Meta. Tant que l'API est bloquée au
+// niveau de l'application, chaque passage est un échec garanti — et 96 appels par jour
+// contre une app bloquée, sur un compte en cours de révision, est un signal inutile.
+const PAUSE = path.join(__dirname, 'state', 'COLLECTE-EN-PAUSE');
+
 (async () => {
+  if (fs.existsSync(PAUSE)) {
+    log(`[${new Date().toISOString()}] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta`);
+    return;
+  }
   const cfg = env.load();
   const state = readState();
 

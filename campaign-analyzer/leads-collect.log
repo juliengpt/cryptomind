@@ -25383,3 +25383,25 @@
 → Vérification de l’accès API…
 
 ❌ API access blocked.
+[Thu 11/12/2026 10:20:01.76] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ API access blocked.
+[Thu 11/12/2026 10:35:01.73] --- collecte --- 
+→ Vérification de l’accès API…
+
+❌ API access blocked.
+[Thu 11/12/2026 10:50:01.67] --- collecte --- 
+[2026-11-12T09:50:01.788Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 11:05:01.66] --- collecte --- 
+[2026-11-12T10:05:01.779Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 11:20:02.44] --- collecte --- 
+[2026-11-12T10:20:02.543Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 11:35:02.39] --- collecte --- 
+[2026-11-12T10:35:03.232Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 11:50:02.13] --- collecte --- 
+[2026-11-12T10:50:02.469Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 12:05:01.76] --- collecte --- 
+[2026-11-12T11:05:01.857Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/12/2026 12:20:02.25] --- collecte --- 
+[2026-11-12T11:20:02.591Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
