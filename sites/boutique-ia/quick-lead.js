@@ -129,11 +129,11 @@
       <div class="ql-form-wrap">
         <span class="ql-eyebrow" data-eb>Réservez votre place</span>
         <h3 id="ql-title" data-title>Avant de partir.</h3>
-        <p class="ql-sub" data-sub>Laissez-nous vos coordonnées, un conseiller vous rappelle sous 24 h. Sans engagement.</p>
+        <p class="ql-sub" data-sub>Laissez votre e-mail, vous recevez vos accès sous 24 h. Tout se fait en ligne, sans engagement.</p>
         <form id="ql-form" novalidate>
           <div class="ql-field"><label for="ql-firstName">Prénom</label><input type="text" id="ql-firstName" name="firstName" placeholder="Thomas" required/></div>
           <div class="ql-field"><label for="ql-email">E-mail</label><input type="email" id="ql-email" name="email" placeholder="thomas@exemple.fr" required/></div>
-          <div class="ql-field"><label for="ql-phone">Téléphone</label><input type="tel" id="ql-phone" name="phone" placeholder="6 12 34 56 78" required/></div>
+          
           <label class="ql-check"><input type="checkbox" id="ql-terms" required/>J'accepte d'être recontacté(e) par ${CFG.brand}, conformément à la politique RGPD.</label>
           <button type="submit" class="ql-submit"><span data-btn-text>Activer mon agent IA avec 250&nbsp;€</span> <span class="arr">→</span></button>
         </form>
@@ -143,7 +143,7 @@
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
         </div>
         <h3>Demande reçue.</h3>
-        <p class="ql-sub">Un conseiller vous recontacte sous 24 heures. Merci pour votre confiance.</p>
+        <p class="ql-sub">Vous recevez vos accès par e-mail sous 24 heures. Merci pour votre confiance.</p>
       </div>
     </div>`;
   document.body.appendChild(modal);
@@ -164,11 +164,11 @@
     if (variant === 'exit') {
       eyebrow.textContent = 'Avant de partir';
       title.textContent = 'Un dernier point ?';
-      sub.textContent = 'Un conseiller va vous appeler sous 24 h pour finaliser votre inscription. Sans engagement, sans carte bancaire.';
+      sub.textContent = 'Vous recevez vos accès par e-mail sous 24 h. Sans engagement, sans carte bancaire.';
     } else {
       eyebrow.textContent = 'Activation rapide';
       title.textContent = `Activer mon agent IA`;
-      sub.textContent = 'Un conseiller va vous appeler sous 24 h pour finaliser votre inscription.';
+      sub.textContent = 'Vous recevez vos accès par e-mail sous 24 h.';
     }
     // Always reset to form view (in case user already submitted earlier and re-opens)
     formWrap.style.display = '';
