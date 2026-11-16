@@ -1,0 +1,25 @@
+# R1 « Ou part l'argent d'une vente a 60 € » — voix 33,60 s, 22 plans.
+# Pauses relevees : 1,61 / 3,75 / 6,06 / 9,26 / 10,75 / 14,46 / 23,29.
+# La barre de repartition se remplit segment par segment d'une carte a l'autre.
+1.75|cartes/01-soixante.png|fixe
+1.20|sources/p02-carton.png|avant
+1.40|cartes/03-quarante.png|fixe
+1.10|sources/p04-entrepot.png|arriere
+1.40|cartes/05-fournisseur.png|fixe
+1.15|sources/p06-ecran.png|avant
+1.65|cartes/07-publicite.png|fixe
+1.25|cartes/08-trente-cinq.png|fixe
+1.10|sources/p08-terminal.png|avant
+1.40|cartes/09-cascade.png|fixe
+1.50|sources/p10-camion.png|arriere
+1.70|cartes/11-ce-qui-reste.png|fixe
+1.20|sources/p12-bureau.png|avant
+1.60|cartes/12-marges-affichees.png|fixe
+1.20|sources/p14-vitrine.png|avant
+1.90|cartes/13-cout-acquisition.png|fixe
+1.35|sources/p02-carton.png|arriere
+2.60|cartes/15-repartition.png|fixe
+1.40|sources/p04-entrepot.png|avant
+2.20|cartes/18-dix-pour-cent.png|fixe
+1.30|sources/p10-camion.png|avant
+2.25|cartes/16-signature.png|fixe
