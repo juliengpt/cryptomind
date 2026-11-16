@@ -125,10 +125,13 @@ D'autres questions ? Commentaires ouverts.
 ## Avant de programmer
 
 - Vérifier que le bouton de la Page pointe vers `ouvrebox.com/candidature`.
-- Les visuels 1080 × 1080 ne sont **pas encore produits**.
-- Identité disponible : `sites/boutique-ia/brand/ouvrebox-profil-1000.png`,
-  `sites/boutique-ia/brand/ouvrebox-couverture-1640x624.png`.
-  Vert `#1A8917`, corail `#FF7755`, crème `#F7F5F0`, Inter + Instrument Serif italique.
+- **Les neuf visuels 1080 × 1080 sont produits** : `visuels/01-bienvenue.png` …
+  `visuels/09-vos-questions.png`. Un visuel par post, dans l'ordre. Copie dans
+  `C:\Users\v2cloud\Downloads\ouvrebox-posts\`.
+- Aucun visuel ne porte de revenu chiffré — ils restent sponsorisables tels quels.
+- Pour les régénérer ou les modifier : `campaign-analyzer/creatives/ouvrebox/visuels-posts.js` (Playwright, HTML → PNG,
+  même chaîne que la couverture de Page). Identité : vert `#1A8917`, corail `#FF7755`,
+  crème `#F7F5F0`, Inter + Instrument Serif italique.
 
 ## Mise au point sur la portée
 
