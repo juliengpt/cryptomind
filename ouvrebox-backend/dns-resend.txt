@@ -1,0 +1,30 @@
+Enregistrements DNS a poser sur ouvrebox.com dans Cloudflare (DNS > Records).
+Releves directement chez Resend le 17/11/2026 - domaine ee4a3fc1-66a5-4bc4-a729-17fae6589b98,
+statut « not_started » : aucun des quatre n'est encore en place.
+
+1) TXT
+   Nom     : resend._domainkey
+   Contenu : p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC8OF0TNjnoLDNU4IdfAaeRVdLdV6erEiWviDX3b5ysc8QeYNGJZxXjaApPPge5r3LRfemVjO1UJIP9irva6EwnS0CdF9l++2spa9ulMtfdbsoGqcXOnntRVLFxfVpvuxPt8gyaM1BBjszkAxEmSp6Yn983lmJ2iJiBnyavkNyGQwIDAQAB
+   TTL     : Auto
+
+2) MX
+   Nom      : send
+   Serveur  : feedback-smtp.eu-west-1.amazonses.com
+   Priorite : 10
+   TTL      : Auto
+
+3) TXT
+   Nom     : send
+   Contenu : v=spf1 include:amazonses.com ~all
+   TTL     : Auto
+
+4) CNAME
+   Nom    : rsend
+   Cible  : send.forge.rmta.net
+   Proxy  : *** DNS only (nuage GRIS) ***  <- Cloudflare met le proxy par defaut,
+            et le proxy casse la verification. C'est le seul des quatre concerne.
+   TTL    : Auto
+
+Ensuite : la verification Resend se fait en quelques minutes. Tant que le domaine
+n'est pas « verified », tout envoi depuis bonjour@ouvrebox.com est refuse, donc
+aucun client ne peut recevoir son lien de connexion.
