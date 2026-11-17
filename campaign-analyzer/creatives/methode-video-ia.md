@@ -1,303 +1,334 @@
-# Méthode vidéo IA — analyse de la chaîne Maxence Tison
+# Méthode Maxence Tison — notes de lecture intégrale
 
-**Source :** https://www.youtube.com/@maxencetison_fr — 30 vidéos longues, 48 Shorts.
-**Relevé le :** 16/11/2026.
-**Mise à jour du 16/11/2026 :** les transcriptions complètes ont été récupérées via le
-panneau de YouTube dans le navigateur. Trois vidéos, 10 000 mots. La section
-**« Le montage, techniques exactes »** en fin de document en vient directement — ce sont
-ses propres mots, pas une déduction à partir des descriptions.
+**Source :** transcriptions complètes de trois vidéos de la chaîne
+`youtube.com/@maxencetison_fr`, 17 162 mots, relues en entier le 16/11/2026.
 
-Transcriptions brutes conservées dans le dossier de travail de session :
-`transcriptions/tRzNdzGUQYA-pub-ugc.txt`, `BF_VMvkW9Q-3-formats-pub.txt`,
-`JOMQi-4GCAc-ultra-realiste.txt`.
+- `tRzNdzGUQYA` — Pub UGC (5 347 mots)
+- `BF_VMvkW9Q` — Trois formats de pub (7 616 mots)
+- `JOMQi-4GCAc` — Vidéo ultra-réaliste (4 199 mots)
 
----
-
-## Qui c'est, et pourquoi ça compte
-
-Ex-Google et TikTok, 600 K abonnés. Sa chaîne YouTube n'est pas le produit : c'est le
-tunnel vers une communauté payante (Skool « Génération IA »), avec des liens d'affiliation
-Higgsfield et Flora dans chaque description.
-
-**Conséquence pratique :** les descriptions sont exhaustives parce qu'elles servent le SEO
-et la conversion. C'est ce qui les rend lisibles comme documentation. Mais tout est
-orienté vers « inscris-toi pour avoir le fichier » — le dernier maillon manque toujours.
-
-Son sujet n'est pas le tournage. C'est la **vidéo générée par IA** : Higgsfield, Seedance,
-Flora, Nano Banana, HeyGen, Claude pour l'écriture et le montage. Exactement l'outillage
-dont nous disposons.
+> **Note honnête.** Une première version de ce document, écrite le matin du
+> 16/11, ne retenait que quatre principes de surface : voix off continue, clips
+> générés longs et coupés court, B-roll sur les raccords, image de référence
+> volontairement imparfaite. C'était une lecture en diagonale. Les trois reels
+> OuvreBox produits à partir de cette version ne suivent pas la méthode : ils
+> n'ont ni histoire, ni fiches de référence, ni cohérence verrouillée, et le
+> texte y occupe le plein cadre au lieu d'être posé par-dessus l'image. Ce
+> document-ci remplace l'autre.
 
 ---
 
-## 1. Le chiffre qu'il ne faut pas oublier
+## Les trois formats qu'il produit
+
+Il ne fait pas « des vidéos IA ». Il fait trois choses précises, et il nomme
+chacune :
+
+1. **UGC** — une créatrice de contenu présente le produit. Le format qui
+   convertit le mieux en publicité aujourd'hui, et celui que les marques payent
+   plusieurs centaines d'euros la vidéo.
+2. **Spot de pub télé** — pas de témoignage, une tranche de vie, voix off,
+   ~15 plans pour 15 secondes.
+3. **Dialogue animé** — deux personnages, champ/contre-champ, ton humoristique.
+
+Aucun des trois n'est un explicatif à cartes typographiques.
+
+---
+
+## 1. L'histoire d'abord — l'étape que tout le monde saute
+
+> « Cette étape c'est probablement la plus importante alors que beaucoup de
+> personnes vont la bâcler voire la zapper totalement. Une bonne vidéo, avant
+> d'être une bonne qualité d'image ou une bonne génération, c'est avant tout une
+> **bonne histoire**. »
+
+Et le remède au syndrome de la page blanche :
+
+> « Ne pas chercher à réinventer la roue. Le but c'est de partir de quelque
+> chose qui t'a marqué — un film, un livre, une histoire, une vidéo sur Insta —
+> et de l'adapter à ta propre sauce. »
+
+Sur la publicité UGC, la même chose, appliquée littéralement : il part d'une pub
+TikTok concurrente qu'il **télécharge**, et il la décortique.
+
+Puis on raconte l'histoire à Claude avec ses propres mots, et on en ressort une
+**bible** :
+
+> « Ton Claude va te sortir une bible avec les personnages, les décors, les
+> lumières, les grandes règles du film. Et c'est ce document qui va servir de
+> référence pour rédiger l'intégralité des prompts qui vont venir par la suite,
+> et pour garantir une cohérence. »
+
+## 2. Le brief — trois agents, pas un
+
+Sur la pub UGC il monte ce qui imite un brief d'agence :
+
+| Agent | Entrée | Sortie |
+|---|---|---|
+| Analyste vidéo | la pub concurrente | structure, plans, composition, actrice, décor |
+| Transcripteur | la pub concurrente | le script mot à mot |
+| Analyste produit | l'URL de la page produit | cible, arguments marketing, **et dans quel environnement le produit doit se trouver** |
+
+> « L'idée là, c'est de venir mimer ce qu'on aurait comme brief de la part d'une
+> agence. Je reçois des briefs tous les jours : voilà notre produit, qui on est,
+> à qui ça s'adresse, ce qu'on veut mettre en avant, des exemples d'autres
+> collaborations et le style qu'on aimerait que tu réutilises. »
+
+Pour l'analyse d'une vidéo il utilise **Gemini 3.1 Pro**, « probablement l'un des
+meilleurs modèles » sur ce point.
+
+## 3. Le personnage part d'une vraie photo, jamais d'un prompt
+
+C'est le point que j'avais complètement raté.
+
+> « Moi ce que j'aime bien faire, c'est **ne pas** ouvrir Nano Banana ou ChatGPT
+> et dire "fais-moi une athlète dans tel environnement". Je préfère toujours
+> partir d'image d'inspiration. »
+
+Il ouvre **Pinterest**, tape `female athlete`, et prend une **vraie photo d'une
+vraie personne**. Puis il la régénère avec des modifications : changer
+l'arrière-plan, enlever les logos, changer la couleur de cheveux, modifier
+légèrement la forme du visage, la faire regarder caméra. Le but n'est pas de
+copier la personne, c'est d'hériter de son réalisme.
+
+La raison, dite deux fois dans deux vidéos différentes :
+
+> « Quand vous générez sans référence image, vous allez avoir ce look un peu trop
+> parfait, trop bien cadré, bien illuminé, la lumière est nickel, on dirait que
+> c'est un shooting studio. Sauf que là ce qu'on veut c'est un style UGC, et
+> c'est de base pas exactement là où l'IA est bonne. »
+
+Et quand l'image est bonne, elle l'est par ses défauts :
+
+> « L'image est **volontairement imparfaite**. Elle n'est pas parfaitement
+> coiffée, il y a des petits cheveux qui partent partout, elle n'est pas
+> parfaitement cadrée ni éclairée. Mais ça tombe bien, c'est ce qu'on veut. Ce
+> n'est pas une image parfaite, c'est une image qu'**aurait pu prendre** cette
+> créatrice chez elle. »
+
+Sur le choix du modèle d'image, même logique : il compare GPT Image 2.5,
+Nano Banana Pro et Seedream, et garde Seedream — « **c'est pas celles qui sont le
+plus parfaites, mais justement c'est ce niveau d'imperfection que je viens
+chercher** pour avoir quelque chose qui paraisse réel ».
+
+## 4. Les fiches de référence — trois types, toutes obligatoires
+
+**Fiche produit** — le produit sous tous ses angles, boîte ouverte et fermée.
+
+> « Si vous donnez une seule image de votre produit, l'IA ne peut pas avoir
+> toutes les informations, tous les angles, ce qu'il y a derrière, comment la
+> boîte se comporte quand on l'ouvre. Alors que si on donne tous les angles, on
+> réduit le risque d'incohérences. »
+
+**Fiche personnage** — close-up de face, close-up de profil, 3/4 gauche et
+droite, corps entier de face et de dos. Avec une finesse :
+
+> « La tête sur ces corps-là a été enlevée explicitement dans le prompt pour
+> éviter que le modèle se base sur l'intégralité de ce corps, où la tête serait
+> en bien plus petit. Ça permet de s'assurer que le modèle prenne bien en compte
+> ce close-up pour me recréer. »
+
+Et la justification concrète du profil — l'exemple de la boucle d'oreille :
+
+> « Si vous créez une image du côté gauche de son visage et qu'elle a une boucle
+> d'oreille ici, mais que vous régénérez à partir d'une image de référence de
+> face seulement, l'image de face ne sait pas qu'il y a une boucle d'oreille, et
+> donc vous allez avoir des incohérences. »
+
+**Fiche décor** — une par lieu, minimum.
+
+> « C'est une étape que souvent les gens vont avoir tendance à oublier ou à
+> bâcler. Ce sont ces lieux qui vont déterminer tout ce qui va se passer dans la
+> vidéo. »
+
+Dans les prompts de décor, au-delà de la description : **le type de caméra,
+l'objectif, la colorimétrie et le grain** — « et ce qui est important, c'est que
+ce soit **verrouillé de scène en scène** ».
+
+## 5. Le script, puis une vingtaine d'idées de plans
+
+Il demande les deux d'un coup :
+
+> « Je voudrais que tu me donnes un script à faire dire à mon actrice qui va
+> durer environ une vingtaine de secondes, **et une vingtaine d'idées de plans**
+> à faire faire par mon actrice. »
+
+Exemples de plans qu'il obtient : face caméra sur la piste, chaussures en main ;
+gros plan visage ; déballage de la boîte ; gros plan chaussures ; contre-plongée
+où elle montre la chaussure vers la caméra ; détail des lacets serrés ; deux
+pieds qui tapent au sol ; selfie miroir vertical ; marche lente vers la ligne de
+départ.
+
+Puis un second agent transforme chaque idée en prompt vidéo, **séparés par un
+tiret et un retour à la ligne** — uniquement pour pouvoir les découper
+automatiquement et les passer en **batch** au générateur.
+
+Et sur le script :
+
+> « Rebossez toujours les scripts avec votre petit ton humain, comme si vous
+> étiez en train de parler, parce que l'IA ça va toujours sonner un peu trop IA. »
+
+## 6. La génération — en lot, avec les mêmes références partout
+
+Chaque plan est généré avec **exactement les mêmes images de référence** : la
+fiche personnage **et** les photos produit. C'est ça qui tient la cohérence.
+
+Dans la vidéo cinématique, le prompt vidéo contient, dans cet ordre :
+1. la découpe en plans **avec timecodes** — « trois plans : un sur les trois
+   premières secondes, un de la seconde 3 à 5,5, et un de 5,5 à 8 » ;
+2. le style, la texture, le réalisme de la peau ;
+3. **le mappage explicite des références** — « image 1 c'est le voyageur, image 2
+   le chien, image 3 le maître-chien, image 6 la scène » ;
+4. ce qui se passe dans chaque plan.
+
+Pour le spot télé, un seul prompt contient le **shot breakdown complet** :
+
+> « On a une vidéo de 15 secondes et on voit qu'on a **15 shots. Donc une image
+> par seconde.** Chaque shot est ultra bien détaillé. »
+
+**Durées :** clips de 4 s (UGC) ou 5 s (cinéma), jamais 30 s d'un coup —
+> « si tu as un problème de génération à un moment, c'est beaucoup plus facile à
+> récupérer sur un petit clip de 5 secondes que sur une vidéo de 30 ».
+
+**Résolution :** 720p pour tester, et
+> « ça sert à rien d'aller au-delà de 1080p puisque quand vous allez publier sur
+> les réseaux ça va être compressé ».
+
+**La boucle brouillon → validation → montée en qualité** (vidéo cinématique) :
+générer **tous** les clips en 480p, vérifier la cohérence de bout en bout, et
+seulement ensuite passer en 1080p.
+> « Avant d'augmenter la qualité, génère l'intégralité de tes clips pour être
+> sûr qu'ils soient cohérents d'un clip à l'autre et qu'il n'y ait pas de
+> problème dans l'histoire. »
+
+**Dépenser sur l'image, pas sur la vidéo :**
+> « Passe le plus de temps possible sur la génération des images parce que ça
+> coûte bien moins cher. Il vaut mieux sécuriser autant que possible le réalisme
+> du côté des images, puisque ce sont ces images-là qui vont générer les vidéos.
+> Une bonne vidéo, c'est avant tout de bonnes images. »
+
+## 7. On jette beaucoup — et c'est prévu
+
+Sur 14 plans générés pour une pub de 23 secondes, il commente à voix haute :
+
+> « Ce plan-là complètement nul, on dirait qu'elle se prend sur un miroir qui est
+> sur une piste d'athlétisme, ça n'a aucun sens. »
+> « On voit de l'autre côté de la chaussure, ça a complètement merdé, et on n'a
+> pas le bon logo. **C'est pas grave, on pourrait éventuellement utiliser le
+> début.** »
+> « Ce plan-là, un petit peu bizarre, mais il y a peut-être une seconde ou deux à
+> réutiliser. »
+> « La fin est intéressante quand elle court, mais le début où elle part dans
+> l'autre sens n'a aucun sens. »
+
+Le plan de la montre n'est pas utilisé du tout. **Le surplus n'est pas du
+gaspillage, c'est la méthode.**
+
+## 8. La voix
+
+Trois règles, confirmées dans deux vidéos :
+
+1. **Jamais le modèle vidéo pour la parole française.** Sur Seedance :
+   « quand il faut parler français il est très mauvais. Je m'en fous, c'est pas
+   de l'audio que je veux, c'est uniquement de l'image. » Seule exception citée :
+   Gemini Omni Flash 1.1, « il sait parler français plutôt bien ».
+2. **La voix se prompte** comme une image — voix, langue, débit, tonalité,
+   intonation, et les mots à accentuer : « insister avec énergie sur *super
+   légère* ». Il fait écouter la version non promptée puis la version promptée :
+   l'écart est net.
+3. **La cohérence d'un clip à l'autre tient au bloc de description de la voix**,
+   recollé à l'identique dans chaque génération.
+   > « Autant pour l'image il n'y a pas de problème puisqu'on donne la même image
+   > de référence. En revanche pour la voix, on n'a pas cette information. »
+
+Il préfère **Gemini 3.1 Flash TTS** à ElevenLabs pour les voix publicitaires.
+
+## 9. Le montage — et le point que j'avais inversé
+
+**Le texte se pose PAR-DESSUS l'image, en post-production.**
+
+> « Ce qu'on va aussi rajouter au montage, c'est le texte que je suis venu poser
+> tout simplement **au-dessus de ma vidéo**. J'aurais pu le générer directement
+> dans la vidéo, mais honnêtement ça rajoute une complexité qui n'est pas
+> nécessaire, et c'est beaucoup plus facile de venir modifier ce texte, son
+> positionnement, sa couleur, la police, en postprod. »
+
+C'est exactement l'inverse de ce que j'avais fait : des cartes plein cadre qui
+**alternent** avec l'image. Pendant la moitié de la durée, il n'y a alors plus
+aucune image animée à l'écran — et c'est précisément ça qui produit la sensation
+de diaporama.
+
+Le reste du montage :
+
+- **Le B-roll se pose sur le raccord.**
+  > « Ces images de B-roll ont un usage caché : je vais les positionner au
+  > montage **pile au-dessus du raccord** entre clip 1 / clip 2 et clip 2 /
+  > clip 3, pour qu'il n'y ait pas de faux raccord bizarre. »
+- **Extraction de frame pour enchaîner.** La dernière image du plan N devient
+  l'image de référence du plan N+1, pour qu'un geste se poursuive.
+- **Champ/contre-champ.** Un croquis de la géométrie de la scène fait dans Canva,
+  pour que le modèle comprenne les axes — puis retournement horizontal de l'image
+  pour obtenir le contre-champ.
+- **Recaler la voix à la main.** Une réplique tombait trop tôt : il l'a découpée
+  et décalée.
+- **De la musique.** « J'ai rajouté l'audio et également une petite musique pour
+  renforcer l'effet d'une publicité. »
+- **Des fondus sur les sauts sonores.** Entre deux plans où le bruit du moteur
+  n'était pas le même, un fondu plutôt qu'une coupe franche.
+
+## 10. Ce qu'il dit du travail restant
+
+> « Si vous vous dites "ah oui mais il y a encore du montage" — bah oui. Et il y
+> en aura encore longtemps, parce que la vraie créativité c'est ce que vous
+> faites de ces images. L'IA est très bonne pour générer. Mais **l'assemblage, le
+> choix éditorial, le découpage, ça reste à vous**, et c'est comme ça que vous
+> allez vous distinguer. »
+
+Et sur l'enjeu, dans la vidéo cinématique :
+
+> « Ce niveau de réalisme, c'est précisément pour ça que les marques sont prêtes
+> à payer, et c'est ça qui va te distinguer de **l'océan de slop IA** qui inonde
+> les réseaux. »
+
+Les trois symptômes qu'il cite du slop : la peau qui fait plastique ; les
+personnages qui changent de tête d'un plan à l'autre ; les décors incohérents.
+Les trois se règlent par les fiches de référence.
+
+---
+
+## Chiffres
 
 | | |
 |---|---|
-| Shorts analysés | 48 |
-| **Vues médianes** | **1 000** |
-| Vues moyennes | 10 807 |
-| Meilleur short | 444 000 |
-| Part de ce seul short dans le total | **86 %** |
-
-Un créateur à 600 K abonnés fait **mille vues** sur un Short médian. La moyenne est dix
-fois la médiane parce qu'une seule vidéo porte tout.
-
-C'est la donnée la plus utile de toute l'analyse : le format court est une loterie à gains
-très asymétriques. On ne planifie pas sur l'outlier, on planifie sur la médiane, et on
-accepte que le volume soit le seul levier fiable. Corollaire : **une seule créa, aussi
-soignée soit-elle, ne prouve rien.** Il en faut un lot.
+| Clip généré, UGC | 4 s |
+| Clip généré, cinéma | 5 s |
+| Clip monté | 1 à 2 s |
+| Spot télé | 15 s = **15 plans**, un par seconde |
+| Plans générés pour une pub de 23 s | ~14 à 20, dont plusieurs jetés |
+| Test / livraison | 480p ou 720p, puis **1080p maximum** |
+| Film cinéma d'une minute | 180 crédits en brouillon, 980 pour la montée en 1080p, 20 pour les fiches |
 
 ---
 
-## 2. Le workflow de production, reconstitué
-
-Identique d'un guide à l'autre, quel que soit l'outil. C'est la chaîne qui se réutilise,
-pas les modèles — qui changent tous les mois. Ses mots : *« Les modèles changent tous les
-mois. La chaîne, non. »*
-
-### Étape 1 — La fiche personnage (character sheet)
-Toujours en premier, dans les cinq guides. À partir d'**une seule photo**, on génère une
-fiche de référence qui fige le visage. Sans elle, le personnage change de tête d'un plan
-à l'autre — le défaut n°1 qui fait repérer une vidéo IA.
-Même principe pour le produit : **fiche de référence produit** avant toute génération.
-
-### Étape 2 — L'écriture, par Claude
-Il fait d'abord **décortiquer une publicité qui marche déjà**, puis écrire le script, puis
-générer les prompts vidéo plan par plan. Il vend un « skill » Claude qui fait ça.
-À retenir : on ne part pas d'une page blanche, on part d'une référence qui a fait ses preuves.
-
-### Étape 3 — Le shot breakdown
-Chapitre explicite : **« 15 secondes, 15 plans »**. Environ un plan par seconde.
-C'est la différence de rythme la plus nette entre amateur et professionnel. Un plan de
-cinq secondes qui respire, c'est du cinéma ; un plan par seconde, c'est de la publicité.
-
-### Étape 4 — La génération, en deux passes
-**Brouillon en 480p, puis final en 1080p.** Les crédits se brûlent sur les essais, pas sur
-le rendu. Il compte les crédits à l'écran dans chaque vidéo et donne le prix total à la fin.
-
-### Étape 5 — La voix, générée séparément
-Chapitre : *« Le secret : garder la même voix sur les 3 clips »*. Et surtout, dans la
-description du guide UGC :
-
-> *« c'est là que 90 % des pubs IA francophones se font griller : l'image passe,
-> l'oreille ne passe pas. »*
-
-Il génère la voix off **à part**, en TTS dédié, plutôt que de la laisser produire par le
-modèle vidéo. Puis il synchronise.
-
-→ **Nous avons déjà constaté exactement ça** : les voix `seed_audio` de Higgsfield ont un
-accent anglais, et c'est pour cette raison qu'on est passés à ElevenLabs « Nadine ».
-Convergence indépendante : ce point est réel, pas une préférence.
-
-### Étape 6 — Le montage
-- **Les B-roll « et leur usage caché au montage »** : ils servent à masquer les raccords
-  entre deux clips générés, là où la continuité casse.
-- **« Extraire une frame pour enchaîner les plans »** : on prend la dernière image d'un
-  clip comme première image du suivant. C'est la technique de continuité.
-- Assemblage et sous-titres dans CapCut.
-
----
-
-## 3. Ce qui fait repérer une vidéo IA
-
-Sa liste, telle qu'énoncée dans deux descriptions :
-
-1. **La peau qui fait plastique**
-2. **Le personnage qui change de tête d'un plan à l'autre** → résolu par la fiche personnage
-3. **Le décor qui bouge** → résolu par les fiches de décor
-4. **La voix** → résolu par le TTS séparé
-
-Son short le plus direct là-dessus : *« Si ta pub IA se voit, tu ne vends rien. »*
-
----
-
-## 4. Les accroches qui marchent
-
-Médiane 957 vues pour un titre-accroche, 1 200 pour un titre qui est un appel à commenter.
-Le meilleur hors appel à commenter fait 18 000.
-
-| Vues | Accroche | Mécanique |
-|---|---|---|
-| 18 000 | *Claude éteint vraiment les motion designers ?* | Menace sur l'identité professionnelle |
-| 4 800 | *ChatGPT peut maintenant prendre le contrôle de CapCut.* | Révélation de capacité, ton factuel |
-| 3 000 | *POV : t'es matrixé par l'IA* | Code de plateforme |
-| 2 700 | *Claude transforme mon dessin en jeu vidéo.* | Transformation visible |
-| 2 100 | *Tous ces motion designs, je les ai imaginés, Codex les a codés.* | Preuve d'abord, méthode ensuite |
-| 1 700 | *Cette pub n'est partie que d'UNE photo de plat déjà dressé.* | Disproportion entrée / sortie |
-| 1 300 | *Tu vois du contenu 100 % IA tous les jours. Et tu ne le sais pas.* | Accusation d'ignorance |
-| 968 | *Tu utilises Nano Banana Pro… Et tu t'arrêtes là.* | Compétence reconnue, puis insuffisance |
-| 328 | *3 dessins sur papier. 3 animations finies. 0 logiciel de motion design.* | Triplet chiffré avec un zéro |
-
-**Cinq structures réutilisables :**
-1. **Menace sur l'identité** — « X remplace-t-il vraiment les Y ? »
-2. **Disproportion entrée/sortie** — « Cette pub n'est partie que d'UNE photo. »
-3. **Seconde personne + insuffisance** — « Tu fais X. Et tu t'arrêtes là. »
-4. **Triplet chiffré avec un zéro** — « 3 dessins. 3 animations. 0 logiciel. »
-5. **Démenti du lieu commun** — « La plupart des affiches IA sont moches. Le modèle, lui,
-   n'y est pour rien. »
-
-Aucune ne promet un gain. Toutes promettent un **écart** : entre ce que le spectateur
-croit possible et ce qu'il va voir.
-
-### Le moteur de distribution
-20 Shorts sur 48 ont pour titre un **appel à commenter un mot-clé** (« Commente CHIEN »,
-« Commente ADS », « Commente REELS »). C'est du Manychat : le commentaire déclenche un
-message privé automatique avec le lien. Il a une vidéo de 32 minutes rien que sur ce
-système. Médiane 1 200 vues contre 957 — ça ne coûte rien en portée et ça convertit en
-contacts directs.
-
----
-
-## 5. Ce qui s'applique à nous, et ce qui ne s'applique pas
-
-### Applicable immédiatement
-- La **fiche personnage / fiche produit** avant toute génération.
-- **Claude écrit le shot breakdown**, un plan par seconde.
-- **Brouillon 480p puis 1080p.**
-- **Voix TTS générée à part** — déjà notre pratique avec ElevenLabs.
-- **B-roll pour masquer les raccords**, frame extraite pour enchaîner.
-- **Un lot de créas, pas une seule.** La médiane commande.
-
-### À écarter
-**L'UGC avec acteur généré, pour nos produits.** Sa méthode phare consiste à fabriquer une
-actrice qui n'existe pas et à lui faire dire un témoignage. Pour des capsules de chicorée,
-c'est une figure publicitaire banale. Pour **OuvreBox** (opportunité de revenus) et plus
-encore pour **Capital Nexus** (produit financier), un faux client qui témoigne est un
-témoignage fabriqué — interdit par les règles Meta sur les produits financiers, et c'est
-une pratique trompeuse au sens du droit de la consommation.
-
-Ce qui reste ouvert et large : **motion design, démonstration produit, explicatif, plans
-d'ambiance, voix off sans visage.** Les trois quarts de sa méthode tiennent là-dedans.
-
----
-
-## 6. Le montage, techniques exactes
-
-Tiré mot pour mot des transcriptions. C'est la partie qui manquait.
-
-### Le principe qui commande tout le reste
-
-> *« L'idée c'était d'avoir une vidéo où on n'a pas une créatrice face caméra qui nous
-> débite son script, mais plutôt quelqu'un qui récite un script en voix off, avec
-> différentes images qui vont apparaître et changer toutes les secondes. »*
-
-**Voix off continue + images qui changent chaque seconde.** Ce n'est pas un choix
-esthétique, c'est ce qui résout trois problèmes d'un coup : plus de synchronisation
-labiale à réussir, plus de raccord audio audible entre les clips, et un rythme
-publicitaire au lieu d'un rythme de témoignage.
-
-### Générer long, couper court
-
-> *« J'ai volontairement mis des clips relativement courts qui vont durer uniquement
-> 4 secondes, puisque après le but c'est qu'au montage on les découpe de manière encore
-> plus courte pour avoir des clips qui font une ou deux secondes seulement. »*
-
-Il génère **14 plans de 4 s pour une publicité finale de 23 s**. Le ratio est d'environ
-2,5 fois la matière nécessaire.
-
-### Récupérer les secondes utilisables d'un plan raté
-
-Il commente ses propres rebuts à voix haute, et c'est instructif :
-
-> *« Ce plan-là, on se dirait tiens c'est plutôt bien. Mais en fait, on voit de l'autre
-> côté de la chaussure, ça a complètement merdé, et on n'a pas du tout le bon logo. C'est
-> pas grave, on pourrait éventuellement utiliser le début. »*
-> *« Ce plan-là un petit peu bizarre, mais il y a peut-être une seconde ou deux qu'on va
-> pouvoir réutiliser. »*
-
-**Un plan défectueux n'est pas jeté : on en garde la seconde propre.** C'est possible
-précisément parce qu'on ne monte que des plans d'une à deux secondes.
-
-### Le B-roll se pose sur le raccord
-
-> *« Ces images de B-roll ont un usage caché : je vais venir les positionner au moment du
-> montage **pile au-dessus du raccord** entre clip 1 / clip 2 et clip 2 / clip 3, pour
-> qu'il n'y ait pas de faux raccord bizarre. »*
-
-L'audio est continu, donc l'oreille ne décroche pas ; le B-roll couvre la rupture visuelle
-au même instant. C'est la technique la plus directement transposable, et la moins évidente.
-
-### Enchaîner deux plans par extraction de frame
-
-> *« J'ai utilisé cette image de fin de la vidéo. On a un petit module pour extraire des
-> frames, pour avoir cette image où elle est en train de tendre sa tasse, et me servir de
-> cette image pour animer la vidéo d'après. »*
-
-**La dernière image du plan N devient l'image de référence du plan N+1.** Le geste se
-poursuit d'un clip à l'autre sans rupture.
-
-### Le champ / contre-champ
-
-Pour une scène à deux personnages, il dessine d'abord **un croquis de la géométrie de la
-scène dans Canva** pour que le modèle comprenne les axes — sinon il plaçait la fenêtre
-derrière les deux interlocuteurs. Puis il **retourne l'image horizontalement** pour
-obtenir le contre-champ.
-
-### L'image de référence doit être imparfaite
-
-> *« L'image est volontairement imparfaite. On voit qu'elle n'est pas parfaitement coiffée,
-> il y a des petits cheveux qui partent partout. Elle n'est pas parfaitement cadrée, pas
-> parfaitement illuminée. Mais ça tombe bien, parce que c'est ce qu'on veut. Ce n'est pas
-> une image parfaite, c'est une image qu'aurait pu prendre cette créatrice chez elle. »*
-
-Et la règle qui en découle :
-
-> *« Une bonne vidéo, c'est avant tout une bonne image. Si vous avez une vidéo un peu trop
-> fake, c'est que l'image de référence que vous aviez utilisée n'était pas très bonne. »*
-
-### La voix, trois règles
-
-1. **Jamais le modèle vidéo pour du français.** Sur Seedance : *« quand il faut parler
-   français, il est très mauvais. Là, je m'en fous, c'est pas de l'audio que je veux,
-   c'est uniquement de l'image. »* Exception : Gemini Omni Flash 1.1, *« il sait parler
-   français plutôt bien »*.
-2. **La voix se prompte comme une image.** Sans prompt, le TTS est plat. Il fait écrire le
-   prompt TTS par Claude : voix, langue, débit, tonalité, et les mots à accentuer —
-   *« insister avec énergie sur “super légère”, “vrai renvoi d'énergie” »*.
-3. **La cohérence de voix entre clips tient à la description, pas au modèle.** *« Pour
-   l'image il n'y a pas de problème puisqu'à chaque fois on donne la même image de
-   référence. En revanche pour la voix, on n'a pas cette information. »* Il colle donc
-   **le même bloc de description de voix dans chaque prompt**.
-
-Son choix : **Gemini 3.1 Flash TTS**, *« un peu meilleur qu'ElevenLabs »* pour les voix
-publicitaires. À tester contre notre « Nadine ».
-
-### Le script doit repasser par une bouche humaine
-
-> *« Ce que je vous conseille, c'est de toujours rebosser les scripts avec vous, votre
-> petit ton humain, comme si vous étiez en train de parler. Parce que l'IA, ça va toujours
-> sonner un peu trop IA. »*
-
-### Contraintes chiffrées
-
-| | |
-|---|---|
-| Clip généré, durée max | **10 s** (donc une pub de 30 s = 3 prompts minimum) |
-| Clip généré, durée visée | **4 s** |
-| Clip monté | **1 à 2 s** |
-| Spot télé | **15 s = 15 plans**, un par seconde |
-| Résolution de test | 720p |
-| Résolution de livraison | **1080p, jamais plus** — les réseaux recompressent |
-| Script UGC | ~20 s, rendu final 23 s |
-
-### Et ce qu'il dit sur ce qui reste humain
-
-> *« Si vous vous dites “ah oui, mais il y a encore du montage” — bah oui, il y a encore du
-> montage. Et il y en aura probablement pendant encore longtemps, parce que la vraie
-> créativité c'est ce que vous allez faire de la génération de ces images. L'IA est très
-> bonne pour générer du contenu, mais l'assemblage, le choix éditorial, le découpage, ça
-> reste à vous. »*
-
----
-
-## 7. Vidéos à revoir soi-même
-
-Je n'ai pas pu les regarder. Par ordre d'utilité :
-
-| Vidéo | Vues | Pourquoi |
-|---|---|---|
-| [Créer 3 formats de pubs avec l'IA](https://www.youtube.com/watch?v=-BF_VMvkW9Q) | 2,6 k | Le plus complet : 20 chapitres, trois formats, le shot breakdown, la voix |
-| [Vidéos ULTRA réalistes (4 étapes)](https://www.youtube.com/watch?v=JOMQi-4GCAc) | 4,1 k | Entièrement sur Higgsfield — notre outil |
-| [Pub UGC avec l'IA](https://www.youtube.com/watch?v=tRzNdzGUQYA) | 5,0 k | Le problème de la voix française, traité de front |
-| [Vidéos IA mieux que 99 % des gens](https://www.youtube.com/watch?v=3XA_4EKYWwA) | 26 k | Débutant, de zéro, avec les coûts |
-| [Motion Design PRO avec Claude](https://www.youtube.com/watch?v=DBQqB8eqpFI) | 277 k | Son plus gros succès, sans acteur ni visage |
+## Application à OuvreBox
+
+**Le format UGC est à écarter**, malgré son efficacité. Il repose sur une fausse
+créatrice qui témoigne. Le site porte déjà trois faux témoignages nominatifs
+(photos Unsplash, identités inventées) que j'ai signalés comme pratique
+commerciale trompeuse — en ajouter en vidéo aggraverait le problème sur un
+service de création de société.
+
+**Le format spot télé est le bon.** Pas de témoignage, une tranche de vie, voix
+off, 15 plans pour 15 secondes. Reste à faire, dans l'ordre :
+
+1. Décortiquer deux ou trois publicités existantes de services B2C — pas de
+   concurrent direct crédible, donc chercher du côté des néobanques et des
+   services comptables en ligne.
+2. Écrire l'histoire, puis la bible.
+3. Fiche personnage (depuis une vraie photo Pinterest, pas un prompt) et fiches
+   décor pour chaque lieu, avec caméra, objectif, colorimétrie et grain
+   verrouillés.
+4. Script ~20 s retravaillé à l'oral, puis ~20 idées de plans.
+5. Génération en lot, mêmes références partout, 4 s par clip, en brouillon.
+6. Validation de l'enchaînement complet avant toute montée en qualité.
+7. Montage : coupe à 1-2 s, B-roll sur les raccords, **texte posé par-dessus
+   l'image**, voix off promptée, musique.

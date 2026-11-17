@@ -1,0 +1,23 @@
+# S1 « On construit, vous decidez » — spot telé, voix 15,84 s, 15 plans.
+# Un plan par seconde, la regle du spot telé chez Tison.
+# Segments de parole : 0,00-1,86 / 2,19-3,13 / 3,37-4,39 / 4,63-5,73 /
+# 5,94-6,84 / 7,07-8,63 / 8,98-11,27 / 11,81-14,41 / 14,77-15,70.
+#
+# duree|fichier|entree   entree = point d'entree dans le clip de 4,04 s.
+# Aucune carte plein cadre : le texte arrive en incrustation, par-dessus
+# l'image, via S1-montage.sh.
+1.10|clips-s1/s01-verse.mp4|1.0
+1.09|clips-s1/s02-tasse.mp4|0.9
+1.18|clips-s1/s03-fenetre.mp4|1.2
+1.26|clips-s1/s04-cheveux.mp4|0.8
+1.26|clips-s1/s05-marche.mp4|1.0
+1.18|clips-s1/s06-pas.mp4|0.8
+0.95|clips-s1/s07-assoit.mp4|1.4
+0.96|clips-s1/s08-visage.mp4|1.0
+0.96|clips-s1/s09-pouce.mp4|1.2
+0.94|clips-s1/s10-repose.mp4|1.0
+0.93|clips-s1/s11-sort-rue.mp4|1.5
+1.00|clips-s1/s12-canape.mp4|1.0
+1.00|clips-s1/s13-referme.mp4|1.8
+1.00|clips-s1/s14-se-leve.mp4|1.4
+1.03|clips-s1/s14-se-leve.mp4|3.0

@@ -3,20 +3,20 @@
 # Chaque pastille numerotee tombe sur « La premiere / deuxieme / troisieme ».
 # La carte « Radiee. » se termine pile sur le mot dans la voix (24,05 s).
 2.15|cartes-r3/01-trois-erreurs.png|fixe
-1.10|sources/q03-route.png|avant
+1.10|clips/c-route.mp4|0.5
 1.95|cartes-r3/02-erreur-1.png|fixe
-1.25|sources/q02-boutique-vide.png|avant
+1.25|clips/c-boutique-vide.mp4|0.6
 1.85|cartes-r3/03-desert.png|fixe
-1.20|sources/q03-route.png|arriere
-1.25|sources/q02-boutique-vide.png|arriere
+1.20|clips/c-route.mp4|2.4
+1.25|clips/c-boutique-vide.mp4|2.5
 1.95|cartes-r3/04-erreur-2.png|fixe
-1.25|sources/q05-calendrier.png|avant
+1.25|clips/c-calendrier.mp4|1.5
 2.05|cartes-r3/05-test-interrompu.png|fixe
-1.05|sources/q06-colis-poussiere.png|avant
+1.05|clips/c-colis-poussiere.mp4|0.5
 1.95|cartes-r3/06-erreur-3.png|fixe
-1.35|sources/p12-bureau.png|avant
-1.30|sources/q04-enveloppe.png|arriere
+1.35|clips/c-bureau.mp4|0.5
+1.30|clips/c-enveloppe.mp4|0.6
 2.40|cartes-r3/07-radiee.png|fixe
-1.25|sources/p04-entrepot.png|avant
-1.40|sources/q04-enveloppe.png|avant
+1.25|clips/c-entrepot.mp4|1.4
+1.40|clips/c-enveloppe.mp4|2.3
 2.74|cartes-r3/08-signature.png|fixe

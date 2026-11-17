@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ouvrir mon dossier — OuvreBox</title>
+<meta name="description" content="Ouvrez votre dossier OuvreBox : deux informations, quatre déclarations. Les justificatifs se déposent ensuite dans votre espace." />
+<meta name="robots" content="noindex, follow" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF; --bg-alt:#F7F5F0; --fg:#0E0E10; --fg-soft:#2C2C30;
+    --fg-muted:#5F6770; --fg-dim:#9AA0A8;
+    --shopify:#1A8917; --shopify-dark:#0F6A0E; --shopify-soft:#E3F4DA;
+    --accent:#FF7755; --line:#E6E6E1; --line-strong:#D2D2CC; --red:#D33A1E;
+    --shadow-sm:0 1px 2px rgba(14,14,16,.04), 0 2px 8px rgba(14,14,16,.04);
+    --shadow-md:0 4px 12px -2px rgba(14,14,16,.06), 0 18px 40px -18px rgba(14,14,16,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg-alt);color:var(--fg);font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  em{font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--shopify)}
+  a{color:var(--shopify-dark)}
+
+  .bar{background:var(--bg);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:760px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;
+    justify-content:space-between;gap:16px}
+  .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);
+    font-weight:700;letter-spacing:-.02em;font-size:17px}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--shopify);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:0}
+  .bar-back{font-size:14px;color:var(--fg-muted);text-decoration:none}
+  .bar-back:hover{color:var(--fg)}
+
+  main{max-width:760px;margin:0 auto;padding:44px 20px 80px}
+  .head h1{font-size:clamp(30px,5.4vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.06}
+  .head h1 em{letter-spacing:-.01em}
+  .lede{margin-top:16px;font-size:17px;line-height:1.6;color:var(--fg-soft);max-width:56ch}
+  .meta-line{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--shopify-soft);
+    color:var(--shopify-dark);border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:600}
+
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    box-shadow:var(--shadow-sm);padding:30px 28px;margin-top:34px}
+  @media(max-width:560px){.card{padding:24px 18px;border-radius:14px}}
+
+  .grp{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  @media(max-width:560px){.grp{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field > label{font-size:13.5px;font-weight:600;color:var(--fg-soft)}
+  .field input{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line-strong);border-radius:10px;padding:13px 14px;
+    transition:border-color .15s, box-shadow .15s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus{outline:none;border-color:var(--shopify);
+    box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .field input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 3px rgba(211,58,30,.12)}
+  .err{font-size:12.5px;color:var(--red);font-weight:500;min-height:0}
+
+  fieldset{border:0;margin-top:30px}
+  legend{font-size:13.5px;font-weight:600;color:var(--fg-soft);padding:0}
+  .fs-note{margin-top:7px;font-size:13.5px;line-height:1.55;color:var(--fg-muted);max-width:62ch}
+  .decls{margin-top:16px;display:grid;gap:10px}
+  .decl{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line-strong);
+    border-radius:11px;padding:15px 16px;cursor:pointer;background:var(--bg);
+    transition:border-color .15s, background .15s}
+  .decl:hover{border-color:var(--fg-dim)}
+  .decl:has(input:checked){border-color:var(--shopify);background:var(--shopify-soft)}
+  .decl:has(input:focus-visible){box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .decl input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:21px;height:21px;
+    margin-top:1px;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--bg);
+    cursor:pointer;position:relative;transition:background .15s, border-color .15s}
+  .decl input:checked{background:var(--shopify);border-color:var(--shopify)}
+  .decl input:checked::after{content:"";position:absolute;left:6px;top:2.5px;width:5px;height:10px;
+    border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+  .decl-t{font-size:15px;font-weight:600;color:var(--fg);line-height:1.4}
+  .decl-s{margin-top:4px;font-size:13px;color:var(--fg-muted);line-height:1.5}
+
+  /* Annonce du cout : doit etre lue avant de cocher, jamais decouverte plus tard. */
+  .cout{margin-top:26px;border:1px solid var(--line-strong);border-radius:12px;
+    padding:18px 18px 16px;background:var(--bg-alt)}
+  .cout-t{font-size:14px;font-weight:700;color:var(--fg);letter-spacing:-.01em}
+  .cout ul{margin-top:11px;list-style:none;display:grid;gap:8px}
+  .cout li{display:flex;gap:9px;align-items:baseline;font-size:13.5px;line-height:1.5;color:var(--fg-soft)}
+  .cout li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;
+    background:var(--fg-dim);transform:translateY(-2px)}
+  .cout b{color:var(--fg);font-weight:600}
+  .cout-p{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--fg-muted)}
+
+  .consent{margin-top:26px;display:flex;gap:11px;align-items:flex-start;
+    font-size:13px;color:var(--fg-muted);line-height:1.55}
+  .consent input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:19px;height:19px;
+    border:1.5px solid var(--line-strong);border-radius:5px;background:var(--bg);cursor:pointer;
+    position:relative;margin-top:1px}
+  .consent input:checked{background:var(--shopify);border-color:var(--shopify)}
+  .consent input:checked::after{content:"";position:absolute;left:5.5px;top:2px;width:4px;height:9px;
+    border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+
+  .submit{margin-top:26px}
+  .btn{width:100%;font:inherit;font-size:16px;font-weight:600;color:#fff;background:var(--shopify);
+    border:0;border-radius:11px;padding:16px 20px;cursor:pointer;display:inline-flex;
+    align-items:center;justify-content:center;gap:10px;transition:background .15s, transform .08s}
+  .btn:hover:not(:disabled){background:var(--shopify-dark)}
+  .btn:active:not(:disabled){transform:translateY(1px)}
+  .btn:disabled{background:#C9D3C6;cursor:not-allowed}
+  .why{margin-top:11px;font-size:13px;color:var(--fg-muted);text-align:center;min-height:19px}
+  .why.bad{color:var(--red);font-weight:500}
+
+  .next{margin-top:44px}
+  .next h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .next ol{margin-top:18px;list-style:none;display:grid;gap:16px}
+  .next li{display:flex;gap:14px;align-items:flex-start}
+  .next .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--fg);color:#fff;
+    display:grid;place-items:center;font-size:12.5px;font-weight:700}
+  .next .nt{font-size:15px;font-weight:600;color:var(--fg)}
+  .next .ns{margin-top:3px;font-size:14px;color:var(--fg-muted);line-height:1.55}
+
+  .legal{margin-top:40px;padding-top:26px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--fg-dim);line-height:1.6}
+  .legal a{color:var(--fg-muted)}
+
+  /* etat de reussite */
+  .done{display:none;text-align:center;padding:16px 4px 8px}
+  .done.on{display:block}
+  .done-ico{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--shopify-soft);
+    display:grid;place-items:center}
+  .done h2{margin-top:20px;font-size:25px;font-weight:700;letter-spacing:-.025em}
+  .done p{margin-top:12px;font-size:15.5px;color:var(--fg-soft);line-height:1.6;
+    max-width:46ch;margin-left:auto;margin-right:auto}
+  .done .mail{font-weight:600;color:var(--fg)}
+  form.gone{display:none}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a href="/" class="logo"><span class="logo-mark">O</span><span>OuvreBox</span></a>
+    <a href="/" class="bar-back">← Retour au site</a>
+  </div>
+</header>
+
+<main>
+  <div class="head">
+    <h1>Votre dossier <em>commence ici.</em></h1>
+    <p class="lede">Deux informations et quatre déclarations. Aucun document à téléverser
+      maintenant : les justificatifs se déposent ensuite, dans votre espace.</p>
+    <div class="meta-line">
+      <span class="chip">Environ 30 secondes</span>
+      <span class="chip">Sans engagement</span>
+      <span class="chip">Aucun appel téléphonique</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <!-- Formulaire masque dans les enregistrements de session : il porte des donnees
+         personnelles et une declaration relative aux interdictions de gerer. -->
+    <form id="f" novalidate data-clarity-mask="true" data-clarity-unmask="false">
+      <div class="grp">
+        <div class="field">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name"
+                 placeholder="Camille" required autofocus />
+          <span class="err" id="e-prenom"></span>
+        </div>
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email"
+                 inputmode="email" placeholder="camille@exemple.fr" required />
+          <span class="err" id="e-email"></span>
+        </div>
+      </div>
+
+      <fieldset>
+        <legend>Quatre points à confirmer</legend>
+        <p class="fs-note">Ces quatre conditions sont celles de l'immatriculation d'une
+          société au Royaume-Uni. Cochez-les si elles sont vraies aujourd'hui — nous vous
+          demanderons les pièces correspondantes dans votre espace, pas ici.</p>
+
+        <div class="decls">
+          <label class="decl">
+            <input type="checkbox" name="d_identite" required />
+            <span>
+              <span class="decl-t">Je détiens une pièce d'identité ou un passeport en cours de validité.</span>
+              <span class="decl-s">Carte nationale d'identité ou passeport, non expiré. Companies House exige une identité vérifiable pour tout dirigeant.</span>
+            </span>
+          </label>
+
+          <label class="decl">
+            <input type="checkbox" name="d_domicile" required />
+            <span>
+              <span class="decl-t">Je peux fournir un justificatif de domicile de moins de trois mois.</span>
+              <span class="decl-s">Facture d'énergie, de téléphone fixe, d'eau, avis d'imposition ou relevé bancaire à votre nom et à votre adresse.</span>
+            </span>
+          </label>
+
+          <label class="decl">
+            <input type="checkbox" name="d_carte" required />
+            <span>
+              <span class="decl-t">Je détiens une carte bancaire internationale à mon nom.</span>
+              <span class="decl-s">Visa ou Mastercard, débit ou crédit, acceptée à l'international. Elle sert à ouvrir et alimenter les comptes de la société.</span>
+            </span>
+          </label>
+
+          <label class="decl">
+            <input type="checkbox" name="d_dirigeant" required />
+            <span>
+              <span class="decl-t">Je ne fais l'objet d'aucune interdiction de gérer ni d'aucune décision de disqualification de dirigeant.</span>
+              <span class="decl-s">C'est la déclaration que tout dirigeant signe auprès de Companies House. Nous ne vous demandons aucun extrait de casier judiciaire.</span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="cout">
+        <div class="cout-t">Ce que vous aurez à payer</div>
+        <ul>
+          <li><b>Environ 200 £</b> (soit à peu près 230 €) pour constituer la société,
+            frais de Companies House compris.</li>
+          <li><b>De 210 à 360 £ par an</b> ensuite, pour la maintenir : déclaration annuelle
+            obligatoire et adresse de siège au Royaume-Uni.</li>
+        </ul>
+        <p class="cout-p">Ces montants se règlent <b>directement à l'agent d'immatriculation</b>,
+          après que nous ayons validé votre dossier — jamais avant. OuvreBox n'encaisse rien
+          et ne perçoit aucune part de ces frais. Notre accompagnement, lui, n'a pas de frais
+          d'entrée : nous sommes rémunérés sur la répartition des ventes.</p>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" name="consent" required />
+        <span>J'accepte que mes informations soient utilisées pour étudier mon dossier et
+          m'envoyer mon accès. J'ai lu la
+          <a href="/privacy" target="_blank" rel="noopener">politique de confidentialité</a>
+          et les <a href="/terms" target="_blank" rel="noopener">conditions</a>.</span>
+      </label>
+
+      <div class="submit">
+        <button class="btn" id="go" type="submit" disabled>
+          Ouvrir mon dossier <span aria-hidden="true">→</span>
+        </button>
+        <p class="why" id="why" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div class="done" id="done" role="status" aria-live="polite">
+      <div class="done-ico">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0F6A0E"
+             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h2 id="done-t">Dossier ouvert.</h2>
+      <p id="done-p"></p>
+    </div>
+  </div>
+
+  <section class="next" id="suite">
+    <h2>Ce qui se passe ensuite</h2>
+    <ol>
+      <li>
+        <span class="n">1</span>
+        <span>
+          <span class="nt">Vous recevez un lien de connexion par e-mail.</span>
+          <span class="ns">Pas de mot de passe à retenir. Le lien ouvre votre espace personnel.</span>
+        </span>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <span>
+          <span class="nt">Vous déposez vos deux justificatifs dans votre espace.</span>
+          <span class="ns">Pièce d'identité et justificatif de domicile. Nous contrôlons le dossier et nous vous le disons — vous n&rsquo;avez rien à relancer.</span>
+        </span>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <span>
+          <span class="nt">Une messagerie s'ouvre avec notre équipe.</span>
+          <span class="ns">On termine l'immatriculation avec vous, par écrit, à votre rythme. C'est à ce moment que vous réglez la constitution, directement à l'agent.</span>
+        </span>
+      </li>
+      <li>
+        <span class="n">4</span>
+        <span>
+          <span class="nt">Vous ouvrez les comptes de votre société.</span>
+          <span class="ns">Un compte Wise pour la banque, un compte Stripe pour encaisser les ventes — les deux à votre nom et au nom de votre société. Nous vous guidons pas à pas ; les vérifications d'identité, elles, ne peuvent être faites que par vous.</span>
+        </span>
+      </li>
+    </ol>
+  </section>
+
+  <p class="legal">
+    Ouvrir un dossier n'engage à rien et ne constitue pas une souscription. OuvreBox constitue
+    votre société au Royaume-Uni auprès de Companies House et l'exploite en mandat de gestion
+    révocable, avec un préavis de trente jours. Le gérant perçoit 10 % du chiffre d'affaires de
+    sa boutique ; les 90 % restants couvrent fournisseurs, publicité, taxes et gestion. Nous ne
+    communiquons aucune projection de revenu : le résultat dépend du marché, du budget
+    publicitaire engagé et du temps consacré au suivi. Une boutique peut ne rien rapporter, et
+    le e-commerce comporte un risque de perte du capital initial.
+    <a href="/mentions">Mentions légales</a> · <a href="/privacy">Confidentialité</a> ·
+    <a href="/terms">Conditions</a>
+  </p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var form   = document.getElementById('f');
+  var go     = document.getElementById('go');
+  var why    = document.getElementById('why');
+  var done   = document.getElementById('done');
+  var doneT  = document.getElementById('done-t');
+  var doneP  = document.getElementById('done-p');
+  var prenom = document.getElementById('prenom');
+  var email  = document.getElementById('email');
+
+  // Point de secours : si l'API n'est pas encore deployee, le lead part quand meme
+  // vers le collecteur existant. On ne perd aucun dossier pendant la mise en place.
+  var API      = '/api/inscription';
+  var SECOURS  = 'https://script.google.com/macros/s/AKfycbxFSjheiMjGA9tYY5vA9M7j8r-yhb1BYl42BI4Epqk3v4cE_8ud-J8BENVl2DWiwN95Ug/exec';
+
+  // --- validation ---------------------------------------------------------
+  // Volontairement stricte sur la forme, jamais sur l'existence : on ne refuse
+  // pas une adresse valide parce qu'elle sort de l'ordinaire.
+  function emailOk(v) {
+    v = String(v || '').trim();
+    if (v.length < 6 || v.length > 254) return false;
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v)) return false;
+    return !/\.\.|^\.|\.@|@\./.test(v);
+  }
+  function prenomOk(v) { return String(v || '').trim().length >= 2; }
+
+  function marque(input, cible, msg) {
+    document.getElementById(cible).textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  // Les champs ne sont juges qu'une fois quittes : rien ne rougit pendant la frappe.
+  prenom.addEventListener('blur', function () {
+    marque(prenom, 'e-prenom', prenom.value && !prenomOk(prenom.value) ? 'Indiquez votre prénom.' : '');
+  });
+  email.addEventListener('blur', function () {
+    marque(email, 'e-email', email.value && !emailOk(email.value) ? 'Cette adresse semble incomplète.' : '');
+  });
+  prenom.addEventListener('input', function () { if (prenomOk(prenom.value)) marque(prenom, 'e-prenom', ''); });
+  email.addEventListener('input', function () { if (emailOk(email.value)) marque(email, 'e-email', ''); });
+
+  // --- etat du bouton : toujours dire POURQUOI il est bloque ---------------
+  function manquants() {
+    var m = [];
+    if (!prenomOk(prenom.value)) m.push('prenom');
+    if (!emailOk(email.value))   m.push('email');
+    var cases = form.querySelectorAll('.decl input[type=checkbox]');
+    var n = 0;
+    for (var i = 0; i < cases.length; i++) if (!cases[i].checked) n++;
+    if (n) m.push(n === 1 ? '1 déclaration' : n + ' déclarations');
+    if (!form.querySelector('.consent input').checked) m.push('consentement');
+    return m;
+  }
+
+  function rafraichir() {
+    var m = manquants();
+    go.disabled = m.length > 0;
+    if (!m.length) { why.textContent = ''; why.className = 'why'; return; }
+    why.className = 'why';
+    if (m.length === 1 && /déclaration/.test(m[0])) { why.textContent = 'Il reste ' + m[0] + ' à cocher.'; return; }
+    why.textContent = '';
+  }
+
+  form.addEventListener('input', rafraichir);
+  form.addEventListener('change', rafraichir);
+
+  // --- envoi --------------------------------------------------------------
+  var envoye = false;
+
+  function charge() {
+    var cases = {};
+    ['d_identite', 'd_domicile', 'd_carte', 'd_dirigeant'].forEach(function (k) {
+      cases[k] = !!form.querySelector('[name=' + k + ']').checked;
+    });
+    return {
+      prenom: prenom.value.trim(),
+      email: email.value.trim().toLowerCase(),
+      declarations: cases,
+      consent: true,
+      source: 'inscription',
+      page: location.pathname,
+      referrer: document.referrer || '',
+      // Parametres de campagne, pour rattacher le lead a son annonce.
+      utm: ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid']
+        .reduce(function (a, k) {
+          var v = new URLSearchParams(location.search).get(k);
+          if (v) a[k] = v;
+          return a;
+        }, {}),
+      locale: navigator.language || '',
+      tz: (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ''; } })(),
+      at: new Date().toISOString()
+    };
+  }
+
+  function secours(d) {
+    // Transport par image : fonctionne sans CORS sur le collecteur existant.
+    var p = new URLSearchParams({
+      firstName: d.prenom, lastName: '', email: d.email, phone: '',
+      experience: 'Inscription | identite:' + d.declarations.d_identite
+        + ' domicile:' + d.declarations.d_domicile
+        + ' carte:' + d.declarations.d_carte
+        + ' dirigeant:' + d.declarations.d_dirigeant,
+      date: new Date().toLocaleString('fr-FR'),
+      source: location.hostname + '_inscription'
+    });
+    var img = new Image();
+    img.src = SECOURS + '?' + p.toString();
+  }
+
+  function reussite(avecEmail, adresse) {
+    form.classList.add('gone');
+    done.classList.add('on');
+    if (avecEmail) {
+      doneT.textContent = 'Votre accès est parti.';
+      doneP.innerHTML = 'Nous venons d’envoyer votre lien de connexion à '
+        + '<span class="mail"></span>. Il est valable une heure. '
+        + 'Si vous ne le voyez pas, regardez dans les indésirables.';
+      doneP.querySelector('.mail').textContent = adresse;
+    } else {
+      doneT.textContent = 'Dossier ouvert.';
+      doneP.textContent = 'Nous avons bien reçu votre demande et nous vous écrivons très '
+        + 'prochainement avec votre accès. Vous n’avez rien d’autre à faire.';
+    }
+    try { if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { currency: 'EUR', value: 0 }); } catch (e) {}
+    try { if (typeof fbq !== 'undefined') fbq('track', 'Lead'); } catch (e) {}
+    document.getElementById('suite').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (envoye) return;
+    if (manquants().length) { rafraichir(); return; }
+
+    envoye = true;
+    go.disabled = true;
+    go.textContent = 'Envoi…';
+    why.textContent = '';
+    why.className = 'why';
+
+    var d = charge();
+
+    // On tente l'API (qui envoie le lien de connexion). En cas d'echec, on bascule
+    // sur le collecteur de secours et on le dit honnetement a la personne : pas de
+    // « verifiez votre boite » si aucun e-mail n'est parti.
+    var minuteur = setTimeout(function () { basculer(); }, 9000);
+    var fini = false;
+
+    function basculer() {
+      if (fini) return;
+      fini = true;
+      clearTimeout(minuteur);
+      secours(d);
+      reussite(false, d.email);
+    }
+
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(d)
+    }).then(function (r) {
+      if (fini) return;
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json().catch(function () { return {}; });
+    }).then(function (j) {
+      if (fini) return;
+      fini = true;
+      clearTimeout(minuteur);
+      reussite(!!(j && j.mailSent), d.email);
+    }).catch(function () {
+      basculer();
+    });
+  });
+
+  rafraichir();
+})();
+</script>
+
+</body>
+</html>

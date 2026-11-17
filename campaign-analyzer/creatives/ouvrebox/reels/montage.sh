@@ -3,16 +3,21 @@
 #
 #   bash montage.sh R2
 #
-# Lit <nom>.plan (une ligne par plan : duree|fichier|mouvement), assemble, puis
-# colle la voix sources/voix-<nom>.mp3. La somme des durees du plan doit valoir
-# la duree de la voix : le script le verifie et refuse de monter sinon.
+# Lit <nom>.plan, assemble, puis colle la voix sources/voix-<nom>.mp3.
 #
-# Les durees ne sont pas choisies au hasard : elles sont calees sur les pauses
-# reelles de la voix, relevees avec `ffmpeg -af silencedetect`.
+# Format d'une ligne de plan :  duree|fichier|entree
 #
-# Mouvements : fixe (cartes, pour que le texte reste net)
-#              avant / arriere (photos, zoom lent ; le sens alterne pour qu'une
-#              photo reutilisee plus loin se lise comme un plan different)
+#   entree = "fixe"   -> image fixe (carte typographique), aucun mouvement,
+#                        pour que le texte reste parfaitement net.
+#   entree = un nombre -> point d'entree en secondes dans un CLIP VIDEO.
+#                        On genere des clips de 4 s et on n'en garde que 1 a 2 s :
+#                        le point d'entree choisit le morceau ou le mouvement est
+#                        le meilleur, et permet de recuperer la partie propre d'un
+#                        clip rate. C'est le « generer long, couper court ».
+#
+# Les durees sont calees sur les pauses reelles de la voix, relevees avec
+# `ffmpeg -af silencedetect`. Le script refuse de monter si l'image et la voix
+# divergent de plus de 0,15 s.
 set -euo pipefail
 
 NOM="${1:?usage: montage.sh <R1|R2|R3>}"
@@ -27,47 +32,58 @@ TMP="$BASE/tmp-$NOM"
 
 rm -rf "$TMP"; mkdir -p "$TMP"
 LISTE="$TMP/liste.txt"; : > "$LISTE"
-total=0; i=0
+total=0; i=0; nclips=0; ncartes=0
 
-while IFS='|' read -r duree fichier mouv; do
-  # Saute les lignes vides et les commentaires.
+# Les clips sortent en 716x1280 : on remonte en 1080x1920 au lanczos. Les cartes
+# sont deja natives en 1080x1920, donc le texte ne perd rien.
+CADRE="scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920"
+
+while IFS='|' read -r duree fichier entree; do
   case "${duree// /}" in ''|'#'*) continue ;; esac
-  duree="${duree// /}"; fichier="${fichier// /}"; mouv="${mouv// /}"
+  duree="${duree// /}"; fichier="${fichier// /}"; entree="${entree// /}"
 
   i=$((i+1))
   out=$(printf "%s/plan%02d.mp4" "$TMP" "$i")
   src="$BASE/$fichier"
   [ -f "$src" ] || { echo "MANQUANT : $src" >&2; exit 1; }
 
-  case "$mouv" in
-    avant)   z="z='min(1.0+0.00055*on,1.14)'" ;;
-    arriere) z="z='max(1.14-0.00055*on,1.0)'" ;;
-    fixe)    z="" ;;
-    *) echo "mouvement inconnu : $mouv" >&2; exit 1 ;;
-  esac
-
-  if [ -z "$z" ]; then
-    vf="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p"
+  if [ "$entree" = "fixe" ]; then
+    ncartes=$((ncartes+1))
+    ffmpeg -y -hide_banner -loglevel error \
+      -loop 1 -framerate 30 -t "$duree" -i "$src" \
+      -vf "${CADRE},format=yuv420p" \
+      -r 30 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p "$out"
+    marque="carte"
   else
-    # Sur-echantillonnage avant le zoom, sinon le recadrage ramollit l'image.
-    vf="scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,\
-zoompan=${z}:d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=30,format=yuv420p"
-  fi
+    case "$entree" in
+      ''|*[!0-9.]*) echo "entree invalide ligne $i : '$entree'" >&2; exit 1 ;;
+    esac
+    nclips=$((nclips+1))
+    # -ss avant -i : decodage rapide ; -t apres : duree exacte conservee.
+    ffmpeg -y -hide_banner -loglevel error \
+      -ss "$entree" -i "$src" -t "$duree" \
+      -vf "${CADRE},fps=30,format=yuv420p" -an \
+      -r 30 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p "$out"
+    marque="clip @${entree}s"
 
-  ffmpeg -y -hide_banner -loglevel error \
-    -loop 1 -framerate 30 -t "$duree" -i "$src" \
-    -vf "$vf" -r 30 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p "$out"
+    # Un clip tronque donnerait un plan trop court et desynchroniserait la suite.
+    reel=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$out")
+    if awk -v a="$reel" -v b="$duree" 'BEGIN{exit !(b-a>0.05)}'; then
+      echo "CLIP TROP COURT ligne $i : $fichier @${entree}s donne ${reel}s au lieu de ${duree}s" >&2
+      exit 1
+    fi
+  fi
 
   echo "file '$out'" >> "$LISTE"
   total=$(awk -v a="$total" -v b="$duree" 'BEGIN{printf "%.2f", a+b}')
-  printf "  %02d  %5.2fs  %-30s %s\n" "$i" "$duree" "$(basename "$fichier")" "$mouv"
+  printf "  %02d  %5.2fs  %-30s %s\n" "$i" "$duree" "$(basename "$fichier")" "$marque"
 done < "$PLAN"
 
 dvoix=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$VOIX")
 ecart=$(awk -v a="$total" -v b="$dvoix" 'BEGIN{d=a-b; printf "%.2f", (d<0?-d:d)}')
-printf -- "--- %d plans | image %ss | voix %.2fs | ecart %ss\n" "$i" "$total" "$dvoix" "$ecart"
+printf -- "--- %d plans (%d clips, %d cartes) | image %ss | voix %.2fs | ecart %ss\n" \
+  "$i" "$nclips" "$ncartes" "$total" "$dvoix" "$ecart"
 
-# Au-dela de 0,15 s l'image et la voix se desynchronisent de facon visible.
 if awk -v e="$ecart" 'BEGIN{exit !(e>0.15)}'; then
   echo "ECART TROP GRAND — plan non monte. Ajuster $NOM.plan." >&2
   rm -rf "$TMP"; exit 1
