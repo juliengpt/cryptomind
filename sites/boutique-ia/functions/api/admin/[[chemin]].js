@@ -1,0 +1,224 @@
+/**
+ * /api/admin/* — cote equipe.
+ *
+ * Toutes les routes d'administration tiennent dans un seul fichier attrape-tout.
+ * Raison : le controle de session est le meme partout, et le dupliquer dans six
+ * fichiers finirait par produire une route ou on l'oublie. Ici il n'y a qu'un
+ * seul point d'entree, donc une seule porte.
+ *
+ *   POST /api/admin/connexion     { motdepasse }      -> pose le cookie
+ *   POST /api/admin/deconnexion                       -> revoque la session
+ *   GET  /api/admin/dossiers                          -> liste
+ *   GET  /api/admin/dossier?id=                       -> detail + fil
+ *   POST /api/admin/message       { dossierId, corps }
+ *   POST /api/admin/statut        { dossierId, statut }
+ *
+ * Liaisons attendues : DB (D1), ADMIN_MOTDEPASSE (secret), RESEND_API_KEY.
+ */
+
+const DUREE_SESSION_H = 12;      // une journee de travail, pas plus
+const MAX_ECHECS = 10;           // sur la fenetre ci-dessous
+const FENETRE_ECHECS_MIN = 15;
+
+const STATUTS = ['nouveau', 'documents_attendus', 'en_controle', 'valide', 'refuse', 'abandonne'];
+
+const json = (d, s = 200, entetes = {}) => new Response(JSON.stringify(d), {
+  status: s,
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    ...entetes,
+  },
+});
+
+function jetonAleatoire() {
+  const o = new Uint8Array(32);
+  crypto.getRandomValues(o);
+  return [...o].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Comparaison a duree constante. Workers n'expose pas timingSafeEqual, et
+ * comparer deux chaines avec === laisse fuir la longueur du prefixe correct.
+ */
+function memeSecret(a, b) {
+  const A = new TextEncoder().encode(String(a || ''));
+  const B = new TextEncoder().encode(String(b || ''));
+  let diff = A.length ^ B.length;
+  const n = Math.max(A.length, B.length);
+  for (let i = 0; i < n; i++) diff |= (A[i] || 0) ^ (B[i] || 0);
+  return diff === 0;
+}
+
+const echappe = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function sessionAdmin(request, DB) {
+  const m = (request.headers.get('cookie') || '')
+    .match(/(?:^|;\s*)ob_admin=([0-9a-f]{64})(?:;|$)/);
+  if (!m) return null;
+  const s = await DB.prepare('SELECT jeton FROM admin_sessions WHERE jeton = ? AND expire_le > ?')
+    .bind(m[1], new Date().toISOString()).first();
+  if (!s) return null;
+  DB.prepare('UPDATE admin_sessions SET vu_le = ? WHERE jeton = ?')
+    .bind(new Date().toISOString(), m[1]).run().catch(() => {});
+  return s;
+}
+
+async function corpsJson(request) {
+  try { return JSON.parse(await request.text()); } catch { return null; }
+}
+
+export async function onRequest(ctx) {
+  const { request, env, params } = ctx;
+  if (!env.DB) return json({ ok: false, erreur: 'base_absente' }, 503);
+
+  const DB = env.DB;
+  const segments = [].concat(params.chemin || []);
+  const route = segments.join('/');
+  const url = new URL(request.url);
+  const maintenant = new Date().toISOString();
+
+  // --------------------------------------------------------------- connexion
+  if (route === 'connexion' && request.method === 'POST') {
+    if (!env.ADMIN_MOTDEPASSE) return json({ ok: false, erreur: 'non_configure' }, 503);
+
+    const depuis = new Date(Date.now() - FENETRE_ECHECS_MIN * 60e3).toISOString();
+    const e = await DB.prepare(
+      'SELECT COUNT(*) AS n FROM admin_essais WHERE reussi = 0 AND cree_le > ?'
+    ).bind(depuis).first();
+    if (e && e.n >= MAX_ECHECS) return json({ ok: false, erreur: 'verrouille' }, 429);
+
+    const b = await corpsJson(request);
+    const bon = b && memeSecret(b.motdepasse, env.ADMIN_MOTDEPASSE);
+
+    await DB.prepare('INSERT INTO admin_essais (reussi, cree_le) VALUES (?, ?)')
+      .bind(bon ? 1 : 0, maintenant).run();
+
+    if (!bon) return json({ ok: false, erreur: 'refuse' }, 401);
+
+    const jeton = jetonAleatoire();
+    await DB.prepare('INSERT INTO admin_sessions (jeton, expire_le, cree_le) VALUES (?, ?, ?)')
+      .bind(jeton, new Date(Date.now() + DUREE_SESSION_H * 3600e3).toISOString(), maintenant).run();
+
+    // SameSite=Strict : contrairement au lien client, on n'arrive jamais ici
+    // depuis un e-mail. Aucune raison de relacher la protection CSRF.
+    return json({ ok: true }, 200, {
+      'Set-Cookie': `ob_admin=${jeton}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${DUREE_SESSION_H * 3600}`,
+    });
+  }
+
+  // ------------------------------------------- tout le reste exige la session
+  const admin = await sessionAdmin(request, DB);
+  if (!admin) return json({ ok: false, erreur: 'non_connecte' }, 401);
+
+  if (route === 'deconnexion' && request.method === 'POST') {
+    await DB.prepare('DELETE FROM admin_sessions WHERE jeton = ?').bind(admin.jeton).run();
+    return json({ ok: true }, 200, {
+      'Set-Cookie': 'ob_admin=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0',
+    });
+  }
+
+  // ----------------------------------------------------------------- liste
+  if (route === 'dossiers' && request.method === 'GET') {
+    const r = await DB.prepare(
+      `SELECT d.id, d.prenom, d.email, d.statut, d.cree_le, d.maj_le,
+              (SELECT COUNT(*) FROM messages m
+                WHERE m.dossier_id = d.id AND m.auteur = 'client' AND m.lu_le IS NULL) AS non_lus,
+              (SELECT MAX(cree_le) FROM messages m WHERE m.dossier_id = d.id) AS dernier_message
+         FROM dossiers d
+        ORDER BY non_lus DESC, COALESCE(dernier_message, d.cree_le) DESC
+        LIMIT 200`
+    ).all();
+    return json({ ok: true, dossiers: (r && r.results) || [], statuts: STATUTS });
+  }
+
+  // ---------------------------------------------------------------- detail
+  if (route === 'dossier' && request.method === 'GET') {
+    const id = url.searchParams.get('id') || '';
+    const d = await DB.prepare('SELECT * FROM dossiers WHERE id = ?').bind(id).first();
+    if (!d) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const [msgs, docs, evts] = await Promise.all([
+      DB.prepare('SELECT id, auteur, corps, cree_le, lu_le FROM messages WHERE dossier_id = ? ORDER BY cree_le')
+        .bind(id).all(),
+      DB.prepare('SELECT genre, etat, motif, nom_origine, depose_le FROM documents WHERE dossier_id = ? ORDER BY depose_le')
+        .bind(id).all(),
+      DB.prepare('SELECT genre, detail, cree_le FROM evenements WHERE dossier_id = ? ORDER BY cree_le DESC LIMIT 50')
+        .bind(id).all(),
+    ]);
+
+    // Les messages du client sont lus a l'ouverture de la fiche.
+    DB.prepare("UPDATE messages SET lu_le = ? WHERE dossier_id = ? AND auteur = 'client' AND lu_le IS NULL")
+      .bind(maintenant, id).run().catch(() => {});
+
+    return json({
+      ok: true, dossier: d, statuts: STATUTS,
+      messages: (msgs && msgs.results) || [],
+      documents: (docs && docs.results) || [],
+      evenements: (evts && evts.results) || [],
+    });
+  }
+
+  // --------------------------------------------------------------- reponse
+  if (route === 'message' && request.method === 'POST') {
+    const b = await corpsJson(request);
+    const corps = String((b && b.corps) || '').trim();
+    const id = String((b && b.dossierId) || '');
+    if (!corps) return json({ ok: false, erreur: 'vide' }, 400);
+    if (corps.length > 4000) return json({ ok: false, erreur: 'trop_long' }, 413);
+
+    const d = await DB.prepare('SELECT id, email, prenom FROM dossiers WHERE id = ?').bind(id).first();
+    if (!d) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const msgId = crypto.randomUUID();
+    await DB.prepare(
+      "INSERT INTO messages (id, dossier_id, auteur, corps, cree_le) VALUES (?, ?, 'equipe', ?, ?)"
+    ).bind(msgId, id, corps, maintenant).run();
+
+    // On previent le client : sans e-mail, il faudrait qu'il pense a revenir voir.
+    if (env.RESEND_API_KEY) {
+      const origine = url.origin;
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'OuvreBox <bonjour@ouvrebox.com>',
+          to: [d.email],
+          reply_to: 'contact@ouvrebox.com',
+          subject: 'Nouveau message sur votre dossier',
+          html: `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px">
+<p style="font-size:15px;color:#2C2C30">Bonjour ${echappe(d.prenom)}, nous venons de vous répondre :</p>
+<blockquote style="margin:16px 0;padding:14px 16px;background:#F7F5F0;border-left:3px solid #1A8917;
+ border-radius:0 8px 8px 0;font-size:14.5px;color:#0E0E10;white-space:pre-wrap">${echappe(corps)}</blockquote>
+<p style="margin-top:20px"><a href="${origine}/espace/" style="display:inline-block;background:#1A8917;
+ color:#fff;font-size:15px;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:10px">Répondre dans mon espace</a></p>
+<p style="margin-top:22px;font-size:11.5px;color:#9AA0A8">OCHRE INVEST II LTD — 11 Rhondda Grove, London E3 5AP, Royaume-Uni</p>
+</div>`,
+        }),
+      }).catch(() => {});
+    }
+
+    return json({ ok: true, message: { id: msgId, auteur: 'equipe', corps, cree_le: maintenant } });
+  }
+
+  // ---------------------------------------------------------------- statut
+  if (route === 'statut' && request.method === 'POST') {
+    const b = await corpsJson(request);
+    const id = String((b && b.dossierId) || '');
+    const statut = String((b && b.statut) || '');
+    if (!STATUTS.includes(statut)) return json({ ok: false, erreur: 'statut_inconnu' }, 400);
+
+    const r = await DB.prepare('UPDATE dossiers SET statut = ?, maj_le = ? WHERE id = ?')
+      .bind(statut, maintenant, id).run();
+    if (!r.meta || r.meta.changes !== 1) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    await DB.prepare('INSERT INTO evenements (dossier_id, genre, detail, cree_le) VALUES (?, ?, ?, ?)')
+      .bind(id, 'statut', statut, maintenant).run();
+
+    return json({ ok: true, statut });
+  }
+
+  return json({ ok: false, erreur: 'route_inconnue' }, 404);
+}

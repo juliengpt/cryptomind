@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dossiers — OuvreBox</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF; --bg-alt:#F7F5F0; --fg:#0E0E10; --fg-soft:#2C2C30;
+    --fg-muted:#5F6770; --fg-dim:#9AA0A8;
+    --shopify:#1A8917; --shopify-dark:#0F6A0E; --shopify-soft:#E3F4DA;
+    --accent:#FF7755; --line:#E6E6E1; --line-strong:#D2D2CC; --red:#D33A1E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg-alt);color:var(--fg);font-family:'Inter',system-ui,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button,input,textarea,select{font:inherit}
+
+  .bar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .bar-in{max-width:1180px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;
+    justify-content:space-between;gap:14px}
+  .logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.02em;font-size:16px}
+  .logo-mark{width:27px;height:27px;border-radius:7px;background:var(--fg);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:14px}
+  .bar .lien{background:none;border:0;color:var(--fg-muted);font-size:13.5px;cursor:pointer}
+  .bar .lien:hover{color:var(--fg)}
+
+  .etat{display:none}.etat.on{display:block}
+
+  /* --- connexion --- */
+  .cx{min-height:78vh;display:grid;place-items:center;padding:24px}
+  .cx form{background:var(--bg);border:1px solid var(--line);border-radius:15px;
+    padding:30px 28px;width:100%;max-width:370px}
+  .cx h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
+  .cx p{margin-top:8px;font-size:13.5px;color:var(--fg-muted)}
+  .cx input{width:100%;margin-top:18px;border:1px solid var(--line-strong);border-radius:10px;
+    padding:12px 14px;font-size:15px}
+  .cx input:focus{outline:none;border-color:var(--shopify);box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .cx button{width:100%;margin-top:12px;background:var(--shopify);color:#fff;border:0;
+    border-radius:10px;padding:13px;font-weight:600;cursor:pointer}
+  .cx button:disabled{background:#C9D3C6;cursor:not-allowed}
+  .mal{margin-top:11px;font-size:13px;color:var(--red);min-height:18px}
+
+  /* --- bureau --- */
+  main{max-width:1180px;margin:0 auto;padding:20px}
+  .grille{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+  @media(max-width:900px){.grille{grid-template-columns:1fr}}
+
+  .panneau{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .panneau > h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--fg-muted);padding:15px 17px 11px}
+
+  .liste{max-height:74vh;overflow-y:auto}
+  .item{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);
+    padding:13px 17px;cursor:pointer;display:block}
+  .item:hover{background:var(--bg-alt)}
+  .item.sel{background:var(--shopify-soft)}
+  .item .l1{display:flex;justify-content:space-between;align-items:center;gap:9px}
+  .item .nom{font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+  .item .ml{font-size:12.5px;color:var(--fg-muted);margin-top:2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pastille{background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+    border-radius:999px;padding:2px 7px;flex:0 0 auto}
+  .et{font-size:11px;font-weight:600;border-radius:5px;padding:2px 7px;
+    background:var(--bg-alt);color:var(--fg-muted);flex:0 0 auto}
+  .et.ok{background:var(--shopify-soft);color:var(--shopify-dark)}
+  .et.stop{background:#FBE4E0;color:#A32A12}
+
+  .det{padding:20px 22px}
+  .det h2{font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .det .mail{font-size:13.5px;color:var(--fg-muted);margin-top:2px}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;background:var(--bg-alt);border:1px solid var(--line);
+    border-radius:6px;padding:4px 9px;color:var(--fg-soft)}
+  .tag.v{background:var(--shopify-soft);border-color:#C6E6BC;color:var(--shopify-dark)}
+
+  .ligne{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ligne select{border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;font-size:14px}
+  .ligne .ok{font-size:13px;color:var(--shopify-dark);font-weight:600}
+
+  .fil{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;
+    display:flex;flex-direction:column;gap:11px;max-height:400px;overflow-y:auto}
+  .msg{max-width:82%;padding:11px 14px;border-radius:12px;font-size:14px;line-height:1.5;
+    white-space:pre-wrap;word-wrap:break-word}
+  .msg.client{align-self:flex-start;background:var(--bg-alt);border:1px solid var(--line);
+    border-bottom-left-radius:4px}
+  .msg.equipe{align-self:flex-end;background:var(--shopify);color:#fff;border-bottom-right-radius:4px}
+  .msg .h{display:block;margin-top:5px;font-size:11px;opacity:.72}
+  .vide{color:var(--fg-muted);font-size:14px;padding:14px 0}
+
+  .rep{margin-top:14px;display:flex;gap:9px;align-items:flex-end}
+  .rep textarea{flex:1;border:1px solid var(--line-strong);border-radius:10px;padding:11px 13px;
+    resize:none;min-height:46px;max-height:170px;font-size:14.5px;line-height:1.45}
+  .rep textarea:focus{outline:none;border-color:var(--shopify);box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .rep button{background:var(--shopify);color:#fff;border:0;border-radius:10px;padding:12px 18px;
+    font-weight:600;cursor:pointer;flex:0 0 auto}
+  .rep button:disabled{background:#C9D3C6;cursor:not-allowed}
+  .note{margin-top:8px;font-size:12.5px;color:var(--fg-dim)}
+  .note.bad{color:var(--red)}
+  .rien{padding:54px 22px;text-align:center;color:var(--fg-muted);font-size:14.5px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <span class="logo"><span class="logo-mark">O</span>Dossiers</span>
+    <button class="lien" id="sortir" style="display:none">Se déconnecter</button>
+  </div>
+</header>
+
+<!-- connexion -->
+<div class="etat on" id="v-cx">
+  <div class="cx">
+    <form id="f-cx">
+      <h1>Accès équipe</h1>
+      <p>Cette page donne accès à l'ensemble des dossiers clients.</p>
+      <input type="password" id="mdp" autocomplete="current-password"
+             placeholder="Mot de passe" required autofocus />
+      <button type="submit" id="b-cx">Entrer</button>
+      <p class="mal" id="cx-mal" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<!-- bureau -->
+<div class="etat" id="v-app">
+  <main>
+    <div class="grille">
+      <section class="panneau">
+        <h2>Dossiers <span id="compte"></span></h2>
+        <div class="liste" id="liste"></div>
+      </section>
+      <section class="panneau">
+        <div id="detail"><p class="rien">Choisissez un dossier dans la liste.</p></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = '/api/admin';
+  var courant = null;
+  var LIBELLES = {
+    nouveau: 'Nouveau', documents_attendus: 'Pièces attendues', en_controle: 'En contrôle',
+    valide: 'Validé', refuse: 'Refusé', abandonne: 'Clos'
+  };
+  var CLASSE = { valide: 'ok', refuse: 'stop', abandonne: 'stop' };
+
+  function montrer(id) {
+    ['v-cx', 'v-app'].forEach(function (v) {
+      document.getElementById(v).classList.toggle('on', v === id);
+    });
+    document.getElementById('sortir').style.display = id === 'v-app' ? '' : 'none';
+  }
+
+  function texte(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+  function quand(iso) {
+    try {
+      var d = new Date(iso), j = new Date();
+      var memeJour = d.toDateString() === j.toDateString();
+      return memeJour
+        ? d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+        : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
+          + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  function appel(chemin, options) {
+    return fetch(API + chemin, Object.assign({ credentials: 'same-origin' }, options || {}))
+      .then(function (r) {
+        if (r.status === 401) { montrer('v-cx'); return null; }
+        return r.json().catch(function () { return null; });
+      });
+  }
+
+  // ------------------------------------------------------------- connexion
+  var fcx = document.getElementById('f-cx');
+  fcx.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = document.getElementById('b-cx'), mal = document.getElementById('cx-mal');
+    b.disabled = true; mal.textContent = '';
+    fetch(API + '/connexion', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ motdepasse: document.getElementById('mdp').value })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) {
+        if (j && j.ok) { document.getElementById('mdp').value = ''; montrer('v-app'); charger(); return; }
+        mal.textContent = j && j.erreur === 'verrouille'
+          ? 'Trop de tentatives. Réessayez dans un quart d’heure.'
+          : (j && j.erreur === 'non_configure'
+            ? 'Le mot de passe d’administration n’est pas configuré sur le projet.'
+            : 'Mot de passe incorrect.');
+        b.disabled = false;
+      }).catch(function () { mal.textContent = 'Connexion impossible.'; b.disabled = false; });
+  });
+
+  document.getElementById('sortir').addEventListener('click', function () {
+    appel('/deconnexion', { method: 'POST' }).then(function () { montrer('v-cx'); });
+  });
+
+  // ----------------------------------------------------------------- liste
+  function charger() {
+    appel('/dossiers').then(function (j) {
+      if (!j || !j.ok) return;
+      var l = document.getElementById('liste');
+      document.getElementById('compte').textContent = '(' + j.dossiers.length + ')';
+      if (!j.dossiers.length) {
+        l.innerHTML = '<p class="rien" style="padding:30px 18px">Aucun dossier pour l’instant.</p>';
+        return;
+      }
+      l.innerHTML = j.dossiers.map(function (d) {
+        var cl = CLASSE[d.statut] || '';
+        return '<button class="item' + (courant === d.id ? ' sel' : '') + '" data-id="' + texte(d.id) + '">'
+          + '<span class="l1"><span class="nom">' + texte(d.prenom) + '</span>'
+          + (d.non_lus ? '<span class="pastille">' + d.non_lus + '</span>' : '')
+          + '<span class="et ' + cl + '">' + (LIBELLES[d.statut] || texte(d.statut)) + '</span></span>'
+          + '<span class="ml">' + texte(d.email) + ' · ' + quand(d.dernier_message || d.cree_le) + '</span>'
+          + '</button>';
+      }).join('');
+      [].forEach.call(l.querySelectorAll('.item'), function (b) {
+        b.addEventListener('click', function () { ouvrir(b.getAttribute('data-id')); });
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------- detail
+  function ouvrir(id) {
+    courant = id;
+    appel('/dossier?id=' + encodeURIComponent(id)).then(function (j) {
+      if (!j || !j.ok) return;
+      var d = j.dossier;
+      var decl = [['d_identite', 'Identité'], ['d_domicile', 'Domicile'],
+                  ['d_carte', 'Carte bancaire'], ['d_dirigeant', 'Pas d’interdiction']];
+
+      document.getElementById('detail').innerHTML =
+        '<div class="det">'
+        + '<h2>' + texte(d.prenom) + '</h2>'
+        + '<p class="mail">' + texte(d.email) + ' · dossier ouvert le ' + quand(d.cree_le) + '</p>'
+        + '<div class="meta">' + decl.map(function (c) {
+            return '<span class="tag' + (d[c[0]] ? ' v' : '') + '">'
+              + (d[c[0]] ? '✓ ' : '· ') + c[1] + '</span>';
+          }).join('') + '</div>'
+        + '<div class="ligne"><select id="st">'
+        + j.statuts.map(function (s) {
+            return '<option value="' + s + '"' + (s === d.statut ? ' selected' : '') + '>'
+              + (LIBELLES[s] || s) + '</option>';
+          }).join('')
+        + '</select><span class="ok" id="st-ok"></span></div>'
+        + '<div class="fil" id="fil">' + (j.messages.length
+            ? j.messages.map(function (m) {
+                return '<div class="msg ' + (m.auteur === 'client' ? 'client' : 'equipe') + '">'
+                  + texte(m.corps) + '<span class="h">' + quand(m.cree_le) + '</span></div>';
+              }).join('')
+            : '<p class="vide">Aucun message échangé.</p>') + '</div>'
+        + '<form class="rep" id="f-rep"><textarea id="rep" rows="1" maxlength="4000" '
+        + 'placeholder="Votre réponse…"></textarea>'
+        + '<button type="submit" id="b-rep" disabled>Répondre</button></form>'
+        + '<p class="note" id="rep-note"></p>'
+        + '</div>';
+
+      var fil = document.getElementById('fil'); fil.scrollTop = fil.scrollHeight;
+      brancherDetail(id);
+      charger();                                   // rafraichit les compteurs de non-lus
+    });
+  }
+
+  function brancherDetail(id) {
+    var st = document.getElementById('st'), stok = document.getElementById('st-ok');
+    st.addEventListener('change', function () {
+      stok.textContent = '';
+      appel('/statut', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dossierId: id, statut: st.value })
+      }).then(function (j) {
+        stok.textContent = j && j.ok ? 'Enregistré' : 'Échec';
+        setTimeout(function () { stok.textContent = ''; }, 2500);
+        charger();
+      });
+    });
+
+    var ta = document.getElementById('rep'), b = document.getElementById('b-rep');
+    var note = document.getElementById('rep-note'), f = document.getElementById('f-rep');
+
+    function ajuster() {
+      ta.style.height = 'auto';
+      ta.style.height = Math.min(ta.scrollHeight, 170) + 'px';
+      b.disabled = ta.value.trim().length === 0;
+    }
+    ta.addEventListener('input', ajuster);
+    ta.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); f.requestSubmit(); }
+    });
+
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var corps = ta.value.trim(); if (!corps) return;
+      b.disabled = true; note.textContent = 'Envoi…'; note.className = 'note';
+      appel('/message', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dossierId: id, corps: corps })
+      }).then(function (j) {
+        if (j && j.ok) { ta.value = ''; ajuster(); ouvrir(id); }
+        else { note.textContent = 'Message non envoyé.'; note.className = 'note bad'; b.disabled = false; }
+      }).catch(function () {
+        note.textContent = 'Message non envoyé.'; note.className = 'note bad'; b.disabled = false;
+      });
+    });
+  }
+
+  // Session deja ouverte ? On tente la liste : un 401 ramene a la connexion.
+  appel('/dossiers').then(function (j) {
+    if (j && j.ok) { montrer('v-app'); charger(); }
+  });
+})();
+</script>
+
+</body>
+</html>

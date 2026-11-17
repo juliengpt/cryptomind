@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mon espace — OuvreBox</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF; --bg-alt:#F7F5F0; --fg:#0E0E10; --fg-soft:#2C2C30;
+    --fg-muted:#5F6770; --fg-dim:#9AA0A8;
+    --shopify:#1A8917; --shopify-dark:#0F6A0E; --shopify-soft:#E3F4DA;
+    --accent:#FF7755; --line:#E6E6E1; --line-strong:#D2D2CC; --red:#D33A1E;
+    --gold:#D9A441;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg-alt);color:var(--fg);font-family:'Inter',system-ui,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  em{font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--shopify)}
+  a{color:var(--shopify-dark)}
+
+  .bar{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .bar-in{max-width:780px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;
+    justify-content:space-between;gap:16px}
+  .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);
+    font-weight:700;letter-spacing:-.02em;font-size:17px}
+  .logo-mark{width:30px;height:30px;border-radius:8px;background:var(--shopify);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:16px}
+  .who{font-size:13.5px;color:var(--fg-muted);text-align:right;line-height:1.3}
+  .who b{display:block;color:var(--fg);font-weight:600;font-size:14px}
+
+  main{max-width:780px;margin:0 auto;padding:34px 20px 80px}
+  .etat{display:none}
+  .etat.on{display:block}
+
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;
+    padding:26px 24px;margin-bottom:18px}
+  @media(max-width:560px){.card{padding:20px 16px;border-radius:14px}}
+  .card h2{font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .card .sub{margin-top:7px;font-size:14px;color:var(--fg-muted);line-height:1.55}
+
+  .badge{display:inline-flex;align-items:center;gap:7px;border-radius:7px;padding:5px 11px;
+    font-size:12.5px;font-weight:600}
+  .badge.attente{background:#FFF4E0;color:#8A5B00}
+  .badge.ok{background:var(--shopify-soft);color:var(--shopify-dark)}
+  .badge.stop{background:#FBE4E0;color:#A32A12}
+
+  .jalons{margin-top:20px;display:grid;gap:0}
+  .jalon{display:flex;gap:14px;align-items:flex-start;padding:14px 0;
+    border-top:1px solid var(--line)}
+  .jalon:first-child{border-top:0;padding-top:4px}
+  .pastille{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:700;background:var(--bg-alt);color:var(--fg-dim);
+    border:1px solid var(--line-strong)}
+  .jalon.fait .pastille{background:var(--shopify);color:#fff;border-color:var(--shopify)}
+  .jalon.encours .pastille{background:var(--fg);color:#fff;border-color:var(--fg)}
+  .jt{display:block;font-size:15px;font-weight:600;color:var(--fg);line-height:1.35}
+  .jalon:not(.fait):not(.encours) .jt{color:var(--fg-dim);font-weight:500}
+  .js{display:block;margin-top:3px;font-size:13.5px;color:var(--fg-muted);line-height:1.5}
+
+  .fil{margin-top:4px;display:flex;flex-direction:column;gap:12px;max-height:460px;
+    overflow-y:auto;padding-right:4px}
+  .msg{max-width:84%;padding:12px 15px;border-radius:13px;font-size:14.5px;line-height:1.5;
+    white-space:pre-wrap;word-wrap:break-word}
+  .msg.client{align-self:flex-end;background:var(--shopify);color:#fff;border-bottom-right-radius:4px}
+  .msg.equipe{align-self:flex-start;background:var(--bg-alt);color:var(--fg);
+    border:1px solid var(--line);border-bottom-left-radius:4px}
+  .msg .h{display:block;margin-top:6px;font-size:11px;opacity:.72}
+  .vide{padding:18px 2px;font-size:14px;color:var(--fg-muted);line-height:1.6}
+
+  .ecrire{margin-top:16px;display:flex;gap:10px;align-items:flex-end}
+  .ecrire textarea{flex:1;font:inherit;font-size:15px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line-strong);border-radius:11px;padding:12px 14px;resize:none;
+    min-height:48px;max-height:180px;line-height:1.45}
+  .ecrire textarea:focus{outline:none;border-color:var(--shopify);
+    box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .ecrire button{flex:0 0 auto;font:inherit;font-size:15px;font-weight:600;color:#fff;
+    background:var(--shopify);border:0;border-radius:11px;padding:13px 20px;cursor:pointer}
+  .ecrire button:disabled{background:#C9D3C6;cursor:not-allowed}
+  .note{margin-top:9px;font-size:12.5px;color:var(--fg-dim)}
+  .note.bad{color:var(--red)}
+
+  .centre{text-align:center;padding:46px 20px}
+  .centre h1{font-size:25px;font-weight:700;letter-spacing:-.025em}
+  .centre p{margin-top:12px;font-size:15.5px;color:var(--fg-soft);max-width:44ch;
+    margin-left:auto;margin-right:auto;line-height:1.6}
+  .centre a.b{display:inline-block;margin-top:22px;background:var(--shopify);color:#fff;
+    font-size:15px;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:10px}
+
+  .pied{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--fg-dim);line-height:1.6}
+  .pied a{color:var(--fg-muted)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a href="/" class="logo"><span class="logo-mark">O</span><span>OuvreBox</span></a>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main>
+  <!-- chargement -->
+  <div class="etat on" id="v-charge">
+    <div class="centre"><p style="color:var(--fg-muted)">Chargement de votre dossier…</p></div>
+  </div>
+
+  <!-- non connecte -->
+  <div class="etat" id="v-hors">
+    <div class="centre">
+      <h1>Votre session a expiré</h1>
+      <p>Pour des raisons de sécurité, l'accès à votre espace se renouvelle régulièrement.
+         Indiquez votre adresse : nous vous renvoyons un lien de connexion.</p>
+      <a class="b" href="/inscription/">Recevoir un lien</a>
+    </div>
+  </div>
+
+  <!-- panne -->
+  <div class="etat" id="v-panne">
+    <div class="centre">
+      <h1>Service momentanément indisponible</h1>
+      <p>Votre dossier n'est pas affecté. Réessayez dans quelques minutes.</p>
+      <a class="b" href="/espace/">Réessayer</a>
+    </div>
+  </div>
+
+  <!-- espace -->
+  <div class="etat" id="v-ok">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+        <div>
+          <h2 id="titre">Votre dossier</h2>
+          <p class="sub" id="soustitre"></p>
+        </div>
+        <span class="badge attente" id="badge">—</span>
+      </div>
+
+      <div class="jalons" id="jalons"></div>
+    </div>
+
+    <div class="card">
+      <h2>Votre messagerie</h2>
+      <p class="sub">Écrivez-nous ici : c'est le canal officiel de votre dossier, et tout y reste
+        consigné. Nous répondons par écrit, aux heures ouvrées. Il n'y a aucun appel téléphonique.</p>
+
+      <div class="fil" id="fil"></div>
+
+      <form class="ecrire" id="f-msg">
+        <textarea id="corps" rows="1" maxlength="4000"
+                  placeholder="Votre message…" aria-label="Votre message"></textarea>
+        <button type="submit" id="env" disabled>Envoyer</button>
+      </form>
+      <p class="note" id="note"></p>
+    </div>
+
+    <p class="pied">
+      OCHRE INVEST II LTD, exerçant sous le nom commercial OuvreBox — 11 Rhondda Grove,
+      London E3 5AP, Royaume-Uni. Aucun revenu n'est garanti : le résultat d'une boutique
+      dépend de son marché, du budget publicitaire engagé et du temps qui lui est consacré.
+      <a href="/privacy">Confidentialité</a> · <a href="/terms">Conditions</a>
+    </p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var vues = ['v-charge', 'v-hors', 'v-panne', 'v-ok'];
+  function montrer(id) {
+    vues.forEach(function (v) { document.getElementById(v).classList.toggle('on', v === id); });
+  }
+
+  function heure(iso) {
+    try {
+      var d = new Date(iso);
+      return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
+        + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+  }
+
+  // Les quatre jalons de la procedure. Le dernier n'est pas « boutique en ligne » :
+  // tant que la societe n'existe pas, promettre la suite n'aiderait personne.
+  var ETAPES = [
+    { cle: 'nouveau', t: 'Dossier ouvert',
+      s: 'Vos déclarations sont enregistrées.' },
+    { cle: 'documents_attendus', t: 'Pièces justificatives',
+      s: 'Pièce d’identité et justificatif de domicile de moins de trois mois.' },
+    { cle: 'en_controle', t: 'Contrôle du dossier',
+      s: 'Nous vérifions les pièces. Vous n’avez rien à relancer.' },
+    { cle: 'valide', t: 'Constitution de la société',
+      s: 'Immatriculation auprès de Companies House, puis ouverture de vos comptes Wise et Stripe.' }
+  ];
+
+  var ETATS = {
+    nouveau:             { l: 'Dossier ouvert',        c: 'attente' },
+    documents_attendus:  { l: 'Pièces attendues',      c: 'attente' },
+    en_controle:         { l: 'En cours de contrôle',  c: 'attente' },
+    valide:              { l: 'Dossier validé',        c: 'ok' },
+    refuse:              { l: 'Dossier refusé',        c: 'stop' },
+    abandonne:           { l: 'Dossier clos',          c: 'stop' }
+  };
+
+  function peindreJalons(statut) {
+    var i = ETAPES.findIndex(function (e) { return e.cle === statut; });
+    if (i < 0) i = 0;                       // refuse / abandonne : rien n'est « en cours »
+    var arrete = statut === 'refuse' || statut === 'abandonne';
+
+    document.getElementById('jalons').innerHTML = ETAPES.map(function (e, n) {
+      var cls = n < i ? 'fait' : (n === i && !arrete ? 'encours' : '');
+      var sig = n < i ? '✓' : String(n + 1);
+      return '<div class="jalon ' + cls + '">'
+        + '<span class="pastille">' + sig + '</span>'
+        + '<span><span class="jt">' + e.t + '</span>'
+        + '<span class="js">' + e.s + '</span></span></div>';
+    }).join('');
+  }
+
+  function peindreFil(messages) {
+    var fil = document.getElementById('fil');
+    if (!messages.length) {
+      fil.innerHTML = '<p class="vide">Aucun message pour l’instant. '
+        + 'Une question sur votre dossier ? Posez-la ici, nous vous répondons par écrit.</p>';
+      return;
+    }
+    fil.innerHTML = messages.map(function (m) {
+      var qui = m.auteur === 'client' ? 'client' : 'equipe';
+      var div = document.createElement('div');
+      div.textContent = m.corps;                       // echappement par le DOM
+      return '<div class="msg ' + qui + '">' + div.innerHTML
+        + '<span class="h">' + heure(m.cree_le) + '</span></div>';
+    }).join('');
+    fil.scrollTop = fil.scrollHeight;
+  }
+
+  function peindre(d) {
+    var dos = d.dossier;
+    document.getElementById('who').innerHTML =
+      '<b></b>' + '<span></span>';
+    document.getElementById('who').querySelector('b').textContent = dos.prenom;
+    document.getElementById('who').querySelector('span').textContent = dos.email;
+
+    document.getElementById('titre').textContent = 'Bonjour ' + dos.prenom;
+    document.getElementById('soustitre').textContent =
+      'Dossier ouvert le ' + heure(dos.ouvertLe) + '.';
+
+    var e = ETATS[dos.statut] || { l: dos.statut, c: 'attente' };
+    var b = document.getElementById('badge');
+    b.textContent = e.l;
+    b.className = 'badge ' + e.c;
+
+    peindreJalons(dos.statut);
+    peindreFil(d.messages || []);
+    montrer('v-ok');
+  }
+
+  function charger() {
+    fetch('/api/dossier', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (r.status === 401) { montrer('v-hors'); return null; }
+        if (!r.ok) { montrer('v-panne'); return null; }
+        return r.json();
+      })
+      .then(function (d) { if (d && d.ok) peindre(d); else if (d) montrer('v-panne'); })
+      .catch(function () { montrer('v-panne'); });
+  }
+
+  // --- ecriture -----------------------------------------------------------
+  var corps = document.getElementById('corps');
+  var env = document.getElementById('env');
+  var note = document.getElementById('note');
+  var form = document.getElementById('f-msg');
+
+  function ajuster() {
+    corps.style.height = 'auto';
+    corps.style.height = Math.min(corps.scrollHeight, 180) + 'px';
+    env.disabled = corps.value.trim().length === 0;
+  }
+  corps.addEventListener('input', ajuster);
+
+  // Entree envoie, Maj+Entree passe a la ligne : c'est ce que les gens attendent
+  // d'une messagerie, et personne ne lit la consigne qui dit le contraire.
+  corps.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); form.requestSubmit(); }
+  });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var texte = corps.value.trim();
+    if (!texte) return;
+
+    env.disabled = true;
+    note.textContent = '';
+    note.className = 'note';
+
+    fetch('/api/messages', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ corps: texte })
+    }).then(function (r) {
+      if (r.status === 401) { montrer('v-hors'); return null; }
+      if (r.status === 429) { throw new Error('Trop de messages d’affilée. Réessayez dans un moment.'); }
+      if (!r.ok) throw new Error('Votre message n’est pas parti. Réessayez.');
+      return r.json();
+    }).then(function (j) {
+      if (!j) return;
+      corps.value = '';
+      ajuster();
+      charger();                                  // recharge le fil depuis la source
+    }).catch(function (e) {
+      note.textContent = e.message || 'Votre message n’est pas parti. Réessayez.';
+      note.className = 'note bad';
+      env.disabled = false;
+    });
+  });
+
+  charger();
+  ajuster();
+})();
+</script>
+
+</body>
+</html>

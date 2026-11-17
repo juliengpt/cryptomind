@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
+
+# Espaces personnels et outils internes : rien a indexer, et rien a exposer
+# dans les resultats de recherche.
+Disallow: /espace/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /candidature/
+
 Sitemap: https://ouvrebox.com/sitemap.xml
