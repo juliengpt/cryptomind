@@ -38,7 +38,7 @@ async function sessionCourante(request, DB) {
 const echappe = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.DB) return json({ ok: false, erreur: 'base_absente' }, 503);
 
   const s = await sessionCourante(request, env.DB);
@@ -74,8 +74,9 @@ export async function onRequestPost({ request, env }) {
 
   // Avertit l'equipe. Sans cela, un message attend qu'on pense a regarder la base.
   // L'echec de l'envoi ne doit jamais faire echouer l'enregistrement du message.
+  // waitUntil : sans lui la promesse serait annulee des que la reponse part.
   if (env.RESEND_API_KEY) {
-    fetch('https://api.resend.com/emails', {
+    waitUntil(fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -86,7 +87,7 @@ export async function onRequestPost({ request, env }) {
         html: `<p style="font-family:sans-serif;white-space:pre-wrap">${echappe(corps)}</p>`
           + `<p style="font-family:sans-serif;color:#666;font-size:13px">Dossier ${echappe(s.dossier_id)}</p>`,
       }),
-    }).catch(() => {});
+    }).catch(() => {}));
   }
 
   return json({ ok: true, message: { id, auteur: 'client', corps, cree_le: maintenant } });

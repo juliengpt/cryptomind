@@ -21,8 +21,12 @@ const json = (d, s = 200) => new Response(JSON.stringify(d), {
   },
 });
 
-/** Lit le cookie de session et renvoie le dossier, ou null. */
-export async function sessionCourante(request, DB) {
+/**
+ * Lit le cookie de session et renvoie le dossier, ou null.
+ * `waitUntil` est exige : l'ecriture de la derniere activite se fait en arriere-plan,
+ * et une promesse non enregistree est annulee des que le Worker repond.
+ */
+async function sessionCourante(request, DB, waitUntil) {
   const brut = request.headers.get('cookie') || '';
   const m = brut.match(/(?:^|;\s*)ob_session=([0-9a-f]{64})(?:;|$)/);
   if (!m) return null;
@@ -37,15 +41,15 @@ export async function sessionCourante(request, DB) {
 
   if (!s) return null;
   // Trace de derniere activite, sans bloquer la reponse.
-  DB.prepare('UPDATE sessions SET vu_le = ? WHERE jeton = ?')
-    .bind(maintenant, m[1]).run().catch(() => {});
+  waitUntil(DB.prepare('UPDATE sessions SET vu_le = ? WHERE jeton = ?')
+    .bind(maintenant, m[1]).run().catch(() => {}));
   return s;
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env, waitUntil }) {
   if (!env.DB) return json({ ok: false, erreur: 'base_absente' }, 503);
 
-  const s = await sessionCourante(request, env.DB);
+  const s = await sessionCourante(request, env.DB, waitUntil);
   if (!s) return json({ ok: false, erreur: 'non_connecte' }, 401);
 
   const [docs, msgs] = await Promise.all([
@@ -60,9 +64,9 @@ export async function onRequestGet({ request, env }) {
   ]);
 
   // Marque comme lus les messages de l'equipe que le client vient de voir.
-  env.DB.prepare(
+  waitUntil(env.DB.prepare(
     `UPDATE messages SET lu_le = ? WHERE dossier_id = ? AND auteur = 'equipe' AND lu_le IS NULL`
-  ).bind(new Date().toISOString(), s.dossier_id).run().catch(() => {});
+  ).bind(new Date().toISOString(), s.dossier_id).run().catch(() => {}));
 
   return json({
     ok: true,

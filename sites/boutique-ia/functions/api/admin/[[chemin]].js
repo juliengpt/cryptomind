@@ -54,15 +54,16 @@ function memeSecret(a, b) {
 const echappe = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-async function sessionAdmin(request, DB) {
+async function sessionAdmin(request, DB, waitUntil) {
   const m = (request.headers.get('cookie') || '')
     .match(/(?:^|;\s*)ob_admin=([0-9a-f]{64})(?:;|$)/);
   if (!m) return null;
   const s = await DB.prepare('SELECT jeton FROM admin_sessions WHERE jeton = ? AND expire_le > ?')
     .bind(m[1], new Date().toISOString()).first();
   if (!s) return null;
-  DB.prepare('UPDATE admin_sessions SET vu_le = ? WHERE jeton = ?')
-    .bind(new Date().toISOString(), m[1]).run().catch(() => {});
+  // waitUntil, sans quoi l'ecriture est annulee des que la reponse part.
+  waitUntil(DB.prepare('UPDATE admin_sessions SET vu_le = ? WHERE jeton = ?')
+    .bind(new Date().toISOString(), m[1]).run().catch(() => {}));
   return s;
 }
 
@@ -71,7 +72,7 @@ async function corpsJson(request) {
 }
 
 export async function onRequest(ctx) {
-  const { request, env, params } = ctx;
+  const { request, env, params, waitUntil } = ctx;
   if (!env.DB) return json({ ok: false, erreur: 'base_absente' }, 503);
 
   const DB = env.DB;
@@ -110,7 +111,7 @@ export async function onRequest(ctx) {
   }
 
   // ------------------------------------------- tout le reste exige la session
-  const admin = await sessionAdmin(request, DB);
+  const admin = await sessionAdmin(request, DB, waitUntil);
   if (!admin) return json({ ok: false, erreur: 'non_connecte' }, 401);
 
   if (route === 'deconnexion' && request.method === 'POST') {
@@ -150,8 +151,8 @@ export async function onRequest(ctx) {
     ]);
 
     // Les messages du client sont lus a l'ouverture de la fiche.
-    DB.prepare("UPDATE messages SET lu_le = ? WHERE dossier_id = ? AND auteur = 'client' AND lu_le IS NULL")
-      .bind(maintenant, id).run().catch(() => {});
+    waitUntil(DB.prepare("UPDATE messages SET lu_le = ? WHERE dossier_id = ? AND auteur = 'client' AND lu_le IS NULL")
+      .bind(maintenant, id).run().catch(() => {}));
 
     return json({
       ok: true, dossier: d, statuts: STATUTS,
@@ -178,9 +179,10 @@ export async function onRequest(ctx) {
     ).bind(msgId, id, corps, maintenant).run();
 
     // On previent le client : sans e-mail, il faudrait qu'il pense a revenir voir.
+    // waitUntil, sinon l'envoi est annule des que la reponse part.
     if (env.RESEND_API_KEY) {
       const origine = url.origin;
-      fetch('https://api.resend.com/emails', {
+      waitUntil(fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -197,7 +199,7 @@ export async function onRequest(ctx) {
 <p style="margin-top:22px;font-size:11.5px;color:#9AA0A8">OCHRE INVEST II LTD — 11 Rhondda Grove, London E3 5AP, Royaume-Uni</p>
 </div>`,
         }),
-      }).catch(() => {});
+      }).catch(() => {}));
     }
 
     return json({ ok: true, message: { id: msgId, auteur: 'equipe', corps, cree_le: maintenant } });

@@ -106,7 +106,7 @@ function courrielLien(prenom, lien) {
 </td></tr></table></body></html>`;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   // ---------------------------------------------------------------- entree
   if (!(request.headers.get('content-type') || '').includes('application/json')) {
     return json({ ok: false, erreur: 'format' }, 415);
@@ -207,7 +207,11 @@ export async function onRequestPost({ request, env }) {
 
     // Alerte equipe : sans elle, un dossier dort en base sans que personne ne le voie.
     // Son echec n'a aucune incidence sur la reponse faite au client.
-    envoyer(env.RESEND_API_KEY, {
+    //
+    // waitUntil est indispensable : une promesse laissee en suspens est ANNULEE
+    // des que le Worker renvoie sa reponse. Sans lui, cette alerte ne partirait
+    // qu'au hasard du moment ou l'envoi se termine — donc presque jamais.
+    waitUntil(envoyer(env.RESEND_API_KEY, {
       to: env.EMAIL_EQUIPE || 'contact@ouvrebox.com',
       subject: `Nouveau dossier — ${prenom} <${email}>`,
       html: `<p style="font-family:sans-serif">Dossier <strong>${echappe(dossierId)}</strong>`
@@ -217,7 +221,7 @@ export async function onRequestPost({ request, env }) {
         + `<p style="font-family:sans-serif;color:#666;font-size:13px">Provenance : `
         + `${echappe(JSON.stringify(d.utm || {}))} · ${echappe(String(d.referrer || '—').slice(0, 200))}</p>`,
       replyTo: email,
-    }).catch(() => {});
+    }).catch(() => {}));
 
     if (!auClient.ok) {
       await DB.prepare(
