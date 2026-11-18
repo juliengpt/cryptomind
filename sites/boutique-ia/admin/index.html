@@ -82,6 +82,25 @@
   .ligne select{border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;font-size:14px}
   .ligne .ok{font-size:13px;color:var(--shopify-dark);font-weight:600}
 
+  .pjs{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:9px}
+  .pjs h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--fg-muted)}
+  .pj{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg-alt);
+    border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .pj .pjn{flex:1;min-width:150px;font-size:13.5px;font-weight:600;color:var(--shopify-dark)}
+  .pj .pje{font-size:11.5px;font-weight:600;border-radius:6px;padding:3px 8px}
+  .pj .pje.att{background:#FFF4E0;color:#8A5B00}
+  .pj .pje.ok{background:var(--shopify-soft);color:var(--shopify-dark)}
+  .pj .pje.no{background:#FBE4E0;color:#A32A12}
+  .pj .pjm{flex:1;min-width:150px;font:inherit;font-size:13px;border:1px solid var(--line-strong);
+    border-radius:8px;padding:7px 9px}
+  .pj button{font:inherit;font-size:12.5px;font-weight:600;border:1px solid var(--line-strong);
+    background:#fff;border-radius:8px;padding:7px 11px;cursor:pointer}
+  .pj button.pja{border-color:#C6E6BC;background:var(--shopify-soft);color:var(--shopify-dark)}
+  .pj button.pjr{border-color:#F0C8BE;background:#FBE4E0;color:#A32A12}
+  .pj button:disabled{opacity:.5;cursor:progress}
+  .pj .pjw{flex-basis:100%;font-size:12.5px;color:var(--fg-muted)}
+
   .fil{margin-top:18px;border-top:1px solid var(--line);padding-top:16px;
     display:flex;flex-direction:column;gap:11px;max-height:400px;overflow-y:auto}
   .msg{max-width:82%;padding:11px 14px;border-radius:12px;font-size:14px;line-height:1.5;
@@ -153,6 +172,16 @@
     valide: 'Validé', refuse: 'Refusé', abandonne: 'Clos'
   };
   var CLASSE = { valide: 'ok', refuse: 'stop', abandonne: 'stop' };
+  var PJ_ETAT = {
+    depose:  { l: 'À contrôler', c: 'att' },
+    accepte: { l: 'Acceptée',    c: 'ok'  },
+    refuse:  { l: 'Refusée',     c: 'no'  }
+  };
+  function poidsPJ(o) {
+    if (!o) return '—';
+    return o < 1048576 ? Math.max(1, Math.round(o / 1024)) + ' Ko'
+                       : (o / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
 
   function montrer(id) {
     ['v-cx', 'v-app'].forEach(function (v) {
@@ -256,6 +285,29 @@
               + (LIBELLES[s] || s) + '</option>';
           }).join('')
         + '</select><span class="ok" id="st-ok"></span></div>'
+        + '<div class="pjs"><h3>Pièces justificatives</h3>'
+        + ((j.documents && j.documents.length)
+            ? j.documents.map(function (p) {
+                var e = PJ_ETAT[p.etat] || { l: p.etat, c: 'att' };
+                return '<div class="pj" data-doc="' + texte(p.id) + '">'
+                  // Telechargement : le fichier vient du client, l'API le sert
+                  // en piece jointe neutre. Ne jamais l'ouvrir dans un onglet.
+                  + '<a class="pjn" download href="/api/admin/document?id='
+                    + encodeURIComponent(p.id) + '">'
+                    + texte(p.nom_origine || 'pièce') + '</a>'
+                  + '<span class="tag">' + texte(p.genre) + '</span>'
+                  + '<span class="tag">' + poidsPJ(p.taille) + '</span>'
+                  + '<span class="pje ' + e.c + '">' + e.l + '</span>'
+                  + '<input class="pjm" maxlength="500" placeholder="Motif du refus…" '
+                    + 'value="' + texte(p.motif || '') + '" />'
+                  + '<button type="button" class="pja">Accepter</button>'
+                  + '<button type="button" class="pjr">Refuser</button>'
+                  + '<span class="pjw">Déposée le ' + quand(p.depose_le)
+                    + (p.controle_le ? ' · contrôlée le ' + quand(p.controle_le) : '') + '</span>'
+                  + '</div>';
+              }).join('')
+            : '<p class="vide">Aucune pièce déposée.</p>')
+        + '</div>'
         + '<div class="fil" id="fil">' + (j.messages.length
             ? j.messages.map(function (m) {
                 return '<div class="msg ' + (m.auteur === 'client' ? 'client' : 'equipe') + '">'
@@ -275,6 +327,35 @@
   }
 
   function brancherDetail(id) {
+    // --- jugement des pieces ---------------------------------------------
+    // Un refus sans motif n'apprend rien au client : l'API l'exige, et on le
+    // dit ici plutot que de laisser partir un appel qu'on sait perdu.
+    [].forEach.call(document.querySelectorAll('.pj'), function (box) {
+      var doc = box.getAttribute('data-doc');
+      var motif = box.querySelector('.pjm');
+      var mot = box.querySelector('.pjw');
+
+      function juger(etat) {
+        if (etat === 'refuse' && !motif.value.trim()) {
+          mot.textContent = 'Indiquez le motif du refus : le client le recevra par e-mail.';
+          motif.focus();
+          return;
+        }
+        [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = true; });
+        appel('/document', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ documentId: doc, etat: etat, motif: motif.value.trim() })
+        }).then(function (j) {
+          if (j && j.ok) { ouvrir(id); return; }       // relit depuis la source
+          mot.textContent = 'Échec de l’enregistrement.';
+          [].forEach.call(box.querySelectorAll('button'), function (b) { b.disabled = false; });
+        });
+      }
+
+      box.querySelector('.pja').addEventListener('click', function () { juger('accepte'); });
+      box.querySelector('.pjr').addEventListener('click', function () { juger('refuse'); });
+    });
+
     var st = document.getElementById('st'), stok = document.getElementById('st-ok');
     st.addEventListener('change', function () {
       stok.textContent = '';

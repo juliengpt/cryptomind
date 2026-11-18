@@ -85,6 +85,33 @@
   .note{margin-top:9px;font-size:12.5px;color:var(--fg-dim)}
   .note.bad{color:var(--red)}
 
+  .pieces{margin-top:18px;display:grid;gap:13px}
+  .piece{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:var(--bg)}
+  .piece .pt{font-size:15px;font-weight:600;color:var(--fg);line-height:1.35}
+  .piece .ps{margin-top:3px;font-size:13.5px;color:var(--fg-muted);line-height:1.5}
+  .docs{margin-top:12px;display:grid;gap:8px}
+  .doc{display:flex;align-items:center;gap:10px;background:var(--bg-alt);
+    border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+  .doc .dn{flex:1;min-width:0;font-size:13.5px;color:var(--fg-soft);overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .doc .dm{flex-basis:100%;font-size:12.5px;color:var(--red);line-height:1.45}
+  .doc .dx{flex:0 0 auto;font:inherit;font-size:12.5px;color:var(--fg-muted);background:none;
+    border:0;cursor:pointer;padding:3px 6px;border-radius:6px;text-decoration:underline}
+  .doc .dx:hover{color:var(--red)}
+  .doc .dx:disabled{opacity:.5;cursor:not-allowed;text-decoration:none}
+  .etiq{flex:0 0 auto;border-radius:6px;padding:3px 8px;font-size:11.5px;font-weight:600}
+  .etiq.att{background:#FFF4E0;color:#8A5B00}
+  .etiq.ok{background:var(--shopify-soft);color:var(--shopify-dark)}
+  .etiq.no{background:#FBE4E0;color:#A32A12}
+  .depot{margin-top:12px}
+  .depot input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .depot .bl{display:inline-block;font-size:14px;font-weight:600;color:var(--shopify-dark);
+    background:var(--shopify-soft);border:1px solid #C7E7BC;border-radius:10px;
+    padding:10px 17px;cursor:pointer}
+  .depot .bl:hover{background:#D7EFCB}
+  .depot.occupe .bl{opacity:.6;cursor:progress}
+  .depot input:focus-visible + .bl{outline:2px solid var(--shopify);outline-offset:2px}
+
   .centre{text-align:center;padding:46px 20px}
   .centre h1{font-size:25px;font-weight:700;letter-spacing:-.025em}
   .centre p{margin-top:12px;font-size:15.5px;color:var(--fg-soft);max-width:44ch;
@@ -143,6 +170,16 @@
       </div>
 
       <div class="jalons" id="jalons"></div>
+    </div>
+
+    <div class="card">
+      <h2>Vos pièces justificatives</h2>
+      <p class="sub">Deux pièces suffisent. Photo nette ou PDF, 8 Mo au maximum par fichier.
+        Elles servent uniquement à la constitution de votre société et ne sont transmises
+        à personne d'autre. Vous pouvez retirer un dépôt tant que nous ne l'avons pas contrôlé.</p>
+
+      <div class="pieces" id="pieces"></div>
+      <p class="note" id="note-p"></p>
     </div>
 
     <div class="card">
@@ -240,6 +277,188 @@
     fil.scrollTop = fil.scrollHeight;
   }
 
+  // --- pieces justificatives ---------------------------------------------
+  //
+  // Deux emplacements, pas une liste libre : un client qui voit « identite » et
+  // « domicile » sait quoi envoyer, alors qu'un bouton « ajouter un fichier »
+  // produit surtout des depots au mauvais endroit.
+  var PIECES = [
+    { cle: 'identite', t: 'Pièce d’identité',
+      s: 'Passeport ou carte d’identité en cours de validité. Recto et verso pour une carte : déposez les deux faces.' },
+    { cle: 'domicile', t: 'Justificatif de domicile',
+      s: 'Facture d’électricité, de gaz, d’eau, de téléphone fixe ou d’internet, de moins de trois mois.' }
+  ];
+
+  var ETIQ = {
+    depose:  { l: 'Reçu, en attente', c: 'att' },
+    accepte: { l: 'Accepté',          c: 'ok'  },
+    refuse:  { l: 'À renvoyer',       c: 'no'  }
+  };
+
+  var NOTE_P = {
+    trop_lourd:     'Fichier trop lourd : 8 Mo au maximum.',
+    type_refuse:    'Format refusé. Envoyez une photo (JPEG, PNG ou WebP) ou un PDF.',
+    fichier_vide:   'Ce fichier est vide.',
+    cadence:        'Trop de dépôts d’affilée. Réessayez dans un moment.',
+    trop_de_pieces: 'Vous avez atteint le nombre maximum de pièces. Retirez-en une avant d’en ajouter.',
+    dossier_clos:   'Votre dossier est clos : il n’accepte plus de pièce.',
+    deja_controle:  'Cette pièce a déjà été contrôlée, elle ne peut plus être retirée.',
+    stockage_absent:'Le dépôt est momentanément indisponible. Réessayez plus tard.'
+  };
+
+  var depotOuvert = false;          // renseigne par /api/dossier a chaque chargement
+  var noteP = null;
+  function direP(texte, mauvais) {
+    if (!noteP) noteP = document.getElementById('note-p');
+    noteP.textContent = texte || '';
+    noteP.className = 'note' + (mauvais ? ' bad' : '');
+  }
+
+  function poids(o) {
+    if (!o) return '';
+    return o < 1024 * 1024 ? Math.max(1, Math.round(o / 1024)) + ' Ko'
+                           : (o / 1048576).toFixed(1).replace('.', ',') + ' Mo';
+  }
+
+  function ligneDoc(doc) {
+    var e = ETIQ[doc.etat] || { l: doc.etat, c: 'att' };
+    var row = document.createElement('div');
+    row.className = 'doc';
+
+    var nom = document.createElement('span');
+    nom.className = 'dn';
+    // textContent : le nom vient du client, il ne doit jamais etre interprete.
+    nom.textContent = doc.nom_origine + (doc.taille ? ' · ' + poids(doc.taille) : '');
+    row.appendChild(nom);
+
+    var tag = document.createElement('span');
+    tag.className = 'etiq ' + e.c;
+    tag.textContent = e.l;
+    row.appendChild(tag);
+
+    if (doc.etat === 'depose') {
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'dx';
+      x.textContent = 'Retirer';
+      x.addEventListener('click', function () {
+        x.disabled = true;
+        direP('');
+        fetch('/api/documents?id=' + encodeURIComponent(doc.id), {
+          method: 'DELETE', credentials: 'same-origin'
+        }).then(function (r) {
+          if (r.status === 401) { montrer('v-hors'); return null; }
+          return r.json().catch(function () { return {}; });
+        }).then(function (j) {
+          if (!j) return;
+          if (!j.ok) throw new Error(NOTE_P[j.erreur] || 'Le retrait a échoué.');
+          charger();
+        }).catch(function (err) {
+          direP(err.message || 'Le retrait a échoué.', true);
+          x.disabled = false;
+        });
+      });
+      row.appendChild(x);
+    }
+
+    if (doc.etat === 'refuse' && doc.motif) {
+      var m = document.createElement('span');
+      m.className = 'dm';
+      m.textContent = doc.motif;
+      row.appendChild(m);
+    }
+    return row;
+  }
+
+  function bloc(p, docs) {
+    var box = document.createElement('div');
+    box.className = 'piece';
+
+    var t = document.createElement('div'); t.className = 'pt'; t.textContent = p.t;
+    var s = document.createElement('div'); s.className = 'ps'; s.textContent = p.s;
+    box.appendChild(t); box.appendChild(s);
+
+    if (docs.length) {
+      var liste = document.createElement('div');
+      liste.className = 'docs';
+      docs.forEach(function (d) { liste.appendChild(ligneDoc(d)); });
+      box.appendChild(liste);
+    }
+
+    // Sans stockage relie, pas de bouton : promettre un depot qui echoue est
+    // pire que de dire franchement qu'il n'est pas encore ouvert.
+    if (!depotOuvert) {
+      var att = document.createElement('div');
+      att.className = 'ps';
+      att.style.marginTop = '12px';
+      att.textContent = 'Le dépôt en ligne ouvre très prochainement. '
+        + 'Vous n’avez rien à faire : nous vous préviendrons par e-mail.';
+      box.appendChild(att);
+      return box;
+    }
+
+    // Un dossier accepte reste modifiable : seul un refus oblige a renvoyer,
+    // mais rien n'interdit d'ajouter la seconde face d'une carte.
+    var zone = document.createElement('div');
+    zone.className = 'depot';
+    var input = document.createElement('input');
+    input.type = 'file';
+    input.id = 'f-' + p.cle;
+    input.accept = 'image/jpeg,image/png,image/webp,application/pdf';
+    var label = document.createElement('label');
+    label.className = 'bl';
+    label.setAttribute('for', input.id);
+    label.textContent = docs.length ? 'Ajouter un fichier' : 'Déposer un fichier';
+    zone.appendChild(input); zone.appendChild(label);
+    box.appendChild(zone);
+
+    input.addEventListener('change', function () {
+      var f = input.files && input.files[0];
+      if (!f) return;
+      if (f.size > 8 * 1024 * 1024) {       // controle local : evite un envoi inutile
+        direP(NOTE_P.trop_lourd, true);
+        input.value = '';
+        return;
+      }
+
+      zone.className = 'depot occupe';
+      label.textContent = 'Envoi en cours…';
+      direP('');
+
+      var fd = new FormData();
+      fd.append('genre', p.cle);
+      fd.append('fichier', f, f.name);
+
+      fetch('/api/documents', { method: 'POST', credentials: 'same-origin', body: fd })
+        .then(function (r) {
+          if (r.status === 401) { montrer('v-hors'); return null; }
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (j) {
+          if (!j) return;
+          if (!j.ok) throw new Error(NOTE_P[j.erreur] || 'Le dépôt a échoué. Réessayez.');
+          direP('Pièce reçue. Nous vous écrivons après le contrôle.');
+          charger();
+        })
+        .catch(function (err) {
+          direP(err.message || 'Le dépôt a échoué. Réessayez.', true);
+          zone.className = 'depot';
+          label.textContent = docs.length ? 'Ajouter un fichier' : 'Déposer un fichier';
+          input.value = '';
+        });
+    });
+
+    return box;
+  }
+
+  function peindrePieces(docs) {
+    var hote = document.getElementById('pieces');
+    hote.textContent = '';
+    PIECES.forEach(function (p) {
+      hote.appendChild(bloc(p, docs.filter(function (d) { return d.genre === p.cle; })));
+    });
+  }
+
   function peindre(d) {
     var dos = d.dossier;
     document.getElementById('who').innerHTML =
@@ -256,7 +475,9 @@
     b.textContent = e.l;
     b.className = 'badge ' + e.c;
 
+    depotOuvert = !!d.depot;
     peindreJalons(dos.statut);
+    peindrePieces(d.documents || []);
     peindreFil(d.messages || []);
     montrer('v-ok');
   }

@@ -144,7 +144,7 @@ export async function onRequest(ctx) {
     const [msgs, docs, evts] = await Promise.all([
       DB.prepare('SELECT id, auteur, corps, cree_le, lu_le FROM messages WHERE dossier_id = ? ORDER BY cree_le')
         .bind(id).all(),
-      DB.prepare('SELECT genre, etat, motif, nom_origine, depose_le FROM documents WHERE dossier_id = ? ORDER BY depose_le')
+      DB.prepare('SELECT id, genre, etat, motif, nom_origine, type_mime, taille, depose_le, controle_le FROM documents WHERE dossier_id = ? ORDER BY depose_le')
         .bind(id).all(),
       DB.prepare('SELECT genre, detail, cree_le FROM evenements WHERE dossier_id = ? ORDER BY cree_le DESC LIMIT 50')
         .bind(id).all(),
@@ -203,6 +203,92 @@ export async function onRequest(ctx) {
     }
 
     return json({ ok: true, message: { id: msgId, auteur: 'equipe', corps, cree_le: maintenant } });
+  }
+
+  // ------------------------------------------------------ relire une piece
+  //
+  // Le fichier vient du client : on ne le rend JAMAIS tel quel au navigateur.
+  // Un SVG ou un HTML deguise s'executerait sur ouvrebox.com, avec le cookie
+  // d'equipe a portee. Type neutre, telechargement force, nosniff.
+  if (route === 'document' && request.method === 'GET') {
+    if (!env.DOCS) return json({ ok: false, erreur: 'stockage_absent' }, 503);
+
+    const id = url.searchParams.get('id') || '';
+    const d = await DB.prepare('SELECT cle_r2, nom_origine FROM documents WHERE id = ?')
+      .bind(id).first();
+    if (!d) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const objet = await env.DOCS.get(d.cle_r2);
+    if (!objet) return json({ ok: false, erreur: 'fichier_absent' }, 410);
+
+    // Nom d'enregistrement reduit a l'ASCII sur : les guillemets et les
+    // caracteres hauts cassent l'entete, et on garde le vrai nom en UTF-8
+    // dans la forme filename* que les navigateurs modernes preferent.
+    const brut = String(d.nom_origine || 'piece');
+    const sobre = brut.replace(/[^\x20-\x7E]/g, '_').replace(/["\\]/g, '_');
+
+    return new Response(objet.body, {
+      headers: {
+        'Content-Type': 'application/octet-stream',
+        'Content-Disposition': `attachment; filename="${sobre}"; filename*=UTF-8''${encodeURIComponent(brut)}`,
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
+      },
+    });
+  }
+
+  // ------------------------------------------------------ juger une piece
+  if (route === 'document' && request.method === 'POST') {
+    const b = await corpsJson(request);
+    const id = String((b && b.documentId) || '');
+    const etat = String((b && b.etat) || '');
+    const motif = String((b && b.motif) || '').trim().slice(0, 500);
+
+    if (!['accepte', 'refuse'].includes(etat)) return json({ ok: false, erreur: 'etat_inconnu' }, 400);
+    // Un refus sans motif oblige le client a deviner ce qui ne va pas.
+    if (etat === 'refuse' && !motif) return json({ ok: false, erreur: 'motif_requis' }, 400);
+
+    const r = await DB.prepare(
+      'UPDATE documents SET etat = ?, motif = ?, controle_le = ? WHERE id = ?'
+    ).bind(etat, etat === 'refuse' ? motif : null, maintenant, id).run();
+    if (!r.meta || r.meta.changes !== 1) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const d = await DB.prepare(
+      `SELECT doc.dossier_id, doc.genre, dos.email, dos.prenom
+         FROM documents doc JOIN dossiers dos ON dos.id = doc.dossier_id
+        WHERE doc.id = ?`
+    ).bind(id).first();
+
+    if (d) {
+      await DB.prepare('INSERT INTO evenements (dossier_id, genre, detail, cree_le) VALUES (?, ?, ?, ?)')
+        .bind(d.dossier_id, 'piece_' + etat, `${d.genre}${motif ? ' — ' + motif : ''}`, maintenant).run();
+
+      // Un refus se dit tout de suite : sans e-mail, le client attendrait une
+      // validation qui ne viendra pas. waitUntil, sinon l'envoi est annule.
+      if (etat === 'refuse' && env.RESEND_API_KEY) {
+        waitUntil(fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            from: 'OuvreBox <bonjour@ouvrebox.com>',
+            to: [d.email],
+            reply_to: 'contact@ouvrebox.com',
+            subject: 'Une piece de votre dossier est a renvoyer',
+            html: `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px">
+<p style="font-size:15px;color:#2C2C30">Bonjour ${echappe(d.prenom)}, nous n'avons pas pu retenir la piece que vous avez déposée :</p>
+<blockquote style="margin:16px 0;padding:14px 16px;background:#F7F5F0;border-left:3px solid #C2410C;
+ border-radius:0 8px 8px 0;font-size:14.5px;color:#0E0E10;white-space:pre-wrap">${echappe(motif)}</blockquote>
+<p style="margin-top:20px"><a href="${url.origin}/espace/" style="display:inline-block;background:#1A8917;
+ color:#fff;font-size:15px;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:10px">Déposer à nouveau</a></p>
+<p style="margin-top:22px;font-size:11.5px;color:#9AA0A8">OCHRE INVEST II LTD — 11 Rhondda Grove, London E3 5AP, Royaume-Uni</p>
+</div>`,
+          }),
+        }).catch(() => {}));
+      }
+    }
+
+    return json({ ok: true, etat, motif: etat === 'refuse' ? motif : null, controle_le: maintenant });
   }
 
   // ---------------------------------------------------------------- statut

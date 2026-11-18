@@ -54,7 +54,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   const [docs, msgs] = await Promise.all([
     env.DB.prepare(
-      `SELECT genre, etat, motif, nom_origine, depose_le
+      `SELECT id, genre, etat, motif, nom_origine, taille, depose_le
          FROM documents WHERE dossier_id = ? ORDER BY depose_le`
     ).bind(s.dossier_id).all(),
     env.DB.prepare(
@@ -70,6 +70,9 @@ export async function onRequestGet({ request, env, waitUntil }) {
 
   return json({
     ok: true,
+    // Tant que R2 n'est pas lie, le depot ne peut pas aboutir. On le dit au
+    // front plutot que de lui laisser afficher un bouton qui echouera.
+    depot: !!env.DOCS,
     dossier: {
       prenom: s.prenom,
       email: s.email,
