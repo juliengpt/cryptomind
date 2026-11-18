@@ -85,12 +85,17 @@
   .note{margin-top:9px;font-size:12.5px;color:var(--fg-dim)}
   .note.bad{color:var(--red)}
 
-  .pieces{margin-top:18px;display:grid;gap:13px}
+  /* minmax(0,1fr) et non 1fr : une piste de grille « auto » ou « 1fr » ne peut
+     pas descendre sous le min-content de son contenu, et l'element deborde
+     alors de sa carte. Invisible sur grand ecran, flagrant a 390 px. */
+  .pieces{margin-top:18px;display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
   .piece{border:1px solid var(--line);border-radius:13px;padding:15px 16px;background:var(--bg)}
   .piece .pt{font-size:15px;font-weight:600;color:var(--fg);line-height:1.35}
   .piece .ps{margin-top:3px;font-size:13.5px;color:var(--fg-muted);line-height:1.5}
-  .docs{margin-top:12px;display:grid;gap:8px}
-  .doc{display:flex;align-items:center;gap:10px;background:var(--bg-alt);
+  .docs{margin-top:12px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+  /* flex-wrap : sans lui, le motif de refus (.dm, flex-basis:100%) ne peut pas
+     passer a la ligne. */
+  .doc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--bg-alt);
     border:1px solid var(--line);border-radius:10px;padding:9px 11px}
   .doc .dn{flex:1;min-width:0;font-size:13.5px;color:var(--fg-soft);overflow:hidden;
     text-overflow:ellipsis;white-space:nowrap}
@@ -111,6 +116,48 @@
   .depot .bl:hover{background:#D7EFCB}
   .depot.occupe .bl{opacity:.6;cursor:progress}
   .depot input:focus-visible + .bl{outline:2px solid var(--shopify);outline-offset:2px}
+
+  /* Choix du type de piece, puis un emplacement par face attendue. */
+  .ptype{margin-top:12px}
+  .ptype label{display:block;font-size:12.5px;font-weight:600;color:var(--fg-muted);
+    margin-bottom:6px}
+  .ptype select{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line-strong);border-radius:10px;padding:11px 12px;width:100%;
+    max-width:340px;cursor:pointer}
+  .ptype select:focus{outline:none;border-color:var(--shopify);
+    box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .fige{margin-top:12px;font-size:13.5px;color:var(--fg-soft)}
+  .fige b{font-weight:600}
+  .fige .pq{display:block;margin-top:3px;font-size:12.5px;color:var(--fg-dim)}
+
+  .faces{margin-top:12px;display:grid;gap:10px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  @media(max-width:620px){.faces{grid-template-columns:minmax(0,1fr)}}
+  /* Sur telephone, le nom du fichier prend sa propre ligne : serre entre
+     l'etiquette et « Retirer », il se reduisait a « cni-… ». */
+  @media(max-width:520px){
+    .doc{row-gap:6px}
+    .doc .dn{flex:1 1 100%}
+  }
+  .fente{border:1px dashed var(--line-strong);border-radius:11px;padding:12px;
+    background:var(--bg-alt)}
+  .fente.pleine{border-style:solid;background:var(--bg)}
+  .fente .fl{font-size:12.5px;font-weight:600;color:var(--fg-muted);
+    text-transform:uppercase;letter-spacing:.04em}
+  .fente .depot{margin-top:9px}
+  .fente .docs{margin-top:9px}
+
+  /* Transmission : le moment ou le client dit « j'ai fini ». */
+  .envoi{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+  .tbtn{font:inherit;font-size:15px;font-weight:600;color:#fff;background:var(--shopify);
+    border:0;border-radius:11px;padding:14px 22px;cursor:pointer;width:100%}
+  .tbtn:hover:not(:disabled){background:var(--shopify-dark)}
+  .tbtn:disabled{background:var(--line-strong);color:var(--fg-dim);cursor:not-allowed}
+  .tman{margin-top:9px;font-size:13px;color:var(--fg-muted);line-height:1.5;text-align:center}
+  .tok{background:var(--shopify-soft);border:1px solid #C7E7BC;border-radius:12px;
+    padding:15px 16px}
+  .tok .tt{font-size:15px;font-weight:600;color:var(--shopify-dark)}
+  .tok .ts{margin-top:5px;font-size:13.5px;color:#265E20;line-height:1.55}
 
   .centre{text-align:center;padding:46px 20px}
   .centre h1{font-size:25px;font-weight:700;letter-spacing:-.025em}
@@ -284,10 +331,28 @@
   // produit surtout des depots au mauvais endroit.
   var PIECES = [
     { cle: 'identite', t: 'Pièce d’identité',
-      s: 'Passeport ou carte d’identité en cours de validité. Recto et verso pour une carte : déposez les deux faces.' },
+      s: 'Dites-nous d’abord quel document vous déposez : nous vous demandons ensuite les faces qui le concernent, et elles seules.' },
     { cle: 'domicile', t: 'Justificatif de domicile',
       s: 'Facture d’électricité, de gaz, d’eau, de téléphone fixe ou d’internet, de moins de trois mois.' }
   ];
+
+  // Chaque type dit lui-meme combien d'images il demande. Le serveur tient la
+  // meme table : cette page la reflete, elle ne la decide pas.
+  var TYPES = {
+    cni:       { l: 'Carte nationale d’identité', faces: ['recto', 'verso'],
+                 s: 'Les deux faces, à plat, les quatre coins visibles.' },
+    passeport: { l: 'Passeport',                  faces: ['unique'],
+                 s: 'La page qui porte votre photo et vos informations.' },
+    sejour:    { l: 'Titre de séjour',            faces: ['recto', 'verso'],
+                 s: 'Les deux faces de votre titre, en cours de validité.' }
+  };
+  var ORDRE_TYPES = ['cni', 'passeport', 'sejour'];
+  var FACE_L = { recto: 'Recto', verso: 'Verso', unique: 'Page photo' };
+  var FACE_D = { recto: 'le recto', verso: 'le verso', unique: 'la page photo' };
+
+  var typeChoisi = 'cni';   // survit aux repeints : charger() redessine tout
+  var dernier = null;       // dernier /api/dossier recu, pour repeindre sans appel
+  var gele = false;         // dossier transmis : on ne retire plus rien
 
   var ETIQ = {
     depose:  { l: 'Reçu, en attente', c: 'att' },
@@ -303,7 +368,10 @@
     trop_de_pieces: 'Vous avez atteint le nombre maximum de pièces. Retirez-en une avant d’en ajouter.',
     dossier_clos:   'Votre dossier est clos : il n’accepte plus de pièce.',
     deja_controle:  'Cette pièce a déjà été contrôlée, elle ne peut plus être retirée.',
-    stockage_absent:'Le dépôt est momentanément indisponible. Réessayez plus tard.'
+    stockage_absent:'Le dépôt est momentanément indisponible. Réessayez plus tard.',
+    type_incoherent:'Vous avez déjà déposé un autre type de document. Retirez-le d’abord.',
+    face_deja_deposee:'Cette face est déjà déposée. Retirez-la pour la remplacer.',
+    dossier_transmis:'Votre dossier est transmis. Écrivez-nous si une pièce doit être remplacée.'
   };
 
   var depotOuvert = false;          // renseigne par /api/dossier a chaque chargement
@@ -336,7 +404,9 @@
     tag.textContent = e.l;
     row.appendChild(tag);
 
-    if (doc.etat === 'depose') {
+    // Une fois le dossier transmis, plus de retrait : sinon on pourrait vider
+    // un dossier deja annonce complet a l'equipe.
+    if (doc.etat === 'depose' && !gele) {
       var x = document.createElement('button');
       x.type = 'button';
       x.className = 'dx';
@@ -370,52 +440,50 @@
     return row;
   }
 
-  function bloc(p, docs) {
-    var box = document.createElement('div');
-    box.className = 'piece';
+  /**
+   * Un emplacement = une face attendue. Soit il porte un fichier, soit il porte
+   * un bouton, jamais les deux : c'est ce qui rend l'etat lisible d'un coup
+   * d'oeil, au lieu d'une pile de fichiers dont on ne sait plus lequel est quoi.
+   */
+  function fente(genre, type, face, doc, nommer) {
+    var f = document.createElement('div');
+    f.className = 'fente' + (doc ? ' pleine' : '');
 
-    var t = document.createElement('div'); t.className = 'pt'; t.textContent = p.t;
-    var s = document.createElement('div'); s.className = 'ps'; s.textContent = p.s;
-    box.appendChild(t); box.appendChild(s);
+    if (nommer) {
+      var l = document.createElement('div');
+      l.className = 'fl';
+      l.textContent = FACE_L[face] || face;
+      f.appendChild(l);
+    }
 
-    if (docs.length) {
+    if (doc) {
       var liste = document.createElement('div');
       liste.className = 'docs';
-      docs.forEach(function (d) { liste.appendChild(ligneDoc(d)); });
-      box.appendChild(liste);
+      liste.appendChild(ligneDoc(doc));
+      f.appendChild(liste);
+      return f;
     }
 
-    // Sans stockage relie, pas de bouton : promettre un depot qui echoue est
-    // pire que de dire franchement qu'il n'est pas encore ouvert.
-    if (!depotOuvert) {
-      var att = document.createElement('div');
-      att.className = 'ps';
-      att.style.marginTop = '12px';
-      att.textContent = 'Le dépôt en ligne ouvre très prochainement. '
-        + 'Vous n’avez rien à faire : nous vous préviendrons par e-mail.';
-      box.appendChild(att);
-      return box;
-    }
-
-    // Un dossier accepte reste modifiable : seul un refus oblige a renvoyer,
-    // mais rien n'interdit d'ajouter la seconde face d'une carte.
     var zone = document.createElement('div');
     zone.className = 'depot';
     var input = document.createElement('input');
     input.type = 'file';
-    input.id = 'f-' + p.cle;
+    input.id = 'f-' + genre + '-' + face;
+    // Pas de « capture » : sur telephone, cela forcerait l'appareil photo et
+    // interdirait de reprendre une photo deja dans la galerie.
     input.accept = 'image/jpeg,image/png,image/webp,application/pdf';
     var label = document.createElement('label');
     label.className = 'bl';
     label.setAttribute('for', input.id);
-    label.textContent = docs.length ? 'Ajouter un fichier' : 'Déposer un fichier';
+    var titreBouton = nommer ? 'Déposer ' + (FACE_D[face] || face) : 'Déposer un fichier';
+    label.textContent = titreBouton;
     zone.appendChild(input); zone.appendChild(label);
-    box.appendChild(zone);
+    f.appendChild(zone);
 
     input.addEventListener('change', function () {
-      var f = input.files && input.files[0];
-      if (!f) return;
-      if (f.size > 8 * 1024 * 1024) {       // controle local : evite un envoi inutile
+      var fic = input.files && input.files[0];
+      if (!fic) return;
+      if (fic.size > 8 * 1024 * 1024) {     // controle local : evite un envoi inutile
         direP(NOTE_P.trop_lourd, true);
         input.value = '';
         return;
@@ -426,8 +494,12 @@
       direP('');
 
       var fd = new FormData();
-      fd.append('genre', p.cle);
-      fd.append('fichier', f, f.name);
+      fd.append('genre', genre);
+      if (genre === 'identite') {
+        fd.append('type_piece', type);
+        fd.append('face', face);
+      }
+      fd.append('fichier', fic, fic.name);
 
       fetch('/api/documents', { method: 'POST', credentials: 'same-origin', body: fd })
         .then(function (r) {
@@ -437,26 +509,245 @@
         .then(function (j) {
           if (!j) return;
           if (!j.ok) throw new Error(NOTE_P[j.erreur] || 'Le dépôt a échoué. Réessayez.');
-          direP('Pièce reçue. Nous vous écrivons après le contrôle.');
+          direP('Pièce reçue.');
           charger();
         })
         .catch(function (err) {
           direP(err.message || 'Le dépôt a échoué. Réessayez.', true);
           zone.className = 'depot';
-          label.textContent = docs.length ? 'Ajouter un fichier' : 'Déposer un fichier';
+          label.textContent = titreBouton;
           input.value = '';
         });
     });
 
+    return f;
+  }
+
+  /** Les pieces refusees restent visibles : sans elles on ne sait pas quoi refaire. */
+  function ajouterRefusees(box, docs) {
+    var refusees = docs.filter(function (d) { return d.etat === 'refuse'; });
+    if (!refusees.length) return;
+    var liste = document.createElement('div');
+    liste.className = 'docs';
+    refusees.forEach(function (d) { liste.appendChild(ligneDoc(d)); });
+    box.appendChild(liste);
+  }
+
+  function bloc(p, docs) {
+    var box = document.createElement('div');
+    box.className = 'piece';
+
+    var t = document.createElement('div'); t.className = 'pt'; t.textContent = p.t;
+    var s = document.createElement('div'); s.className = 'ps'; s.textContent = p.s;
+    box.appendChild(t); box.appendChild(s);
+
+    // Sans stockage relie, pas de bouton : promettre un depot qui echoue est
+    // pire que de dire franchement qu'il n'est pas encore ouvert.
+    if (!depotOuvert) {
+      if (docs.length) {
+        var liste0 = document.createElement('div');
+        liste0.className = 'docs';
+        docs.forEach(function (d) { liste0.appendChild(ligneDoc(d)); });
+        box.appendChild(liste0);
+      }
+      var att = document.createElement('div');
+      att.className = 'ps';
+      att.style.marginTop = '12px';
+      att.textContent = 'Le dépôt en ligne ouvre très prochainement. '
+        + 'Vous n’avez rien à faire : nous vous préviendrons par e-mail.';
+      box.appendChild(att);
+      return box;
+    }
+
+    var vivants = docs.filter(function (d) { return d.etat !== 'refuse'; });
+
+    if (p.cle !== 'identite') {
+      box.appendChild(fente(p.cle, null, 'unique', vivants[0], false));
+      ajouterRefusees(box, docs);
+      return box;
+    }
+
+    // Le type en cours est celui des pieces deja deposees ; tant qu'aucune n'en
+    // porte, c'est celui que la personne vient de choisir dans la liste.
+    var avecType = vivants.filter(function (d) { return !!TYPES[d.type_piece]; });
+    var type = avecType.length ? avecType[0].type_piece : typeChoisi;
+
+    if (!avecType.length) {
+      var ch = document.createElement('div'); ch.className = 'ptype';
+      var lab = document.createElement('label');
+      lab.setAttribute('for', 'tp');
+      lab.textContent = 'Quel document allez-vous déposer ?';
+      var sel = document.createElement('select');
+      sel.id = 'tp';
+      ORDRE_TYPES.forEach(function (k) {
+        var o = document.createElement('option');
+        o.value = k; o.textContent = TYPES[k].l;
+        if (k === type) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener('change', function () {
+        typeChoisi = sel.value;
+        if (dernier) peindrePieces(dernier.documents || [], dernier.dossier);
+      });
+      ch.appendChild(lab); ch.appendChild(sel);
+      box.appendChild(ch);
+    } else {
+      // Le type est fige des le premier depot : deux types melanges dans un
+      // meme dossier ne veulent rien dire.
+      var fg = document.createElement('div'); fg.className = 'fige';
+      var b = document.createElement('b'); b.textContent = TYPES[type].l;
+      fg.appendChild(b);
+      if (!gele) {
+        var pq = document.createElement('span'); pq.className = 'pq';
+        pq.textContent = 'Pour changer de document, retirez d’abord la ou les pièces déposées.';
+        fg.appendChild(pq);
+      }
+      box.appendChild(fg);
+    }
+
+    var aide = document.createElement('div');
+    aide.className = 'ps';
+    aide.style.marginTop = '8px';
+    aide.textContent = TYPES[type].s;
+    box.appendChild(aide);
+
+    var grille = document.createElement('div');
+    grille.className = 'faces';
+    var faces = TYPES[type].faces;
+    faces.forEach(function (fa) {
+      var doc = vivants.filter(function (d) { return d.face === fa; })[0];
+      grille.appendChild(fente('identite', type, fa, doc, faces.length > 1));
+    });
+    box.appendChild(grille);
+
+    // Pieces deposees avant que le type et la face existent, ou qui ne
+    // correspondent plus au type retenu. Sans ce filet elles disparaissent de
+    // la page tout en restant en base : invisibles, et impossibles a retirer.
+    var orphelines = vivants.filter(function (d) {
+      return faces.indexOf(d.face) < 0;
+    });
+    if (orphelines.length) {
+      var av = document.createElement('div');
+      av.className = 'ps';
+      av.style.marginTop = '12px';
+      av.textContent = orphelines.length > 1
+        ? 'Ces pièces ont été déposées sans précision de face. Redéposez-les '
+          + 'à leur place ci-dessus, puis retirez-les.'
+        : 'Cette pièce a été déposée sans précision de face. Redéposez-la à sa '
+          + 'place ci-dessus, puis retirez-la.';
+      box.appendChild(av);
+      var lo = document.createElement('div');
+      lo.className = 'docs';
+      orphelines.forEach(function (d) { lo.appendChild(ligneDoc(d)); });
+      box.appendChild(lo);
+    }
+
+    ajouterRefusees(box, docs);
     return box;
   }
 
-  function peindrePieces(docs) {
+  /**
+   * Ce qui manque encore, en clair. Meme calcul que le serveur — lui tranche,
+   * la page explique. Une piece refusee ne compte pas : elle a justement ete
+   * renvoyee pour etre refaite.
+   */
+  function manquePour(docs) {
+    var vivants = docs.filter(function (d) { return d.etat !== 'refuse'; });
+    var ident = vivants.filter(function (d) { return d.genre === 'identite'; });
+    var dom = vivants.filter(function (d) { return d.genre === 'domicile'; });
+    var m = [];
+
+    if (!ident.length) {
+      m.push('votre pièce d’identité');
+    } else {
+      var ty = TYPES[ident[0].type_piece] ? ident[0].type_piece : 'cni';
+      var absentes = TYPES[ty].faces.filter(function (f) {
+        return !ident.some(function (d) { return d.face === f; });
+      });
+      if (absentes.length) {
+        m.push(absentes.map(function (f) { return FACE_D[f]; }).join(' et ')
+          + ' de votre ' + TYPES[ty].l.toLowerCase());
+      }
+    }
+    if (!dom.length) m.push('votre justificatif de domicile');
+    return m;
+  }
+
+  /** Le moment ou la personne dit « j'ai fini ». Il n'existait pas. */
+  function blocEnvoi(docs, dos) {
+    var w = document.createElement('div');
+    w.className = 'envoi';
+
+    // Le STATUT decide, pas la date de transmission : apres un refus de piece
+    // le dossier repasse en « documents_attendus » et le bouton doit revenir.
+    var st = dos ? dos.statut : 'nouveau';
+    if (st === 'valide' || st === 'refuse' || st === 'abandonne') return null;
+
+    if (st === 'en_controle') {
+      var ok = document.createElement('div'); ok.className = 'tok';
+      var tt = document.createElement('div'); tt.className = 'tt';
+      tt.textContent = 'Vos documents sont transmis.';
+      var ts = document.createElement('div'); ts.className = 'ts';
+      ts.textContent = 'Notre équipe les contrôle. Vous recevrez un message dès '
+        + 'qu’ils seront validés — vous n’avez rien d’autre à faire.';
+      ok.appendChild(tt); ok.appendChild(ts);
+      w.appendChild(ok);
+      return w;
+    }
+
+    var m = manquePour(docs);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tbtn';
+    b.textContent = 'Transmettre mes documents';
+    b.disabled = m.length > 0;
+    w.appendChild(b);
+
+    var note = document.createElement('div');
+    note.className = 'tman';
+    note.textContent = m.length
+      ? 'Il manque encore ' + m.join(' et ') + '.'
+      : 'Vous recevrez un message dès que vos documents seront validés.';
+    w.appendChild(note);
+
+    b.addEventListener('click', function () {
+      b.disabled = true;
+      b.textContent = 'Envoi…';
+      direP('');
+      fetch('/api/transmettre', { method: 'POST', credentials: 'same-origin' })
+        .then(function (r) {
+          if (r.status === 401) { montrer('v-hors'); return null; }
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (j) {
+          if (!j) return;
+          if (!j.ok) {
+            throw new Error(j.manques && j.manques.length
+              ? 'Il manque encore ' + j.manques.join(' et ') + '.'
+              : (NOTE_P[j.erreur] || 'La transmission a échoué.'));
+          }
+          charger();
+        })
+        .catch(function (err) {
+          direP(err.message || 'La transmission a échoué.', true);
+          b.disabled = false;
+          b.textContent = 'Transmettre mes documents';
+        });
+    });
+
+    return w;
+  }
+
+  function peindrePieces(docs, dos) {
     var hote = document.getElementById('pieces');
     hote.textContent = '';
     PIECES.forEach(function (p) {
       hote.appendChild(bloc(p, docs.filter(function (d) { return d.genre === p.cle; })));
     });
+    if (depotOuvert) {
+      var be = blocEnvoi(docs, dos);
+      if (be) hote.appendChild(be);
+    }
   }
 
   function peindre(d) {
@@ -475,9 +766,11 @@
     b.textContent = e.l;
     b.className = 'badge ' + e.c;
 
+    dernier = d;
     depotOuvert = !!d.depot;
+    gele = dos.statut === 'en_controle';
     peindreJalons(dos.statut);
-    peindrePieces(d.documents || []);
+    peindrePieces(d.documents || [], dos);
     peindreFil(d.messages || []);
     montrer('v-ok');
   }

@@ -124,7 +124,7 @@ export async function onRequest(ctx) {
   // ----------------------------------------------------------------- liste
   if (route === 'dossiers' && request.method === 'GET') {
     const r = await DB.prepare(
-      `SELECT d.id, d.prenom, d.email, d.statut, d.cree_le, d.maj_le,
+      `SELECT d.id, d.prenom, d.nom, d.email, d.statut, d.cree_le, d.maj_le,
               (SELECT COUNT(*) FROM messages m
                 WHERE m.dossier_id = d.id AND m.auteur = 'client' AND m.lu_le IS NULL) AS non_lus,
               (SELECT MAX(cree_le) FROM messages m WHERE m.dossier_id = d.id) AS dernier_message
@@ -144,7 +144,7 @@ export async function onRequest(ctx) {
     const [msgs, docs, evts] = await Promise.all([
       DB.prepare('SELECT id, auteur, corps, cree_le, lu_le FROM messages WHERE dossier_id = ? ORDER BY cree_le')
         .bind(id).all(),
-      DB.prepare('SELECT id, genre, etat, motif, nom_origine, type_mime, taille, depose_le, controle_le FROM documents WHERE dossier_id = ? ORDER BY depose_le')
+      DB.prepare('SELECT id, genre, type_piece, face, etat, motif, nom_origine, type_mime, taille, depose_le, controle_le FROM documents WHERE dossier_id = ? ORDER BY depose_le')
         .bind(id).all(),
       DB.prepare('SELECT genre, detail, cree_le FROM evenements WHERE dossier_id = ? ORDER BY cree_le DESC LIMIT 50')
         .bind(id).all(),

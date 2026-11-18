@@ -183,6 +183,30 @@
                        : (o / 1048576).toFixed(1).replace('.', ',') + ' Mo';
   }
 
+  // Ce qu'on relit, dit en toutes lettres : « CNI — recto » vaut mieux que
+  // « identite ». Les pieces deposees avant ce champ n'ont pas de type.
+  var TYPE_PJ = { cni: 'CNI', passeport: 'Passeport', sejour: 'Titre de séjour' };
+  var FACE_PJ = { recto: 'recto', verso: 'verso', unique: 'page photo' };
+  function libellePJ(p) {
+    if (p.genre !== 'identite') return p.genre;
+    var t = TYPE_PJ[p.type_piece] || 'identité';
+    var f = FACE_PJ[p.face];
+    return f && p.face !== 'unique' ? t + ' — ' + f : t;
+  }
+
+  // Date de naissance en clair, avec l'age revolu : c'est l'age qui sert au
+  // controle, pas la date. Les dossiers ouverts avant ce champ n'en ont pas.
+  function naissanceTexte(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    var o = new Date(), an = +m[1], mo = +m[2], j = +m[3];
+    var avant = (o.getMonth() + 1) < mo || ((o.getMonth() + 1) === mo && o.getDate() < j);
+    var age = o.getFullYear() - an - (avant ? 1 : 0);
+    var d = new Date(Date.UTC(an, mo - 1, j));
+    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+      + ' — ' + age + ' ans';
+  }
+
   function montrer(id) {
     ['v-cx', 'v-app'].forEach(function (v) {
       document.getElementById(v).classList.toggle('on', v === id);
@@ -250,7 +274,8 @@
       l.innerHTML = j.dossiers.map(function (d) {
         var cl = CLASSE[d.statut] || '';
         return '<button class="item' + (courant === d.id ? ' sel' : '') + '" data-id="' + texte(d.id) + '">'
-          + '<span class="l1"><span class="nom">' + texte(d.prenom) + '</span>'
+          + '<span class="l1"><span class="nom">'
+          + texte(d.prenom + (d.nom ? ' ' + d.nom : '')) + '</span>'
           + (d.non_lus ? '<span class="pastille">' + d.non_lus + '</span>' : '')
           + '<span class="et ' + cl + '">' + (LIBELLES[d.statut] || texte(d.statut)) + '</span></span>'
           + '<span class="ml">' + texte(d.email) + ' · ' + quand(d.dernier_message || d.cree_le) + '</span>'
@@ -273,8 +298,11 @@
 
       document.getElementById('detail').innerHTML =
         '<div class="det">'
-        + '<h2>' + texte(d.prenom) + '</h2>'
+        + '<h2>' + texte(d.prenom + (d.nom ? ' ' + d.nom : '')) + '</h2>'
         + '<p class="mail">' + texte(d.email) + ' · dossier ouvert le ' + quand(d.cree_le) + '</p>'
+        + (naissanceTexte(d.naissance)
+            ? '<p class="mail">Né(e) le ' + texte(naissanceTexte(d.naissance)) + '</p>'
+            : '')
         + '<div class="meta">' + decl.map(function (c) {
             return '<span class="tag' + (d[c[0]] ? ' v' : '') + '">'
               + (d[c[0]] ? '✓ ' : '· ') + c[1] + '</span>';
@@ -295,7 +323,7 @@
                   + '<a class="pjn" download href="/api/admin/document?id='
                     + encodeURIComponent(p.id) + '">'
                     + texte(p.nom_origine || 'pièce') + '</a>'
-                  + '<span class="tag">' + texte(p.genre) + '</span>'
+                  + '<span class="tag">' + texte(libellePJ(p)) + '</span>'
                   + '<span class="tag">' + poidsPJ(p.taille) + '</span>'
                   + '<span class="pje ' + e.c + '">' + e.l + '</span>'
                   + '<input class="pjm" maxlength="500" placeholder="Motif du refus…" '

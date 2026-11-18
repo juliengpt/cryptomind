@@ -168,12 +168,33 @@
           <span class="err" id="e-prenom"></span>
         </div>
         <div class="field">
+          <label for="nom">Nom de famille</label>
+          <input id="nom" name="nom" type="text" autocomplete="family-name"
+                 placeholder="Lefèvre" required />
+          <span class="err" id="e-nom"></span>
+        </div>
+      </div>
+
+      <div class="grp" style="margin-top:16px">
+        <div class="field">
+          <label for="naissance">Date de naissance</label>
+          <!-- type=date : sur telephone, c'est le selecteur natif, pas un champ a
+               taper. Les bornes min/max sont posees par le script, pour que
+               l'appareil lui-meme ecarte les dates impossibles. -->
+          <input id="naissance" name="naissance" type="date" autocomplete="bday" required />
+          <span class="err" id="e-naissance"></span>
+        </div>
+        <div class="field">
           <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email"
                  inputmode="email" placeholder="camille@exemple.fr" required />
           <span class="err" id="e-email"></span>
         </div>
       </div>
+
+      <p class="fs-note" style="margin-top:12px">Le nom et la date de naissance sont
+        ceux qui figureront sur l'immatriculation. Nos services sont réservés aux
+        personnes majeures.</p>
 
       <fieldset>
         <legend>Quatre points à confirmer</legend>
@@ -316,6 +337,8 @@
   var doneT  = document.getElementById('done-t');
   var doneP  = document.getElementById('done-p');
   var prenom = document.getElementById('prenom');
+  var nom    = document.getElementById('nom');
+  var naiss  = document.getElementById('naissance');
   var email  = document.getElementById('email');
 
   // Point de secours : si l'API n'est pas encore deployee, le lead part quand meme
@@ -333,6 +356,38 @@
     return !/\.\.|^\.|\.@|@\./.test(v);
   }
   function prenomOk(v) { return String(v || '').trim().length >= 2; }
+  function nomOk(v)    { return String(v || '').trim().length >= 2; }
+
+  // Age revolu. Renvoie null si la date n'existe pas : JavaScript transforme
+  // sinon un 31 fevrier en 3 mars sans rien dire.
+  function ageRevolu(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return null;
+    var an = +m[1], mo = +m[2], j = +m[3];
+    var d = new Date(Date.UTC(an, mo - 1, j));
+    if (d.getUTCFullYear() !== an || d.getUTCMonth() !== mo - 1 || d.getUTCDate() !== j) return null;
+    var o = new Date();
+    var avant = (o.getMonth() + 1) < mo || ((o.getMonth() + 1) === mo && o.getDate() < j);
+    return o.getFullYear() - an - (avant ? 1 : 0);
+  }
+  function naissanceOk(v) {
+    var a = ageRevolu(v);
+    return a !== null && a >= 18 && a <= 110;
+  }
+
+  // Bornes du selecteur natif : la veille des 18 ans au plus tard, 1915 au plus
+  // tot. L'appareil ecarte ainsi les dates hors sujet avant toute validation.
+  (function () {
+    var o = new Date();
+    var max = new Date(o.getFullYear() - 18, o.getMonth(), o.getDate());
+    function iso(d) {
+      return d.getFullYear() + '-'
+        + String(d.getMonth() + 1).padStart(2, '0') + '-'
+        + String(d.getDate()).padStart(2, '0');
+    }
+    naiss.max = iso(max);
+    naiss.min = (o.getFullYear() - 110) + '-01-01';
+  })();
 
   function marque(input, cible, msg) {
     document.getElementById(cible).textContent = msg || '';
@@ -347,13 +402,29 @@
   email.addEventListener('blur', function () {
     marque(email, 'e-email', email.value && !emailOk(email.value) ? 'Cette adresse semble incomplète.' : '');
   });
+  nom.addEventListener('blur', function () {
+    marque(nom, 'e-nom', nom.value && !nomOk(nom.value) ? 'Indiquez votre nom de famille.' : '');
+  });
+  // La date est jugee des le changement, pas au depart du champ : un selecteur
+  // natif se referme sans qu'il y ait eu de « blur ».
+  naiss.addEventListener('change', function () {
+    var a = ageRevolu(naiss.value);
+    var msg = '';
+    if (naiss.value && a === null) msg = 'Cette date n’existe pas.';
+    else if (a !== null && a > 110) msg = 'Vérifiez l’année de naissance.';
+    else if (a !== null && a < 18) msg = 'Nos services sont réservés aux personnes majeures.';
+    marque(naiss, 'e-naissance', msg);
+  });
   prenom.addEventListener('input', function () { if (prenomOk(prenom.value)) marque(prenom, 'e-prenom', ''); });
+  nom.addEventListener('input', function () { if (nomOk(nom.value)) marque(nom, 'e-nom', ''); });
   email.addEventListener('input', function () { if (emailOk(email.value)) marque(email, 'e-email', ''); });
 
   // --- etat du bouton : toujours dire POURQUOI il est bloque ---------------
   function manquants() {
     var m = [];
     if (!prenomOk(prenom.value)) m.push('prenom');
+    if (!nomOk(nom.value))       m.push('nom');
+    if (!naissanceOk(naiss.value)) m.push('naissance');
     if (!emailOk(email.value))   m.push('email');
     var cases = form.querySelectorAll('.decl input[type=checkbox]');
     var n = 0;
@@ -368,6 +439,12 @@
     go.disabled = m.length > 0;
     if (!m.length) { why.textContent = ''; why.className = 'why'; return; }
     why.className = 'why';
+    // Un refus d'age doit etre dit, pas laisse deviner devant un bouton gris.
+    var a = ageRevolu(naiss.value);
+    if (a !== null && a < 18) {
+      why.textContent = 'Nos services sont réservés aux personnes majeures.';
+      return;
+    }
     if (m.length === 1 && /déclaration/.test(m[0])) { why.textContent = 'Il reste ' + m[0] + ' à cocher.'; return; }
     why.textContent = '';
   }
@@ -385,6 +462,8 @@
     });
     return {
       prenom: prenom.value.trim(),
+      nom: nom.value.trim(),
+      naissance: naiss.value,
       email: email.value.trim().toLowerCase(),
       declarations: cases,
       consent: true,
@@ -407,8 +486,9 @@
   function secours(d) {
     // Transport par image : fonctionne sans CORS sur le collecteur existant.
     var p = new URLSearchParams({
-      firstName: d.prenom, lastName: '', email: d.email, phone: '',
-      experience: 'Inscription | identite:' + d.declarations.d_identite
+      firstName: d.prenom, lastName: d.nom, email: d.email, phone: '',
+      experience: 'Inscription | ne le ' + d.naissance
+        + ' | identite:' + d.declarations.d_identite
         + ' domicile:' + d.declarations.d_domicile
         + ' carte:' + d.declarations.d_carte
         + ' dirigeant:' + d.declarations.d_dirigeant,
@@ -465,19 +545,47 @@
       reussite(false, d.email);
     }
 
+    // Un REFUS du serveur n'est pas une PANNE du serveur. Sans cette distinction,
+    // un refus d'age tombait dans la branche de secours et affichait « Dossier
+    // ouvert » a quelqu'un dont le dossier venait precisement d'etre refuse.
+    var REFUS = {
+      mineur: 'Nos services sont réservés aux personnes majeures. Nous ne pouvons pas ouvrir ce dossier.',
+      naissance: 'Cette date de naissance n’est pas valide.',
+      nom: 'Indiquez votre nom de famille.',
+      prenom: 'Indiquez votre prénom.',
+      email: 'Cette adresse e-mail n’est pas valide.',
+      declarations: 'Il reste une déclaration à cocher.',
+      consentement: 'Le consentement est nécessaire pour ouvrir le dossier.'
+    };
+
+    function refus(code) {
+      fini = true;
+      clearTimeout(minuteur);
+      envoye = false;
+      go.innerHTML = 'Ouvrir mon dossier <span aria-hidden="true">→</span>';
+      go.disabled = manquants().length > 0;
+      why.className = 'why bad';
+      why.textContent = REFUS[code] || 'Votre demande n’a pas pu être enregistrée. Vérifiez les champs ci-dessus.';
+      go.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(d)
     }).then(function (r) {
       if (fini) return;
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.json().catch(function () { return {}; });
-    }).then(function (j) {
-      if (fini) return;
+      // 5xx : notre faute, on bascule sur le collecteur de secours.
+      if (r.status >= 500) throw new Error('http ' + r.status);
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        return { statut: r.status, corps: j || {} };
+      });
+    }).then(function (res) {
+      if (fini || !res) return;
+      if (res.statut >= 400 || res.corps.ok === false) { refus(res.corps.erreur); return; }
       fini = true;
       clearTimeout(minuteur);
-      reussite(!!(j && j.mailSent), d.email);
+      reussite(!!res.corps.mailSent, d.email);
     }).catch(function () {
       basculer();
     });

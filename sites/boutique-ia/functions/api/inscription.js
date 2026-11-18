@@ -41,6 +41,26 @@ function emailValide(v) {
   return !/\.\.|^\.|\.@|@\./.test(v);
 }
 
+/**
+ * Age revolu aujourd'hui, a partir d'une date « AAAA-MM-JJ ».
+ * Renvoie null si la date n'existe pas : un 31 fevrier est refuse, pas rattrape.
+ * JavaScript rattrape silencieusement les dates impossibles (le 31/02 devient le
+ * 03/03), on verifie donc que la date relue est bien celle qui a ete donnee.
+ */
+function ageRevolu(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return null;
+  const an = +m[1], mois = +m[2], jour = +m[3];
+  const d = new Date(Date.UTC(an, mois - 1, jour));
+  if (d.getUTCFullYear() !== an || d.getUTCMonth() !== mois - 1 || d.getUTCDate() !== jour) {
+    return null;
+  }
+  const o = new Date();
+  const avantAnniversaire = (o.getUTCMonth() + 1) < mois
+    || ((o.getUTCMonth() + 1) === mois && o.getUTCDate() < jour);
+  return o.getUTCFullYear() - an - (avantAnniversaire ? 1 : 0);
+}
+
 function jetonAleatoire() {
   const o = new Uint8Array(32);
   crypto.getRandomValues(o);
@@ -84,7 +104,8 @@ function courrielLien(prenom, lien) {
 <tr><td style="padding:14px 30px 0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
   <div style="font-size:22px;font-weight:700;color:#0E0E10;letter-spacing:-.025em;line-height:1.25;">Votre accès, ${echappe(prenom)}</div>
   <p style="margin:14px 0 0;font-size:15px;line-height:1.6;color:#2C2C30;">
-    Voici le lien qui ouvre votre espace. Il est valable une heure et ne fonctionne qu'une fois.
+    Voici le lien qui ouvre votre espace. Il est valable une heure, et vous pouvez
+    l'ouvrir autant de fois que nécessaire pendant ce délai.
   </p>
 </td></tr>
 <tr><td style="padding:24px 30px 4px;" align="left">
@@ -123,10 +144,20 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const email = String(d && d.email || '').trim().toLowerCase();
   const prenom = String(d && d.prenom || '').trim().slice(0, 80);
+  const nom = String(d && d.nom || '').trim().slice(0, 80);
+  const naissance = String(d && d.naissance || '').trim();
   const dec = (d && d.declarations) || {};
 
   if (!emailValide(email)) return json({ ok: false, erreur: 'email' }, 400);
   if (prenom.length < 2) return json({ ok: false, erreur: 'prenom' }, 400);
+  if (nom.length < 2) return json({ ok: false, erreur: 'nom' }, 400);
+
+  // Majorite. Une societe britannique ne peut pas avoir un dirigeant mineur, et
+  // nous n'avons aucun motif de conserver les donnees d'un mineur : le refus est
+  // donc prononce AVANT le moindre enregistrement en base.
+  const age = ageRevolu(naissance);
+  if (age === null || age > 110) return json({ ok: false, erreur: 'naissance' }, 400);
+  if (age < 18) return json({ ok: false, erreur: 'mineur' }, 403);
 
   // Les quatre declarations conditionnent l'immatriculation : sans elles, pas de dossier.
   const champs = ['d_identite', 'd_domicile', 'd_carte', 'd_dirigeant'];
@@ -160,18 +191,19 @@ export async function onRequestPost({ request, env, waitUntil }) {
     if (existant) {
       dossierId = existant.id;
       await DB.prepare(
-        `UPDATE dossiers SET prenom = ?, d_identite = 1, d_domicile = 1, d_carte = 1,
-         d_dirigeant = 1, declare_le = ?, maj_le = ? WHERE id = ?`
-      ).bind(prenom, maintenant, maintenant, dossierId).run();
+        `UPDATE dossiers SET prenom = ?, nom = ?, naissance = ?, d_identite = 1,
+         d_domicile = 1, d_carte = 1, d_dirigeant = 1, declare_le = ?, maj_le = ?
+         WHERE id = ?`
+      ).bind(prenom, nom, naissance, maintenant, maintenant, dossierId).run();
     } else {
       dossierId = crypto.randomUUID();
       await DB.prepare(
-        `INSERT INTO dossiers (id, email, prenom, statut,
+        `INSERT INTO dossiers (id, email, prenom, nom, naissance, statut,
            d_identite, d_domicile, d_carte, d_dirigeant, declare_le,
            utm, referrer, locale, tz, cree_le, maj_le)
-         VALUES (?, ?, ?, 'nouveau', 1, 1, 1, 1, ?, ?, ?, ?, ?, ?, ?)`
+         VALUES (?, ?, ?, ?, ?, 'nouveau', 1, 1, 1, 1, ?, ?, ?, ?, ?, ?, ?)`
       ).bind(
-        dossierId, email, prenom, maintenant,
+        dossierId, email, prenom, nom, naissance, maintenant,
         JSON.stringify(d.utm || {}),
         String(d.referrer || '').slice(0, 500),
         String(d.locale || '').slice(0, 20),
@@ -213,9 +245,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
     // qu'au hasard du moment ou l'envoi se termine — donc presque jamais.
     waitUntil(envoyer(env.RESEND_API_KEY, {
       to: env.EMAIL_EQUIPE || 'contact@ouvrebox.com',
-      subject: `Nouveau dossier — ${prenom} <${email}>`,
+      subject: `Nouveau dossier — ${prenom} ${nom} <${email}>`,
       html: `<p style="font-family:sans-serif">Dossier <strong>${echappe(dossierId)}</strong>`
-        + ` — ${echappe(prenom)} &lt;${echappe(email)}&gt;</p>`
+        + ` — ${echappe(prenom)} ${echappe(nom)} &lt;${echappe(email)}&gt;</p>`
+        + `<p style="font-family:sans-serif">Né(e) le ${echappe(naissance)}`
+        + ` — <strong>${age} ans</strong>.</p>`
         + `<p style="font-family:sans-serif">Les quatre déclarations sont cochées.`
         + ` Lien de connexion envoyé : <strong>${auClient.ok ? 'oui' : 'NON — ' + echappe(auClient.raison)}</strong>.</p>`
         + `<p style="font-family:sans-serif;color:#666;font-size:13px">Provenance : `

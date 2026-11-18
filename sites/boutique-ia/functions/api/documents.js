@@ -18,6 +18,22 @@
  */
 
 const GENRES = ['identite', 'domicile'];
+
+/**
+ * Types de piece d'identite acceptes, et les faces que chacun exige.
+ *
+ * C'est ici, et nulle part ailleurs, que se decide combien d'images sont
+ * attendues. Un passeport se photographie en une page ; une carte et un titre
+ * de sejour portent la moitie des informations au dos. Demander « une ou deux
+ * images » sans dire laquelle est la meilleure facon de recevoir deux fois le
+ * recto.
+ */
+const TYPES_PIECE = {
+  cni:       ['recto', 'verso'],
+  passeport: ['unique'],
+  sejour:    ['recto', 'verso'],
+};
+
 const TAILLE_MAX = 8 * 1024 * 1024;     // 8 Mo : une photo de piece, pas un film
 const MAX_PAR_DOSSIER = 12;             // garde-fou, pas une regle metier
 const MAX_PAR_HEURE = 10;
@@ -51,7 +67,7 @@ async function sessionCourante(request, DB) {
     .match(/(?:^|;\s*)ob_session=([0-9a-f]{64})(?:;|$)/);
   if (!m) return null;
   return DB.prepare(
-    `SELECT s.dossier_id, d.email, d.prenom, d.statut
+    `SELECT s.dossier_id, d.email, d.prenom, d.statut, d.transmis_le
        FROM sessions s JOIN dossiers d ON d.id = s.dossier_id
       WHERE s.jeton = ? AND s.expire_le > ?`
   ).bind(m[1], new Date().toISOString()).first();
@@ -92,6 +108,17 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const genre = String(form.get('genre') || '');
   if (!GENRES.includes(genre)) return json({ ok: false, erreur: 'genre' }, 400);
 
+  // Pour une piece d'identite, le type et la face sont exiges. Pour le reste,
+  // ils sont imposes : le client n'a pas a les choisir.
+  let typePiece = null;
+  let face = 'unique';
+  if (genre === 'identite') {
+    typePiece = String(form.get('type_piece') || '');
+    face = String(form.get('face') || '');
+    if (!TYPES_PIECE[typePiece]) return json({ ok: false, erreur: 'type_piece' }, 400);
+    if (TYPES_PIECE[typePiece].indexOf(face) < 0) return json({ ok: false, erreur: 'face' }, 400);
+  }
+
   const fichier = form.get('fichier');
   if (!fichier || typeof fichier.arrayBuffer !== 'function') {
     return json({ ok: false, erreur: 'fichier_absent' }, 400);
@@ -115,6 +142,24 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (total && total.n >= MAX_PAR_DOSSIER) return json({ ok: false, erreur: 'trop_de_pieces' }, 429);
   if (recents && recents.n >= MAX_PAR_HEURE) return json({ ok: false, erreur: 'cadence' }, 429);
 
+  // Coherence du volet identite : un seul type a la fois, une seule fois chaque
+  // face. Sans ce controle on recoit deux rectos et on ne s'en apercoit qu'au
+  // moment de relire le dossier. Une piece refusee ne compte plus : il faut
+  // bien pouvoir renvoyer la face qu'on a demande de refaire.
+  if (genre === 'identite') {
+    const deja = await env.DB.prepare(
+      `SELECT type_piece, face FROM documents
+        WHERE dossier_id = ? AND genre = 'identite' AND etat != 'refuse'`
+    ).bind(s.dossier_id).all();
+    const lignes = (deja && deja.results) || [];
+    if (lignes.some((l) => l.type_piece && l.type_piece !== typePiece)) {
+      return json({ ok: false, erreur: 'type_incoherent' }, 409);
+    }
+    if (lignes.some((l) => l.face === face)) {
+      return json({ ok: false, erreur: 'face_deja_deposee' }, 409);
+    }
+  }
+
   const id = crypto.randomUUID();
   // La cle est construite par nous seuls : ni le nom ni le type annonce n'y entrent.
   const cle = `dossiers/${s.dossier_id}/${id}.${signature.ext}`;
@@ -127,9 +172,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   try {
     await env.DB.prepare(
-      `INSERT INTO documents (id, dossier_id, genre, cle_r2, nom_origine, type_mime, taille, etat, depose_le)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 'depose', ?)`
-    ).bind(id, s.dossier_id, genre, cle, nom, signature.mime, fichier.size, maintenant).run();
+      `INSERT INTO documents (id, dossier_id, genre, type_piece, face, cle_r2,
+         nom_origine, type_mime, taille, etat, depose_le)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'depose', ?)`
+    ).bind(id, s.dossier_id, genre, typePiece, face, cle, nom,
+           signature.mime, fichier.size, maintenant).run();
   } catch (e) {
     // La base n'a pas pris : on ne laisse pas un objet orphelin derriere nous.
     await env.DOCS.delete(cle).catch(() => {});
@@ -150,9 +197,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
         from: 'OuvreBox <bonjour@ouvrebox.com>',
         to: [env.EMAIL_EQUIPE || 'contact@ouvrebox.com'],
         reply_to: s.email,
-        subject: `Piece deposee (${genre}) — ${s.prenom} <${s.email}>`,
+        subject: `Piece deposee (${genre}${typePiece ? ` ${typePiece}/${face}` : ''})`
+          + ` — ${s.prenom} <${s.email}>`,
         html: `<p style="font-family:sans-serif">${echappe(s.prenom)} a depose une piece : `
-          + `<b>${echappe(genre)}</b> — ${echappe(nom)} (${Math.round(fichier.size / 1024)} Ko).</p>`
+          + `<b>${echappe(genre)}</b>${typePiece ? ` — ${echappe(typePiece)} (${echappe(face)})` : ''}`
+          + ` — ${echappe(nom)} (${Math.round(fichier.size / 1024)} Ko).</p>`
           + `<p style="font-family:sans-serif;color:#666;font-size:13px">Dossier ${echappe(s.dossier_id)}</p>`,
       }),
     }).catch(() => {}));
@@ -160,7 +209,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   return json({
     ok: true,
-    document: { genre, etat: 'depose', motif: null, nom_origine: nom, depose_le: maintenant },
+    document: {
+      genre, type_piece: typePiece, face,
+      etat: 'depose', motif: null, nom_origine: nom, depose_le: maintenant,
+    },
   });
 }
 
@@ -175,6 +227,11 @@ export async function onRequestDelete({ request, env, waitUntil }) {
   const s = await sessionCourante(request, env.DB);
   if (!s) return json({ ok: false, erreur: 'non_connecte' }, 401);
   if (!env.DOCS) return json({ ok: false, erreur: 'stockage_absent' }, 503);
+
+  // Dossier en cours de controle : on ne retire plus. Sinon il suffirait de
+  // transmettre puis de tout retirer pour laisser a l'equipe un dossier annonce
+  // complet et vide. Le remplacement passe alors par la messagerie.
+  if (s.statut === 'en_controle') return json({ ok: false, erreur: 'dossier_transmis' }, 409);
 
   const id = new URL(request.url).searchParams.get('id') || '';
   const d = await env.DB.prepare(
