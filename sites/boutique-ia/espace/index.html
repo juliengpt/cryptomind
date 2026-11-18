@@ -309,6 +309,15 @@
 
   function peindreFil(messages) {
     var fil = document.getElementById('fil');
+
+    // Ce qui est neuf se decide AVANT de redessiner : c'est la comparaison avec
+    // le rendu precedent qui le dit, rien d'autre.
+    var ids = messages.filter(function (m) { return m.auteur === 'equipe'; })
+                      .map(function (m) { return m.id; });
+    var premier = (vus === null);
+    var nouveaux = premier ? [] : ids.filter(function (i) { return vus.indexOf(i) < 0; });
+    vus = ids;
+
     if (!messages.length) {
       fil.innerHTML = '<p class="vide">Aucun message pour l’instant. '
         + 'Une question sur votre dossier ? Posez-la ici, nous vous répondons par écrit.</p>';
@@ -321,7 +330,11 @@
       return '<div class="msg ' + qui + '">' + div.innerHTML
         + '<span class="h">' + heure(m.cree_le) + '</span></div>';
     }).join('');
-    fil.scrollTop = fil.scrollHeight;
+
+    // On ne force le defilement que s'il y a du neuf. Sinon un appel periodique
+    // ramenerait le client en bas pendant qu'il relit un echange plus haut.
+    if (premier || nouveaux.length) fil.scrollTop = fil.scrollHeight;
+    if (nouveaux.length) signalerReponse(nouveaux.length);
   }
 
   // --- pieces justificatives ---------------------------------------------
@@ -414,16 +427,20 @@
       x.addEventListener('click', function () {
         x.disabled = true;
         direP('');
+        envoiEnCours = true;
+        derniereAction = Date.now();
         fetch('/api/documents?id=' + encodeURIComponent(doc.id), {
           method: 'DELETE', credentials: 'same-origin'
         }).then(function (r) {
           if (r.status === 401) { montrer('v-hors'); return null; }
           return r.json().catch(function () { return {}; });
         }).then(function (j) {
+          envoiEnCours = false;
           if (!j) return;
           if (!j.ok) throw new Error(NOTE_P[j.erreur] || 'Le retrait a échoué.');
           charger();
         }).catch(function (err) {
+          envoiEnCours = false;
           direP(err.message || 'Le retrait a échoué.', true);
           x.disabled = false;
         });
@@ -492,6 +509,8 @@
       zone.className = 'depot occupe';
       label.textContent = 'Envoi en cours…';
       direP('');
+      envoiEnCours = true;
+      derniereAction = Date.now();
 
       var fd = new FormData();
       fd.append('genre', genre);
@@ -507,12 +526,14 @@
           return r.json().catch(function () { return {}; });
         })
         .then(function (j) {
+          envoiEnCours = false;
           if (!j) return;
           if (!j.ok) throw new Error(NOTE_P[j.erreur] || 'Le dépôt a échoué. Réessayez.');
           direP('Pièce reçue.');
           charger();
         })
         .catch(function (err) {
+          envoiEnCours = false;
           direP(err.message || 'Le dépôt a échoué. Réessayez.', true);
           zone.className = 'depot';
           label.textContent = titreBouton;
@@ -714,12 +735,15 @@
       b.disabled = true;
       b.textContent = 'Envoi…';
       direP('');
+      envoiEnCours = true;
+      derniereAction = Date.now();
       fetch('/api/transmettre', { method: 'POST', credentials: 'same-origin' })
         .then(function (r) {
           if (r.status === 401) { montrer('v-hors'); return null; }
           return r.json().catch(function () { return {}; });
         })
         .then(function (j) {
+          envoiEnCours = false;
           if (!j) return;
           if (!j.ok) {
             throw new Error(j.manques && j.manques.length
@@ -729,6 +753,7 @@
           charger();
         })
         .catch(function (err) {
+          envoiEnCours = false;
           direP(err.message || 'La transmission a échoué.', true);
           b.disabled = false;
           b.textContent = 'Transmettre mes documents';
@@ -775,15 +800,68 @@
     montrer('v-ok');
   }
 
-  function charger() {
+  // --- rafraichissement ----------------------------------------------------
+  // Ce n'est pas du temps reel au sens strict, et c'est volontaire : une
+  // connexion permanente coute un Durable Object par client pour une procedure
+  // ou l'on s'ecrit quelques fois en plusieurs jours. Un appel periodique donne
+  // le meme resultat percu.
+  //
+  // Deux garde-fous : rien ne part si l'onglet est cache (un onglet oublie
+  // toute la journee n'a aucune raison d'interroger la base), et rien n'est
+  // repeint pendant un envoi — sinon la carte se redessinerait sous les doigts
+  // et le « Envoi en cours… » disparaitrait.
+  var POLL_VIF = 6000;        // dans les deux minutes qui suivent une action
+  var POLL_CALME = 25000;
+  var tempo = null;
+  var derniereAction = Date.now();
+  var envoiEnCours = false;
+  var vus = null;             // ids des messages equipe deja vus ; null = 1er chargement
+  var titreBase = document.title;
+  var titreTempo = null;
+
+  function programmer() {
+    clearTimeout(tempo);
+    if (document.hidden) return;
+    var delai = (Date.now() - derniereAction < 120000) ? POLL_VIF : POLL_CALME;
+    tempo = setTimeout(function () { charger(true); }, delai);
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { clearTimeout(tempo); return; }
+    derniereAction = Date.now();     // on revient : on redevient reactif
+    charger(true);
+  });
+
+  function signalerReponse(n) {
+    document.title = '(' + n + ') ' + titreBase;
+    clearTimeout(titreTempo);
+    titreTempo = setTimeout(function () { document.title = titreBase; }, 30000);
+    if (note) {
+      note.textContent = n > 1
+        ? n + ' nouvelles réponses de notre équipe.'
+        : 'Notre équipe vient de vous répondre.';
+      note.className = 'note';
+    }
+  }
+
+  function charger(silencieux) {
+    // Un envoi est en cours : on ne touche a rien, on repassera.
+    if (silencieux && envoiEnCours) { programmer(); return; }
+
     fetch('/api/dossier', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) {
-        if (r.status === 401) { montrer('v-hors'); return null; }
-        if (!r.ok) { montrer('v-panne'); return null; }
+        // Session expiree : on le dit, meme en silencieux. Laisser la page
+        // afficher un dossier auquel on n'a plus acces serait un mensonge.
+        if (r.status === 401) { clearTimeout(tempo); montrer('v-hors'); return null; }
+        if (!r.ok) { if (!silencieux) montrer('v-panne'); return null; }
         return r.json();
       })
-      .then(function (d) { if (d && d.ok) peindre(d); else if (d) montrer('v-panne'); })
-      .catch(function () { montrer('v-panne'); });
+      .then(function (d) {
+        if (d && d.ok) peindre(d);
+        else if (d && !silencieux) montrer('v-panne');
+        programmer();
+      })
+      .catch(function () { if (!silencieux) montrer('v-panne'); programmer(); });
   }
 
   // --- ecriture -----------------------------------------------------------
@@ -814,6 +892,9 @@
     note.textContent = '';
     note.className = 'note';
 
+    envoiEnCours = true;
+    derniereAction = Date.now();
+
     fetch('/api/messages', {
       method: 'POST',
       credentials: 'same-origin',
@@ -825,11 +906,13 @@
       if (!r.ok) throw new Error('Votre message n’est pas parti. Réessayez.');
       return r.json();
     }).then(function (j) {
+      envoiEnCours = false;
       if (!j) return;
       corps.value = '';
       ajuster();
       charger();                                  // recharge le fil depuis la source
     }).catch(function (e) {
+      envoiEnCours = false;
       note.textContent = e.message || 'Votre message n’est pas parti. Réessayez.';
       note.className = 'note bad';
       env.disabled = false;

@@ -308,5 +308,68 @@ export async function onRequest(ctx) {
     return json({ ok: true, statut });
   }
 
+  // ------------------------------------------------------------ discussions
+  // Le chat public. Separe des dossiers : un visiteur qui ecrit depuis
+  // l'accueil n'a ni compte ni dossier, et c'est tout l'interet.
+  if (route === 'chats' && request.method === 'GET') {
+    const r = await DB.prepare(
+      `SELECT c.id, c.email, c.page, c.statut, c.cree_le, c.maj_le,
+              (SELECT COUNT(*) FROM chat_messages m
+                WHERE m.chat_id = c.id AND m.auteur = 'visiteur' AND m.lu_le IS NULL) AS non_lus,
+              (SELECT corps FROM chat_messages m
+                WHERE m.chat_id = c.id ORDER BY m.cree_le DESC LIMIT 1) AS dernier
+         FROM chats c
+        ORDER BY non_lus DESC, c.maj_le DESC
+        LIMIT 200`
+    ).all();
+    return json({ ok: true, chats: (r && r.results) || [] });
+  }
+
+  if (route === 'chat' && request.method === 'GET') {
+    const id = new URL(request.url).searchParams.get('id') || '';
+    const c = await DB.prepare('SELECT id, email, page, utm, statut, cree_le FROM chats WHERE id = ?')
+      .bind(id).first();
+    if (!c) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const r = await DB.prepare(
+      'SELECT id, auteur, corps, cree_le FROM chat_messages WHERE chat_id = ? ORDER BY cree_le LIMIT 200'
+    ).bind(id).all();
+
+    // Vus par l'equipe : la pastille de la liste s'eteint.
+    await DB.prepare(
+      `UPDATE chat_messages SET lu_le = ? WHERE chat_id = ? AND auteur = 'visiteur' AND lu_le IS NULL`
+    ).bind(new Date().toISOString(), id).run();
+
+    return json({ ok: true, chat: c, messages: (r && r.results) || [] });
+  }
+
+  if (route === 'chat' && request.method === 'POST') {
+    let d;
+    try { d = await request.json(); } catch { return json({ ok: false, erreur: 'json' }, 400); }
+
+    const id = String(d && d.chatId || '');
+    const corps = String(d && d.corps || '').trim().slice(0, 2000);
+    const fermer = d && d.fermer === true;
+
+    const c = await DB.prepare('SELECT id, statut FROM chats WHERE id = ?').bind(id).first();
+    if (!c) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    const maintenant = new Date().toISOString();
+
+    if (corps.length >= 1) {
+      await DB.prepare(
+        `INSERT INTO chat_messages (id, chat_id, auteur, corps, cree_le)
+         VALUES (?, ?, 'equipe', ?, ?)`
+      ).bind(crypto.randomUUID(), id, corps, maintenant).run();
+    } else if (!fermer) {
+      return json({ ok: false, erreur: 'vide' }, 400);
+    }
+
+    await DB.prepare('UPDATE chats SET maj_le = ?, statut = ? WHERE id = ?')
+      .bind(maintenant, fermer ? 'close' : c.statut, id).run();
+
+    return json({ ok: true });
+  }
+
   return json({ ok: false, erreur: 'route_inconnue' }, 404);
 }

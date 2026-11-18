@@ -54,6 +54,16 @@
   .panneau > h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
     color:var(--fg-muted);padding:15px 17px 11px}
 
+  /* Deux entrees distinctes : un dossier a un client identifie, une discussion
+     peut venir de n'importe qui. Les melanger dans une meme liste rendrait les
+     deux illisibles. */
+  .panneau > h2.ongs{display:flex;gap:4px;padding:11px 11px 9px}
+  .ong{font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--fg-dim);background:none;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}
+  .ong:hover{background:var(--bg-alt);color:var(--fg-muted)}
+  .ong.on{background:var(--fg);color:#fff}
+  .ong span{font-weight:600;opacity:.75}
+
   .liste{max-height:74vh;overflow-y:auto}
   .item{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);
     padding:13px 17px;cursor:pointer;display:block}
@@ -151,7 +161,10 @@
   <main>
     <div class="grille">
       <section class="panneau">
-        <h2>Dossiers <span id="compte"></span></h2>
+        <h2 class="ongs">
+          <button type="button" class="ong on" id="ong-dos">Dossiers <span id="compte"></span></button>
+          <button type="button" class="ong" id="ong-cha">Discussions <span id="compte-c"></span></button>
+        </h2>
         <div class="liste" id="liste"></div>
       </section>
       <section class="panneau">
@@ -262,7 +275,132 @@
   });
 
   // ----------------------------------------------------------------- liste
+  // --- discussions (chat public) ------------------------------------------
+  // Une discussion n'est pas un dossier : elle peut n'avoir ni nom, ni e-mail,
+  // ni rien. Les melanger dans la meme liste rendrait les deux illisibles, d'ou
+  // deux vues et un seul panneau de detail.
+  var vue = 'dossiers';
+
+  function basculerVue(v) {
+    vue = v;
+    document.getElementById('ong-dos').classList.toggle('on', v === 'dossiers');
+    document.getElementById('ong-cha').classList.toggle('on', v === 'chats');
+    courant = null;
+    document.getElementById('detail').innerHTML = '<p class="rien">'
+      + (v === 'chats' ? 'Choisissez une discussion dans la liste.'
+                       : 'Choisissez un dossier dans la liste.') + '</p>';
+    charger();
+  }
+
+  function majCompteurChats(chats) {
+    var n = chats.reduce(function (a, c) { return a + (c.non_lus || 0); }, 0);
+    document.getElementById('compte-c').textContent =
+      n ? '(' + n + ')' : (chats.length ? '(' + chats.length + ')' : '');
+  }
+
+  function chargerChats() {
+    appel('/chats').then(function (j) {
+      if (!j || !j.ok) return;
+      var l = document.getElementById('liste');
+      majCompteurChats(j.chats);
+      if (!j.chats.length) {
+        l.innerHTML = '<p class="rien" style="padding:30px 18px">Aucune discussion pour l’instant.</p>';
+        return;
+      }
+      l.innerHTML = j.chats.map(function (c) {
+        return '<button class="item' + (courant === c.id ? ' sel' : '') + '" data-chat="' + texte(c.id) + '">'
+          + '<span class="l1"><span class="nom">'
+          + texte(c.email || 'Visiteur anonyme') + '</span>'
+          + (c.non_lus ? '<span class="pastille">' + c.non_lus + '</span>' : '')
+          + (c.statut !== 'ouvert' ? '<span class="et stop">Close</span>' : '')
+          + '</span>'
+          + '<span class="ml">' + texte(String(c.dernier || '').slice(0, 70))
+          + ' · ' + quand(c.maj_le) + '</span>'
+          + '</button>';
+      }).join('');
+      [].forEach.call(l.querySelectorAll('.item'), function (b) {
+        b.addEventListener('click', function () { ouvrirChat(b.getAttribute('data-chat')); });
+      });
+    });
+  }
+
+  function ouvrirChat(id) {
+    courant = id;
+    appel('/chat?id=' + encodeURIComponent(id)).then(function (j) {
+      if (!j || !j.ok) return;
+      var c = j.chat;
+      document.getElementById('detail').innerHTML =
+        '<div class="det">'
+        + '<h2>' + texte(c.email || 'Visiteur anonyme') + '</h2>'
+        + '<p class="mail">'
+          + (c.page ? 'Depuis ' + texte(c.page) + ' · ' : '')
+          + 'ouverte le ' + quand(c.cree_le)
+          + (c.statut !== 'ouvert' ? ' · <strong>close</strong>' : '') + '</p>'
+        + (c.email ? '' : '<p class="mail">Aucune adresse laissée : la réponse '
+            + 'n’est visible que dans la fenêtre de discussion du visiteur.</p>')
+        + '<div class="fil" id="fil-c">' + (j.messages.length
+            ? j.messages.map(function (m) {
+                return '<div class="msg ' + (m.auteur === 'equipe' ? 'equipe' : 'client') + '">'
+                  + texte(m.corps) + '<span class="h">' + quand(m.cree_le) + '</span></div>';
+              }).join('')
+            : '<p class="vide">Aucun message.</p>') + '</div>'
+        + '<form class="rep" id="f-repc"><textarea id="repc" rows="1" maxlength="2000" '
+        + 'placeholder="Votre réponse…"' + (c.statut !== 'ouvert' ? ' disabled' : '') + '></textarea>'
+        + '<button type="submit" id="b-repc" disabled>Répondre</button></form>'
+        + '<p class="note" id="repc-note"></p>'
+        + '<div class="ligne"><button type="button" class="pjr" id="clore-c"'
+        + (c.statut !== 'ouvert' ? ' disabled' : '') + '>Clore la discussion</button></div>'
+        + '</div>';
+
+      var filc = document.getElementById('fil-c'); filc.scrollTop = filc.scrollHeight;
+
+      var champ = document.getElementById('repc');
+      var bouton = document.getElementById('b-repc');
+      var noteC = document.getElementById('repc-note');
+
+      champ.addEventListener('input', function () {
+        bouton.disabled = champ.value.trim().length < 1;
+        champ.style.height = 'auto';
+        champ.style.height = Math.min(champ.scrollHeight, 150) + 'px';
+      });
+
+      document.getElementById('f-repc').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var corps = champ.value.trim();
+        if (!corps) return;
+        bouton.disabled = true;
+        noteC.textContent = '';
+        appel('/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chatId: id, corps: corps })
+        }).then(function (r) {
+          if (!r || !r.ok) throw new Error('La réponse n’est pas partie.');
+          champ.value = '';
+          champ.style.height = 'auto';
+          ouvrirChat(id);
+          chargerChats();
+        }).catch(function (err) {
+          noteC.textContent = err.message || 'La réponse n’est pas partie.';
+          bouton.disabled = false;
+        });
+      });
+
+      document.getElementById('clore-c').addEventListener('click', function () {
+        appel('/chat', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chatId: id, fermer: true, corps: '' })
+        }).then(function () {
+          ouvrirChat(id); chargerChats();
+        });
+      });
+    });
+  }
+
   function charger() {
+    if (vue === 'chats') return chargerChats();
+    // En vue dossiers, on tient quand meme le compteur de discussions a jour :
+    // sinon un message arrive sans que personne ne le voie.
+    appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
     appel('/dossiers').then(function (j) {
       if (!j || !j.ok) return;
       var l = document.getElementById('liste');
@@ -427,6 +565,18 @@
   }
 
   // Session deja ouverte ? On tente la liste : un 401 ramene a la connexion.
+  document.getElementById('ong-dos').addEventListener('click', function () { basculerVue('dossiers'); });
+  document.getElementById('ong-cha').addEventListener('click', function () { basculerVue('chats'); });
+
+  // La console doit voir arriver les messages sans qu'on pense a recharger.
+  // On ne touche jamais au panneau de detail : l'equipe peut etre en train d'y
+  // ecrire, et lui effacer sa reponse sous les doigts serait inacceptable.
+  setInterval(function () {
+    if (document.hidden) return;
+    if (vue === 'chats') chargerChats();
+    else appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
+  }, 20000);
+
   appel('/dossiers').then(function (j) {
     if (j && j.ok) { montrer('v-app'); charger(); }
   });
