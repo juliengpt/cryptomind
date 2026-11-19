@@ -1,0 +1,101 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/admin/:chemin*",
+      "mountPath": "/api/admin",
+      "method": "",
+      "module": [
+        "api/admin/[[chemin]].js:onRequest"
+      ]
+    },
+    {
+      "routePath": "/api/chat",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/chat.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/chat",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/chat.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/connexion",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/connexion.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/connexion",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/connexion.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/documents",
+      "mountPath": "/api",
+      "method": "DELETE",
+      "module": [
+        "api/documents.js:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/documents",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/documents.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/dossier",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/dossier.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/inscription",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/inscription.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/mandat",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/mandat.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/messages",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/messages.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/transmettre",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/transmettre.js:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
