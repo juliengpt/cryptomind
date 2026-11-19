@@ -358,10 +358,22 @@
       var bouton = document.getElementById('b-repc');
       var noteC = document.getElementById('repc-note');
 
+      var dernierPing = 0;
       champ.addEventListener('input', function () {
         bouton.disabled = champ.value.trim().length < 1;
         champ.style.height = 'auto';
         champ.style.height = Math.min(champ.scrollHeight, 150) + 'px';
+
+        // Signal de frappe, au plus un toutes les quatre secondes : le visiteur
+        // voit « écrit… » pendant qu'on lui répond, au lieu d'un silence.
+        var t = Date.now();
+        if (champ.value.trim() && t - dernierPing > 4000) {
+          dernierPing = t;
+          appel('/chat', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chatId: id, frappe: true })
+          });
+        }
       });
 
       document.getElementById('f-repc').addEventListener('submit', function (e) {
@@ -571,11 +583,20 @@
   // La console doit voir arriver les messages sans qu'on pense a recharger.
   // On ne touche jamais au panneau de detail : l'equipe peut etre en train d'y
   // ecrire, et lui effacer sa reponse sous les doigts serait inacceptable.
+  var tic = 0;
   setInterval(function () {
     if (document.hidden) return;
-    if (vue === 'chats') chargerChats();
-    else appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
-  }, 20000);
+    tic++;
+    if (vue === 'chats') {
+      chargerChats();
+      // Le fil ouvert ne se rafraichit QUE si le champ de reponse est vide :
+      // effacer sous les doigts une reponse a moitie ecrite serait inacceptable.
+      var ta = document.getElementById('repc');
+      if (courant && ta && !ta.value.trim()) ouvrirChat(courant);
+    } else if (tic % 3 === 0) {
+      appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
+    }
+  }, 6000);
 
   appel('/dossiers').then(function (j) {
     if (j && j.ok) { montrer('v-app'); charger(); }

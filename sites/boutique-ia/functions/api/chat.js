@@ -70,19 +70,32 @@ export async function onRequestGet({ request, env }) {
   // ecrit. Le widget doit pouvoir demander sans craindre un 4xx.
   if (!jeton) return json({ ok: true, ouvert: false, messages: [] });
 
-  const c = await env.DB.prepare('SELECT id, statut, email FROM chats WHERE jeton = ?')
-    .bind(jeton).first();
+  // Les deux requetes partent du meme jeton, donc rien n'oblige a les enchainer.
+  // En serie, la lecture coutait deux allers-retours D1 — a 2 s de cadence, ca
+  // se voit.
+  const [c, r] = await Promise.all([
+    env.DB.prepare(
+      'SELECT id, statut, email, vu_equipe_le, ecrit_le FROM chats WHERE jeton = ?'
+    ).bind(jeton).first(),
+    env.DB.prepare(
+      `SELECT m.id, m.auteur, m.corps, m.cree_le
+         FROM chat_messages m JOIN chats c ON c.id = m.chat_id
+        WHERE c.jeton = ? ORDER BY m.cree_le LIMIT 200`
+    ).bind(jeton).all(),
+  ]);
   if (!c) return json({ ok: true, ouvert: false, messages: [] });
 
-  const r = await env.DB.prepare(
-    `SELECT id, auteur, corps, cree_le FROM chat_messages
-      WHERE chat_id = ? ORDER BY cree_le LIMIT 200`
-  ).bind(c.id).all();
+  // « En train d'ecrire » : vrai seulement si le signal date de moins de dix
+  // secondes. C'est la seule facon honnete de l'afficher — un drapeau booleen
+  // resterait allume si l'equipe fermait l'onglet au milieu d'une phrase.
+  const ecrit = !!(c.ecrit_le && (Date.now() - Date.parse(c.ecrit_le)) < 10000);
 
   return json({
     ok: true,
     ouvert: c.statut === 'ouvert',
     email: c.email || null,
+    vuLe: c.vu_equipe_le || null,
+    ecrit,
     messages: (r && r.results) || [],
   });
 }
@@ -164,6 +177,26 @@ export async function onRequestPost({ request, env, waitUntil }) {
        VALUES (?, ?, 'visiteur', ?, ?)`
     ).bind(idMsg, chat.id, corps, maintenant).run();
 
+    // Accuse de reception immediat, et seulement au tout premier message.
+    //
+    // Il est annonce comme automatique, noir sur blanc. Un accuse qui se ferait
+    // passer pour un conseiller ferait gagner trois secondes et perdre la
+    // confiance a la premiere vraie reponse, une heure plus tard.
+    let auto = null;
+    if (premier) {
+      auto = {
+        id: crypto.randomUUID(),
+        auteur: 'equipe',
+        corps: 'Bien reçu — réponse automatique. Un conseiller vous répond ici même, '
+          + 'aux heures ouvrées. Laissez votre e-mail si vous préférez être prévenu.',
+        cree_le: new Date(Date.now() + 1).toISOString(),
+      };
+      await DB.prepare(
+        `INSERT INTO chat_messages (id, chat_id, auteur, corps, cree_le)
+         VALUES (?, ?, 'equipe', ?, ?)`
+      ).bind(auto.id, chat.id, auto.corps, auto.cree_le).run();
+    }
+
     waitUntil(DB.prepare('UPDATE chats SET maj_le = ? WHERE id = ?')
       .bind(maintenant, chat.id).run().catch(() => {}));
 
@@ -195,6 +228,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({
       ok: true,
       message: { id: idMsg, auteur: 'visiteur', corps, cree_le: maintenant },
+      auto,
     }, 200, cookie);
   } catch (e) {
     return json({ ok: false, erreur: 'base' }, 500);

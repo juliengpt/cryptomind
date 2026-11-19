@@ -335,10 +335,13 @@ export async function onRequest(ctx) {
       'SELECT id, auteur, corps, cree_le FROM chat_messages WHERE chat_id = ? ORDER BY cree_le LIMIT 200'
     ).bind(id).all();
 
-    // Vus par l'equipe : la pastille de la liste s'eteint.
+    // Vus par l'equipe : la pastille de la liste s'eteint, et le visiteur voit
+    // « vu » de son cote. Savoir qu'on a ete lu change l'attente.
+    const vu = new Date().toISOString();
     await DB.prepare(
       `UPDATE chat_messages SET lu_le = ? WHERE chat_id = ? AND auteur = 'visiteur' AND lu_le IS NULL`
-    ).bind(new Date().toISOString(), id).run();
+    ).bind(vu, id).run();
+    await DB.prepare('UPDATE chats SET vu_equipe_le = ? WHERE id = ?').bind(vu, id).run();
 
     return json({ ok: true, chat: c, messages: (r && r.results) || [] });
   }
@@ -355,6 +358,14 @@ export async function onRequest(ctx) {
     if (!c) return json({ ok: false, erreur: 'introuvable' }, 404);
 
     const maintenant = new Date().toISOString();
+
+    // Signal de frappe : une seule ecriture, pas de message. Le visiteur voit
+    // « écrit… » pendant dix secondes au plus — au-dela, le signal est perime
+    // de lui-meme, donc rien ne reste allume si l'equipe ferme l'onglet.
+    if (d && d.frappe === true) {
+      await DB.prepare('UPDATE chats SET ecrit_le = ? WHERE id = ?').bind(maintenant, id).run();
+      return json({ ok: true });
+    }
 
     if (corps.length >= 1) {
       await DB.prepare(

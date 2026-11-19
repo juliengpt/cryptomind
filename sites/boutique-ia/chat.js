@@ -5,19 +5,22 @@
  * sans e-mail obligatoire : lui demander de s'inscrire pour poser sa question,
  * c'est le perdre.
  *
- * Trois partis pris :
+ * Partis pris :
  *
- * 1. **Shadow DOM.** Le widget vit sur une douzaine de pages aux styles
+ * 1. **Shadow DOM ferme.** Le widget vit sur une douzaine de pages aux styles
  *    differents ; en portee ouverte, la moindre regle « button{} » d'une page
  *    le defigurerait. Rien n'entre, rien ne sort.
  *
- * 2. **Aucun appel reseau pour un visiteur qui n'a jamais ecrit.** Le cookie de
+ * 2. **Appel periodique, pas de connexion permanente.** Un vrai push exigerait
+ *    un Durable Object par visiteur, donc un plan payant, pour une conversation
+ *    ou l'on echange trois phrases. La cadence s'adapte a la place : 2 s tant
+ *    que l'echange est vif, 8 s ensuite, **rien** si le panneau est ferme ou
+ *    l'onglet cache.
+ *
+ * 3. **Aucun appel reseau pour un visiteur qui n'a jamais ecrit.** Le cookie de
  *    discussion est HttpOnly, donc illisible ici : on pose en plus un marqueur
  *    localStorage au premier message. Sans ce marqueur, le widget ne contacte
  *    l'API que si la personne ouvre le panneau.
- *
- * 3. **Le fil n'est interroge que panneau ouvert et onglet visible.** Un onglet
- *    oublie ne doit rien coûter.
  */
 (function () {
   'use strict';
@@ -26,7 +29,11 @@
 
   var MARQUEUR = 'ob_chat_actif';
   var ETAT_OUVERT = 'ob_chat_ouvert';
-  var POLL = 5000;
+  var INVITE_VUE = 'ob_chat_invite';
+  var POLL_VIF = 2000;                  // echange en cours
+  var POLL_CALME = 8000;                // panneau ouvert, mais plus rien depuis 3 min
+  var FENETRE_VIVE = 180000;
+  var DELAI_INVITE = 25000;
 
   // localStorage peut lever (navigation privee, cookies bloques) : le widget
   // doit fonctionner sans, juste un peu moins bien.
@@ -40,11 +47,29 @@
     + 'background:#1A8917;border:0;cursor:pointer;box-shadow:0 6px 20px rgba(14,14,16,.22);'
     + 'display:grid;place-items:center;z-index:2147483000;transition:transform .15s}'
     + '.bulle:hover{transform:scale(1.06)}'
+    + '.bulle.appel{animation:pouls 2.6s ease-out infinite}'
+    + '@keyframes pouls{0%{box-shadow:0 6px 20px rgba(14,14,16,.22),0 0 0 0 rgba(26,137,23,.45)}'
+    + '70%{box-shadow:0 6px 20px rgba(14,14,16,.22),0 0 0 16px rgba(26,137,23,0)}'
+    + '100%{box-shadow:0 6px 20px rgba(14,14,16,.22),0 0 0 0 rgba(26,137,23,0)}}'
+    + '@media(prefers-reduced-motion:reduce){.bulle.appel{animation:none}}'
     + '.bulle svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;'
     + 'stroke-linecap:round;stroke-linejoin:round}'
     + '.pastille{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;border-radius:10px;'
     + 'background:#D33A1E;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;'
     + 'padding:0 5px;border:2px solid #fff}'
+
+    // Invitation : une bulle de texte au-dessus du bouton, jamais un panneau
+    // qui s'ouvre tout seul par-dessus la page.
+    + '.invite{position:fixed;right:20px;bottom:88px;max-width:290px;background:#fff;'
+    + 'border:1px solid #E6E6E1;border-radius:14px;padding:13px 15px;z-index:2147483000;'
+    + 'box-shadow:0 12px 34px rgba(14,14,16,.16);cursor:pointer;text-align:left;'
+    + 'animation:entre .22s ease-out}'
+    + '@keyframes entre{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}'
+    + '.invite p{font-size:14px;line-height:1.5;color:#0E0E10}'
+    + '.invite .ix{position:absolute;top:4px;right:6px;background:none;border:0;cursor:pointer;'
+    + 'font-size:17px;line-height:1;color:#9AA0A8;padding:4px 6px}'
+    + '.invite .ix:hover{color:#0E0E10}'
+
     + '.panneau{position:fixed;right:20px;bottom:88px;width:360px;max-height:min(540px,calc(100vh - 120px));'
     + 'background:#fff;border:1px solid #E6E6E1;border-radius:16px;z-index:2147483000;'
     + 'box-shadow:0 18px 50px rgba(14,14,16,.18);display:flex;flex-direction:column;overflow:hidden}'
@@ -60,7 +85,19 @@
     + '.m.equipe{align-self:flex-start;background:#F7F5F0;color:#0E0E10;border:1px solid #E6E6E1;'
     + 'border-bottom-left-radius:4px}'
     + '.h{display:block;margin-top:4px;font-size:10.5px;opacity:.65}'
+    + '.vu{align-self:flex-end;font-size:10.5px;color:#5F6770;margin-top:-5px}'
     + '.vide{font-size:13.5px;color:#5F6770;line-height:1.55}'
+
+    // « écrit… » : trois points qui respirent, a la place du message a venir.
+    + '.frappe{align-self:flex-start;display:flex;gap:4px;align-items:center;'
+    + 'background:#F7F5F0;border:1px solid #E6E6E1;border-radius:13px;'
+    + 'border-bottom-left-radius:4px;padding:11px 13px}'
+    + '.frappe i{width:6px;height:6px;border-radius:50%;background:#9AA0A8;display:block;'
+    + 'animation:saute 1.3s infinite ease-in-out}'
+    + '.frappe i:nth-child(2){animation-delay:.18s}.frappe i:nth-child(3){animation-delay:.36s}'
+    + '@keyframes saute{0%,70%,100%{transform:translateY(0);opacity:.45}35%{transform:translateY(-4px);opacity:1}}'
+    + '@media(prefers-reduced-motion:reduce){.frappe i{animation:none}}'
+
     + '.bas{border-top:1px solid #E6E6E1;padding:11px 12px;display:grid;gap:8px}'
     + '.courriel{font:inherit;font-size:16px;border:1px solid #D2D2CC;border-radius:9px;padding:9px 11px;width:100%}'
     + '.ligne{display:flex;gap:8px;align-items:flex-end}'
@@ -75,7 +112,7 @@
     + '@media(max-width:520px){'
     + '.panneau{right:0;left:0;bottom:0;width:auto;border-radius:16px 16px 0 0;'
     + 'max-height:calc(100vh - 20px);height:min(560px,calc(100vh - 20px))}'
-    + '.bulle{right:16px;bottom:16px}}';
+    + '.bulle{right:16px;bottom:16px}.invite{right:16px;left:16px;max-width:none;bottom:84px}}';
 
   var hote = document.createElement('div');
   hote.setAttribute('data-ouvrebox-chat', '');
@@ -104,9 +141,12 @@
     bulle.appendChild(pastille);
   }
 
-  // --- panneau -------------------------------------------------------------
+  // --- etat ----------------------------------------------------------------
   var panneau = null, fil = null, champ = null, bouton = null, note = null, courriel = null;
-  var ouvert = false, tempo = null, ids = [], aEcrit = !!lire(MARQUEUR);
+  var ouvert = false, tempo = null, ids = [], invite = null;
+  var aEcrit = !!lire(MARQUEUR);
+  var derniereActivite = 0;
+  var dernierVu = null;
 
   function dire(texte, mauvais) {
     if (!note) return;
@@ -116,11 +156,57 @@
 
   function heure(iso) {
     try {
-      var d = new Date(iso);
-      return d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      return new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     } catch (e) { return ''; }
   }
 
+  // --- invitation ----------------------------------------------------------
+  // Une phrase qui parle de la page en cours. Une invitation generique sur un
+  // article de blog ne dit rien a personne.
+  function phraseInvite() {
+    var p = location.pathname;
+    if (p.indexOf('/inscription') === 0) {
+      return 'Une question avant de remplir ? Écrivez-nous, on répond ici même.';
+    }
+    if (p.indexOf('/blog') === 0) {
+      return 'Une question sur la création d’une société au Royaume-Uni ?';
+    }
+    if (p.indexOf('/contact') === 0 || p.indexOf('/about') === 0) {
+      return 'Plus rapide qu’un e-mail : posez votre question ici.';
+    }
+    return 'Une question avant de vous lancer ? On vous répond par écrit, sans appel.';
+  }
+
+  function fermerInvite() {
+    if (!invite) return;
+    invite.remove();
+    invite = null;
+  }
+
+  function montrerInvite() {
+    if (ouvert || invite) return;
+    invite = document.createElement('div');
+    invite.className = 'invite';
+    invite.setAttribute('role', 'button');
+    invite.setAttribute('tabindex', '0');
+    var p = document.createElement('p');
+    p.textContent = phraseInvite();
+    var x = document.createElement('button');
+    x.className = 'ix'; x.type = 'button';
+    x.setAttribute('aria-label', 'Masquer cette invitation');
+    x.textContent = '×';
+    x.addEventListener('click', function (e) { e.stopPropagation(); fermerInvite(); });
+    invite.appendChild(p); invite.appendChild(x);
+    invite.addEventListener('click', function () { fermerInvite(); basculer(true); });
+    invite.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fermerInvite(); basculer(true); }
+    });
+    racine.appendChild(invite);
+    // Elle s'efface d'elle-meme : une invitation qui s'installe devient une gene.
+    setTimeout(fermerInvite, 18000);
+  }
+
+  // --- panneau -------------------------------------------------------------
   function construire() {
     panneau = document.createElement('div');
     panneau.className = 'panneau';
@@ -190,10 +276,11 @@
     bouton.addEventListener('click', envoyer);
   }
 
-  function peindre(messages) {
+  function peindre(messages, vuLe, ecrit) {
     var neufs = messages.filter(function (m) {
       return m.auteur === 'equipe' && ids.indexOf(m.id) < 0;
     }).length;
+    if (neufs) derniereActivite = Date.now();
     ids = messages.map(function (m) { return m.id; });
 
     fil.textContent = '';
@@ -214,37 +301,70 @@
         d.appendChild(h);
         fil.appendChild(d);
       });
+
+      // « Vu » seulement si le dernier message du fil est celui du visiteur :
+      // une fois que l'equipe a repondu, la reponse prouve la lecture et le
+      // « Vu » n'ajoute rien qu'une ligne de bruit.
+      var dernier = messages[messages.length - 1];
+      var dernierMien = (dernier && dernier.auteur === 'visiteur') ? dernier : null;
+      if (dernierMien && vuLe && Date.parse(vuLe) >= Date.parse(dernierMien.cree_le)) {
+        var vu = document.createElement('div');
+        vu.className = 'vu';
+        vu.textContent = 'Vu';
+        fil.appendChild(vu);
+      }
     }
+
+    if (ecrit) {
+      var f = document.createElement('div');
+      f.className = 'frappe';
+      f.setAttribute('aria-label', 'Notre équipe est en train d’écrire');
+      f.innerHTML = '<i></i><i></i><i></i>';
+      fil.appendChild(f);
+      derniereActivite = Date.now();     // quelqu'un ecrit : on reste vif
+    }
+
     fil.scrollTop = fil.scrollHeight;
     if (courriel && !courriel.value && window.__obChatEmail) courriel.value = window.__obChatEmail;
     return neufs;
   }
 
   function relire(silencieux) {
+    var debut = Date.now();
     return fetch('/api/chat', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         if (!j || !j.ok) return;
         if (j.email) window.__obChatEmail = j.email;
+        dernierVu = j.vuLe || dernierVu;
         if (ouvert) {
-          peindre(j.messages || []);
+          peindre(j.messages || [], j.vuLe, j.ecrit);
           marquer(0);
         } else {
           // Panneau ferme : on ne compte que ce que l'equipe a dit depuis la
           // derniere lecture, pour la pastille.
           var eq = (j.messages || []).filter(function (m) { return m.auteur === 'equipe'; });
           var nouveaux = eq.filter(function (m) { return ids.indexOf(m.id) < 0; }).length;
-          if (nouveaux) marquer(nouveaux);
+          if (nouveaux) { marquer(nouveaux); derniereActivite = Date.now(); }
           ids = (j.messages || []).map(function (m) { return m.id; });
         }
       })
-      .catch(function () { if (!silencieux) dire('Connexion interrompue.', true); });
+      .catch(function () { if (!silencieux) dire('Connexion interrompue.', true); })
+      .then(function () { return Date.now() - debut; });
   }
 
-  function programmer() {
+  /**
+   * L'attente part de la FIN de la requete. Sans retrancher sa duree, une
+   * reponse a 1,3 s transforme une cadence voulue de 2 s en 3,3 s reelles —
+   * mesure en production avant correction. On garde un plancher pour ne jamais
+   * enchainer les appels si le reseau devient tres lent.
+   */
+  function programmer(duree) {
     clearTimeout(tempo);
     if (!ouvert || document.hidden) return;
-    tempo = setTimeout(function () { relire(true).then(programmer); }, POLL);
+    var cible = (Date.now() - derniereActivite < FENETRE_VIVE) ? POLL_VIF : POLL_CALME;
+    var delai = Math.max(500, cible - (duree || 0));
+    tempo = setTimeout(function () { relire(true).then(programmer); }, delai);
   }
 
   function envoyer() {
@@ -279,7 +399,9 @@
       champ.style.height = 'auto';
       aEcrit = true;
       ecrire(MARQUEUR, '1');
-      dire('Message envoyé. Nous répondons par écrit.');
+      bulle.classList.remove('appel');
+      derniereActivite = Date.now();
+      dire('');
       return relire(true);
     }).catch(function (e) {
       dire(e.message || 'Votre message n’est pas parti. Réessayez.', true);
@@ -291,12 +413,15 @@
 
   function basculer(vers) {
     ouvert = (vers === undefined) ? !ouvert : vers;
+    fermerInvite();
     if (ouvert) {
       if (!panneau) construire();
       panneau.style.display = 'flex';
+      bulle.classList.remove('appel');
       bulle.setAttribute('aria-label', 'Fermer la discussion');
       marquer(0);
       ecrire(ETAT_OUVERT, '1');
+      derniereActivite = Date.now();     // on vient d'ouvrir : on reste vif
       relire(true).then(programmer);
       setTimeout(function () { try { champ.focus(); } catch (e) {} }, 60);
     } else {
@@ -313,7 +438,7 @@
     else if (ouvert) { relire(true).then(programmer); }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && ouvert) basculer(false);
+    if (e.key === 'Escape') { if (invite) fermerInvite(); else if (ouvert) basculer(false); }
   });
 
   (document.body || document.documentElement).appendChild(hote);
@@ -322,4 +447,17 @@
   // ecrit : sinon le widget ne coûte pas une requete.
   if (aEcrit) relire(true);
   if (lire(ETAT_OUVERT) === '1') basculer(true);
+
+  // Appel du regard et invitation : seulement pour qui n'a jamais ecrit, et
+  // une seule fois dans la vie du navigateur.
+  if (!aEcrit && !ouvert) {
+    bulle.classList.add('appel');
+    if (!lire(INVITE_VUE)) {
+      setTimeout(function () {
+        if (ouvert || aEcrit) return;
+        ecrire(INVITE_VUE, '1');
+        montrerInvite();
+      }, DELAI_INVITE);
+    }
+  }
 })();
