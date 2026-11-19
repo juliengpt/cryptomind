@@ -1,16 +1,16 @@
-# SEO Audit Report — 2026-11-16
+# SEO Audit Report — 2026-11-19
 
 ## Summary
 
 | Site | Clicks | Impressions | CTR | Position | Issues | Auto-fixes |
 |---|---|---|---|---|---|---|
 | crypto-mind.net | 1 | 16 | 6.3% | 14.1 | 0 | 1 |
-| forexbotia.com | 0 | 4 | 0.0% | 46.3 | 0 | 0 |
-| epargneia.com | 14 | 365 | 3.8% | 11.7 | 0 | 1 |
-| goldtradeia.com | 6 | 85 | 7.1% | 6.6 | 0 | 1 |
-| trade-pilot-ai.com | 0 | 30 | 0.0% | 29.8 | 0 | 1 |
-| assurviea.com | 15 | 268 | 5.6% | 4.6 | 0 | 1 |
-| ouvrebox.com | 0 | 3 | 0.0% | 1.0 | 0 | 0 |
+| forexbotia.com | 0 | 4 | 0.0% | 43.0 | 0 | 0 |
+| epargneia.com | 14 | 374 | 3.7% | 12.4 | 0 | 1 |
+| goldtradeia.com | 6 | 81 | 7.4% | 6.9 | 0 | 1 |
+| trade-pilot-ai.com | 0 | 30 | 0.0% | 33.0 | 0 | 1 |
+| assurviea.com | 14 | 257 | 5.4% | 4.9 | 0 | 1 |
+| ouvrebox.com | 1 | 4 | 25.0% | 1.0 | 0 | 0 |
 
 ## Auto-fixes applied
 
@@ -47,36 +47,36 @@
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /blog/ — 89 impr, 0.0% CTR, pos 29.2
+- /blog/ — 103 impr, 0.0% CTR, pos 29.0
 - /blog/articles/chinois-arbitrage-obligations-2026 — 6 impr, 0.0% CTR, pos 6.3
 - /blog/articles/disney-q2-rebond-parcs-streaming-profits-2026 — 6 impr, 0.0% CTR, pos 33.7
 - /blog/articles/etihad-airways-croissance-asie-ia-investissements-2026 — 5 impr, 0.0% CTR, pos 5.4
 - /blog/articles/ia-capex-mag7-epargne-2026 — 7 impr, 0.0% CTR, pos 6.1
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 4.4, 220 impr
-- /blog/articles/ia-afrique-2026-nouvelle-frontiere-fintech — pos 6.4, 17 impr
+- / — pos 4.4, 209 impr
+- /blog/articles/ia-afrique-2026-nouvelle-frontiere-fintech — pos 6.6, 18 impr
 - /avis/avis-nalo-2026 — pos 5.0, 3 impr
 - /blog/articles/chinois-arbitrage-obligations-2026 — pos 6.3, 6 impr
-- /blog/articles/etihad-airways-croissance-asie-ia-investissements-2026 — pos 5.4, 5 impr
+- /blog/articles/eqb-prend-le-contr%C3%B4le-des-services-bancaires-de-lobaw-2026 — pos 6.3, 4 impr
 
 ### goldtradeia.com
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /about — 7 impr, 0.0% CTR, pos 7.9
+- /about — 8 impr, 0.0% CTR, pos 7.5
 - /blog/articles/ouverture-marches-metaux-precieux-ia-2026 — 7 impr, 0.0% CTR, pos 11.4
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 5.3, 64 impr
-- /about — pos 7.9, 7 impr
+- / — pos 5.5, 61 impr
+- /about — pos 7.5, 8 impr
 - /blog/articles/ouverture-marches-metaux-precieux-ia-2026 — pos 11.4, 7 impr
 
 ### trade-pilot-ai.com
 
 
 **Low CTR pages (need better titles/descriptions):**
-- / — 29 impr, 0.0% CTR, pos 30.8
+- / — 29 impr, 0.0% CTR, pos 34.1
 - /about — 6 impr, 0.0% CTR, pos 2.0
 - /blog/articles/australie-taxe-immobilier-tournant-2026 — 6 impr, 0.0% CTR, pos 5.5
 - /blog/articles/ghana-economie-resiliente-opportunites-ia-2026 — 5 impr, 0.0% CTR, pos 9.0
@@ -93,18 +93,18 @@
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /about — 60 impr, 1.7% CTR, pos 6.6
-- /contact — 98 impr, 1.0% CTR, pos 7.0
+- /about — 51 impr, 2.0% CTR, pos 6.3
+- /contact — 89 impr, 1.1% CTR, pos 6.8
 - /blog/ — 13 impr, 0.0% CTR, pos 4.9
 - /blog/articles/asie-du-nord-cooperation-face-aux-tensions-2026 — 6 impr, 0.0% CTR, pos 7.3
 - /blog/articles/bresil-actions-selectivite-ia-placements-2026 — 11 impr, 0.0% CTR, pos 6.2
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- /about — pos 6.6, 60 impr
-- /contact — pos 7.0, 98 impr
+- / — pos 4.2, 212 impr
+- /about — pos 6.3, 51 impr
+- /contact — pos 6.8, 89 impr
 - /blog/ — pos 4.9, 13 impr
 - /blog/articles/asie-du-nord-cooperation-face-aux-tensions-2026 — pos 7.3, 6 impr
-- /blog/articles/bresil-actions-selectivite-ia-placements-2026 — pos 6.2, 11 impr
 
 
 ---
