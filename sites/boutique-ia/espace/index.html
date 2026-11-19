@@ -159,6 +159,40 @@
   .tok .tt{font-size:15px;font-weight:600;color:var(--shopify-dark)}
   .tok .ts{margin-top:5px;font-size:13.5px;color:#265E20;line-height:1.55}
 
+  /* Mandat de gestion. */
+  .mres{margin-top:16px;display:grid;gap:9px}
+  .mres li{list-style:none;display:flex;gap:10px;font-size:14px;line-height:1.55;color:var(--fg-soft)}
+  .mres li b{color:var(--fg);font-weight:600}
+  .mres .mp{flex:0 0 auto;width:18px;height:18px;border-radius:50%;margin-top:2px;
+    background:var(--shopify-soft);color:var(--shopify-dark);display:grid;place-items:center;
+    font-size:11px;font-weight:700}
+  .mlire{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;
+    color:var(--shopify-dark);text-decoration:underline}
+  .madr{margin-top:18px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+  @media(max-width:620px){.madr{grid-template-columns:1fr}}
+  .madr .plein{grid-column:1 / -1}
+  .mch{display:flex;flex-direction:column;gap:6px}
+  .mch label{font-size:13px;font-weight:600;color:var(--fg-muted)}
+  .mch input{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);
+    border:1px solid var(--line-strong);border-radius:10px;padding:12px 13px;width:100%}
+  .mch input:focus{outline:none;border-color:var(--shopify);box-shadow:0 0 0 3px rgba(26,137,23,.14)}
+  .macc{margin-top:18px;display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line-strong);
+    border-radius:11px;padding:14px 15px;cursor:pointer;line-height:1.55;font-size:14px}
+  .macc input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:19px;height:19px;
+    margin-top:1px;border:1.5px solid var(--line-strong);border-radius:5px;background:var(--bg);
+    cursor:pointer;position:relative}
+  .macc input:checked{background:var(--shopify);border-color:var(--shopify)}
+  .macc input:checked::after{content:"";position:absolute;left:5.5px;top:2px;width:4px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .msign{margin-top:16px;width:100%;font:inherit;font-size:15px;font-weight:600;color:#fff;
+    background:var(--shopify);border:0;border-radius:11px;padding:14px 22px;cursor:pointer}
+  .msign:hover:not(:disabled){background:var(--shopify-dark)}
+  .msign:disabled{background:var(--line-strong);color:var(--fg-dim);cursor:not-allowed}
+  .mfait{background:var(--shopify-soft);border:1px solid #C7E7BC;border-radius:12px;padding:15px 16px}
+  .mfait .mt{font-size:15px;font-weight:600;color:var(--shopify-dark)}
+  .mfait .ms{margin-top:5px;font-size:13.5px;color:#265E20;line-height:1.55}
+  .mattente{margin-top:14px;font-size:14px;color:var(--fg-muted);line-height:1.55}
+
   .centre{text-align:center;padding:46px 20px}
   .centre h1{font-size:25px;font-weight:700;letter-spacing:-.025em}
   .centre p{margin-top:12px;font-size:15.5px;color:var(--fg-soft);max-width:44ch;
@@ -227,6 +261,16 @@
 
       <div class="pieces" id="pieces"></div>
       <p class="note" id="note-p"></p>
+    </div>
+
+    <!-- Carte du mandat : peinte par le script, car son contenu depend
+         entierement de l'etat du dossier. Masquee tant qu'elle est vide. -->
+    <div class="card" id="c-mandat" style="display:none">
+      <h2>Mandat de gestion</h2>
+      <p class="sub">Le contrat par lequel vous nous confiez l'exploitation de votre boutique.
+        Il ne vous retire ni la propriété de votre société, ni votre qualité de dirigeant.</p>
+      <div id="mandat"></div>
+      <p class="note" id="note-m"></p>
     </div>
 
     <div class="card">
@@ -775,6 +819,218 @@
     }
   }
 
+  // --- mandat de gestion ---------------------------------------------------
+  var NOTE_M = {
+    dossier_non_valide: 'Le mandat se signe une fois vos pièces acceptées.',
+    adresse: 'Indiquez votre adresse postale.',
+    code_postal: 'Ce code postal ne semble pas valide.',
+    ville: 'Indiquez votre ville.',
+    acceptation: 'Vous devez accepter le mandat pour le signer.',
+    nom_different: 'Le nom saisi ne correspond pas à celui de votre dossier.',
+    non_connecte: 'Votre session a expiré. Rechargez la page.'
+  };
+  var noteM = null;
+  function direM(t, mauvais) {
+    if (!noteM) noteM = document.getElementById('note-m');
+    noteM.textContent = t || '';
+    noteM.className = 'note' + (mauvais ? ' bad' : '');
+  }
+
+  // Le resume n'est pas le contrat : il dit ce qui engage vraiment, et renvoie
+  // au texte integral. Quatre points, ceux qu'on regrette de ne pas avoir lus.
+  var POINTS_M = [
+    'Nous exploitons la boutique <b>en votre nom et pour votre compte</b>. Nous ne devenons jamais dirigeant, et nous ne pouvons ni céder ni engager votre société.',
+    'Vous conservez <b>10 % du chiffre d’affaires encaissé</b>. Les 90 % restants couvrent fournisseurs, frais de transaction, publicité, logistique, taxes et gestion, et font l’objet d’un virement chaque jour ouvré depuis le compte de votre société.',
+    '<b>Aucun revenu n’est garanti.</b> En l’absence de ventes, aucune somme n’est due de part ni d’autre.',
+    'Le mandat est <b>sans durée déterminée et révocable à tout moment</b>, avec trente jours de préavis. Vous récupérez alors tous les accès, et la société reste la vôtre.'
+  ];
+
+  function resumeMandat(hote) {
+    var ul = document.createElement('ul');
+    ul.className = 'mres';
+    POINTS_M.forEach(function (t, i) {
+      var li = document.createElement('li');
+      var p = document.createElement('span');
+      p.className = 'mp';
+      p.textContent = String(i + 1);
+      var c = document.createElement('span');
+      c.innerHTML = t;                 // texte fixe, ecrit ici : aucune donnee externe
+      li.appendChild(p); li.appendChild(c);
+      ul.appendChild(li);
+    });
+    hote.appendChild(ul);
+    var a = document.createElement('a');
+    a.className = 'mlire';
+    a.href = '/mandat/';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Lire le mandat en entier';
+    hote.appendChild(a);
+  }
+
+  function champM(id, libelle, plein, valeur, auto) {
+    var d = document.createElement('div');
+    d.className = 'mch' + (plein ? ' plein' : '');
+    var l = document.createElement('label');
+    l.setAttribute('for', id);
+    l.textContent = libelle;
+    var i = document.createElement('input');
+    i.id = id; i.type = 'text';
+    if (auto) i.autocomplete = auto;
+    if (valeur) i.value = valeur;
+    d.appendChild(l); d.appendChild(i);
+    return d;
+  }
+
+  function peindreMandat(dos) {
+    var carte = document.getElementById('c-mandat');
+    var hote = document.getElementById('mandat');
+    hote.textContent = '';
+    direM('');
+
+    // Dossier clos : la question ne se pose plus.
+    if (dos.statut === 'refuse' || dos.statut === 'abandonne') {
+      carte.style.display = 'none';
+      return;
+    }
+    carte.style.display = '';
+    resumeMandat(hote);
+
+    if (dos.mandatSigneLe) {
+      var ok = document.createElement('div');
+      ok.className = 'mfait';
+      ok.style.marginTop = '18px';
+      var t = document.createElement('div'); t.className = 'mt';
+      t.textContent = 'Mandat signé le ' + heure(dos.mandatSigneLe) + '.';
+      var s2 = document.createElement('div'); s2.className = 'ms';
+      s2.textContent = 'Un exemplaire vous a été envoyé par e-mail'
+        + (dos.mandatVersion ? ' (version ' + dos.mandatVersion + ')' : '')
+        + '. ' + (dos.societe
+            ? 'Votre société : ' + dos.societe + '.'
+            : 'La dénomination et le numéro de votre société seront ajoutés ici dès leur attribution.');
+      ok.appendChild(t); ok.appendChild(s2);
+      hote.appendChild(ok);
+      return;
+    }
+
+    // Avant la validation des pieces, on annonce l'etape sans la proposer :
+    // faire signer un mandat de gestion a quelqu'un dont l'identite n'est pas
+    // encore controlee n'aurait pas de sens.
+    if (dos.statut !== 'valide') {
+      var att = document.createElement('p');
+      att.className = 'mattente';
+      att.textContent = dos.statut === 'en_controle'
+        ? 'Vos pièces sont en cours de contrôle. Dès qu’elles sont acceptées, le mandat s’ouvre ici à la signature.'
+        : 'Le mandat se signe une fois vos pièces justificatives acceptées. Rien à faire pour l’instant.';
+      hote.appendChild(att);
+      return;
+    }
+
+    // --- formulaire de signature
+    var grille = document.createElement('div');
+    grille.className = 'madr';
+    grille.appendChild(champM('m-adr', 'Adresse postale', true, '', 'street-address'));
+    grille.appendChild(champM('m-cp', 'Code postal', false, '', 'postal-code'));
+    grille.appendChild(champM('m-ville', 'Ville', false, '', 'address-level2'));
+    grille.appendChild(champM('m-pays', 'Pays', false, 'France', 'country-name'));
+    hote.appendChild(grille);
+
+    var acc = document.createElement('label');
+    acc.className = 'macc';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.id = 'm-ok';
+    var txt = document.createElement('span');
+    txt.innerHTML = 'J’ai lu le <a href="/mandat/" target="_blank" rel="noopener">mandat de gestion</a> '
+      + 'et je l’accepte. Je reconnais que ma signature électronique a la même valeur '
+      + 'qu’une signature manuscrite entre les parties.';
+    acc.appendChild(cb); acc.appendChild(txt);
+    hote.appendChild(acc);
+
+    var nom = champM('m-nom', 'Retapez vos prénom et nom pour signer', true, '', 'name');
+    nom.style.marginTop = '14px';
+    hote.appendChild(nom);
+
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'msign';
+    b.textContent = 'Signer le mandat';
+    b.disabled = true;
+    hote.appendChild(b);
+
+    var attendu = ((dos.prenom || '') + ' ' + (dos.nom || '')).trim();
+    var net = function (v) {
+      return String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+    };
+    var g = function (id) { return document.getElementById(id); };
+
+    function verifier() {
+      var ok2 = g('m-adr').value.trim().length >= 5
+        && /^[0-9A-Za-z \-]{4,10}$/.test(g('m-cp').value.trim())
+        && g('m-ville').value.trim().length >= 2
+        && cb.checked
+        && net(g('m-nom').value) === net(attendu);
+      b.disabled = !ok2;
+      // On dit pourquoi le bouton reste gris : c'est presque toujours le nom.
+      if (!ok2 && cb.checked && g('m-nom').value.trim()
+          && net(g('m-nom').value) !== net(attendu)) {
+        direM('Le nom doit correspondre à celui de votre dossier : ' + attendu, true);
+      } else if (ok2) { direM(''); }
+      return ok2;
+    }
+    hote.addEventListener('input', verifier);
+    hote.addEventListener('change', verifier);
+
+    b.addEventListener('click', function () {
+      if (!verifier()) return;
+      b.disabled = true;
+      b.textContent = 'Signature…';
+      envoiEnCours = true;
+      derniereAction = Date.now();
+      direM('');
+
+      fetch('/api/mandat', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          adresse: g('m-adr').value.trim(),
+          codePostal: g('m-cp').value.trim(),
+          ville: g('m-ville').value.trim(),
+          pays: g('m-pays').value.trim() || 'France',
+          accepte: true,
+          nomSigne: g('m-nom').value.trim()
+        })
+      }).then(function (r) {
+        if (r.status === 401) { montrer('v-hors'); return null; }
+        return r.json().catch(function () { return {}; });
+      }).then(function (j) {
+        envoiEnCours = false;
+        if (!j) return;
+        if (!j.ok) throw new Error(NOTE_M[j.erreur] || 'La signature n’a pas abouti. Réessayez.');
+        charger();
+      }).catch(function (e) {
+        envoiEnCours = false;
+        direM(e.message || 'La signature n’a pas abouti. Réessayez.', true);
+        b.disabled = false;
+        b.textContent = 'Signer le mandat';
+      });
+    });
+  }
+
+  /**
+   * La carte n'est redessinee QUE si son etat a change. Sans cette garde, le
+   * rafraichissement automatique effacerait l'adresse en cours de saisie toutes
+   * les deux secondes — le formulaire serait inutilisable.
+   */
+  var mandatEtat = null;
+  function peindreMandatSiBesoin(dos) {
+    var cle = [dos.statut, dos.mandatSigneLe || '', dos.societe || ''].join('|');
+    if (cle === mandatEtat) return;
+    mandatEtat = cle;
+    peindreMandat(dos);
+  }
+
   function peindre(d) {
     var dos = d.dossier;
     document.getElementById('who').innerHTML =
@@ -796,6 +1052,7 @@
     gele = dos.statut === 'en_controle';
     peindreJalons(dos.statut);
     peindrePieces(d.documents || [], dos);
+    peindreMandatSiBesoin(dos);
     peindreFil(d.messages || []);
     montrer('v-ok');
   }

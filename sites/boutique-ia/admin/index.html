@@ -500,6 +500,25 @@
         + (naissanceTexte(d.naissance)
             ? '<p class="mail">Né(e) le ' + texte(naissanceTexte(d.naissance)) + '</p>'
             : '')
+        + (d.adresse
+            ? '<p class="mail">' + texte(d.adresse + ', ' + (d.code_postal || '') + ' '
+                + (d.ville || '') + ', ' + (d.pays || '')) + '</p>'
+            : '')
+        // Mandat : son etat conditionne tout ce qui suit, il se lit d'un coup d'oeil.
+        + '<p class="mail">' + (d.mandat_signe_le
+            ? '<strong>Mandat signé</strong> le ' + quand(d.mandat_signe_le)
+              + ' par ' + texte(d.mandat_nom_signe || '—')
+              + (d.mandat_version ? ' · ' + texte(d.mandat_version) : '')
+            : 'Mandat <strong>non signé</strong>'
+              + (d.statut === 'valide' ? ' — le client peut le signer depuis son espace.'
+                                       : ' — il s’ouvrira à la validation des pièces.'))
+          + '</p>'
+        + '<div class="ligne"><input class="pjm" id="soc-nom" maxlength="160" '
+          + 'placeholder="Dénomination de la société" value="' + texte(d.societe_nom || '') + '" />'
+          + '<input class="pjm" id="soc-num" maxlength="30" style="max-width:150px" '
+          + 'placeholder="N° Companies House" value="' + texte(d.societe_numero || '') + '" />'
+          + '<button type="button" class="pja" id="soc-b">Enregistrer</button>'
+          + '<span class="pjw" id="soc-n"></span></div>'
         + '<div class="meta">' + decl.map(function (c) {
             return '<span class="tag' + (d[c[0]] ? ' v' : '') + '">'
               + (d[c[0]] ? '✓ ' : '· ') + c[1] + '</span>';
@@ -580,6 +599,26 @@
       box.querySelector('.pja').addEventListener('click', function () { juger('accepte'); });
       box.querySelector('.pjr').addEventListener('click', function () { juger('refuse'); });
     });
+
+    var socB = document.getElementById('soc-b');
+    if (socB) {
+      socB.addEventListener('click', function () {
+        var n = document.getElementById('soc-nom').value.trim();
+        var u = document.getElementById('soc-num').value.trim();
+        var note = document.getElementById('soc-n');
+        socB.disabled = true;
+        note.textContent = '';
+        appel('/societe', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ dossierId: id, nom: n, numero: u })
+        }).then(function (j) {
+          socB.disabled = false;
+          if (j && j.ok) { note.textContent = 'Enregistré'; setTimeout(function () { ouvrir(id); }, 600); }
+          else { note.textContent = j && j.erreur === 'numero'
+            ? 'Numéro Companies House invalide' : 'Échec de l’enregistrement'; }
+        });
+      });
+    }
 
     var st = document.getElementById('st'), stok = document.getElementById('st-ok');
     st.addEventListener('change', function () {

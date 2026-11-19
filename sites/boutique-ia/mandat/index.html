@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mandat de gestion — OuvreBox</title>
+<meta name="description" content="Mandat de gestion OuvreBox : objet, pouvoirs, limites, rémunération, durée et révocation." />
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://ouvrebox.com/mandat/" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-alt:#F7F5F0;
+    --card:#FFFFFF;
+    --fg:#0E0E10;
+    --fg-soft:#2C2C30;
+    --fg-muted:#5F6770;
+    --fg-dim:#9AA0A8;
+    --shopify:#1A8917;
+    --shopify-dark:#0F6A0E;
+    --shopify-soft:#E3F4DA;
+    --accent:#FF7755;
+    --gold:#D9A441;
+    --line:#E6E6E1;
+    --line-strong:#D2D2CC;
+    --red:#D33A1E;
+    --shadow-sm:0 1px 2px rgba(14,14,16,.04), 0 2px 8px rgba(14,14,16,.04);
+    --shadow-md:0 4px 12px -2px rgba(14,14,16,.06), 0 18px 40px -18px rgba(14,14,16,.18);
+    --shadow-lg:0 24px 50px -24px rgba(14,14,16,.18), 0 4px 12px -2px rgba(14,14,16,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+
+  h1,h2,h3,h4{font-family:'Inter',sans-serif;color:var(--fg);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+  h1{font-size:clamp(38px,5.4vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+  h1 em{font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--shopify);letter-spacing:-.01em}
+  h2{font-size:clamp(30px,4vw,52px);font-weight:700;letter-spacing:-.028em;line-height:1.05}
+  h2 em{font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;color:var(--shopify)}
+  h3{font-size:clamp(18px,1.7vw,22px);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+  p{color:var(--fg-muted)}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--shopify);font-weight:700;display:inline-flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--shopify)}
+  .lede{font-size:clamp(16px,1.4vw,18px);line-height:1.55;color:var(--fg-soft);max-width:54ch}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+  @media(max-width:560px){.wrap{padding:0 20px}}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.005em;border:1px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(0.16,1,0.3,1),background .25s,box-shadow .25s,border-color .25s,color .25s}
+  .btn-primary{background:var(--shopify);color:#fff;box-shadow:0 4px 14px -2px rgba(26,137,23,.4)}
+  .btn-primary:hover{background:var(--shopify-dark);transform:translateY(-1px);box-shadow:0 10px 24px -4px rgba(26,137,23,.5)}
+  .btn-ink{background:var(--fg);color:#fff}
+  .btn-ink:hover{background:#000;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--fg);border-color:var(--line-strong)}
+  .btn-ghost:hover{background:var(--bg-alt);border-color:var(--fg)}
+  .btn .arr{transition:transform .25s cubic-bezier(0.16,1,0.3,1);font-size:18px;line-height:1}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:700;color:var(--fg);letter-spacing:-.02em}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--shopify);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.04em;position:relative}
+  .logo-mark::after{content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+  .nav-links{display:flex;gap:30px;font-size:14px;color:var(--fg-soft);font-weight:500}
+  .nav-links a:hover{color:var(--shopify-dark)}
+  .nav-cta .btn{padding:10px 18px;font-size:13.5px}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{padding:60px 0 90px;border-bottom:1px solid var(--line);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;background:var(--shopify-soft);border-radius:999px;font-size:12.5px;color:var(--shopify-dark);font-weight:600}
+  .hero-tag .badge-num{background:var(--shopify);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+  .hero h1{margin:20px 0 22px;max-width:14ch}
+  .hero .lede{margin:0 0 28px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+  .hero-trust-list{display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;color:var(--fg-soft);font-weight:500}
+  .hero-trust-list span{display:inline-flex;align-items:center;gap:8px}
+  .hero-trust-list svg{flex-shrink:0;color:var(--shopify)}
+
+  /* Shopify dashboard mockup */
+  .dash{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden}
+  .dash-topbar{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#FAFAF7;border-bottom:1px solid var(--line)}
+  .dash-topbar .traffic{display:flex;gap:6px}
+  .dash-topbar .traffic span{width:10px;height:10px;border-radius:50%}
+  .dash-topbar .traffic span:nth-child(1){background:#FF5F57}
+  .dash-topbar .traffic span:nth-child(2){background:#FEBC2E}
+  .dash-topbar .traffic span:nth-child(3){background:#28C840}
+  .dash-topbar .url{flex:1;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-family:'Inter',sans-serif;font-size:11.5px;color:var(--fg-muted);display:flex;align-items:center;gap:6px}
+  .dash-topbar .url .lock{width:10px;height:10px;border:1px solid var(--shopify);border-radius:2px;display:inline-block;position:relative}
+  .dash-inner{padding:18px}
+  .dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .dash-head-title{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg);font-weight:600}
+  .dash-head-title .logo-mark{width:22px;height:22px;border-radius:5px;font-size:11px}
+  .dash-head .badge-live{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--shopify-dark);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .dash-head .badge-live::before{content:"";width:6px;height:6px;background:var(--shopify);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(26,137,23,.5)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(26,137,23,0)}}
+
+  .dash-stats{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:14px}
+  .dash-stat{background:#FAFAF7;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .dash-stat .lbl{font-size:10.5px;color:var(--fg-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+  .dash-stat .val{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--fg)}
+  .dash-stat .delta{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--shopify);font-weight:600;margin-top:2px}
+  .dash-stat-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dash-stat-mini .dash-stat{padding:10px}
+  .dash-stat-mini .val{font-size:16px}
+
+  .dash-chart{background:#FAFAF7;border:1px solid var(--line);border-radius:10px;padding:14px 14px 8px;margin-bottom:14px}
+  .dash-chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .dash-chart-head .ttl{font-size:11px;color:var(--fg-muted);letter-spacing:.04em;font-weight:600;text-transform:uppercase}
+  .dash-chart-head .v{font-size:13px;color:var(--fg);font-weight:700}
+  .dash-chart svg{display:block;width:100%;height:80px}
+
+  .dash-orders{background:#FAFAF7;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .dash-orders-head{display:flex;justify-content:space-between;font-size:11px;color:var(--fg-muted);letter-spacing:.04em;font-weight:600;text-transform:uppercase;margin-bottom:10px}
+  .dash-order{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .dash-order:last-child{border-bottom:none}
+  .dash-order-thumb{width:32px;height:32px;border-radius:6px;flex-shrink:0;background-size:cover;background-position:center}
+  .dash-order-body{flex:1;min-width:0}
+  .dash-order-name{font-size:12.5px;color:var(--fg);font-weight:600}
+  .dash-order-meta{font-size:11px;color:var(--fg-muted);margin-top:1px}
+  .dash-order-price{font-size:12.5px;color:var(--fg);font-weight:600}
+  .dash-order-status{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:3px 7px;border-radius:4px;background:var(--shopify-soft);color:var(--shopify-dark)}
+
+  .dash-float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:var(--shadow-md);font-size:12px;display:flex;align-items:center;gap:10px}
+  .dash-float.f1{top:-14px;right:24px}
+  .dash-float.f1 .ic{width:30px;height:30px;border-radius:50%;background:var(--shopify);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+  .dash-float.f1 .nm{font-weight:600;color:var(--fg)}
+  .dash-float.f1 .sub{font-size:10.5px;color:var(--fg-muted)}
+  .dash-float.f2{bottom:30px;left:-14px;padding:8px 12px}
+  .dash-float.f2 .ic{width:24px;height:24px;border-radius:6px;background:var(--shopify-soft);color:var(--shopify);display:grid;place-items:center}
+
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:48px}.hero{padding:40px 0 70px}.dash-float.f1{right:8px}.dash-float.f2{left:0}}
+  @media(max-width:560px){.hero{padding:32px 0 56px}.hero h1{font-size:clamp(32px,9vw,46px);max-width:none}.dash-inner{padding:14px}.dash-stats{grid-template-columns:1fr}}
+
+  /* TRUST STRIP */
+  .trust{padding:32px 0;background:var(--bg-alt);border-bottom:1px solid var(--line)}
+  .trust-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .trust-label{font-size:11px;color:var(--fg-muted);letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .trust-logos{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .trust-logo{font-size:14.5px;color:var(--fg-soft);font-weight:600;letter-spacing:-.005em;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px}
+  .trust-logo .sub{font-size:10px;color:var(--fg-muted);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+
+  /* PROOF — phone mockup + result */
+  .proof-section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .proof-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center;max-width:1160px;margin:0 auto}
+  .proof-img-wrap{position:relative;aspect-ratio:.95/1;border-radius:18px;overflow:hidden;background:var(--bg-alt)}
+  .proof-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .proof-img-wrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.04));pointer-events:none}
+  .proof-img-badge{position:absolute;left:20px;bottom:20px;background:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:10px}
+  .proof-img-badge .b-ic{width:34px;height:34px;border-radius:8px;background:var(--shopify-soft);color:var(--shopify);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .proof-img-badge .b-text .nm{font-size:13px;color:var(--fg);font-weight:600;line-height:1.2}
+  .proof-img-badge .b-text .sub{font-size:11px;color:var(--fg-muted);margin-top:1px}
+  .proof-text h2{margin-top:16px;margin-bottom:24px;max-width:14ch}
+  .proof-text p{font-size:17px;line-height:1.6;color:var(--fg-soft);margin-bottom:16px;max-width:54ch}
+  .proof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px;padding-top:30px;border-top:1px solid var(--line)}
+  .proof-stat .v{font-size:34px;font-weight:700;letter-spacing:-.025em;color:var(--fg);line-height:1}
+  .proof-stat .v em{font-style:italic;color:var(--shopify);font-family:'Instrument Serif',serif;font-weight:400;font-size:.7em;vertical-align:top;margin-left:1px}
+  .proof-stat .lbl{font-size:12.5px;color:var(--fg-muted);margin-top:8px;line-height:1.4}
+  .proof-text .foot{font-size:12px;color:var(--fg-muted);line-height:1.55;margin-top:24px;max-width:60ch}
+  @media(max-width:980px){.proof-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* SERVICES (with icons + visuals) */
+  .services{padding:120px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .services-head{max-width:780px;margin:0 auto 64px;text-align:center}
+  .services-head h2{margin-top:14px}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+  .scard:hover{transform:translateY(-3px);border-color:var(--shopify);box-shadow:var(--shadow-md)}
+  .scard-ic{width:48px;height:48px;border-radius:12px;background:var(--shopify-soft);color:var(--shopify-dark);display:grid;place-items:center;margin-bottom:18px}
+  .scard h3{margin-bottom:8px;font-size:18px}
+  .scard p{font-size:14px;line-height:1.6;color:var(--fg-muted)}
+  @media(max-width:980px){.services-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.services-grid{grid-template-columns:1fr}}
+
+  /* STEPS — with image */
+  .steps{padding:120px 0;border-bottom:1px solid var(--line)}
+  .steps-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .steps-text h2{margin-top:14px;margin-bottom:36px}
+  .steps-list{display:flex;flex-direction:column;gap:24px}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
+  .step-bullet{width:48px;height:48px;border-radius:12px;background:var(--shopify);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .step h3{margin-bottom:6px;font-size:18px}
+  .step p{font-size:14.5px;line-height:1.55;color:var(--fg-muted);margin-bottom:6px}
+  .step-meta{font-size:11.5px;color:var(--shopify-dark);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+  .steps-img-wrap{position:relative;aspect-ratio:.9/1;border-radius:18px;overflow:hidden;background:var(--bg-alt)}
+  .steps-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  @media(max-width:980px){.steps-grid{grid-template-columns:1fr;gap:48px}.steps-img-wrap{aspect-ratio:16/10;max-height:400px}}
+
+  /* TESTIMONIALS */
+  .testi-section{padding:120px 0;border-bottom:1px solid var(--line);background:var(--bg-alt)}
+  .testi-head{max-width:780px;margin:0 auto 60px;text-align:center}
+  .testi-head h2{margin-top:14px}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .testi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 26px;display:flex;flex-direction:column;gap:20px}
+  .testi-rating{display:flex;gap:2px;color:var(--gold)}
+  .testi blockquote{font-size:15.5px;line-height:1.55;color:var(--fg);font-weight:400;flex:1}
+  .testi-meta{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+  .testi-photo{width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--bg-alt)}
+  .testi-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .testi-meta .nm{font-size:14px;color:var(--fg);font-weight:600;line-height:1.2}
+  .testi-meta .role{font-size:12px;color:var(--fg-muted);margin-top:2px}
+  .testi-result{display:inline-flex;align-items:center;gap:6px;background:var(--shopify-soft);color:var(--shopify-dark);padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600}
+  @media(max-width:860px){.testi-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{padding:120px 0;border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:64px;align-items:start;max-width:1180px;margin:0 auto}
+  .faq-list{border-top:1px solid var(--fg)}
+  details{border-bottom:1px solid var(--line-strong);padding:22px 0}
+  details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;font-size:18px;color:var(--fg);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+  details summary::-webkit-details-marker{display:none}
+  details summary .ico{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--bg-alt);border:1px solid var(--line-strong);display:grid;place-items:center;transition:all .3s;color:var(--fg);font-size:16px}
+  details[open] summary .ico{background:var(--shopify);color:#fff;transform:rotate(45deg);border-color:var(--shopify)}
+  details p{margin-top:12px;font-size:14.5px;line-height:1.65;color:var(--fg-muted);max-width:72ch}
+  @media(max-width:980px){.faq-grid{grid-template-columns:1fr;gap:42px}}
+
+  /* FORM SECTION (the questionnaire) */
+  .signup{padding:130px 0;border-bottom:1px solid var(--line);position:relative;background:#0E0E10;color:#fff}
+  .signup::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%, rgba(26,137,23,.2), transparent 60%);pointer-events:none}
+  .signup-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .signup-info h2{color:#fff;margin-bottom:24px;max-width:14ch}
+  .signup-info h2 em{color:#7ED48A;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+  .signup-info p{font-size:16.5px;line-height:1.6;color:rgba(255,255,255,.7);margin-bottom:20px;max-width:54ch}
+  .signup-info .qualif{padding:18px 20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;margin-top:24px;font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.55}
+  .signup-info .qualif strong{color:#fff;font-weight:600}
+
+  .form-card{background:#fff;border-radius:18px;padding:32px 28px;color:var(--fg);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+  .form-card-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--shopify-soft);color:var(--shopify-dark);padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;margin-bottom:14px;text-transform:uppercase}
+  .form-card h3{font-size:22px;margin-bottom:6px;color:var(--fg)}
+  .form-card .sub{font-size:13.5px;color:var(--fg-muted);margin-bottom:20px;line-height:1.5}
+  .form-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+  .field label{font-size:11.5px;color:var(--fg-soft);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+  .field input,.field select{background:var(--bg-alt);border:1px solid var(--line-strong);padding:12px 14px;border-radius:9px;font-family:inherit;font-size:14px;color:var(--fg);transition:border-color .2s,background .2s,box-shadow .2s}
+  .field input::placeholder{color:var(--fg-dim)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--shopify);background:#fff;box-shadow:0 0 0 4px rgba(26,137,23,.15)}
+
+  .q-group{margin-bottom:10px;padding:12px 14px;background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;transition:border-color .2s}
+  .q-group legend{font-size:12px;color:var(--fg);font-weight:600;letter-spacing:.01em;display:block;margin-bottom:8px;padding:0}
+  .q-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .q-options label{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px;color:var(--fg-soft);font-weight:500;transition:border-color .2s,background .2s}
+  .q-options label:hover{border-color:var(--shopify);background:var(--shopify-soft)}
+  .q-options input[type=radio]{accent-color:var(--shopify);flex-shrink:0;width:13px;height:13px}
+  .q-options input[type=radio]:checked + span{color:var(--fg);font-weight:600}
+
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--fg-muted);margin:6px 0 16px;line-height:1.5}
+  .check input{margin-top:3px;accent-color:var(--shopify);flex-shrink:0}
+  .check a{color:var(--shopify-dark);text-decoration:underline}
+  .field-error{color:var(--red);font-size:12px;margin-top:4px}
+  .form-card .btn{width:100%;justify-content:center;padding:14px;font-size:14.5px}
+  .progress-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:18px}
+  .progress-bar-fill{height:100%;background:var(--shopify);transition:width .35s cubic-bezier(0.16,1,0.3,1);width:0}
+
+  @media(max-width:980px){.signup-grid{grid-template-columns:1fr;gap:40px}.signup{padding:80px 0}}
+  @media(max-width:560px){.form-card{padding:24px 20px}.form-card .row{grid-template-columns:1fr}.q-options{grid-template-columns:1fr}}
+
+  /* SUCCESS MODAL */
+  .success-modal{position:fixed;inset:0;background:rgba(14,14,16,.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  .success-modal.active{display:flex;animation:fadeIn .35s cubic-bezier(0.16,1,0.3,1)}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .success-card{background:#fff;border-radius:18px;max-width:460px;padding:44px 36px;text-align:center;animation:popIn .45s cubic-bezier(0.16,1,0.3,1);box-shadow:var(--shadow-lg)}
+  @keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .success-card .ic{width:64px;height:64px;border-radius:50%;background:var(--shopify-soft);color:var(--shopify-dark);display:grid;place-items:center;margin:0 auto 22px}
+  .success-card h3{font-size:24px;margin-bottom:10px}
+  .success-card p{font-size:14.5px;line-height:1.6;color:var(--fg-muted);margin-bottom:22px}
+
+  /* FOOTER */
+  footer{padding:72px 0 36px;background:var(--bg-alt)}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .foot-col h4{font-size:11px;color:var(--fg);letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:16px}
+  .foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{font-size:13.5px;color:var(--fg-muted);transition:color .2s}
+  .foot-col a:hover{color:var(--shopify-dark)}
+  .foot-brand p{font-size:13.5px;color:var(--fg-muted);line-height:1.6;margin:14px 0 22px;max-width:32ch}
+  .foot-bottom{border-top:1px solid var(--line-strong);padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-muted)}
+  .disclaimer{font-size:11.5px;line-height:1.6;color:var(--fg-muted);margin-top:20px;max-width:90ch}
+  @media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;gap:30px}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{animation:rise .9s cubic-bezier(0.16,1,0.3,1) both}
+  .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.18s}.rise.d3{animation-delay:.28s}
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* Legal/blog page specific */
+.page-content{max-width:880px;margin:0 auto;padding:60px 0 100px}
+.page-content h2{margin-top:48px;margin-bottom:14px}
+.page-content h3{margin-top:30px;margin-bottom:10px;font-size:20px}
+.page-content p{margin-bottom:14px;color:#3B4A60;line-height:1.7}
+.page-content ul,.page-content ol{margin:10px 0 18px 28px;color:#3B4A60}
+.page-content li{margin-bottom:8px;line-height:1.7}
+.page-content a{color:var(--navy,#1B3A5C);border-bottom:1px solid currentColor}
+.page-content .breadcrumb{margin-bottom:24px;font-size:13px;color:var(--muted,#6B7A8C);letter-spacing:.02em}
+.page-content .breadcrumb a{border:none;color:var(--muted,#6B7A8C)}
+.page-content .breadcrumb a:hover{color:var(--navy,#1B3A5C)}
+.page-content .updated{color:var(--muted,#6B7A8C);font-size:13px;margin-top:8px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.contact-card{background:var(--white,#FFFFFF);border:1px solid var(--line,#E6E1D6);padding:28px;border-radius:2px}
+.contact-card h3{margin-top:0;margin-bottom:8px}
+@media(max-width:860px){.page-content{padding:40px 0 60px}.page-content h2{font-size:24px;line-height:1.2}}
+</style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "x1bbk4x91w");
+</script>
+<!-- End Microsoft Clarity -->
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-mark">O</span>
+      <span>OuvreBox</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Ce qu'on fait</a>
+      <a href="#methode">Méthode</a>
+      <a href="#garanties">Garanties</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a href="/inscription/" class="btn btn-primary">Lancer ma boutique <span class="arr">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap page-content">
+<nav class="breadcrumb"><a href="/">Accueil</a> &middot; Mandat de gestion</nav>
+<span class="eyebrow">Contrat</span>
+<h1 style="font-size:clamp(34px,4vw,50px);margin-top:18px">Mandat de <em style="font-style:italic">gestion</em></h1>
+<p class="updated">Version 1 &mdash; en vigueur depuis le 19 novembre 2026</p>
+
+<p>Ce document est le contrat par lequel vous confiez &agrave; OuvreBox l'exploitation de la
+boutique de votre soci&eacute;t&eacute;. Il se signe depuis votre espace client, une fois vos
+pi&egrave;ces justificatives accept&eacute;es et avant l'immatriculation. Il compl&egrave;te les
+<a href="/terms.html">conditions g&eacute;n&eacute;rales</a>, accept&eacute;es &agrave; l'ouverture de
+votre dossier.</p>
+
+<h2>Entre les soussign&eacute;s</h2>
+<p><strong>OCHRE INVEST II LTD</strong>, soci&eacute;t&eacute; de droit anglais immatricul&eacute;e au
+registre des soci&eacute;t&eacute;s d'Angleterre et du Pays de Galles (Companies House) sous le
+num&eacute;ro <strong>15720163</strong>, dont le si&egrave;ge social est situ&eacute; 11 Rhondda Grove,
+London, England, E3 5AP, Royaume-Uni, exer&ccedil;ant sous le nom commercial
+<strong>OuvreBox</strong>, repr&eacute;sent&eacute;e par <strong>Claire Louise Grant</strong>, en sa
+qualit&eacute; de dirigeante,</p>
+<p>ci-apr&egrave;s &laquo;&nbsp;<strong>le mandataire</strong>&nbsp;&raquo; ou
+&laquo;&nbsp;<strong>OuvreBox</strong>&nbsp;&raquo;, d'une part,</p>
+<p><strong>et</strong> la personne physique identifi&eacute;e dans son espace client, majeure et
+r&eacute;sidente fiscale fran&ccedil;aise, dont les nom, pr&eacute;nom, date de naissance, adresse
+postale et adresse &eacute;lectronique figurent &agrave; son dossier et sont reproduits sur
+l'exemplaire sign&eacute;,</p>
+<p>ci-apr&egrave;s &laquo;&nbsp;<strong>le mandant</strong>&nbsp;&raquo; ou
+&laquo;&nbsp;<strong>le client</strong>&nbsp;&raquo;, d'autre part.</p>
+
+<h2>Pr&eacute;ambule</h2>
+<p>Le mandant a ouvert un dossier aupr&egrave;s d'OuvreBox en vue de la constitution d'une
+soci&eacute;t&eacute; de droit britannique (&laquo;&nbsp;la soci&eacute;t&eacute;&nbsp;&raquo;), dont il est et
+demeurera l'unique associ&eacute; et dirigeant. Ses pi&egrave;ces justificatives ont &eacute;t&eacute;
+contr&ocirc;l&eacute;es et accept&eacute;es.</p>
+<p>Le pr&eacute;sent mandat est conclu <strong>avant l'immatriculation</strong> de la
+soci&eacute;t&eacute;. Il d&eacute;signe la soci&eacute;t&eacute; &agrave; constituer&nbsp;; sa d&eacute;nomination et son
+num&eacute;ro d'immatriculation &agrave; Companies House sont port&eacute;s au dossier du mandant
+d&egrave;s leur attribution et font partie int&eacute;grante du pr&eacute;sent mandat, sans qu'il soit
+n&eacute;cessaire de le signer &agrave; nouveau.</p>
+
+<h2>1. Objet</h2>
+<p>Le mandant donne mandat &agrave; OuvreBox d'exploiter, au nom et pour le compte de la
+soci&eacute;t&eacute;, la boutique en ligne cr&eacute;&eacute;e pour celle-ci.</p>
+<p>Ce mandat est <strong>r&eacute;vocable</strong> dans les conditions de l'article 7.</p>
+
+<h2>2. &Eacute;tendue des pouvoirs du mandataire</h2>
+<p>Dans la limite de l'objet d&eacute;fini &agrave; l'article 1, OuvreBox est habilit&eacute;e &agrave;&nbsp;:</p>
+<ul>
+  <li>s&eacute;lectionner la niche, les produits et les fournisseurs&nbsp;;</li>
+  <li>cr&eacute;er, administrer et faire &eacute;voluer la boutique en ligne&nbsp;;</li>
+  <li>n&eacute;gocier et passer les commandes aupr&egrave;s des fournisseurs&nbsp;;</li>
+  <li>concevoir, lancer et piloter les campagnes publicitaires, dans la limite du budget
+      publicitaire convenu avec le mandant&nbsp;;</li>
+  <li>assurer le service client et le suivi logistique des commandes&nbsp;;</li>
+  <li>faire tenir la comptabilit&eacute; de la soci&eacute;t&eacute; par un cabinet membre de l'ICAEW et
+      faire d&eacute;poser les obligations d&eacute;claratives au Royaume-Uni.</li>
+</ul>
+<p>OuvreBox rend compte de sa gestion par l'interm&eacute;diaire de l'espace client, qui conserve
+l'historique des &eacute;changes.</p>
+
+<h2>3. Limites du mandat</h2>
+<p>Le pr&eacute;sent mandat ne conf&egrave;re &agrave; OuvreBox <strong>aucune qualit&eacute; de
+dirigeant</strong> de la soci&eacute;t&eacute;. OuvreBox ne peut pas&nbsp;:</p>
+<ul>
+  <li>c&eacute;der, nantir ou transf&eacute;rer la soci&eacute;t&eacute;, ses parts sociales ou ses actifs&nbsp;;</li>
+  <li>souscrire un emprunt ou consentir une garantie au nom de la soci&eacute;t&eacute;&nbsp;;</li>
+  <li>modifier les statuts, la d&eacute;nomination, le si&egrave;ge ou la direction de la
+      soci&eacute;t&eacute;&nbsp;;</li>
+  <li>se substituer au mandant pour les v&eacute;rifications d'identit&eacute; exig&eacute;es par Companies
+      House ou par un &eacute;tablissement financier&nbsp;;</li>
+  <li>engager le mandant &agrave; titre personnel.</li>
+</ul>
+<p>Toute op&eacute;ration exc&eacute;dant ces pouvoirs requiert l'accord &eacute;crit pr&eacute;alable du mandant,
+donn&eacute; depuis son espace client.</p>
+
+<h2>4. Obligations du mandant</h2>
+<p>Le mandant, en sa qualit&eacute; d'unique dirigeant, demeure l&eacute;galement responsable de sa
+soci&eacute;t&eacute; au regard du <em>UK Companies Act 2006</em> et de l'administration fiscale
+britannique. Il s'engage &agrave;&nbsp;:</p>
+<ul>
+  <li>fournir des informations et des documents exacts et &agrave; jour&nbsp;;</li>
+  <li>accomplir personnellement les v&eacute;rifications d'identit&eacute; requises&nbsp;;</li>
+  <li>conserver l'acc&egrave;s &agrave; ses comptes et ne pas en c&eacute;der le contr&ocirc;le &agrave; un
+      tiers&nbsp;;</li>
+  <li>r&eacute;gler directement &agrave; l'agent d'immatriculation ou &agrave; l'administration
+      concern&eacute;e les frais li&eacute;s &agrave; l'existence de la soci&eacute;t&eacute;&nbsp;;</li>
+  <li>d&eacute;clarer en France les revenus tir&eacute;s de la soci&eacute;t&eacute;, en sa qualit&eacute; de
+      r&eacute;sident fiscal fran&ccedil;ais, conform&eacute;ment &agrave; la convention fiscale conclue entre la
+      France et le Royaume-Uni&nbsp;;</li>
+  <li>proc&eacute;der aux virements pr&eacute;vus &agrave; l'article 5.</li>
+</ul>
+
+<h2>5. R&eacute;mun&eacute;ration et r&eacute;partition</h2>
+<p>Le chiffre d'affaires de la boutique est encaiss&eacute; sur les comptes de la
+soci&eacute;t&eacute;.</p>
+<p>Le mandant conserve <strong>10&nbsp;% du chiffre d'affaires encaiss&eacute;</strong>. Les
+<strong>90&nbsp;% restants</strong> reviennent &agrave; OuvreBox et couvrent les fournisseurs, les
+frais de transaction, la publicit&eacute;, la logistique, les taxes et la gestion.</p>
+<p>Le mandant proc&egrave;de <strong>chaque jour ouvr&eacute;</strong> &agrave; un virement depuis le compte
+professionnel de la soci&eacute;t&eacute; vers le compte op&eacute;rationnel d'OuvreBox, &agrave; hauteur de la
+part d&eacute;finie ci-dessus.</p>
+<p>Cette r&eacute;partition est une structure contractuelle. Elle s'applique au chiffre d'affaires
+r&eacute;ellement encaiss&eacute;&nbsp;: <strong>en l'absence de ventes, aucune somme n'est due de part
+ni d'autre</strong>.</p>
+
+<h2>6. Absence de garantie de revenu</h2>
+<p>OuvreBox ne garantit <strong>aucun revenu</strong>, aucun volume de ventes ni aucun
+d&eacute;lai de rentabilit&eacute;. Le r&eacute;sultat d'une boutique d&eacute;pend du march&eacute;, du produit, de la
+saison, du budget publicitaire engag&eacute; et du temps que le mandant consacre au suivi. Le
+commerce en ligne comporte un risque de perte du capital investi.</p>
+<p>Aucune stipulation du pr&eacute;sent mandat ne constitue un conseil en investissement, un
+conseil fiscal ou un conseil juridique personnalis&eacute;.</p>
+
+<h2>7. Dur&eacute;e, r&eacute;vocation et restitution</h2>
+<p>Le pr&eacute;sent mandat est conclu <strong>sans dur&eacute;e d&eacute;termin&eacute;e</strong>.</p>
+<p>Chaque partie peut y mettre fin <strong>&agrave; tout moment</strong>, moyennant un
+<strong>pr&eacute;avis de trente jours</strong> notifi&eacute; par &eacute;crit, depuis l'espace client ou
+&agrave; <a href="mailto:contact@ouvrebox.com">contact@ouvrebox.com</a>.</p>
+<p>Au terme du pr&eacute;avis, le mandant r&eacute;cup&egrave;re l'int&eacute;gralit&eacute; des acc&egrave;s &agrave; sa
+boutique, &agrave; son compte professionnel, aux comptes publicitaires et &agrave; la
+comptabilit&eacute;.</p>
+<p>La soci&eacute;t&eacute; demeure la propri&eacute;t&eacute; du mandant, &agrave; son nom, pendant toute la
+dur&eacute;e du mandat comme apr&egrave;s sa cessation. Le mandant peut poursuivre l'exploitation seul
+ou c&eacute;der la soci&eacute;t&eacute;&nbsp;; OuvreBox l'accompagne sur la cession si besoin, sans frais
+suppl&eacute;mentaires.</p>
+<p>La cessation du mandat ne dispense pas le mandant des obligations l&eacute;gales attach&eacute;es
+&agrave; sa qualit&eacute; de dirigeant, notamment d&eacute;claratives et comptables.</p>
+
+<h2>8. Donn&eacute;es personnelles</h2>
+<p>Les donn&eacute;es du mandant sont trait&eacute;es dans les conditions d&eacute;crites par la
+<a href="/privacy.html">politique de confidentialit&eacute;</a>. Les pi&egrave;ces d'identit&eacute; et
+justificatifs de domicile sont collect&eacute;s aux seules fins de la constitution de la
+soci&eacute;t&eacute; et des v&eacute;rifications exig&eacute;es par Companies House et les &eacute;tablissements
+financiers.</p>
+
+<h2>9. Signature &eacute;lectronique</h2>
+<p>Le pr&eacute;sent mandat est sign&eacute; par voie &eacute;lectronique depuis l'espace client. La
+signature est constitu&eacute;e de l'acceptation expresse du mandant, de la saisie de ses nom et
+pr&eacute;nom et de l'horodatage de l'op&eacute;ration, conserv&eacute;s par OuvreBox.</p>
+<p>Les parties reconnaissent &agrave; cette signature la valeur d'une <strong>signature
+&eacute;lectronique simple</strong> au sens du r&egrave;glement (UE) n&deg;&nbsp;910/2014. Un exemplaire
+est adress&eacute; au mandant par courrier &eacute;lectronique au moment de la signature.</p>
+<p>Une version publi&eacute;e du pr&eacute;sent mandat n'est jamais modifi&eacute;e&nbsp;: toute &eacute;volution
+donne lieu &agrave; une nouvelle version, port&eacute;e &agrave; la connaissance du mandant. La version
+sign&eacute;e reste consultable.</p>
+
+<h2>10. R&eacute;clamations et droit applicable</h2>
+<p>Toute r&eacute;clamation peut &ecirc;tre adress&eacute;e &agrave;
+<a href="mailto:contact@ouvrebox.com">contact@ouvrebox.com</a>. OuvreBox s'engage &agrave; y
+r&eacute;pondre dans un d&eacute;lai de trente jours. &Agrave; d&eacute;faut de r&eacute;solution amiable, le mandant
+consommateur peut recourir gratuitement &agrave; un m&eacute;diateur de la consommation.</p>
+<p>Le droit applicable et la juridiction comp&eacute;tente sont ceux d&eacute;sign&eacute;s par les
+<a href="/terms.html">conditions g&eacute;n&eacute;rales d'utilisation et de vente</a>.</p>
+<!-- A renseigner : mediateur de la consommation designe (Code de la consommation art. L612-1). -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="logo">
+          <span class="logo-mark">O</span>
+          <span>OuvreBox</span>
+        </a>
+        <p>Le service clé en main pour lancer votre boutique Shopify et toucher vos premières ventes sous 21 jours.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#services">Ce qu'on fait</a></li>
+          <li><a href="#methode">Méthode</a></li>
+          <li><a href="#garanties">Garanties</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Société</h4>
+        <ul>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <ul>
+          <li><a href="mentions.html">Mentions légales</a></li>
+          <li><a href="terms.html">CGU</a></li>
+          <li><a href="privacy.html">Politique RGPD</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      Le gérant perçoit 10 % du chiffre d'affaires de sa boutique ; les 90 % restants couvrent fournisseurs, publicité, taxes et gestion. OuvreBox constitue votre société UK Limited à Companies House et opère en mandat de gestion révocable. La société est conforme au UK Companies Act 2006 et soumise à HMRC (Corporation Tax + VAT). Comptabilité tenue par un cabinet ICAEW. En tant que résident fiscal français, vous déclarez vos revenus issus de la Ltd en France conformément à la convention fiscale France-UK. Aucun revenu n'est garanti : le résultat dépend de votre marché, de votre budget publicitaire et du temps que vous y consacrez. Le e-commerce comporte un risque de perte du capital initial.
+    </p>
+
+    <div class="foot-bottom">
+      <span>© 2026 OuvreBox</span>
+      <span>Service clé en main · Royaume-Uni</span>
+    </div>
+  </div>
+</footer>
+<script defer src="/chat.js?v=3"></script>
+</body>
+</html>

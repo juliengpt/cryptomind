@@ -308,6 +308,35 @@ export async function onRequest(ctx) {
     return json({ ok: true, statut });
   }
 
+  // ---------------------------------------------------------------- societe
+  // Denomination et numero Companies House, saisis des leur attribution. Le
+  // mandat les designe sans avoir a etre resigne (cf. son preambule).
+  if (route === 'societe' && request.method === 'POST') {
+    let d;
+    try { d = await request.json(); } catch { return json({ ok: false, erreur: 'json' }, 400); }
+
+    const id = String(d && d.dossierId || '');
+    const nom = String(d && d.nom || '').trim().slice(0, 160);
+    const numero = String(d && d.numero || '').trim().slice(0, 30);
+
+    // Un numero Companies House fait 8 caracteres (chiffres, ou 2 lettres puis
+    // 6 chiffres pour l'Ecosse et l'Irlande du Nord). Vide est permis : on peut
+    // enregistrer la denomination avant l'immatriculation.
+    if (numero && !/^[A-Za-z]{0,2}[0-9]{6,8}$/.test(numero)) {
+      return json({ ok: false, erreur: 'numero' }, 400);
+    }
+
+    const r = await DB.prepare(
+      'UPDATE dossiers SET societe_nom = ?, societe_numero = ?, maj_le = ? WHERE id = ?'
+    ).bind(nom || null, numero || null, new Date().toISOString(), id).run();
+    if (!r.meta || r.meta.changes !== 1) return json({ ok: false, erreur: 'introuvable' }, 404);
+
+    await DB.prepare('INSERT INTO evenements (dossier_id, genre, detail, cree_le) VALUES (?, ?, ?, ?)')
+      .bind(id, 'societe', (nom || '—') + (numero ? ' / ' + numero : ''), new Date().toISOString()).run();
+
+    return json({ ok: true });
+  }
+
   // ------------------------------------------------------------ discussions
   // Le chat public. Separe des dossiers : un visiteur qui ecrit depuis
   // l'accueil n'a ni compte ni dossier, et c'est tout l'interet.

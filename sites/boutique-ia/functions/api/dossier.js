@@ -33,7 +33,8 @@ async function sessionCourante(request, DB, waitUntil) {
 
   const maintenant = new Date().toISOString();
   const s = await DB.prepare(
-    `SELECT s.jeton, s.dossier_id, d.email, d.prenom, d.statut, d.cree_le, d.transmis_le,
+    `SELECT s.jeton, s.dossier_id, d.email, d.prenom, d.nom, d.statut, d.cree_le, d.transmis_le,
+            d.mandat_signe_le, d.mandat_version, d.societe_nom, d.societe_numero,
             d.d_identite, d.d_domicile, d.d_carte, d.d_dirigeant
        FROM sessions s JOIN dossiers d ON d.id = s.dossier_id
       WHERE s.jeton = ? AND s.expire_le > ?`
@@ -75,10 +76,16 @@ export async function onRequestGet({ request, env, waitUntil }) {
     depot: !!env.DOCS,
     dossier: {
       prenom: s.prenom,
+      nom: s.nom || '',
       email: s.email,
       statut: s.statut,
       ouvertLe: s.cree_le,
       transmisLe: s.transmis_le || null,
+      mandatSigneLe: s.mandat_signe_le || null,
+      mandatVersion: s.mandat_version || null,
+      societe: s.societe_nom
+        ? s.societe_nom + (s.societe_numero ? ' (n° ' + s.societe_numero + ')' : '')
+        : null,
       declarations: {
         identite: !!s.d_identite,
         domicile: !!s.d_domicile,
