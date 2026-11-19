@@ -27,6 +27,8 @@
   .logo-mark{width:27px;height:27px;border-radius:7px;background:var(--fg);color:#fff;
     display:grid;place-items:center;font-weight:800;font-size:14px}
   .bar .lien{background:none;border:0;color:var(--fg-muted);font-size:13.5px;cursor:pointer}
+  .bar .lien + .lien{margin-left:14px}
+  .bar .lien[aria-pressed="false"]{opacity:.5}
   .bar .lien:hover{color:var(--fg)}
 
   .etat{display:none}.etat.on{display:block}
@@ -138,6 +140,8 @@
 <header class="bar">
   <div class="bar-in">
     <span class="logo"><span class="logo-mark">O</span>Dossiers</span>
+    <button class="lien" id="son" style="display:none" title="Signal sonore à chaque nouveau message"
+            aria-pressed="true">🔔 Son activé</button>
     <button class="lien" id="sortir" style="display:none">Se déconnecter</button>
   </div>
 </header>
@@ -225,6 +229,7 @@
       document.getElementById(v).classList.toggle('on', v === id);
     });
     document.getElementById('sortir').style.display = id === 'v-app' ? '' : 'none';
+    document.getElementById('son').style.display = id === 'v-app' ? '' : 'none';
   }
 
   function texte(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
@@ -292,22 +297,63 @@
     charger();
   }
 
+  // --- alerte ---------------------------------------------------------------
+  // La console reste ouverte en arriere-plan toute la journee. Sans signal
+  // sonore et sans titre d'onglet, un prospect attend pendant qu'on regarde
+  // autre chose — et c'est exactement le moment ou il s'en va.
+  var titreBase = document.title;
+  var dejaSignales = 0;
+  var sonActif = true;
+  try { sonActif = localStorage.getItem('ob_admin_son') !== '0'; } catch (e) {}
+
+  function majBoutonSon() {
+    var b = document.getElementById('son');
+    b.textContent = sonActif ? '🔔 Son activé' : '🔕 Son coupé';
+    b.setAttribute('aria-pressed', sonActif ? 'true' : 'false');
+  }
+
+  // Bip synthetise : pas de fichier a charger, donc rien a mettre en cache ni
+  // a deployer.
+  function bip() {
+    if (!sonActif) return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return;
+      var ctx = new C();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(880, ctx.currentTime);
+      o.frequency.setValueAtTime(1175, ctx.currentTime + 0.12);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.38);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.4);
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 700);
+    } catch (e) {}
+  }
+
   function majCompteurChats(chats) {
     var n = chats.reduce(function (a, c) { return a + (c.non_lus || 0); }, 0);
     document.getElementById('compte-c').textContent =
       n ? '(' + n + ')' : (chats.length ? '(' + chats.length + ')' : '');
+    document.title = n ? '(' + n + ') ' + titreBase : titreBase;
+    // Le bip ne sonne qu'a la HAUSSE : sinon il retentirait a chaque tour tant
+    // qu'un message n'est pas lu.
+    if (n > dejaSignales) bip();
+    dejaSignales = n;
   }
 
-  function chargerChats() {
-    appel('/chats').then(function (j) {
-      if (!j || !j.ok) return;
-      var l = document.getElementById('liste');
-      majCompteurChats(j.chats);
-      if (!j.chats.length) {
-        l.innerHTML = '<p class="rien" style="padding:30px 18px">Aucune discussion pour l’instant.</p>';
-        return;
-      }
-      l.innerHTML = j.chats.map(function (c) {
+  function peindreListeChats(chats) {
+    var l = document.getElementById('liste');
+    majCompteurChats(chats);
+    if (vue !== 'chats') return;
+    if (!chats.length) {
+      l.innerHTML = '<p class="rien" style="padding:30px 18px">Aucune discussion pour l’instant.</p>';
+      return;
+    }
+    {
+      l.innerHTML = chats.map(function (c) {
         return '<button class="item' + (courant === c.id ? ' sel' : '') + '" data-chat="' + texte(c.id) + '">'
           + '<span class="l1"><span class="nom">'
           + texte(c.email || 'Visiteur anonyme') + '</span>'
@@ -321,7 +367,11 @@
       [].forEach.call(l.querySelectorAll('.item'), function (b) {
         b.addEventListener('click', function () { ouvrirChat(b.getAttribute('data-chat')); });
       });
-    });
+    }
+  }
+
+  function chargerChats() {
+    appel('/chats').then(function (j) { if (j && j.ok) peindreListeChats(j.chats); });
   }
 
   function ouvrirChat(id) {
@@ -410,9 +460,6 @@
 
   function charger() {
     if (vue === 'chats') return chargerChats();
-    // En vue dossiers, on tient quand meme le compteur de discussions a jour :
-    // sinon un message arrive sans que personne ne le voie.
-    appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
     appel('/dossiers').then(function (j) {
       if (!j || !j.ok) return;
       var l = document.getElementById('liste');
@@ -583,23 +630,61 @@
   // La console doit voir arriver les messages sans qu'on pense a recharger.
   // On ne touche jamais au panneau de detail : l'equipe peut etre en train d'y
   // ecrire, et lui effacer sa reponse sous les doigts serait inacceptable.
+  /**
+   * Retour sur l'onglet : on rafraichit AUSSITOT, sans attendre le tour suivant.
+   *
+   * C'est le defaut qui faisait mesurer 8 a 9 secondes. Qui teste le chat
+   * bascule d'onglet pour ecrire cote visiteur ; pendant ce temps la console
+   * est « cachee » et tourne au ralenti. En revenant, on tombait au milieu du
+   * cycle long et on attendait encore. Le bon moment pour relire, c'est
+   * exactement celui ou quelqu'un regarde.
+   */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    chargerChats();
+    if (vue === 'chats' && courant) {
+      var ta = document.getElementById('repc');
+      if (ta && !ta.value.trim()) ouvrirChat(courant);
+    }
+  });
+  // Meme raisonnement pour le retour de focus : sur certains systemes une
+  // fenetre passee derriere n'est pas « hidden », mais le regard est ailleurs.
+  window.addEventListener('focus', function () { chargerChats(); });
+
+  majBoutonSon();
+  document.getElementById('son').addEventListener('click', function () {
+    sonActif = !sonActif;
+    try { localStorage.setItem('ob_admin_son', sonActif ? '1' : '0'); } catch (e) {}
+    majBoutonSon();
+    if (sonActif) bip();     // on entend tout de suite ce qu'on vient d'activer
+  });
+
+  // Les discussions sont interrogees a la MEME cadence dans les deux vues.
+  // Precedemment la vue « Dossiers » — celle qui s'ouvre par defaut — ne les
+  // regardait qu'une fois sur trois : un message mettait 18 s a apparaitre.
+  // Economiser une requete toutes les cinq secondes sur une console a un seul
+  // utilisateur ne valait pas ce delai.
   var tic = 0;
   setInterval(function () {
-    if (document.hidden) return;
     tic++;
-    if (vue === 'chats') {
-      chargerChats();
-      // Le fil ouvert ne se rafraichit QUE si le champ de reponse est vide :
-      // effacer sous les doigts une reponse a moitie ecrite serait inacceptable.
+    // Onglet cache : on continue, deux fois moins souvent (6 s). C'est
+    // justement en arriere-plan qu'il faut etre prevenu.
+    if (document.hidden && (tic % 2)) return;
+
+    appel('/chats').then(function (j) { if (j && j.ok) peindreListeChats(j.chats); });
+
+    // Le fil ouvert ne se rafraichit QUE si le champ de reponse est vide :
+    // effacer sous les doigts une reponse a moitie ecrite serait inacceptable.
+    if (vue === 'chats' && courant) {
       var ta = document.getElementById('repc');
-      if (courant && ta && !ta.value.trim()) ouvrirChat(courant);
-    } else if (tic % 3 === 0) {
-      appel('/chats').then(function (j) { if (j && j.ok) majCompteurChats(j.chats); });
+      if (ta && !ta.value.trim()) ouvrirChat(courant);
     }
-  }, 6000);
+  }, 3000);
 
   appel('/dossiers').then(function (j) {
-    if (j && j.ok) { montrer('v-app'); charger(); }
+    // Le compteur de discussions est rempli des l'ouverture : sans cet appel il
+    // resterait vide jusqu'au premier tour, soit cinq secondes d'aveuglement.
+    if (j && j.ok) { montrer('v-app'); charger(); chargerChats(); }
   });
 })();
 </script>
