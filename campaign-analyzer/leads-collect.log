@@ -27175,3 +27175,927 @@
 [2026-11-24T12:05:01.875Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
 [Tue 11/24/2026 13:20:01.87] --- collecte --- 
 [2026-11-24T12:20:02.064Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 13:35:01.80] --- collecte --- 
+[2026-11-24T12:35:01.982Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 13:50:01.79] --- collecte --- 
+[2026-11-24T12:50:01.896Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 14:05:02.20] --- collecte --- 
+[2026-11-24T13:05:02.374Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 14:20:01.81] --- collecte --- 
+[2026-11-24T13:20:01.942Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 14:35:08.18] --- collecte --- 
+[2026-11-24T13:35:09.102Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 14:51:04.31] --- collecte --- 
+[2026-11-24T13:51:13.961Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 15:05:09.33] --- collecte --- 
+[2026-11-24T14:05:14.272Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 15:20:52.25] --- collecte --- 
+[2026-11-24T14:20:55.496Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 15:37:50.45] --- collecte --- 
+[2026-11-24T14:39:17.868Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 15:51:36.50] --- collecte --- 
+[2026-11-24T14:52:20.446Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 16:07:12.31] --- collecte --- 
+[2026-11-24T15:07:42.019Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 16:20:19.34] --- collecte --- 
+[2026-11-24T15:20:20.045Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 16:35:17.28] --- collecte --- 
+[2026-11-24T15:35:39.590Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 16:50:05.87] --- collecte --- 
+[2026-11-24T15:50:11.442Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 17:06:51.99] --- collecte --- 
+[2026-11-24T16:06:52.943Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 17:20:18.04] --- collecte --- 
+[2026-11-24T16:20:19.377Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 17:35:22.87] --- collecte --- 
+[2026-11-24T16:35:23.141Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 17:50:53.06] --- collecte --- 
+[2026-11-24T16:50:57.221Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 18:05:03.93] --- collecte --- 
+[2026-11-24T17:05:04.206Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 18:20:02.14] --- collecte --- 
+[2026-11-24T17:20:02.269Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 18:35:19.79] --- collecte --- 
+[2026-11-24T17:35:22.879Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 18:50:02.41] --- collecte --- 
+[2026-11-24T17:50:02.829Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 19:05:02.62] --- collecte --- 
+[2026-11-24T18:05:02.828Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 19:20:46.63] --- collecte --- 
+[2026-11-24T18:20:48.250Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 19:35:01.82] --- collecte --- 
+[2026-11-24T18:35:02.062Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 19:51:14.10] --- collecte --- 
+[2026-11-24T18:52:07.149Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 20:05:01.24] --- collecte --- 
+[2026-11-24T19:05:01.354Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 20:20:01.39] --- collecte --- 
+[2026-11-24T19:20:01.568Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 20:35:02.17] --- collecte --- 
+[2026-11-24T19:35:04.886Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 20:50:01.24] --- collecte --- 
+[2026-11-24T19:50:01.313Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 21:05:01.27] --- collecte --- 
+[2026-11-24T20:05:01.354Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 21:20:03.92] --- collecte --- 
+[2026-11-24T20:20:04.589Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 21:35:07.80] --- collecte --- 
+[2026-11-24T20:35:07.997Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 21:50:01.79] --- collecte --- 
+[2026-11-24T20:50:02.448Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 22:05:01.37] --- collecte --- 
+[2026-11-24T21:05:01.469Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 22:20:01.57] --- collecte --- 
+[2026-11-24T21:20:03.589Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 22:35:04.49] --- collecte --- 
+[2026-11-24T21:35:13.472Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 22:50:02.17] --- collecte --- 
+[2026-11-24T21:50:03.055Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 23:05:01.61] --- collecte --- 
+[2026-11-24T22:05:02.313Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 23:20:01.44] --- collecte --- 
+[2026-11-24T22:20:01.569Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 23:36:01.85] --- collecte --- 
+[2026-11-24T22:36:02.257Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Tue 11/24/2026 23:50:02.97] --- collecte --- 
+[2026-11-24T22:50:03.613Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  0:05:01.60] --- collecte --- 
+[2026-11-24T23:05:02.031Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  0:20:01.68] --- collecte --- 
+[2026-11-24T23:20:01.813Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  0:35:01.93] --- collecte --- 
+[2026-11-24T23:35:02.057Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  0:50:01.46] --- collecte --- 
+[2026-11-24T23:50:01.533Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  1:05:30.91] --- collecte --- 
+[2026-11-25T00:05:34.095Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  1:20:01.70] --- collecte --- 
+[2026-11-25T00:20:01.955Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  1:35:02.21] --- collecte --- 
+[2026-11-25T00:35:02.494Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  1:50:02.91] --- collecte --- 
+[2026-11-25T00:50:04.383Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  2:05:01.54] --- collecte --- 
+[2026-11-25T01:05:01.756Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  2:20:01.64] --- collecte --- 
+[2026-11-25T01:20:02.008Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  2:35:02.50] --- collecte --- 
+[2026-11-25T01:35:02.879Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  2:50:02.69] --- collecte --- 
+[2026-11-25T01:50:03.393Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  3:05:01.75] --- collecte --- 
+[2026-11-25T02:05:01.845Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  3:20:01.96] --- collecte --- 
+[2026-11-25T02:20:02.124Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  3:35:03.66] --- collecte --- 
+[2026-11-25T02:35:04.062Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  3:50:02.22] --- collecte --- 
+[2026-11-25T02:50:02.771Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  4:05:02.10] --- collecte --- 
+[2026-11-25T03:05:02.633Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  4:20:02.26] --- collecte --- 
+[2026-11-25T03:20:03.887Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  4:35:02.30] --- collecte --- 
+[2026-11-25T03:35:02.519Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  4:50:22.50] --- collecte --- 
+[2026-11-25T03:50:23.614Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  5:05:01.98] --- collecte --- 
+[2026-11-25T04:05:02.182Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  5:20:02.07] --- collecte --- 
+[2026-11-25T04:20:02.281Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  5:35:02.01] --- collecte --- 
+[2026-11-25T04:35:02.397Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  5:50:03.03] --- collecte --- 
+[2026-11-25T04:50:03.369Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  6:05:01.69] --- collecte --- 
+[2026-11-25T05:05:01.776Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  6:20:01.73] --- collecte --- 
+[2026-11-25T05:20:01.845Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  6:35:03.24] --- collecte --- 
+[2026-11-25T05:35:03.666Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  6:50:01.82] --- collecte --- 
+[2026-11-25T05:50:02.293Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  7:05:02.37] --- collecte --- 
+[2026-11-25T06:05:02.594Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  7:20:01.96] --- collecte --- 
+[2026-11-25T06:20:02.227Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  7:35:02.26] --- collecte --- 
+[2026-11-25T06:35:02.506Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  7:50:02.30] --- collecte --- 
+[2026-11-25T06:50:02.394Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  8:05:02.33] --- collecte --- 
+[2026-11-25T07:05:02.468Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  8:20:05.56] --- collecte --- 
+[2026-11-25T07:20:06.247Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  8:35:01.83] --- collecte --- 
+[2026-11-25T07:35:02.111Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  8:50:02.27] --- collecte --- 
+[2026-11-25T07:50:02.551Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  9:05:01.94] --- collecte --- 
+[2026-11-25T08:05:02.048Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  9:20:02.53] --- collecte --- 
+[2026-11-25T08:20:03.116Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  9:35:01.92] --- collecte --- 
+[2026-11-25T08:35:02.047Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026  9:50:17.12] --- collecte --- 
+[2026-11-25T08:50:26.740Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 10:05:02.43] --- collecte --- 
+[2026-11-25T09:05:04.579Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 10:20:01.89] --- collecte --- 
+[2026-11-25T09:20:02.000Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 10:35:03.85] --- collecte --- 
+[2026-11-25T09:35:04.077Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 10:52:16.10] --- collecte --- 
+[2026-11-25T09:53:28.554Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 11:06:10.91] --- collecte --- 
+[2026-11-25T10:06:59.623Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 11:20:02.12] --- collecte --- 
+[2026-11-25T10:20:02.237Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 11:35:02.09] --- collecte --- 
+[2026-11-25T10:35:02.182Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 11:50:02.85] --- collecte --- 
+[2026-11-25T10:50:03.308Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 12:05:02.17] --- collecte --- 
+[2026-11-25T11:05:02.299Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 12:20:02.11] --- collecte --- 
+[2026-11-25T11:20:02.183Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 12:35:02.26] --- collecte --- 
+[2026-11-25T11:35:02.432Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 12:50:03.14] --- collecte --- 
+[2026-11-25T11:50:03.312Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 13:05:02.16] --- collecte --- 
+[2026-11-25T12:05:02.259Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 13:20:02.06] --- collecte --- 
+[2026-11-25T12:20:02.143Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 13:35:02.09] --- collecte --- 
+[2026-11-25T12:35:02.332Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 13:50:02.08] --- collecte --- 
+[2026-11-25T12:50:02.168Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 14:05:02.10] --- collecte --- 
+[2026-11-25T13:05:02.183Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 14:20:02.10] --- collecte --- 
+[2026-11-25T13:20:02.179Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 14:35:02.11] --- collecte --- 
+[2026-11-25T13:35:02.179Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 14:50:02.19] --- collecte --- 
+[2026-11-25T13:50:02.306Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 15:05:02.46] --- collecte --- 
+[2026-11-25T14:05:02.869Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 15:20:02.45] --- collecte --- 
+[2026-11-25T14:20:02.687Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 15:35:02.21] --- collecte --- 
+[2026-11-25T14:35:02.310Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 15:50:02.61] --- collecte --- 
+[2026-11-25T14:50:02.778Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 16:05:02.13] --- collecte --- 
+[2026-11-25T15:05:02.219Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 16:20:02.29] --- collecte --- 
+[2026-11-25T15:20:02.421Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 16:35:01.16] --- collecte --- 
+[2026-11-25T15:35:01.238Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 16:50:01.17] --- collecte --- 
+[2026-11-25T15:50:01.261Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 17:05:01.15] --- collecte --- 
+[2026-11-25T16:05:01.231Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 17:20:01.16] --- collecte --- 
+[2026-11-25T16:20:01.256Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 17:35:01.19] --- collecte --- 
+[2026-11-25T16:35:01.288Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 17:50:01.19] --- collecte --- 
+[2026-11-25T16:50:01.268Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 18:05:01.18] --- collecte --- 
+[2026-11-25T17:05:01.269Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 18:20:01.18] --- collecte --- 
+[2026-11-25T17:20:01.263Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 18:35:01.21] --- collecte --- 
+[2026-11-25T17:35:01.301Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 18:50:01.21] --- collecte --- 
+[2026-11-25T17:50:01.314Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 19:05:01.23] --- collecte --- 
+[2026-11-25T18:05:01.330Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 19:20:01.25] --- collecte --- 
+[2026-11-25T18:20:01.343Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 19:35:01.23] --- collecte --- 
+[2026-11-25T18:35:01.328Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 19:50:01.26] --- collecte --- 
+[2026-11-25T18:50:01.360Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 20:05:01.28] --- collecte --- 
+[2026-11-25T19:05:01.382Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 20:20:01.27] --- collecte --- 
+[2026-11-25T19:20:01.352Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 20:35:01.40] --- collecte --- 
+[2026-11-25T19:35:01.583Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 20:50:01.29] --- collecte --- 
+[2026-11-25T19:50:01.382Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 21:05:01.31] --- collecte --- 
+[2026-11-25T20:05:01.401Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 21:20:01.34] --- collecte --- 
+[2026-11-25T20:20:01.443Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 21:35:01.31] --- collecte --- 
+[2026-11-25T20:35:01.391Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 21:50:01.47] --- collecte --- 
+[2026-11-25T20:50:01.586Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 22:05:01.35] --- collecte --- 
+[2026-11-25T21:05:01.443Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 22:20:01.51] --- collecte --- 
+[2026-11-25T21:20:01.657Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 22:35:01.55] --- collecte --- 
+[2026-11-25T21:35:01.774Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 22:50:01.34] --- collecte --- 
+[2026-11-25T21:50:01.402Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 23:05:01.38] --- collecte --- 
+[2026-11-25T22:05:01.465Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 23:20:01.35] --- collecte --- 
+[2026-11-25T22:20:01.505Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 23:35:01.41] --- collecte --- 
+[2026-11-25T22:35:01.501Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Wed 11/25/2026 23:50:01.41] --- collecte --- 
+[2026-11-25T22:50:01.482Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  0:05:01.37] --- collecte --- 
+[2026-11-25T23:05:01.456Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  0:20:01.44] --- collecte --- 
+[2026-11-25T23:20:01.626Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  0:35:01.40] --- collecte --- 
+[2026-11-25T23:35:01.490Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  0:50:01.47] --- collecte --- 
+[2026-11-25T23:50:01.693Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  1:05:01.48] --- collecte --- 
+[2026-11-26T00:05:01.598Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  1:20:01.43] --- collecte --- 
+[2026-11-26T00:20:01.513Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  1:35:01.44] --- collecte --- 
+[2026-11-26T00:35:01.522Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  1:50:01.48] --- collecte --- 
+[2026-11-26T00:50:01.568Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  2:05:01.50] --- collecte --- 
+[2026-11-26T01:05:01.586Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  2:20:01.48] --- collecte --- 
+[2026-11-26T01:20:01.586Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  2:35:01.51] --- collecte --- 
+[2026-11-26T01:35:01.627Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  2:50:01.54] --- collecte --- 
+[2026-11-26T01:50:01.618Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  3:05:01.60] --- collecte --- 
+[2026-11-26T02:05:01.695Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  3:20:01.55] --- collecte --- 
+[2026-11-26T02:20:01.626Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  3:35:01.55] --- collecte --- 
+[2026-11-26T02:35:01.632Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  3:50:01.58] --- collecte --- 
+[2026-11-26T02:50:01.657Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  4:05:01.65] --- collecte --- 
+[2026-11-26T03:05:01.795Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  4:20:01.59] --- collecte --- 
+[2026-11-26T03:20:01.754Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  4:35:01.61] --- collecte --- 
+[2026-11-26T03:35:01.701Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  4:50:01.61] --- collecte --- 
+[2026-11-26T03:50:01.701Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  5:05:01.60] --- collecte --- 
+[2026-11-26T04:05:01.670Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  5:20:01.69] --- collecte --- 
+[2026-11-26T04:20:01.861Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  5:35:01.62] --- collecte --- 
+[2026-11-26T04:35:01.718Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  5:50:01.61] --- collecte --- 
+[2026-11-26T04:50:01.673Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  6:05:01.66] --- collecte --- 
+[2026-11-26T05:05:01.735Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  6:20:01.66] --- collecte --- 
+[2026-11-26T05:20:01.761Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  6:35:01.67] --- collecte --- 
+[2026-11-26T05:35:01.753Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  6:50:01.69] --- collecte --- 
+[2026-11-26T05:50:01.784Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  7:05:01.72] --- collecte --- 
+[2026-11-26T06:05:01.812Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  7:20:01.70] --- collecte --- 
+[2026-11-26T06:20:01.777Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  7:35:01.69] --- collecte --- 
+[2026-11-26T06:35:01.805Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  7:50:01.76] --- collecte --- 
+[2026-11-26T06:50:01.841Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  8:05:01.74] --- collecte --- 
+[2026-11-26T07:05:01.815Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  8:20:01.73] --- collecte --- 
+[2026-11-26T07:20:01.822Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  8:35:01.75] --- collecte --- 
+[2026-11-26T07:35:01.849Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  8:50:01.85] --- collecte --- 
+[2026-11-26T07:50:01.970Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  9:05:01.78] --- collecte --- 
+[2026-11-26T08:05:01.862Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  9:20:01.78] --- collecte --- 
+[2026-11-26T08:20:01.872Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  9:35:01.77] --- collecte --- 
+[2026-11-26T08:35:01.984Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026  9:50:01.77] --- collecte --- 
+[2026-11-26T08:50:01.858Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 10:05:01.80] --- collecte --- 
+[2026-11-26T09:05:01.930Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 10:20:01.81] --- collecte --- 
+[2026-11-26T09:20:01.892Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 10:35:01.83] --- collecte --- 
+[2026-11-26T09:35:01.912Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 10:50:01.79] --- collecte --- 
+[2026-11-26T09:50:01.882Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 11:05:01.84] --- collecte --- 
+[2026-11-26T10:05:01.936Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 11:20:01.87] --- collecte --- 
+[2026-11-26T10:20:01.942Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 11:35:01.94] --- collecte --- 
+[2026-11-26T10:35:02.064Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 11:50:01.88] --- collecte --- 
+[2026-11-26T10:50:02.008Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 12:05:01.90] --- collecte --- 
+[2026-11-26T11:05:02.044Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 12:20:01.87] --- collecte --- 
+[2026-11-26T11:20:01.950Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 12:35:01.86] --- collecte --- 
+[2026-11-26T11:35:01.940Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 12:50:01.94] --- collecte --- 
+[2026-11-26T11:50:02.036Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 13:05:01.88] --- collecte --- 
+[2026-11-26T12:05:01.960Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 13:20:01.88] --- collecte --- 
+[2026-11-26T12:20:01.950Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 13:35:01.91] --- collecte --- 
+[2026-11-26T12:35:01.988Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 13:50:01.94] --- collecte --- 
+[2026-11-26T12:50:02.028Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 14:05:01.97] --- collecte --- 
+[2026-11-26T13:05:02.078Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 14:20:01.94] --- collecte --- 
+[2026-11-26T13:20:02.018Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 14:35:01.96] --- collecte --- 
+[2026-11-26T13:35:02.038Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 14:50:01.95] --- collecte --- 
+[2026-11-26T13:50:02.031Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 15:05:02.06] --- collecte --- 
+[2026-11-26T14:05:02.272Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 15:20:02.13] --- collecte --- 
+[2026-11-26T14:20:02.265Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 15:35:02.18] --- collecte --- 
+[2026-11-26T14:35:02.298Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 15:50:02.02] --- collecte --- 
+[2026-11-26T14:50:02.101Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 16:05:02.02] --- collecte --- 
+[2026-11-26T15:05:02.110Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 16:20:02.00] --- collecte --- 
+[2026-11-26T15:20:02.089Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 16:35:02.05] --- collecte --- 
+[2026-11-26T15:35:02.141Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 16:50:02.04] --- collecte --- 
+[2026-11-26T15:50:02.129Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 17:05:02.20] --- collecte --- 
+[2026-11-26T16:05:02.309Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 17:20:02.10] --- collecte --- 
+[2026-11-26T16:20:02.189Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 17:35:02.13] --- collecte --- 
+[2026-11-26T16:35:02.224Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 17:50:02.10] --- collecte --- 
+[2026-11-26T16:50:02.177Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 18:05:02.12] --- collecte --- 
+[2026-11-26T17:05:02.193Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 18:20:02.09] --- collecte --- 
+[2026-11-26T17:20:02.176Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 18:35:02.14] --- collecte --- 
+[2026-11-26T17:35:02.244Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 18:50:02.09] --- collecte --- 
+[2026-11-26T17:50:02.175Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 19:05:02.12] --- collecte --- 
+[2026-11-26T18:05:02.213Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 19:20:02.12] --- collecte --- 
+[2026-11-26T18:20:02.252Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 19:35:02.12] --- collecte --- 
+[2026-11-26T18:35:02.207Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 19:50:02.12] --- collecte --- 
+[2026-11-26T18:50:02.201Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 20:05:02.16] --- collecte --- 
+[2026-11-26T19:05:02.243Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 20:20:01.17] --- collecte --- 
+[2026-11-26T19:20:01.273Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 20:35:01.18] --- collecte --- 
+[2026-11-26T19:35:01.292Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 20:50:01.17] --- collecte --- 
+[2026-11-26T19:50:01.278Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 21:05:01.15] --- collecte --- 
+[2026-11-26T20:05:01.214Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 21:20:01.16] --- collecte --- 
+[2026-11-26T20:20:01.247Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 21:35:01.22] --- collecte --- 
+[2026-11-26T20:35:01.298Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 21:50:01.23] --- collecte --- 
+[2026-11-26T20:50:01.315Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 22:05:01.18] --- collecte --- 
+[2026-11-26T21:05:01.252Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 22:20:01.23] --- collecte --- 
+[2026-11-26T21:20:01.326Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 22:35:01.25] --- collecte --- 
+[2026-11-26T21:35:01.348Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 22:50:01.25] --- collecte --- 
+[2026-11-26T21:50:01.341Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 23:05:01.26] --- collecte --- 
+[2026-11-26T22:05:01.370Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 23:20:01.23] --- collecte --- 
+[2026-11-26T22:20:01.339Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 23:35:01.27] --- collecte --- 
+[2026-11-26T22:35:01.362Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Thu 11/26/2026 23:50:01.25] --- collecte --- 
+[2026-11-26T22:50:01.312Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  0:05:01.25] --- collecte --- 
+[2026-11-26T23:05:01.344Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  0:20:01.28] --- collecte --- 
+[2026-11-26T23:20:01.360Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  0:35:01.28] --- collecte --- 
+[2026-11-26T23:35:01.370Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  0:50:01.24] --- collecte --- 
+[2026-11-26T23:50:01.326Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  1:05:01.28] --- collecte --- 
+[2026-11-27T00:05:01.375Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  1:20:01.29] --- collecte --- 
+[2026-11-27T00:20:01.389Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  1:35:01.31] --- collecte --- 
+[2026-11-27T00:35:01.389Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  1:50:01.35] --- collecte --- 
+[2026-11-27T00:50:01.449Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  2:05:01.30] --- collecte --- 
+[2026-11-27T01:05:01.387Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  2:20:01.34] --- collecte --- 
+[2026-11-27T01:20:01.428Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  2:35:01.30] --- collecte --- 
+[2026-11-27T01:35:01.362Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  2:50:01.30] --- collecte --- 
+[2026-11-27T01:50:01.391Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  3:05:01.33] --- collecte --- 
+[2026-11-27T02:05:01.400Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  3:20:01.37] --- collecte --- 
+[2026-11-27T02:20:01.468Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  3:35:01.34] --- collecte --- 
+[2026-11-27T02:35:01.442Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  3:50:01.33] --- collecte --- 
+[2026-11-27T02:50:01.415Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  4:05:01.38] --- collecte --- 
+[2026-11-27T03:05:01.488Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  4:20:01.40] --- collecte --- 
+[2026-11-27T03:20:01.486Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  4:35:01.39] --- collecte --- 
+[2026-11-27T03:35:01.472Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  4:50:01.38] --- collecte --- 
+[2026-11-27T03:50:01.487Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  5:05:01.42] --- collecte --- 
+[2026-11-27T04:05:01.512Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  5:20:01.39] --- collecte --- 
+[2026-11-27T04:20:01.484Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  5:35:01.41] --- collecte --- 
+[2026-11-27T04:35:01.504Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  5:50:01.41] --- collecte --- 
+[2026-11-27T04:50:01.485Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  6:05:01.41] --- collecte --- 
+[2026-11-27T05:05:01.479Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  6:20:01.46] --- collecte --- 
+[2026-11-27T05:20:01.542Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  6:35:01.45] --- collecte --- 
+[2026-11-27T05:35:01.530Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  6:50:01.41] --- collecte --- 
+[2026-11-27T05:50:01.491Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  7:05:01.48] --- collecte --- 
+[2026-11-27T06:05:01.571Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  7:20:01.47] --- collecte --- 
+[2026-11-27T06:20:01.554Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  7:35:01.44] --- collecte --- 
+[2026-11-27T06:35:01.569Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  7:50:01.48] --- collecte --- 
+[2026-11-27T06:50:01.567Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  8:05:01.49] --- collecte --- 
+[2026-11-27T07:05:01.589Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  8:20:01.47] --- collecte --- 
+[2026-11-27T07:20:01.550Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  8:35:01.51] --- collecte --- 
+[2026-11-27T07:35:01.585Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  8:50:01.52] --- collecte --- 
+[2026-11-27T07:50:01.630Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  9:05:01.55] --- collecte --- 
+[2026-11-27T08:05:01.644Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  9:20:01.54] --- collecte --- 
+[2026-11-27T08:20:01.617Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  9:35:01.54] --- collecte --- 
+[2026-11-27T08:35:01.615Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026  9:50:01.60] --- collecte --- 
+[2026-11-27T08:50:01.703Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 10:05:01.68] --- collecte --- 
+[2026-11-27T09:05:01.823Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 10:20:01.64] --- collecte --- 
+[2026-11-27T09:20:01.761Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 10:35:01.73] --- collecte --- 
+[2026-11-27T09:35:01.839Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 10:50:01.63] --- collecte --- 
+[2026-11-27T09:50:01.729Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 11:05:01.62] --- collecte --- 
+[2026-11-27T10:05:01.747Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 11:20:02.12] --- collecte --- 
+[2026-11-27T10:20:02.616Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 11:35:01.84] --- collecte --- 
+[2026-11-27T10:35:01.953Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 11:50:01.65] --- collecte --- 
+[2026-11-27T10:50:01.734Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 12:05:01.75] --- collecte --- 
+[2026-11-27T11:05:02.204Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 12:20:01.73] --- collecte --- 
+[2026-11-27T11:20:01.868Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 12:35:01.71] --- collecte --- 
+[2026-11-27T11:35:01.799Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 12:50:01.68] --- collecte --- 
+[2026-11-27T11:50:01.782Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 13:05:01.81] --- collecte --- 
+[2026-11-27T12:05:01.934Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 13:20:01.70] --- collecte --- 
+[2026-11-27T12:20:01.798Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 13:35:01.74] --- collecte --- 
+[2026-11-27T12:35:01.834Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 13:50:01.73] --- collecte --- 
+[2026-11-27T12:50:01.832Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 14:05:01.69] --- collecte --- 
+[2026-11-27T13:05:01.776Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 14:20:01.69] --- collecte --- 
+[2026-11-27T13:20:01.787Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 14:35:01.70] --- collecte --- 
+[2026-11-27T13:35:01.775Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 14:50:01.73] --- collecte --- 
+[2026-11-27T13:50:01.817Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 15:05:01.76] --- collecte --- 
+[2026-11-27T14:05:01.857Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 15:20:01.81] --- collecte --- 
+[2026-11-27T14:20:01.903Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 15:35:01.77] --- collecte --- 
+[2026-11-27T14:35:01.883Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 15:50:01.76] --- collecte --- 
+[2026-11-27T14:50:01.850Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 16:05:01.84] --- collecte --- 
+[2026-11-27T15:05:01.972Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 16:20:01.84] --- collecte --- 
+[2026-11-27T15:20:01.972Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 16:35:01.79] --- collecte --- 
+[2026-11-27T15:35:01.867Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 16:50:01.88] --- collecte --- 
+[2026-11-27T15:50:02.012Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 17:05:01.90] --- collecte --- 
+[2026-11-27T16:05:02.063Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 17:20:01.86] --- collecte --- 
+[2026-11-27T16:20:01.989Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 17:35:01.90] --- collecte --- 
+[2026-11-27T16:35:02.005Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 17:50:01.93] --- collecte --- 
+[2026-11-27T16:50:02.037Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 18:05:01.88] --- collecte --- 
+[2026-11-27T17:05:01.980Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 18:20:01.89] --- collecte --- 
+[2026-11-27T17:20:01.984Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 18:35:01.90] --- collecte --- 
+[2026-11-27T17:35:02.001Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 18:50:01.97] --- collecte --- 
+[2026-11-27T17:50:02.101Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 19:05:02.23] --- collecte --- 
+[2026-11-27T18:05:02.429Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 19:20:02.03] --- collecte --- 
+[2026-11-27T18:20:02.181Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 19:35:01.90] --- collecte --- 
+[2026-11-27T18:35:01.972Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 19:50:01.90] --- collecte --- 
+[2026-11-27T18:50:01.996Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 20:05:01.94] --- collecte --- 
+[2026-11-27T19:05:02.044Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 20:20:01.98] --- collecte --- 
+[2026-11-27T19:20:02.111Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 20:35:02.07] --- collecte --- 
+[2026-11-27T19:35:02.195Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 20:50:01.95] --- collecte --- 
+[2026-11-27T19:50:02.060Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 21:05:01.96] --- collecte --- 
+[2026-11-27T20:05:02.052Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 21:20:01.96] --- collecte --- 
+[2026-11-27T20:20:02.053Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 21:35:02.10] --- collecte --- 
+[2026-11-27T20:35:02.229Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 21:50:01.98] --- collecte --- 
+[2026-11-27T20:50:02.109Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 22:05:01.98] --- collecte --- 
+[2026-11-27T21:05:02.061Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 22:20:02.02] --- collecte --- 
+[2026-11-27T21:20:02.111Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 22:35:02.06] --- collecte --- 
+[2026-11-27T21:35:02.151Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 22:50:02.07] --- collecte --- 
+[2026-11-27T21:50:02.218Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 23:05:02.02] --- collecte --- 
+[2026-11-27T22:05:02.170Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 23:20:02.04] --- collecte --- 
+[2026-11-27T22:20:02.114Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 23:35:02.01] --- collecte --- 
+[2026-11-27T22:35:02.124Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Fri 11/27/2026 23:50:02.06] --- collecte --- 
+[2026-11-27T22:50:02.156Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  0:05:02.08] --- collecte --- 
+[2026-11-27T23:05:02.179Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  0:20:02.07] --- collecte --- 
+[2026-11-27T23:20:02.179Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  0:35:02.07] --- collecte --- 
+[2026-11-27T23:35:02.163Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  0:50:02.10] --- collecte --- 
+[2026-11-27T23:50:02.191Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  1:05:02.08] --- collecte --- 
+[2026-11-28T00:05:02.209Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  1:20:02.09] --- collecte --- 
+[2026-11-28T00:20:02.174Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  1:35:02.09] --- collecte --- 
+[2026-11-28T00:35:02.218Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  1:50:02.09] --- collecte --- 
+[2026-11-28T00:50:02.196Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  2:05:02.12] --- collecte --- 
+[2026-11-28T01:05:02.224Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  2:20:02.11] --- collecte --- 
+[2026-11-28T01:20:02.187Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  2:35:02.13] --- collecte --- 
+[2026-11-28T01:35:02.211Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  2:50:02.14] --- collecte --- 
+[2026-11-28T01:50:02.241Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  3:05:02.13] --- collecte --- 
+[2026-11-28T02:05:02.214Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  3:20:02.15] --- collecte --- 
+[2026-11-28T02:20:02.234Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  3:35:02.13] --- collecte --- 
+[2026-11-28T02:35:02.220Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  3:50:02.18] --- collecte --- 
+[2026-11-28T02:50:02.273Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  4:05:01.15] --- collecte --- 
+[2026-11-28T03:05:01.234Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  4:20:01.17] --- collecte --- 
+[2026-11-28T03:20:01.264Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  4:35:01.18] --- collecte --- 
+[2026-11-28T03:35:01.303Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  4:50:01.16] --- collecte --- 
+[2026-11-28T03:50:01.238Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  5:05:01.19] --- collecte --- 
+[2026-11-28T04:05:01.326Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  5:20:01.15] --- collecte --- 
+[2026-11-28T04:20:01.219Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  5:35:01.20] --- collecte --- 
+[2026-11-28T04:35:01.292Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  5:50:01.20] --- collecte --- 
+[2026-11-28T04:50:01.302Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  6:05:01.20] --- collecte --- 
+[2026-11-28T05:05:01.306Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  6:20:01.19] --- collecte --- 
+[2026-11-28T05:20:01.285Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  6:35:01.24] --- collecte --- 
+[2026-11-28T05:35:01.338Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  6:50:01.22] --- collecte --- 
+[2026-11-28T05:50:01.296Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  7:05:01.21] --- collecte --- 
+[2026-11-28T06:05:01.291Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  7:20:01.27] --- collecte --- 
+[2026-11-28T06:20:01.345Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  7:35:01.26] --- collecte --- 
+[2026-11-28T06:35:01.359Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  7:50:01.28] --- collecte --- 
+[2026-11-28T06:50:01.375Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  8:05:01.25] --- collecte --- 
+[2026-11-28T07:05:01.349Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  8:20:01.28] --- collecte --- 
+[2026-11-28T07:20:01.359Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  8:35:01.30] --- collecte --- 
+[2026-11-28T07:35:01.398Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  8:50:01.30] --- collecte --- 
+[2026-11-28T07:50:01.386Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  9:05:01.30] --- collecte --- 
+[2026-11-28T08:05:01.392Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  9:20:01.30] --- collecte --- 
+[2026-11-28T08:20:01.409Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  9:35:01.36] --- collecte --- 
+[2026-11-28T08:35:01.452Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026  9:50:01.36] --- collecte --- 
+[2026-11-28T08:50:01.492Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 10:05:01.38] --- collecte --- 
+[2026-11-28T09:05:01.492Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 10:20:01.33] --- collecte --- 
+[2026-11-28T09:20:01.415Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 10:35:01.35] --- collecte --- 
+[2026-11-28T09:35:01.428Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 10:50:01.36] --- collecte --- 
+[2026-11-28T09:50:01.455Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 11:05:01.36] --- collecte --- 
+[2026-11-28T10:05:01.461Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 11:20:01.34] --- collecte --- 
+[2026-11-28T10:20:01.417Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 11:35:01.37] --- collecte --- 
+[2026-11-28T10:35:01.472Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 11:50:01.35] --- collecte --- 
+[2026-11-28T10:50:01.424Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 12:05:01.37] --- collecte --- 
+[2026-11-28T11:05:01.467Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 12:20:01.38] --- collecte --- 
+[2026-11-28T11:20:01.487Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 12:35:01.39] --- collecte --- 
+[2026-11-28T11:35:01.463Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 12:50:01.42] --- collecte --- 
+[2026-11-28T11:50:01.502Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 13:05:01.41] --- collecte --- 
+[2026-11-28T12:05:01.517Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 13:20:01.42] --- collecte --- 
+[2026-11-28T12:20:01.519Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 13:35:01.43] --- collecte --- 
+[2026-11-28T12:35:01.527Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 13:50:01.47] --- collecte --- 
+[2026-11-28T12:50:01.563Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 14:05:01.44] --- collecte --- 
+[2026-11-28T13:05:01.513Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 14:20:01.40] --- collecte --- 
+[2026-11-28T13:20:01.473Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 14:35:01.45] --- collecte --- 
+[2026-11-28T13:35:01.535Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 14:50:01.47] --- collecte --- 
+[2026-11-28T13:50:01.551Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 15:05:01.49] --- collecte --- 
+[2026-11-28T14:05:01.574Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 15:20:01.50] --- collecte --- 
+[2026-11-28T14:20:01.593Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 15:35:01.52] --- collecte --- 
+[2026-11-28T14:35:01.629Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 15:50:01.49] --- collecte --- 
+[2026-11-28T14:50:01.575Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 16:05:01.55] --- collecte --- 
+[2026-11-28T15:05:01.638Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 16:20:01.49] --- collecte --- 
+[2026-11-28T15:20:01.577Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 16:35:01.53] --- collecte --- 
+[2026-11-28T15:35:01.614Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 16:50:01.54] --- collecte --- 
+[2026-11-28T15:50:01.632Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 17:05:01.61] --- collecte --- 
+[2026-11-28T16:05:01.859Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 17:20:01.59] --- collecte --- 
+[2026-11-28T16:20:01.709Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 17:35:01.61] --- collecte --- 
+[2026-11-28T16:35:01.722Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 17:50:01.58] --- collecte --- 
+[2026-11-28T16:50:01.690Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 18:05:01.59] --- collecte --- 
+[2026-11-28T17:05:01.681Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 18:20:01.61] --- collecte --- 
+[2026-11-28T17:20:01.769Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 18:35:01.60] --- collecte --- 
+[2026-11-28T17:35:01.701Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 18:50:01.65] --- collecte --- 
+[2026-11-28T17:50:01.760Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 19:05:01.65] --- collecte --- 
+[2026-11-28T18:05:01.781Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 19:20:01.58] --- collecte --- 
+[2026-11-28T18:20:01.668Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 19:35:01.60] --- collecte --- 
+[2026-11-28T18:35:01.681Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 19:50:01.63] --- collecte --- 
+[2026-11-28T18:50:01.734Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 20:05:01.67] --- collecte --- 
+[2026-11-28T19:05:01.831Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 20:20:01.78] --- collecte --- 
+[2026-11-28T19:20:01.888Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 20:35:01.66] --- collecte --- 
+[2026-11-28T19:35:01.831Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 20:50:02.24] --- collecte --- 
+[2026-11-28T19:50:02.385Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 21:05:01.68] --- collecte --- 
+[2026-11-28T20:05:01.767Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 21:20:01.69] --- collecte --- 
+[2026-11-28T20:20:01.790Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 21:35:01.64] --- collecte --- 
+[2026-11-28T20:35:01.729Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 21:50:01.81] --- collecte --- 
+[2026-11-28T20:50:01.916Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 22:05:01.68] --- collecte --- 
+[2026-11-28T21:05:01.768Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 22:20:01.70] --- collecte --- 
+[2026-11-28T21:20:01.810Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 22:35:01.66] --- collecte --- 
+[2026-11-28T21:35:01.744Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 22:50:01.73] --- collecte --- 
+[2026-11-28T21:50:01.844Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 23:05:01.72] --- collecte --- 
+[2026-11-28T22:05:01.873Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 23:20:01.73] --- collecte --- 
+[2026-11-28T22:20:01.829Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 23:35:01.77] --- collecte --- 
+[2026-11-28T22:35:01.860Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sat 11/28/2026 23:50:01.74] --- collecte --- 
+[2026-11-28T22:50:01.818Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  0:05:01.76] --- collecte --- 
+[2026-11-28T23:05:01.865Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  0:20:01.76] --- collecte --- 
+[2026-11-28T23:20:01.857Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  0:35:01.76] --- collecte --- 
+[2026-11-28T23:35:01.837Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  0:50:01.77] --- collecte --- 
+[2026-11-28T23:50:01.879Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  1:05:01.79] --- collecte --- 
+[2026-11-29T00:05:01.867Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  1:20:01.81] --- collecte --- 
+[2026-11-29T00:20:01.907Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  1:35:01.79] --- collecte --- 
+[2026-11-29T00:35:01.898Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  1:50:01.84] --- collecte --- 
+[2026-11-29T00:50:01.930Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  2:05:01.83] --- collecte --- 
+[2026-11-29T01:05:01.931Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  2:20:01.85] --- collecte --- 
+[2026-11-29T01:20:01.936Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  2:35:01.89] --- collecte --- 
+[2026-11-29T01:35:01.984Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  2:50:01.86] --- collecte --- 
+[2026-11-29T01:50:01.926Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  3:05:01.86] --- collecte --- 
+[2026-11-29T02:05:01.957Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  3:20:01.87] --- collecte --- 
+[2026-11-29T02:20:02.003Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  3:35:01.88] --- collecte --- 
+[2026-11-29T02:35:02.044Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  3:50:01.86] --- collecte --- 
+[2026-11-29T02:50:01.944Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  4:05:01.89] --- collecte --- 
+[2026-11-29T03:05:01.974Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  4:20:01.91] --- collecte --- 
+[2026-11-29T03:20:01.989Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  4:35:01.93] --- collecte --- 
+[2026-11-29T03:35:02.024Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  4:50:01.92] --- collecte --- 
+[2026-11-29T03:50:02.004Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  5:05:01.94] --- collecte --- 
+[2026-11-29T04:05:02.041Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  5:20:01.95] --- collecte --- 
+[2026-11-29T04:20:02.087Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  5:35:01.91] --- collecte --- 
+[2026-11-29T04:35:01.991Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  5:50:01.92] --- collecte --- 
+[2026-11-29T04:50:02.004Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  6:05:01.95] --- collecte --- 
+[2026-11-29T05:05:02.033Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  6:20:01.95] --- collecte --- 
+[2026-11-29T05:20:02.022Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  6:35:01.96] --- collecte --- 
+[2026-11-29T05:35:02.051Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  6:50:02.00] --- collecte --- 
+[2026-11-29T05:50:02.088Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  7:05:01.97] --- collecte --- 
+[2026-11-29T06:05:02.046Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  7:20:02.01] --- collecte --- 
+[2026-11-29T06:20:02.083Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  7:35:02.03] --- collecte --- 
+[2026-11-29T06:35:02.130Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  7:50:02.00] --- collecte --- 
+[2026-11-29T06:50:02.089Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  8:05:02.03] --- collecte --- 
+[2026-11-29T07:05:02.141Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  8:20:02.02] --- collecte --- 
+[2026-11-29T07:20:02.100Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  8:35:02.01] --- collecte --- 
+[2026-11-29T07:35:02.075Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta
+[Sun 11/29/2026  8:50:02.02] --- collecte --- 
+[2026-11-29T07:50:02.115Z] collecte EN PAUSE (state/COLLECTE-EN-PAUSE) — aucun appel a Meta

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Essai du robot de rappel</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Essai du robot de rappel</h1>
+    <p class="info">Utilisez un casque et un dossier fictif. Votre voix est envoyée à ElevenLabs pour l'essai.
+      L'enregistrement audio est désactivé. La transcription est gardée 7 jours chez ElevenLabs, et
+      enregistrée sur cet ordinateur. Choisissez une pièce calme : les voix autour de vous sont aussi transcrites.</p>
+
+    <p id="etat" role="status">Vérification…</p>
+    <div class="actions">
+      <button id="parler" type="button" disabled>Parler au robot</button>
+      <button id="raccrocher" type="button" disabled>Raccrocher</button>
+    </div>
+
+    <h2>Transcription</h2>
+    <ol id="fil" aria-live="polite"></ol>
+
+    <form id="notes" hidden>
+      <h2>Votre avis</h2>
+      <label>Qualité du français, de 1 à 5 <input name="francais" type="number" min="1" max="5" required></label>
+      <label>Rapidité des réponses, de 1 à 5 <input name="delais" type="number" min="1" max="5" required></label>
+      <label>Commentaire <textarea name="commentaire" rows="3" maxlength="1000"></textarea></label>
+      <button type="submit">Enregistrer mon avis</button>
+    </form>
+
+    <section id="verdict" aria-live="polite" hidden>
+      <h2>Contrôle automatique</h2>
+      <ul id="constats"></ul>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -30,3 +30,10 @@ crm-bridge/.env
 crm-bridge/service-account.json
 crm-bridge/node_modules/
 crm-bridge/logs/
+
+# --- Robot d'appel OuvreBox (secrets, transcriptions d'essais) ---
+robot-appel/.env
+robot-appel/.env.*
+!robot-appel/.env.example
+robot-appel/essais/
+robot-appel/etat/

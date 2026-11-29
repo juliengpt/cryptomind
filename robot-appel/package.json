@@ -1,0 +1,12 @@
+{
+  "name": "robot-appel",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "voix": "node outils/voix.js",
+    "agent": "node outils/agent.js",
+    "essai": "node serveur.js"
+  }
+}
