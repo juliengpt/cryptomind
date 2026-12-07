@@ -1,0 +1,508 @@
+<title>Admin Robot Pilote</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : barre fixe (marque, progression, enregistrer) ; sommaire collant à gauche, formulaire à droite ; une colonne sur mobile. */
+:root{
+  --bg:#f3f5f9; --panel:#ffffff; --field:#f8f9fc; --ink:#0d1526; --muted:#5b6579; --line:#dde3ee;
+  --accent:#d96f00; --accent-ink:#ffffff; --brand:#1d4ed8; --ok:#11805a; --ok-bg:#e3f5ec; --warn:#a85a00; --warn-bg:#fdf0dd; --err:#c0322b;
+  --code-bg:#0d1526; --code-ink:#dbe4f3;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif; --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a0f1e; --panel:#121a2e; --field:#0e1527; --ink:#eef2f8; --muted:#9aa6ba; --line:#24304a;
+  --accent:#ff9d2e; --accent-ink:#1a1205; --brand:#6aa1ff; --ok:#3ddc97; --ok-bg:#0f2a22; --warn:#f5b04c; --warn-bg:#2b200d; --err:#ff7b72;
+  --code-bg:#060a15; --code-ink:#dbe4f3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0f1e; --panel:#121a2e; --field:#0e1527; --ink:#eef2f8; --muted:#9aa6ba; --line:#24304a;
+  --accent:#ff9d2e; --accent-ink:#1a1205; --brand:#6aa1ff; --ok:#3ddc97; --ok-bg:#0f2a22; --warn:#f5b04c; --warn-bg:#2b200d; --err:#ff7b72;
+  --code-bg:#060a15; --code-ink:#dbe4f3; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+a{color:var(--brand)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Barre du haut */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:900 16px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.brand small{font:600 12px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--muted);padding:4px 8px;border:1px solid var(--line);border-radius:99px}
+.progress{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:12px}
+.meter{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.meter.full span{background:var(--ok)}
+.progress p{margin:0;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.save{display:flex;align-items:center;gap:12px}
+.save p{margin:0;font-size:13px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.ghost:focus-visible,input:focus-visible,textarea:focus-visible,.side a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.ghost{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+
+/* Corps */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding-block:28px 64px}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 84px);align-self:start}
+.side ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.side a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+.side a:hover{background:var(--panel)}
+.pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--warn-bg);color:var(--warn)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+main{min-width:0;display:grid;gap:22px}
+.intro h1{font-size:clamp(26px,3.4vw,34px);font-weight:900;letter-spacing:-.01em}
+.intro p{margin:8px 0 0;max-width:68ch;color:var(--muted)}
+.notice{padding:12px 16px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-weight:600;font-size:14px}
+
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;scroll-margin-top:96px}
+.card-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.card-head h2{font-size:20px;font-weight:800}
+.lede{margin:0 0 18px;color:var(--muted);max-width:70ch}
+
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.f{display:grid;gap:6px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label,.f legend{font-weight:700;font-size:14px}
+.req{color:var(--accent);margin-left:3px}
+.hint{font-size:12.5px;color:var(--muted);margin:0}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+textarea{min-height:68px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+.f.bad input,.f.bad textarea{border-color:var(--err)}
+.msg{font-size:12.5px;margin:0;font-weight:600}
+.msg.err{color:var(--err)}
+.msg.warn{color:var(--warn)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-weight:600;font-size:14px;cursor:pointer}
+.choices input{accent-color:var(--accent)}
+
+/* Étapes Apps Script */
+.steps{margin:0 0 18px;padding-left:22px;display:grid;gap:8px;max-width:76ch}
+.steps b{font-weight:700}
+.code{position:relative;margin:0 0 18px}
+.code pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:16px;overflow:auto;max-height:260px;font:12.5px/1.55 var(--mono)}
+.code .ghost{position:absolute;top:10px;right:10px}
+.safe{font-size:13px;color:var(--muted);margin:0 0 18px;max-width:76ch}
+
+/* Aperçu */
+.preview{display:grid;gap:10px;font-size:14px}
+.preview p{margin:0}
+.preview .k{font-weight:700}
+.missing{background:var(--warn-bg);color:var(--warn);padding:0 5px;border-radius:4px;font-weight:600}
+.next{border-left:0;background:var(--panel);border:1px dashed var(--accent);border-radius:14px;padding:18px 22px}
+.next p{margin:0}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  section.card{padding:18px}
+}
+@media (max-width:520px){
+  .bar .wrap{gap:10px}
+  .save{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){.meter span{transition:none}}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#1d4ed8"/><path d="M17 8 17 20.5 9 25Z" fill="#fff"/><path d="M17 8 25 25 17 20.5Z" fill="#ff9d2e"/></svg>
+      Robot Pilote <small>Admin</small>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="meter" id="meter"><span></span></div>
+      <p id="count">0 / 0 champs obligatoires</p>
+    </div>
+    <div class="save">
+      <p id="saved">Chargement…</p>
+      <button class="btn" id="save" type="button" disabled>Enregistrer</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="side" aria-label="Sections">
+    <ol id="toc"></ol>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <h1>Infos à remplir pour robotpilote.com</h1>
+      <p>Ces informations alimentent les mentions légales, la politique de confidentialité et la réception des demandes du formulaire. Tu peux remplir en plusieurs fois : tout est gardé dès que tu enregistres.</p>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+
+    <form id="f" novalidate>
+      <div style="display:grid;gap:22px">
+        <section class="card" id="leads" aria-labelledby="h-leads">
+          <div class="card-head"><h2 id="h-leads">Réception des demandes</h2><span class="pill" data-pill="leads"></span></div>
+          <p class="lede">Chaque formulaire envoyé sur le site ajoute une ligne dans ta feuille Google <a href="https://docs.google.com/spreadsheets/d/196uYKYC9Ws52S9Nps2YLQADg1ATprch6S6WUPcqomCA/edit" target="_blank" rel="noopener">Leads Robot Pilote</a>. Je l’ai créée avec les bonnes colonnes ; il reste à y installer le petit script qui reçoit les envois.</p>
+          <ol class="steps">
+            <li>Ouvre la feuille <a href="https://docs.google.com/spreadsheets/d/196uYKYC9Ws52S9Nps2YLQADg1ATprch6S6WUPcqomCA/edit" target="_blank" rel="noopener">Leads Robot Pilote</a>, puis le menu <b>Extensions → Apps Script</b>.</li>
+            <li>Efface le code déjà présent, colle celui ci-dessous, puis clique sur l’icône <b>Enregistrer</b>.</li>
+            <li>Clique sur <b>Déployer → Nouveau déploiement</b>, choisis le type <b>Application Web</b>. Règle « Exécuter en tant que » sur <b>Moi</b> et « Qui a accès » sur <b>Tout le monde</b>, puis <b>Déployer</b>.</li>
+            <li>Google te demande d’autoriser le script. S’il affiche « Google n’a pas validé cette application », clique sur <b>Paramètres avancés</b> puis <b>Accéder à …</b> : c’est ton propre script.</li>
+            <li>Copie l’<b>URL de l’application Web</b> et colle-la ci-dessous.</li>
+          </ol>
+          <div class="code">
+            <pre><code id="script">@@SCRIPT@@</code></pre>
+            <button class="ghost" type="button" id="copy">Copier le code</button>
+          </div>
+          <p class="safe">« Tout le monde » permet au site d’envoyer sans connexion Google. Le script ne fait qu’ajouter des lignes complètes : personne ne peut lire ta feuille par cette adresse.</p>
+          <div class="fields" data-section="leads"></div>
+        </section>
+
+        <section class="card" id="editeur" aria-labelledby="h-editeur">
+          <div class="card-head"><h2 id="h-editeur">Éditeur du site</h2><span class="pill" data-pill="editeur"></span></div>
+          <p class="lede">Celui qui publie robotpilote.com. Ces informations sont obligatoires dans les mentions légales.</p>
+          <div class="fields" data-section="editeur"></div>
+        </section>
+
+        <section class="card" id="hebergeur" aria-labelledby="h-hebergeur">
+          <div class="card-head"><h2 id="h-hebergeur">Hébergeur</h2><span class="pill" data-pill="hebergeur"></span></div>
+          <p class="lede">Le site est hébergé chez Vercel. J’ai pré-rempli ce que je connais ; vérifie et corrige si besoin.</p>
+          <div class="fields" data-section="hebergeur"></div>
+        </section>
+
+        <section class="card" id="partenaire" aria-labelledby="h-partenaire">
+          <div class="card-head"><h2 id="h-partenaire">Société partenaire</h2><span class="pill" data-pill="partenaire"></span></div>
+          <p class="lede">La page annonce que le nom et le numéro d’agrément de la société partenaire figurent en bas de page, pour que les visiteurs puissent les vérifier.</p>
+          <div class="fields" data-section="partenaire"></div>
+        </section>
+
+        <section class="card" id="rgpd" aria-labelledby="h-rgpd">
+          <div class="card-head"><h2 id="h-rgpd">Données personnelles</h2><span class="pill" data-pill="rgpd"></span></div>
+          <p class="lede">Pour la politique de confidentialité de robotpilote.com. Les prestataires techniques sont déjà connus : Vercel (hébergement du site, États-Unis) et Google (stockage des demandes dans la feuille).</p>
+          <div class="fields" data-section="rgpd"></div>
+        </section>
+      </div>
+    </form>
+
+    <section class="card" id="apercu" aria-labelledby="h-apercu">
+      <div class="card-head"><h2 id="h-apercu">Aperçu des mentions légales</h2></div>
+      <p class="lede">Ce qui s’affichera en bas de robotpilote.com. Les parties surlignées manquent encore.</p>
+      <div class="preview" id="preview"></div>
+    </section>
+
+    <div class="next">
+      <p><b>Quand tout est vert</b>, écris à Claude « c’est rempli ». Il branche le formulaire sur ta feuille avec un envoi de test, publie les mentions légales et une politique de confidentialité au nom de Robot Pilote, puis vérifie le site en ligne.</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const PAYS = ['France','Suisse','Belgique','Luxembourg','Royaume-Uni','Chypre','Malte','Irlande','Estonie','Bulgarie'];
+  const societe = (v) => v.editeur_type !== 'personne';
+  const httpsOnly = (v) => /^https:\/\/\S+\.\S+/.test(v) || 'Colle une adresse complète qui commence par https://';
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Cette adresse e-mail n’a pas le bon format.';
+
+  const SECTIONS = [
+    ['leads', 'Réception des demandes'], ['editeur', 'Éditeur du site'], ['hebergeur', 'Hébergeur'],
+    ['partenaire', 'Société partenaire'], ['rgpd', 'Données personnelles']
+  ];
+
+  const FIELDS = [
+    { id: 'webhook_url', s: 'leads', wide: true, type: 'url', req: true, label: 'URL de l’application Web',
+      ph: 'https://script.google.com/macros/s/…/exec',
+      check: (v) => /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v) || 'L’adresse doit commencer par https://script.google.com/macros/s/ et finir par /exec. Copie l’« URL de l’application Web », pas l’adresse de l’éditeur.' },
+
+    { id: 'editeur_type', s: 'editeur', wide: true, type: 'radio', req: true, label: 'Qui édite le site ?',
+      options: [['societe', 'Une société'], ['personne', 'Une personne en nom propre']] },
+    { id: 'editeur_nom', s: 'editeur', req: true, label: (v) => societe(v) ? 'Raison sociale' : 'Nom et prénom', ph: (v) => societe(v) ? 'ex. Robot Pilote SAS' : 'Prénom Nom' },
+    { id: 'editeur_forme', s: 'editeur', req: true, when: societe, label: 'Forme juridique', ph: 'SAS, SARL, LTD…', list: ['SAS', 'SASU', 'SARL', 'EURL', 'SA', 'LTD', 'SRL', 'Sàrl'] },
+    { id: 'editeur_capital', s: 'editeur', req: true, when: societe, label: 'Capital social', ph: 'ex. 1 000 €' },
+    { id: 'editeur_pays', s: 'editeur', req: true, label: 'Pays', list: PAYS },
+    { id: 'editeur_adresse', s: 'editeur', wide: true, type: 'textarea', req: true, label: (v) => societe(v) ? 'Adresse du siège' : 'Adresse' },
+    { id: 'editeur_immat', s: 'editeur', req: true, when: societe, label: 'Numéro d’immatriculation', ph: 'ex. RCS Paris 123 456 789',
+      hint: 'RCS en France, numéro IDE en Suisse, BCE en Belgique, Companies House au Royaume-Uni…' },
+    { id: 'editeur_tva', s: 'editeur', when: societe, label: 'Numéro de TVA intracommunautaire', hint: 'Seulement si la société en a un.' },
+    { id: 'editeur_email', s: 'editeur', type: 'email', req: true, label: 'E-mail de contact', check: emailOk,
+      warn: (v) => /@capital-nexus\.com$/i.test(v) && 'capital-nexus.com ne reçoit aucun e-mail aujourd’hui (le domaine ne répond pas, vérifié le 1er décembre).' },
+    { id: 'editeur_tel', s: 'editeur', type: 'tel', req: true, label: 'Téléphone', ph: '+33 …' },
+    { id: 'directeur', s: 'editeur', wide: true, req: true, label: 'Directeur de la publication', ph: 'Prénom Nom',
+      hint: 'La personne responsable du contenu du site : en général le représentant légal de la société.' },
+
+    { id: 'hebergeur_nom', s: 'hebergeur', req: true, label: 'Nom de l’hébergeur' },
+    { id: 'hebergeur_contact', s: 'hebergeur', label: 'Téléphone ou contact',
+      hint: 'La loi demande un numéro de téléphone de l’hébergeur. Laisse vide si tu n’en as pas : je le chercherai.' },
+    { id: 'hebergeur_adresse', s: 'hebergeur', wide: true, type: 'textarea', req: true, label: 'Adresse' },
+
+    { id: 'partenaire_nom', s: 'partenaire', req: true, label: 'Nom de la société', hint: 'La société qui rappelle les inscrits et fournit le robot.' },
+    { id: 'partenaire_pays', s: 'partenaire', req: true, label: 'Pays', list: PAYS },
+    { id: 'partenaire_adresse', s: 'partenaire', wide: true, type: 'textarea', req: true, label: 'Adresse du siège' },
+    { id: 'partenaire_statut', s: 'partenaire', req: true, label: 'Statut',
+      list: ['Entreprise d’investissement (PSI)', 'Conseiller en investissements financiers (CIF)', 'Prestataire de services sur crypto-actifs (CASP)', 'Société de gestion de portefeuille'] },
+    { id: 'partenaire_regulateur', s: 'partenaire', req: true, label: 'Autorité qui a délivré l’agrément',
+      list: ['AMF (France)', 'ACPR (France)', 'CySEC (Chypre)', 'FCA (Royaume-Uni)', 'FINMA (Suisse)', 'FSMA (Belgique)', 'MFSA (Malte)'] },
+    { id: 'partenaire_agrement', s: 'partenaire', req: true, label: 'Numéro d’agrément' },
+    { id: 'partenaire_registre', s: 'partenaire', type: 'url', req: true, label: 'Lien vers sa fiche dans le registre officiel', check: httpsOnly,
+      ph: 'https://…', hint: 'La page du registre qui affiche ce numéro (REGAFI, registre CySEC, FCA Register…). Les visiteurs pourront vérifier.' },
+
+    { id: 'rgpd_responsable', s: 'rgpd', wide: true, type: 'radio', req: true, label: 'Qui est responsable des données collectées ?',
+      options: [['editeur', 'L’éditeur du site'], ['partenaire', 'La société partenaire']] },
+    { id: 'rgpd_email', s: 'rgpd', type: 'email', req: true, label: 'E-mail pour les demandes sur les données', check: emailOk,
+      hint: 'Elle doit vraiment recevoir les messages : un visiteur peut y demander l’effacement de ses données.',
+      warn: (v) => /@capital-nexus\.com$/i.test(v) && 'capital-nexus.com ne reçoit aucun e-mail aujourd’hui (le domaine ne répond pas, vérifié le 1er décembre). Choisis une autre adresse.' },
+    { id: 'rgpd_dpo', s: 'rgpd', label: 'Délégué à la protection des données (DPO)', hint: 'Seulement si un DPO a été désigné.' },
+    { id: 'rgpd_transmission', s: 'rgpd', wide: true, type: 'radio', req: true, label: 'Les coordonnées sont-elles transmises à la société partenaire ?',
+      options: [['oui', 'Oui, pour qu’elle rappelle'], ['non', 'Non, l’éditeur rappelle lui-même']] },
+    { id: 'duree_prospects', s: 'rgpd', req: true, label: 'Durée de conservation : inscrits non clients', ph: 'ex. 3 ans' },
+    { id: 'duree_consentement', s: 'rgpd', req: true, label: 'Durée de conservation : preuve du consentement', ph: 'ex. 5 ans' },
+    { id: 'duree_demandes', s: 'rgpd', req: true, label: 'Durée de conservation : demandes sur les données', ph: 'ex. 1 an' }
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const vals = {};
+  let saved = {};          // dernier état enregistré
+  let ref = null;          // document de la base
+  let touched = new Set(); // champs à valider visiblement
+  let saving = false;
+  let cleanStatus = 'Chargement…';
+
+  const val = (id) => String(vals[id] ?? '').trim();
+  const pick = (x) => typeof x === 'function' ? x(vals) : x;
+  const visible = (f) => !f.when || f.when(vals);
+  const problem = (f) => {
+    const v = val(f.id);
+    if (!v) return null;
+    const r = f.check ? f.check(v) : true;
+    return r === true ? null : r;
+  };
+  const filled = (f) => !!val(f.id) && !problem(f);
+
+  // ---------- Construction du formulaire ----------
+  const nodes = {};
+  FIELDS.forEach((f) => {
+    const host = $(`.fields[data-section="${f.s}"]`);
+    const wrap = document.createElement(f.type === 'radio' ? 'fieldset' : 'div');
+    wrap.className = 'f' + (f.wide ? ' wide' : '');
+    let label, input;
+    if (f.type === 'radio') {
+      label = document.createElement('legend');
+      const box = document.createElement('div');
+      box.className = 'choices';
+      f.options.forEach(([v, t]) => {
+        const l = document.createElement('label');
+        const r = document.createElement('input');
+        r.type = 'radio'; r.name = f.id; r.value = v; r.id = f.id + '-' + v;
+        r.addEventListener('change', () => onInput(f.id, v));
+        l.append(r, document.createTextNode(t));
+        box.append(l);
+      });
+      wrap.append(label, box);
+    } else {
+      label = document.createElement('label');
+      label.htmlFor = f.id;
+      input = document.createElement(f.type === 'textarea' ? 'textarea' : 'input');
+      if (f.type !== 'textarea') input.type = f.type || 'text';
+      input.id = f.id; input.name = f.id; input.autocomplete = 'off'; input.spellcheck = false;
+      if (f.list) {
+        const dl = document.createElement('datalist');
+        dl.id = f.id + '-list';
+        f.list.forEach((o) => { const op = document.createElement('option'); op.value = o; dl.append(op); });
+        input.setAttribute('list', dl.id);
+        wrap.append(dl);
+      }
+      input.addEventListener('input', () => onInput(f.id, input.value));
+      input.addEventListener('blur', () => { touched.add(f.id); render(); });
+      wrap.append(label, input);
+    }
+    const hint = document.createElement('p'); hint.className = 'hint';
+    const msg = document.createElement('p'); msg.className = 'msg'; msg.setAttribute('aria-live', 'polite');
+    wrap.append(hint, msg);
+    host.append(wrap);
+    nodes[f.id] = { wrap, label, input, hint, msg };
+  });
+
+  const toc = $('#toc');
+  SECTIONS.forEach(([id, title]) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    const t = document.createElement('span'); t.textContent = title;
+    const p = document.createElement('span'); p.className = 'pill'; p.dataset.pill = id;
+    a.append(t, p); li.append(a); toc.append(li);
+  });
+
+  function fillInputs() {
+    FIELDS.forEach((f) => {
+      const n = nodes[f.id];
+      const v = vals[f.id] ?? '';
+      if (f.type === 'radio') {
+        f.options.forEach(([o]) => { $('#' + f.id + '-' + o).checked = v === o; });
+      } else if (n.input.value !== v) {
+        n.input.value = v;
+      }
+    });
+  }
+
+  function onInput(id, v) {
+    vals[id] = v;
+    render();
+  }
+
+  const dirty = () => FIELDS.some((f) => String(vals[f.id] ?? '') !== String(saved[f.id] ?? ''));
+
+  // ---------- Affichage ----------
+  function render() {
+    let need = 0, done = 0;
+    const per = {};
+    FIELDS.forEach((f) => {
+      const n = nodes[f.id];
+      const show = visible(f);
+      n.wrap.hidden = !show;
+      n.label.textContent = pick(f.label);
+      if (f.req) { const star = document.createElement('span'); star.className = 'req'; star.textContent = '*'; star.setAttribute('aria-hidden', 'true'); n.label.append(star); }
+      if (n.input) {
+        n.input.placeholder = pick(f.ph) || '';
+        n.input.required = !!f.req;
+      }
+      n.hint.textContent = f.hint || '';
+      n.hint.hidden = !f.hint;
+      const err = problem(f);
+      const w = !err && f.warn && val(f.id) ? f.warn(val(f.id)) : null;
+      const showErr = err && touched.has(f.id);
+      n.msg.textContent = showErr ? err : (w || '');
+      n.msg.className = 'msg ' + (showErr ? 'err' : w ? 'warn' : '');
+      n.msg.hidden = !(showErr || w);
+      n.wrap.classList.toggle('bad', !!showErr);
+      if (n.input) n.input.setAttribute('aria-invalid', showErr ? 'true' : 'false');
+      if (!show || !f.req) return;
+      need++; per[f.s] = per[f.s] || [0, 0]; per[f.s][0]++;
+      if (filled(f)) { done++; per[f.s][1]++; }
+    });
+    document.querySelectorAll('[data-pill]').forEach((p) => {
+      const [n, d] = per[p.dataset.pill] || [0, 0];
+      const ok = d === n;
+      p.textContent = ok ? 'Complet' : (n - d) + ' à remplir';
+      p.classList.toggle('ok', ok);
+    });
+    $('#count').textContent = done + ' / ' + need + ' champs obligatoires';
+    $('#meter span').style.width = (need ? Math.round(done / need * 100) : 0) + '%';
+    $('#meter').classList.toggle('full', need > 0 && done === need);
+    $('#save').disabled = !ref || saving || !dirty();
+    if (ref && !saving) $('#saved').textContent = dirty() ? 'Modifications non enregistrées' : cleanStatus;
+    renderPreview();
+  }
+
+  // Aperçu : texte uniquement (textContent), les manques surlignés.
+  function renderPreview() {
+    const box = $('#preview');
+    box.replaceChildren();
+    const line = (key, parts) => {
+      const p = document.createElement('p');
+      const k = document.createElement('span'); k.className = 'k'; k.textContent = key + ' : ';
+      p.append(k);
+      parts.forEach((part) => {
+        if (typeof part === 'string') { p.append(document.createTextNode(part)); return; }
+        const v = val(part[0]);
+        if (v) p.append(document.createTextNode(v.replace(/\s*\n\s*/g, ', ')));
+        else { const m = document.createElement('span'); m.className = 'missing'; m.textContent = part[1]; p.append(m); }
+      });
+      box.append(p);
+    };
+    if (societe(vals)) {
+      line('Éditeur', [['editeur_nom', 'raison sociale'], ', ', ['editeur_forme', 'forme'], ' au capital de ', ['editeur_capital', 'capital'],
+        ', ', ['editeur_adresse', 'adresse du siège'], ', ', ['editeur_pays', 'pays'], '. ', ['editeur_immat', 'immatriculation'],
+        ...(val('editeur_tva') ? ['. TVA ', ['editeur_tva', '']] : []), '. ', ['editeur_email', 'e-mail'], ' · ', ['editeur_tel', 'téléphone']]);
+    } else {
+      line('Éditeur', [['editeur_nom', 'nom et prénom'], ', ', ['editeur_adresse', 'adresse'], ', ', ['editeur_pays', 'pays'], '. ',
+        ['editeur_email', 'e-mail'], ' · ', ['editeur_tel', 'téléphone']]);
+    }
+    line('Directeur de la publication', [['directeur', 'prénom nom']]);
+    line('Hébergeur', [['hebergeur_nom', 'nom'], ', ', ['hebergeur_adresse', 'adresse'], ...(val('hebergeur_contact') ? [' · ', ['hebergeur_contact', '']] : [])]);
+    line('Société partenaire', [['partenaire_nom', 'nom'], ', ', ['partenaire_adresse', 'adresse'], ', ', ['partenaire_pays', 'pays'], '. ',
+      ['partenaire_statut', 'statut'], ' agréé par ', ['partenaire_regulateur', 'autorité'], ' sous le numéro ', ['partenaire_agrement', 'numéro d’agrément'], '.']);
+    line('Vérifier l’agrément', [['partenaire_registre', 'lien du registre']]);
+    line('Données personnelles', ['responsable : ', vals.rgpd_responsable === 'partenaire' ? ['partenaire_nom', 'société partenaire'] : ['editeur_nom', 'éditeur'],
+      ' · contact : ', ['rgpd_email', 'e-mail'], ...(val('rgpd_dpo') ? [' · DPO : ', ['rgpd_dpo', '']] : [])]);
+  }
+
+  // ---------- Copier le script ----------
+  $('#copy').addEventListener('click', async () => {
+    const code = $('#script').textContent;
+    const btn = $('#copy');
+    try {
+      await navigator.clipboard.writeText(code);
+      btn.textContent = 'Code copié';
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents($('#script'));
+      const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      btn.textContent = 'Sélectionné : fais Ctrl+C';
+    }
+    setTimeout(() => { btn.textContent = 'Copier le code'; }, 2500);
+  });
+
+  // ---------- Enregistrement ----------
+  const stamp = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  };
+
+  $('#save').addEventListener('click', async () => {
+    if (!ref || saving) return;
+    FIELDS.forEach((f) => { if (val(f.id)) touched.add(f.id); });
+    saving = true; render();
+    $('#saved').textContent = 'Enregistrement…';
+    const body = {};
+    FIELDS.forEach((f) => { body[f.id] = String(vals[f.id] ?? ''); });
+    body.maj = new Date().toISOString();
+    body.source = 'admin';
+    try {
+      await ref.set(body);
+      saved = { ...body };
+      cleanStatus = 'Enregistré le ' + stamp(body.maj);
+    } catch (e) {
+      $('#saved').textContent = e && e.code === 'invalid_argument'
+        ? 'Tu n’as pas le droit de modifier ces infos.'
+        : 'Pas enregistré : réessaie dans un instant.';
+    } finally {
+      saving = false; render();
+    }
+  });
+
+  window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------- Chargement depuis la base ----------
+  const notice = (t) => { const n = $('#notice'); n.textContent = t; n.hidden = !t; };
+  render();
+
+  (async () => {
+    const db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+    if (!db) {
+      $('#saved').textContent = 'Enregistrement indisponible';
+      notice('Cette vue ne peut pas enregistrer. Ouvre la page depuis claude.ai, connecté à ton compte.');
+      render();
+      return;
+    }
+    ref = db.doc('infos/robotpilote');
+    const slow = setTimeout(() => notice('Les infos enregistrées n’arrivent pas encore. Vérifie ta connexion.'), 10000);
+    ref.onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) { clearTimeout(slow); notice(''); }
+      const data = snap.exists ? snap.data() : {};
+      const fresh = {};
+      FIELDS.forEach((f) => { fresh[f.id] = String(data[f.id] ?? ''); });
+      const wasDirty = dirty();
+      saved = { ...fresh, maj: data.maj, source: data.source };
+      if (!wasDirty) { Object.assign(vals, fresh); fillInputs(); }
+      cleanStatus = data.source === 'admin' && data.maj ? 'Enregistré le ' + stamp(data.maj)
+        : snap.exists ? 'Pré-rempli par Claude, à vérifier' : 'Rien d’enregistré pour l’instant';
+      render();
+    }, (e) => {
+      clearTimeout(slow);
+      notice('Impossible de lire les infos enregistrées (' + e.code + '). Recharge la page.');
+    });
+  })();
+})();
+</script>

@@ -1,81 +1,70 @@
-# SEO Audit Report — 2026-11-26
+# SEO Audit Report — 2026-12-07
 
 ## Summary
 
 | Site | Clicks | Impressions | CTR | Position | Issues | Auto-fixes |
 |---|---|---|---|---|---|---|
-| crypto-mind.net | 1 | 15 | 6.7% | 11.7 | 0 | 1 |
-| forexbotia.com | 0 | 3 | 0.0% | 55.0 | 0 | 0 |
-| epargneia.com | 11 | 360 | 3.1% | 13.6 | 0 | 1 |
-| goldtradeia.com | 8 | 92 | 8.7% | 6.8 | 0 | 1 |
-| trade-pilot-ai.com | 0 | 24 | 0.0% | 32.8 | 0 | 1 |
-| assurviea.com | 12 | 193 | 6.2% | 5.2 | 0 | 1 |
-| ouvrebox.com | 1 | 4 | 25.0% | 1.3 | 0 | 0 |
+| crypto-mind.net | 0 | 2 | 0.0% | 28.0 | 0 | 0 |
+| forexbotia.com | 0 | 1 | 0.0% | 32.0 | 0 | 0 |
+| epargneia.com | 5 | 286 | 1.7% | 15.7 | 0 | 2 |
+| goldtradeia.com | 8 | 95 | 8.4% | 9.0 | 0 | 2 |
+| trade-pilot-ai.com | 0 | 17 | 0.0% | 35.9 | 0 | 1 |
+| assurviea.com | 3 | 116 | 2.6% | 7.7 | 0 | 1 |
+| ouvrebox.com | 1 | 5 | 20.0% | 2.2 | 0 | 0 |
 
 ## Auto-fixes applied
 
-### crypto-mind.net
-- Resubmitted 3 boostable URLs (position 4-15) to Indexing API
-
 ### epargneia.com
 - Resubmitted 10 boostable URLs (position 4-15) to Indexing API
+- Optimized 2 low-CTR article titles/descriptions via Gemini
 
 ### goldtradeia.com
-- Resubmitted 2 boostable URLs (position 4-15) to Indexing API
+- Resubmitted 3 boostable URLs (position 4-15) to Indexing API
+- Optimized 1 low-CTR article titles/descriptions via Gemini
 
 ### trade-pilot-ai.com
 - Resubmitted 6 boostable URLs (position 4-15) to Indexing API
 
 ### assurviea.com
-- Resubmitted 10 boostable URLs (position 4-15) to Indexing API
+- Resubmitted 3 boostable URLs (position 4-15) to Indexing API
 
 
 ## Issues remaining (manual review)
-
-### crypto-mind.net
-
-
-**Low CTR pages (need better titles/descriptions):**
-- /blog/ — 9 impr, 0.0% CTR, pos 2.0
-
-**Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 11.7, 15 impr
-- /blog/articles/exploit-kelp-defi-risques-ia-trading-2026 — pos 5.0, 3 impr
-- /blog/articles/yuan-stablecoin-course-mondiale-crypto-2026 — pos 4.0, 3 impr
 
 ### epargneia.com
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /blog/ — 121 impr, 0.0% CTR, pos 27.5
-- /blog/articles/chinois-arbitrage-obligations-2026 — 5 impr, 0.0% CTR, pos 7.8
-- /blog/articles/disney-q2-rebond-parcs-streaming-profits-2026 — 6 impr, 0.0% CTR, pos 33.7
-- /blog/articles/ia-capex-mag7-epargne-2026 — 7 impr, 0.0% CTR, pos 6.1
-- /blog/articles/ia-economistes-trompes-2026 — 9 impr, 0.0% CTR, pos 26.7
+- /blog/ — 119 impr, 0.0% CTR, pos 26.4
+- /blog/articles/chinois-arbitrage-obligations-2026 — 5 impr, 0.0% CTR, pos 9.6
+- /blog/articles/ia-economistes-trompes-2026 — 11 impr, 0.0% CTR, pos 19.5
+- /blog/articles/informatique-quantique-wall-street-fracture-ia-epargne-2026 — 5 impr, 0.0% CTR, pos 35.4
+- /blog/articles/jensen-huang-nouilles-pekin-signal-ia-2026 — 5 impr, 0.0% CTR, pos 5.8
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 4.5, 158 impr
-- /blog/articles/ia-afrique-2026-nouvelle-frontiere-fintech — pos 6.5, 22 impr
+- / — pos 6.1, 104 impr
+- /blog/articles/ia-afrique-2026-nouvelle-frontiere-fintech — pos 7.2, 20 impr
 - /avis/avis-nalo-2026 — pos 5.0, 3 impr
-- /blog/articles/chinois-arbitrage-obligations-2026 — pos 7.8, 5 impr
+- /blog/articles/chinois-arbitrage-obligations-2026 — pos 9.6, 5 impr
 - /blog/articles/eqb-prend-le-contr%C3%B4le-des-services-bancaires-de-lobaw-2026 — pos 5.0, 3 impr
 
 ### goldtradeia.com
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /about — 9 impr, 0.0% CTR, pos 7.9
+- /about — 6 impr, 0.0% CTR, pos 8.8
 - /blog/articles/ia-or-metaux-precieux-analyse-bloomberg-2026 — 6 impr, 0.0% CTR, pos 18.5
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 5.4, 69 impr
-- /about — pos 7.9, 9 impr
+- / — pos 8.5, 77 impr
+- /about — pos 8.8, 6 impr
+- /blog/articles/taiwan-point-crise-geopolitique-investir-2026 — pos 5.7, 3 impr
 
 ### trade-pilot-ai.com
 
 
 **Low CTR pages (need better titles/descriptions):**
-- / — 23 impr, 0.0% CTR, pos 34.1
+- / — 17 impr, 0.0% CTR, pos 35.9
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
 - /blog/articles/apogee-chute-resultats-zumilokibart-2026 — pos 8.0, 3 impr
@@ -88,18 +77,13 @@
 
 
 **Low CTR pages (need better titles/descriptions):**
-- /contact — 69 impr, 1.4% CTR, pos 6.9
-- /blog/ — 8 impr, 0.0% CTR, pos 5.8
-- /blog/articles/asie-du-nord-cooperation-face-aux-tensions-2026 — 6 impr, 0.0% CTR, pos 7.3
-- /blog/articles/bresil-actions-selectivite-ia-placements-2026 — 6 impr, 0.0% CTR, pos 5.7
-- /blog/articles/marches-africains-et-moyens-orientaux-opportunites-2026 — 8 impr, 0.0% CTR, pos 9.3
+- /about — 16 impr, 0.0% CTR, pos 6.5
+- /contact — 31 impr, 0.0% CTR, pos 8.6
 
 **Position 4-15 (close to top, needs boost — backlinks, internal links):**
-- / — pos 4.3, 160 impr
-- /about — pos 6.9, 35 impr
-- /contact — pos 6.9, 69 impr
-- /blog/ — pos 5.8, 8 impr
-- /blog/articles/asie-du-nord-cooperation-face-aux-tensions-2026 — pos 7.3, 6 impr
+- / — pos 6.2, 89 impr
+- /about — pos 6.5, 16 impr
+- /contact — pos 8.6, 31 impr
 
 
 ---

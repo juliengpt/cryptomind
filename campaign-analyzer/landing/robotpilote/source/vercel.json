@@ -1,0 +1,9 @@
+{
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex" } ] },
+    { "source": "/admin", "headers": [ { "key": "Cache-Control", "value": "no-store" }, { "key": "X-Frame-Options", "value": "DENY" }, { "key": "Referrer-Policy", "value": "no-referrer" } ] },
+    { "source": "/admin/(.*)", "headers": [ { "key": "Cache-Control", "value": "no-store" }, { "key": "X-Frame-Options", "value": "DENY" }, { "key": "Referrer-Policy", "value": "no-referrer" } ] },
+    { "source": "/_cms/(.*)", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] }
+  ],
+  "functions": { "api/cms.js": { "maxDuration": 30 } }
+}

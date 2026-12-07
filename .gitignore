@@ -37,3 +37,6 @@ robot-appel/.env.*
 !robot-appel/.env.example
 robot-appel/essais/
 robot-appel/etat/
+
+# --- robotpilote.com : dossier construit par construire.mjs (régénéré à chaque déploiement) ---
+campaign-analyzer/landing/robotpilote/dist/

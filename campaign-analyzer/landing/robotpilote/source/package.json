@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "robotpilote.com : page statique + administration (/admin) + fonction de publication (/api/cms)"
+}
